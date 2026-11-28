@@ -440,13 +440,13 @@
   /* ---------- 보관실(아카이브) ---------- */
   var ARCH_CATS = ['전체', '웹앱', '유튜브', '블로그·티스토리', '마켓', '공모전·문서', '논문·성분'];
   /* 내용이 바뀐 기본 항목은 id 를 새로 주고 예전 id 를 여기 적는다(이미 저장된 기기에서도 교체됨). */
-  var RETIRED_IDS = ['a02'];
+  var RETIRED_IDS = ['a02', 'a61'];
 
   var DEFAULT_ARCHIVE = [
-    { id: 'a61', date: '2026-11-29', cat: '웹앱', title: '📊 딜러리 쉬운엑셀 — 음성·사진 인식·엑셀 호환 웹앱 배포', note: '말로 시키기·Gemini 사진 인식·서식 6종·.xlsx/CSV 양방향 주고받기. 법적검토 반영(AI 표시·보안표식·워터마크·발급코드·저작권 표기).', url: 'https://lkj7670.github.io/Dealer-studio/easy-excel.html', path: 'work/dealer-studio/easy-excel.html' },
+    { id: 'a65', date: '2026-11-29', cat: '웹앱', title: '📊 딜러리 쉬운표 — 음성·사진 인식·엑셀 파일(.xlsx) 저장·열기', note: '말로 시키기·Gemini 사진 인식·서식 6종·.xlsx/CSV 양방향 주고받기. 상표 안전한 이름으로 변경(옛 딜러리 쉬운엑셀)·법적검토 반영(AI 표시·보안표식·워터마크·발급코드·저작권 표기).', url: 'https://lkj7670.github.io/Dealer-studio/easy-sheet.html', path: 'work/dealer-studio/easy-sheet.html' },
     { id: 'a62', date: '2026-11-29', cat: '웹앱', title: '🧮 일급계산기 v2026-11-28h — 직군 6종·언어순화·프리랜서 인센티브·일용소득세', note: '첫 화면 직군 6종·언어순화, 프리랜서 기본급·매출 인센티브·공제 6종 연동·근무시간 예시 5종, 일용소득세 2.97%·법적 고지·워터마크·발급코드 적용.', url: 'https://lkj7670.github.io/Dealer-studio/daily-pay.html', path: 'work/daily-pay/' },
     { id: 'a63', date: '2026-11-29', cat: '웹앱', title: '🧾 입금대장(관리자용) — 급여명세서 법정 필수항목·보안표식 보완', note: '임금 지급일·지급/공제 항목별 계산방법과 근거·한 장 A4 인쇄 모드·워터마크·발급코드·저작권 표기 적용(관리자 전용이라 주소 미노출).', path: 'work/daily-pay/' },
-    { id: 'a64', date: '2026-11-28', cat: '공모전·문서', title: '⚖️ YL솔루션 앱 사업 법적검토·실행보고서·도용방지·역직구 검토', note: '앱 사업 법적검토(29항목·초안 6종), 사업자·법률·보안 실행 보고서, 도용 방지 조사(배포대장·canary), 해외 역직구 및 쉬운엑셀 법적검토 완료.', path: 'work/yl-solution/' },
+    { id: 'a64', date: '2026-11-28', cat: '공모전·문서', title: '⚖️ YL솔루션 앱 사업 법적검토·실행보고서·도용방지·역직구 검토', note: '앱 사업 법적검토(29항목·초안 6종), 사업자·법률·보안 실행 보고서, 도용 방지 조사(배포대장·canary), 해외 역직구 및 앱 이름·상표 법적검토 완료', path: 'work/yl-solution/' },
     { id: 'a54', date: '2026-11-28', cat: '웹앱', title: '🍀 쉬운비서 하루 v10 — 취미·트렌드·어른 SNS 한 화면 개편', note: '오늘의 트렌드 카드·말로/글로/사진 설명·취미 6종·요즘 유행/스타일·취미 쇼핑·모임/취미 커뮤니티(사진 올리기·좋아요·댓글). 모바일 한 화면 스크롤 0, 개인정보·파이 0건.', url: 'https://lkj7670.github.io/Dealer-studio/haru/', path: 'work/senior-app/' },
     { id: 'a55', date: '2026-11-27', cat: '웹앱', title: '🔮 신비의 타로 78장 — 스토리·조합 풀이 심화 라이브', note: '한 줄 질문 입력과 원소·아르카나·숫자·궁정·정역 8패턴 기반 3문단 연결 스토리텔링. 474,740조합 전수 검사 통과, 작업실 메인 카드 연결 완료.', url: 'https://lkj7670.github.io/Dealer-studio/tarot.html', path: 'work/tarot/' },
     { id: 'a56', date: '2026-11-27', cat: '웹앱', title: '🧮 일급계산기 v2026-11-27.4 — 메인 달력·퇴사합니다 탭·상단 새로고침', note: '일일 기타 수당 3.3%·4대보험 공제 반영, 메인 달력 날짜 클릭 상세 펼침, 7번째 탭 「퇴사합니다」(사직서·저축 도장·클룩 연결), 상단 공유 옆 🔄 새로고침 버튼 배치.', url: 'https://lkj7670.github.io/Dealer-studio/daily-pay.html', path: 'work/daily-pay/' },
