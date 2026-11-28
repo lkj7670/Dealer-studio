@@ -3302,6 +3302,8 @@ var L = (function(){
     var s = L.t('인센 ') + '<b>' + num(a) + L.t('원') + '</b>';
     if(d) s += ' · ' + L.t('3.3% 떼면 ') + '<b>' + num(a - d) + L.t('원') + '</b>';
     s += x.add === false ? ' · ' + L.t('합계에는 안 넣음') : ' · ' + L.t('합계에 더함');
+    var shop = Math.max(0, Math.round(Math.max(0, Number(x.rev) || 0)) - a);
+    if(shop && (Number(x.pct) || 0) < 100) s += '<br>' + L.t('샵에 남는 돈 ') + '<b>' + num(shop) + L.t('원') + '</b>';
     return s;
   }
   function renderMyItems(){
