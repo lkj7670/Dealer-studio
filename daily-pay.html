@@ -798,6 +798,20 @@
     border:1px solid var(--line); background:#fff; color:#8b97a9; font-size:12px; line-height:1;
   }
   .myform{margin-top:8px; border:1px dashed var(--line); border-radius:12px; padding:8px}
+  /* ---------- 📈 매출 인센 (2026-11-28) ---------- */
+  .incbox{margin-top:8px; border:1px solid var(--line); border-radius:14px; background:#fff; padding:10px}
+  .incrow{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+  .inc-l{flex:0 0 62px; font-size:12.5px; font-weight:800; color:#3c4a60}
+  .incrow input{flex:1; min-width:0; border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; font-size:14px; font-weight:800; color:#22304a; font-variant-numeric:tabular-nums; background:#fff}
+  .inc-u{font-size:12.5px; font-weight:800; color:#8b97a9}
+  .incout{margin-top:2px; padding:8px 10px; border-radius:10px; background:#f7fbfa; font-size:12.5px; font-weight:800; color:#5b6a80; line-height:1.45}
+  .incout b{font-size:15px; color:var(--green); font-variant-numeric:tabular-nums}
+  .incpicks{display:flex; gap:5px; margin:0 0 8px 70px; flex-wrap:wrap}
+  .incpick{border:1px solid var(--line); background:#f8fafc; border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:800; color:#5b6a80}
+  .incpick.on{background:var(--brand); border-color:var(--brand); color:#fff}
+  .incchips{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+  .incchip{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; color:#8b97a9}
+  .incchip.on{background:var(--brand-w); border-color:var(--brand); color:var(--brand-d)}
   .mynet{margin-top:12px; border:1px solid var(--line); border-radius:14px; background:#f7fbfa; padding:10px 12px}
   .mynet .mr{display:flex; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:700; color:#5b6a80; padding:2px 0}
   .mynet .mr b{font-weight:900; color:#22304a; font-variant-numeric:tabular-nums}
@@ -1042,6 +1056,30 @@
             <button class="btn" id="btnMyAllowSave" type="button">저장</button>
             <button class="btn ghost" id="btnMyAllowCancel" type="button">닫기</button>
             <button class="btn ghost danger" id="btnMyAllowDel" type="button" hidden>지우기</button>
+          </div>
+        </div>
+        <div class="mylbl">📈 매출 인센 <small>계약마다 달라서 직접 넣어요 · 안 쓰면 비워 두세요</small></div>
+        <div class="incbox">
+          <div class="incrow">
+            <span class="inc-l">내 매출</span>
+            <input id="incRev" inputmode="numeric" autocomplete="off" placeholder="예) 3000000">
+          </div>
+          <div class="incrow">
+            <span class="inc-l">인센 비율</span>
+            <input id="incPct" inputmode="decimal" autocomplete="off" placeholder="예) 10">
+            <span class="inc-u">%</span>
+          </div>
+          <div class="incpicks" id="incPicks">
+            <button type="button" class="incpick" data-pct="30">30%</button>
+            <button type="button" class="incpick" data-pct="35">35%</button>
+            <button type="button" class="incpick" data-pct="40">40%</button>
+            <button type="button" class="incpick" data-pct="45">45%</button>
+            <button type="button" class="incpick" data-pct="48">48%</button>
+          </div>
+          <div class="incout" id="incOut"></div>
+          <div class="incchips" id="incChips">
+            <button type="button" class="incchip" data-inc="add">합계에 더하기</button>
+            <button type="button" class="incchip" data-inc="tax">3.3% 떼고 넣기</button>
           </div>
         </div>
         <div class="mylbl">떼는 항목 <small>위 네 버튼은 한 번에 · 여기선 하나씩</small></div>
@@ -2803,6 +2841,7 @@ var L = (function(){
         if(p && typeof p === 'object'){
           data.settings = normalizeSettings(p.settings);
           data.records = Array.isArray(p.records) ? p.records.filter(validRecord).map(normalizeRecord) : [];
+          data.inc = (p.inc && typeof p.inc === 'object') ? p.inc : {};
         }
       }
     }catch(e){ storageOK = false; console.warn('저장된 기록을 읽지 못했어요.', e); }
@@ -3230,6 +3269,41 @@ var L = (function(){
     (data.settings.myAllow || []).forEach(function(a){ if(a && a.on !== false) t += r0(a.amount); });
     return t;
   }
+  /* ================= 📈 매출 인센 (계약마다 달라서 본인이 직접 입력) ================= */
+  function incData(){
+    if(!data.inc || typeof data.inc !== 'object') data.inc = {};
+    var k = viewMonth || '';
+    var x = data.inc[k];
+    if(!x || typeof x !== 'object') x = data.inc[k] = { rev:0, pct:0, add:true, tax:false };
+    if(x.add === undefined) x.add = true;
+    if(x.tax === undefined) x.tax = false;
+    return x;
+  }
+  function incAmount(){
+    var x = incData();
+    var rev = Math.max(0, Number(x.rev) || 0);
+    var pct = Math.max(0, Number(x.pct) || 0);
+    return Math.round(rev * pct / 100);
+  }
+  function incDedAmt(){
+    var x = incData();
+    return x.tax ? Math.round(incAmount() * 0.033) : 0;
+  }
+  function incAddAmt(){
+    var x = incData();
+    if(x.add === false) return 0;
+    return Math.max(0, incAmount() - incDedAmt());
+  }
+  function incOutText(){
+    var x = incData();
+    var a = incAmount();
+    var d = incDedAmt();
+    if(!a) return L.t('매출과 인센 %를 넣으면 받을 금액이 계산돼요.');
+    var s = L.t('인센 ') + '<b>' + num(a) + L.t('원') + '</b>';
+    if(d) s += ' · ' + L.t('3.3% 떼면 ') + '<b>' + num(a - d) + L.t('원') + '</b>';
+    s += x.add === false ? ' · ' + L.t('합계에는 안 넣음') : ' · ' + L.t('합계에 더함');
+    return s;
+  }
   function renderMyItems(){
     var s = data.settings;
     var ag = $('#myAllowGrid');
@@ -3271,15 +3345,31 @@ var L = (function(){
         '</div></div>'
       : '');
 
+    var io = $('#incOut');
+    if(io) io.innerHTML = incOutText();
+    var revEl = $('#incRev'), pctEl = $('#incPct');
+    var incd = incData();
+    if(revEl && document.activeElement !== revEl) revEl.value = (Number(incd.rev) || 0) ? String(incd.rev) : '';
+    if(pctEl && document.activeElement !== pctEl) pctEl.value = (Number(incd.pct) || 0) ? String(incd.pct) : '';
+    $$('#incChips [data-inc]').forEach(function(b){
+      var k2 = b.getAttribute('data-inc');
+      b.classList.toggle('on', incd[k2] !== false);
+    });
+    $$('#incPicks [data-pct]').forEach(function(b){
+      b.classList.toggle('on', (Number(incd.pct) || 0) === Number(b.getAttribute('data-pct')));
+    });
+
     var t = totals(monthRecords());
     var wh = weeklyHolidayOf(monthRecords());
     var allow = myAllowSum();
-    var net = t.net + wh.total + allow;
+    var inc = incAddAmt();
+    var net = t.net + wh.total + allow + inc;
     var box = $('#myNetBox');
     if(box) box.innerHTML =
       '<div class="mr"><span>' + L.t('이번 달 공제 전') + '</span><b>' + money(t.pre) + '</b></div>' +
       '<div class="mr"><span>' + L.t('떼는 돈(공제)') + '</span><b>−' + money(t.ded) + '</b></div>' +
       (allow ? '<div class="mr"><span>' + L.t('{m} 수당', { m:monthLabel(viewMonth) }) + '</span><b>+' + money(allow) + '</b></div>' : '') +
+      (inc ? '<div class="mr"><span>' + L.t('매출 인센({p}%)', { p:(Number(incd.pct)||0) }) + '</span><b>+' + money(inc) + '</b></div>' : '') +
       (wh.total ? '<div class="mr"><span>' + L.t('주휴수당') + '</span><b>+' + money(wh.total) + '</b></div>' : '') +
       '<div class="mr total"><span>' + L.t('{m} 실수령', { m:monthLabel(viewMonth) }) + '</span><b>' + money(net) + '</b></div>';
 
@@ -3348,6 +3438,42 @@ var L = (function(){
     });
     var cc = $('#btnMyAllowCancel');
     if(cc) cc.addEventListener('click', closeMyAllow);
+    /* 📈 매출 인센 — 입력칸·스위치 */
+    var ir = $('#incRev');
+    if(ir) ir.addEventListener('input', function(){
+      var v = Number(String(ir.value).replace(/[^0-9]/g, '')) || 0;
+      incData().rev = v;
+      save();
+      renderMyItems(); renderDash(); renderSheet();
+    });
+    var ip = $('#incPct');
+    if(ip) ip.addEventListener('input', function(){
+      var raw = String(ip.value).replace(/[^0-9.]/g, '');
+      var parts = raw.split('.');
+      if(parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+      var v = Number(raw) || 0;
+      incData().pct = v;
+      save();
+      renderMyItems(); renderDash(); renderSheet();
+    });
+    $$('#incPicks [data-pct]').forEach(function(b){
+      b.addEventListener('click', function(){
+        incData().pct = Number(b.getAttribute('data-pct')) || 0;
+        save(); renderAll();
+        toast('인센 ' + incData().pct + '%로 넣었어요');
+      });
+    });
+    $$('#incChips [data-inc]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-inc');
+        var x = incData();
+        x[k] = (x[k] === false);
+        save(); renderAll();
+        toast(k === 'add'
+          ? (x.add !== false ? '인센을 합계에 더합니다' : '인센은 합계에 넣지 않습니다')
+          : (x.tax ? '인센에서도 3.3% 뗍니다' : '인센은 떼지 않고 그대로 받습니다'));
+      });
+    });
     var dl = $('#btnMyAllowDel');
     if(dl) dl.addEventListener('click', function(){
       if(!myAllowEdit) return;
@@ -3433,13 +3559,15 @@ var L = (function(){
     $('#dPreSub').textContent = L.t('기본 {a} + 연장 {b}', { a:num(t.base), b:num(t.otPay) });
     var wh = weeklyHolidayOf(monthRecords());
     var fx = myAllowSum();
-    $('#dNet').textContent = money(t.net + wh.total + fx);
+    var inc = incAddAmt();
+    $('#dNet').textContent = money(t.net + wh.total + fx + inc);
     var dsub = [];
     if(t.ded) dsub.push(L.t('공제 {a}원', { a:num(t.ded) }));
     if(wh.total) dsub.push(L.t('주휴수당 {a}원', { a:num(wh.total) }));
     if(fx) dsub.push(L.t('수당 {a}원', { a:num(fx) }));
+    if(inc) dsub.push(L.t('인센 {a}원', { a:num(inc) }));
     $('#dNetSub').textContent = dsub.length
-      ? (dsub.join(' · ') + ((wh.total || fx) ? L.t(' 포함') : ''))
+      ? (dsub.join(' · ') + ((wh.total || fx || inc) ? L.t(' 포함') : ''))
       : (netMode ? L.t('회사 실수령 기준') : L.t('공제 0원'));
     var dn = $('#dNetNote');
     if(dn) dn.textContent = L.t('참고용 계산 · 법적 효력 없음');
@@ -3511,11 +3639,13 @@ var L = (function(){
     if(sumEl){
       var wh2 = weeklyHolidayOf(recs);
       var fx2 = myAllowSum();
+      var inc2 = incAddAmt();
       sumEl.innerHTML = '<b>' + L.t('{n}일', { n:t.days }) + ' · ' + fmtHM(t.worked) + '</b> · ' + L.t('실수령') +
-        ' <b class="ok">' + money(t.net + wh2.total + fx2) + '</b>' +
+        ' <b class="ok">' + money(t.net + wh2.total + fx2 + inc2) + '</b>' +
         ' · ' + L.t('세전') + ' ' + money(t.pre) + (t.ded ? ' (' + L.t('공제') + ' ' + money(t.ded) + ')' : '') +
         (wh2.total ? ' · ' + L.t('주휴수당 {a}원', { a:num(wh2.total) }) + L.t(' 포함') : '') +
         (fx2 ? ' · ' + L.t('수당 {a}원', { a:num(fx2) }) + L.t(' 포함') : '') +
+        (inc2 ? ' · ' + L.t('인센 {a}원', { a:num(inc2) }) + L.t(' 포함') : '') +
         (t.paidDays ? '<br>' + L.t('입금 확인 {n}일 · {m}', { n:t.paidDays, m:money(t.paidNet) }) : '');
     }
     renderPaid();
@@ -5593,10 +5723,15 @@ var L = (function(){
   }
 
   /* ================= 공유 · 새 소식 · 새로고침 (2026-11-27.3) ================= */
-  var APP_VERSION = '2026-11-27.4';
+  var APP_VERSION = '2026-11-28a';
   var SEEN_KEY = 'dailypay_seen_ver';
   var SHARE_URL = 'https://lkj7670.github.io/Dealer-studio/daily-pay.html';
   var UPDATES = [
+    { ver:'2026-11-28a', date:'2026-11-28', items:[
+      '📈 내 수당·공제에 [매출 인센] 칸 추가 — 매출과 인센 %를 직접 넣으면 받을 금액 자동 계산',
+      '💸 계약마다 다른 인센 비율을 본인이 그때그때 바꿔 넣을 수 있음 (달마다 따로 저장)',
+      '🔀 [합계에 더하기]·[3.3% 떼고 넣기] 스위치로 합계 반영 방식 선택'
+    ]},
     { ver:'2026-11-27.4', date:'2026-11-27', items:[
       '📜 일곱 번째 탭 \'퇴사합니다\' — 목표 저축·사직서·퇴사 도장',
       '🎯 목표·모은 금액·월 저축액을 넣으면 진행률과 예상 완료일이 자동 계산',
