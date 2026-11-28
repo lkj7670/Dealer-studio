@@ -142,6 +142,7 @@ footer{max-width:460px;margin:0 auto;padding:4px 14px 26px;font-size:11px;color:
 <header>
   <div class="hd">
     <h1>🧮 딜러리의 자동 더치페이<span class="sub">영수증 · 메뉴판 · 해외여행 3모드</span></h1>
+    <button class="gear" id="openGuide" data-ylg-open aria-label="사용 설명서" title="사용 설명서">📖</button>
     <button class="gear" id="openSettings" aria-label="설정">⚙️</button>
   </div>
 </header>
@@ -1551,5 +1552,77 @@ window.__dp={
 };
 })();
 </script>
+
+
+
+<!-- YLG-GUIDE-START -->
+<style id="ylgCss">
+.ylg-ovl{position:fixed;inset:0;z-index:99990;background:rgba(8,15,30,.62);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain}
+.ylg-ovl[hidden]{display:none!important}
+@media(min-width:560px){.ylg-ovl{align-items:center;padding:18px}}
+.ylg-box{width:100%;max-width:530px;max-height:92dvh;background:#fff;color:#111827;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 44px rgba(0,0,0,.36);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.62;letter-spacing:-.01em;text-align:left;font-weight:400;overflow:hidden}
+@media(min-width:560px){.ylg-box{border-radius:20px;max-height:88dvh}}
+.ylg-box *{box-sizing:border-box}
+.ylg-hd{display:flex;align-items:center;gap:8px;padding:13px 15px 10px;border-bottom:1px solid #e5e9f0;background:#fff;flex:0 0 auto}
+.ylg-tag{font-size:12px;font-weight:800;color:#1d4ed8;background:#eff4ff;border:1px solid #d7e3fb;border-radius:999px;padding:4px 10px;letter-spacing:-.02em}
+.ylg-x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid #dfe5ee;background:#fff;font-size:15px;font-weight:800;color:#334155;line-height:1;padding:0;cursor:pointer}
+.ylg-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 15px 8px;flex:1 1 auto}
+.ylg-h1{font-size:19px;font-weight:900;letter-spacing:-.03em;margin:11px 0 5px;color:#0f172a;line-height:1.35}
+.ylg-lede{font-size:13.5px;color:#475569;margin:0}
+.ylg-s{border-top:1px solid #eef2f7;padding:13px 0 3px;margin-top:11px}
+.ylg-s:first-of-type{border-top:0;margin-top:6px}
+.ylg-s h3{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;font-weight:900;margin:0 0 8px;color:#0f172a;letter-spacing:-.02em;line-height:1.4}
+.ylg-n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#1d4ed8;color:#fff;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ylg-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ylg-steps li{display:flex;gap:7px;align-items:flex-start;background:#f7f9fc;border:1px solid #e8eef6;border-radius:10px;padding:8px 10px;font-size:13.8px;color:#1f2937;line-height:1.6}
+.ylg-sn{flex:0 0 auto;width:17px;text-align:center;color:#1d4ed8;font-weight:900;font-size:14px;line-height:1.55;letter-spacing:0}
+.ylg-steps li b{color:#0b3d91;font-weight:800}
+.ylg-ex{margin:8px 0 0;font-size:12.3px;color:#3f4b5f;background:#fffbe9;border:1px dashed #ecd9a4;border-radius:9px;padding:7px 9px;line-height:1.55}
+.ylg-tip{margin:7px 0 0;font-size:12.3px;color:#0f5132;background:#eefaf2;border:1px solid #cfeedd;border-radius:9px;padding:7px 9px;line-height:1.55}
+.ylg-tip b,.ylg-ex b{color:inherit}
+#ylgTips{margin:13px 0 2px;border:1px solid #dbe6f7;background:#f3f7ff;border-radius:12px;padding:10px 11px}
+#ylgTips h4{font-size:13px;font-weight:900;margin:0 0 6px;color:#0b3d91}
+#ylgTips ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:grid;gap:4px;line-height:1.55}
+.ylg-ft{display:flex;gap:8px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e5e9f0;background:#fff;flex:0 0 auto}
+.ylg-btn{flex:1 1 auto;height:46px;border-radius:12px;font-size:14.5px;font-weight:900;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+.ylg-btn.ghost{background:#fff;color:#1d4ed8;border-color:#c7d8fb}
+.ylg-btn:active{transform:translateY(1px)}
+.ylg-box.big{font-size:17px}
+.ylg-box.big .ylg-tag{font-size:13px}
+.ylg-box.big .ylg-h1{font-size:22px}
+.ylg-box.big .ylg-lede{font-size:16px}
+.ylg-box.big .ylg-s h3{font-size:18px}
+.ylg-box.big .ylg-steps li{font-size:15.8px;padding:10px 11px}
+.ylg-box.big .ylg-sn{font-size:16px;width:20px}
+.ylg-box.big .ylg-ex,.ylg-box.big .ylg-tip{font-size:14.5px}
+.ylg-box.big #ylgTips ul{font-size:14.5px}
+.ylg-box.big .ylg-btn{font-size:16px;height:52px}
+html.ylg-lock,html.ylg-lock body{overflow:hidden!important}
+</style>
+<div class="ylg-ovl" id="ylgOvl" hidden>
+  <div class="ylg-box" role="dialog" aria-modal="true" aria-label="사용 설명서">
+    <div class="ylg-hd"><span class="ylg-tag">📖 사용 설명서 · 자동 더치페이</span><button type="button" class="ylg-x" data-ylg-close aria-label="설명서 닫기">✕</button></div>
+    <div class="ylg-scroll"><div class="ylg-h1">자동 더치페이 사용 설명서</div><p class="ylg-lede">영수증·메뉴판 사진이나 글을 넣으면 1원 차이 없이 나눠 계산하고, 카톡으로 정산 문구를 복사합니다.</p><section class="ylg-s"><h3><span class="ylg-n">1</span><span>영수증 정산</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>[🧾 영수증 정산]</b>에서 <b>[📷 사진 찍기·고르기]</b> 또는 <b>[📋 텍스트 붙여넣기]</b>로 메뉴와 금액을 넣습니다.</span></li><li><b class="ylg-sn">②</b><span><b>[＋ 사람 추가]</b>로 참여자를 넣고, 술을 마신 사람은 <b>🍺</b>를 켭니다.</span></li><li><b class="ylg-sn">③</b><span>메뉴마다 <b>전원 N빵 / 술 마신 사람만 / 먹은 사람만</b>을 고르고 <b>[📋 카톡 정산 복사]</b>를 누릅니다.</span></li></ol><p class="ylg-ex">예) 김치찌개 9,000원 → 전원 N빵 · 소주 15,000원 → 술 마신 사람만</p><p class="ylg-tip">💡 사진에서 글자를 못 읽으면 <b>[✨ 샘플 채우기]</b>로 연습한 뒤 텍스트로 넣어 보세요.</p></section><section class="ylg-s"><h3><span class="ylg-n">2</span><span>메뉴판 취합</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>[📋 메뉴판 취합]</b>에서 메뉴 이름·가격을 넣습니다.</span></li><li><b class="ylg-sn">②</b><span>참여자마다 <b>[＋]/[−]</b>로 주문 수량을 셉니다.</span></li><li><b class="ylg-sn">③</b><span><b>[🍽 식당에 부를 주문 내역 복사]</b>로 주문을, <b>[📋 카톡 정산 복사]</b>로 정산을 복사합니다.</span></li></ol><p class="ylg-ex">예) 김밥 3 · 라면 2 → 메뉴별 총 수량과 개인별 금액</p><p class="ylg-tip">💡 여럿이 나눠 먹는 메뉴는 수량만 맞추면 알아서 나눠 계산합니다.</p></section><section class="ylg-s"><h3><span class="ylg-n">3</span><span>해외여행</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>[✈️ 해외여행]</b>에서 나라의 통화와 환율을 넣고 <b>[🔄 오늘 환율 불러오기]</b>를 누릅니다.</span></li><li><b class="ylg-sn">②</b><span>현지 메뉴·금액을 넣고 참여자를 더합니다.</span></li><li><b class="ylg-sn">③</b><span>현지 돈과 원화로 함께 나온 결과를 <b>[📋 카톡 정산 복사]</b>로 보냅니다.</span></li></ol><p class="ylg-ex">예) 100 JPY = 920원 → 12,800엔 정산을 원화로도 표시</p><p class="ylg-tip">💡 환율은 직접 고칠 수 있어요. 카드 결제 기준으로 맞추면 더 정확합니다.</p></section><div id="ylgTips"><h4>자주 묻는 팁</h4><ul><li>사진 글자 읽기는 무료이고 사진은 기기 안에서만 처리됩니다.</li><li>⚙️에 Gemini 키를 넣으면 외국어 메뉴 번역과 정밀 인식이 됩니다. (선택)</li><li>입금받을 계좌는 이 폰에만 저장됩니다.</li></ul></div></div>
+    <div class="ylg-ft"><button type="button" class="ylg-btn" data-ylg-close>확인 · 닫기</button></div>
+  </div>
+</div>
+<script id="ylgJs">(function(){
+  if(window.__ylgGuide) return; window.__ylgGuide=1;
+  var ov=document.getElementById('ylgOvl'); if(!ov) return;
+  var last=null;
+  function open(){ last=document.activeElement; ov.hidden=false; document.documentElement.classList.add('ylg-lock'); var x=ov.querySelector('.ylg-x'); if(x){try{x.focus();}catch(e){}} }
+  function close(){ ov.hidden=true; document.documentElement.classList.remove('ylg-lock'); try{ if(last&&last.focus) last.focus(); }catch(e){} }
+  document.addEventListener('click', function(e){
+    var el=e.target;
+    while(el && el!==document && !(el.getAttribute && (el.getAttribute('data-ylg-open')!==null||el.getAttribute('data-ylg-close')!==null||el.getAttribute('data-ylg-jump')!==null))) el=el.parentNode;
+    if(!el||el===document) return;
+    if(el.getAttribute('data-ylg-open')!==null){ e.preventDefault(); open(); return; }
+    if(el.getAttribute('data-ylg-close')!==null){ e.preventDefault(); close(); return; }
+    if(el.getAttribute('data-ylg-jump')!==null){ e.preventDefault(); close(); var b=document.querySelector('[data-view="guide"]'); if(b){ setTimeout(function(){ b.click(); }, 60); } }
+  }, true);
+  ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+  document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.keyCode===27) && !ov.hidden) close(); });
+})();</script>
+<!-- YLG-GUIDE-END -->
 </body>
 </html>

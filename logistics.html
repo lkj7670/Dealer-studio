@@ -680,6 +680,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
     <div id="lockErr" class="lock-err"></div>
   </div>
   <p class="lock-note">동료에게만 공유된 PIN을 입력하세요.<br>PIN을 잊으면 브라우저 저장 데이터를 지워야 합니다.</p>
+  <button type="button" class="btn" data-ylg-open style="margin-top:12px;background:#fff;color:#0f2a6b;font-weight:800">📖 사용 설명서</button>
 </div>
 
 <!-- HEADER -->
@@ -692,6 +693,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
     <div class="head-spacer"></div>
     <button id="btnReload" class="icon-btn reload-btn" title="새로고침" aria-label="새로고침">↻</button>
     <button id="btnSearchOpen" class="icon-btn" title="코드 검색" aria-label="코드 검색">🔎</button>
+    <button id="btnGuide" class="icon-btn" data-ylg-open title="사용 설명서" aria-label="사용 설명서">📖</button>
     <button id="btnMenu" class="icon-btn" title="메뉴" aria-label="메뉴">☰</button>
   </div>
   <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="업무 단계">
@@ -8893,5 +8895,77 @@ init();
     </div>
   </div>
 </div>
+
+
+
+<!-- YLG-GUIDE-START -->
+<style id="ylgCss">
+.ylg-ovl{position:fixed;inset:0;z-index:99990;background:rgba(8,15,30,.62);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain}
+.ylg-ovl[hidden]{display:none!important}
+@media(min-width:560px){.ylg-ovl{align-items:center;padding:18px}}
+.ylg-box{width:100%;max-width:530px;max-height:92dvh;background:#fff;color:#111827;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 44px rgba(0,0,0,.36);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.62;letter-spacing:-.01em;text-align:left;font-weight:400;overflow:hidden}
+@media(min-width:560px){.ylg-box{border-radius:20px;max-height:88dvh}}
+.ylg-box *{box-sizing:border-box}
+.ylg-hd{display:flex;align-items:center;gap:8px;padding:13px 15px 10px;border-bottom:1px solid #e5e9f0;background:#fff;flex:0 0 auto}
+.ylg-tag{font-size:12px;font-weight:800;color:#1d4ed8;background:#eff4ff;border:1px solid #d7e3fb;border-radius:999px;padding:4px 10px;letter-spacing:-.02em}
+.ylg-x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid #dfe5ee;background:#fff;font-size:15px;font-weight:800;color:#334155;line-height:1;padding:0;cursor:pointer}
+.ylg-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 15px 8px;flex:1 1 auto}
+.ylg-h1{font-size:19px;font-weight:900;letter-spacing:-.03em;margin:11px 0 5px;color:#0f172a;line-height:1.35}
+.ylg-lede{font-size:13.5px;color:#475569;margin:0}
+.ylg-s{border-top:1px solid #eef2f7;padding:13px 0 3px;margin-top:11px}
+.ylg-s:first-of-type{border-top:0;margin-top:6px}
+.ylg-s h3{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;font-weight:900;margin:0 0 8px;color:#0f172a;letter-spacing:-.02em;line-height:1.4}
+.ylg-n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#1d4ed8;color:#fff;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ylg-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ylg-steps li{display:flex;gap:7px;align-items:flex-start;background:#f7f9fc;border:1px solid #e8eef6;border-radius:10px;padding:8px 10px;font-size:13.8px;color:#1f2937;line-height:1.6}
+.ylg-sn{flex:0 0 auto;width:17px;text-align:center;color:#1d4ed8;font-weight:900;font-size:14px;line-height:1.55;letter-spacing:0}
+.ylg-steps li b{color:#0b3d91;font-weight:800}
+.ylg-ex{margin:8px 0 0;font-size:12.3px;color:#3f4b5f;background:#fffbe9;border:1px dashed #ecd9a4;border-radius:9px;padding:7px 9px;line-height:1.55}
+.ylg-tip{margin:7px 0 0;font-size:12.3px;color:#0f5132;background:#eefaf2;border:1px solid #cfeedd;border-radius:9px;padding:7px 9px;line-height:1.55}
+.ylg-tip b,.ylg-ex b{color:inherit}
+#ylgTips{margin:13px 0 2px;border:1px solid #dbe6f7;background:#f3f7ff;border-radius:12px;padding:10px 11px}
+#ylgTips h4{font-size:13px;font-weight:900;margin:0 0 6px;color:#0b3d91}
+#ylgTips ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:grid;gap:4px;line-height:1.55}
+.ylg-ft{display:flex;gap:8px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e5e9f0;background:#fff;flex:0 0 auto}
+.ylg-btn{flex:1 1 auto;height:46px;border-radius:12px;font-size:14.5px;font-weight:900;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+.ylg-btn.ghost{background:#fff;color:#1d4ed8;border-color:#c7d8fb}
+.ylg-btn:active{transform:translateY(1px)}
+.ylg-box.big{font-size:17px}
+.ylg-box.big .ylg-tag{font-size:13px}
+.ylg-box.big .ylg-h1{font-size:22px}
+.ylg-box.big .ylg-lede{font-size:16px}
+.ylg-box.big .ylg-s h3{font-size:18px}
+.ylg-box.big .ylg-steps li{font-size:15.8px;padding:10px 11px}
+.ylg-box.big .ylg-sn{font-size:16px;width:20px}
+.ylg-box.big .ylg-ex,.ylg-box.big .ylg-tip{font-size:14.5px}
+.ylg-box.big #ylgTips ul{font-size:14.5px}
+.ylg-box.big .ylg-btn{font-size:16px;height:52px}
+html.ylg-lock,html.ylg-lock body{overflow:hidden!important}
+</style>
+<div class="ylg-ovl" id="ylgOvl" hidden>
+  <div class="ylg-box" role="dialog" aria-modal="true" aria-label="사용 설명서">
+    <div class="ylg-hd"><span class="ylg-tag">📖 사용 설명서 · 물류 현장 앱</span><button type="button" class="ylg-x" data-ylg-close aria-label="설명서 닫기">✕</button></div>
+    <div class="ylg-scroll"><div class="ylg-h1">물류 현장 앱 사용 설명서</div><p class="ylg-lede">입고·피킹·출고·재고를 사진과 붙여넣기로 정리하는 현장용 앱입니다. 현장 PIN이 있어야 열립니다.</p><section class="ylg-s"><h3><span class="ylg-n">1</span><span>열기</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>현장 PIN 4자리</b>를 넣고 <b>[열기]</b>를 누릅니다.</span></li><li><b class="ylg-sn">②</b><span>아래 탭에서 <b>①입고 ②피킹 ③출고 ④재고</b> 중 할 일을 고릅니다.</span></li><li><b class="ylg-sn">③</b><span>오른쪽 위 <b>↻</b>는 새로고침, <b>🔎</b>는 코드 검색, <b>☰</b>는 메뉴입니다.</span></li></ol><p class="ylg-ex">예) 아침 입고 → ①입고 탭 → 오늘 회차 확인</p><p class="ylg-tip">💡 PIN을 잊으면 브라우저 저장 데이터를 지워야 하니, 현장에서만 정해 쓰세요.</p></section><section class="ylg-s"><h3><span class="ylg-n">2</span><span>입고</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>[📷 사진으로 읽기]</b>로 입고표를 찍거나 <b>[📋 복사한 글 붙여넣기]</b>를 씁니다.</span></li><li><b class="ylg-sn">②</b><span><b>[🚚 회차 추가]</b>로 차량 회차를 만들고 <b>PLT·BOX</b>를 맞춥니다.</span></li><li><b class="ylg-sn">③</b><span><b>[✅ 적치 완료]</b>를 누르고 <b>[📋 카톡 복사]</b>로 동료에게 보냅니다.</span></li></ol><p class="ylg-ex">예) 5톤 12PLT 회차 → 품목 8개 · 총 9PLT</p><p class="ylg-tip">💡 읽은 결과가 틀리면 목록에서 그 줄만 눌러 고치세요.</p></section><section class="ylg-s"><h3><span class="ylg-n">3</span><span>피킹</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>[📋 지시서 붙여넣기]</b> 또는 <b>[📷 지시서 사진]</b>으로 출고 지시서를 넣습니다.</span></li><li><b class="ylg-sn">②</b><span><b>[🧭 코스 만들기]</b>를 누르면 방·렉 순서대로 목록이 만들어집니다.</span></li><li><b class="ylg-sn">③</b><span>집은 수량을 체크하고 <b>[출고]</b> 탭으로 넘깁니다.</span></li></ol><p class="ylg-ex">예) 1 강릉 → 2 동탄 → … → 9 인천 순서</p><p class="ylg-tip">💡 신입은 <b>[🧑‍🏭 신입 따라하기]</b> 다섯 줄만 그대로 따라 하면 됩니다.</p></section><section class="ylg-s"><h3><span class="ylg-n">4</span><span>출고·재고·가안</span></h3><ol class="ylg-steps"><li><b class="ylg-sn">①</b><span><b>[③ 출고]</b>에서 <b>[🏪 코스트코 출고]</b> 또는 <b>[🚛 광역 출고]</b>를 고르고 사진·메모를 넣습니다.</span></li><li><b class="ylg-sn">②</b><span><b>[④ 재고]</b>에서 재고지 사진을 올리면 전산과 실사 차이를 보여 줍니다.</span></li><li><b class="ylg-sn">③</b><span><b>[📋 가안]</b>에서 <b>[📷 가안 종이 사진 읽기]</b> → 표 확인 → <b>[🖼 표 이미지 저장(.png)]</b>.</span></li></ol><p class="ylg-ex">예) 코스트코 A·B방 126품목 → 확인 체크한 줄만 합계에 들어감</p><p class="ylg-tip">💡 확인 체크한 줄만 합계·카톡에 들어갑니다. 읽은 결과 옆 <b>원본</b>을 꼭 비교하세요.</p></section><div id="ylgTips"><h4>자주 묻는 팁</h4><ul><li>사진은 이 폰에 저장됩니다. <b>[📷 사진 보관함]</b>에서 다시 볼 수 있어요.</li><li>이 앱은 현장용입니다. 회사 공용 자료실에는 올리지 않고, 이 앱 안에서만 설명서를 봅니다.</li><li>결과는 참고용입니다. 실제 입출고는 현장 기준표로 한 번 더 확인하세요.</li></ul></div></div>
+    <div class="ylg-ft"><button type="button" class="ylg-btn" data-ylg-close>확인 · 닫기</button></div>
+  </div>
+</div>
+<script id="ylgJs">(function(){
+  if(window.__ylgGuide) return; window.__ylgGuide=1;
+  var ov=document.getElementById('ylgOvl'); if(!ov) return;
+  var last=null;
+  function open(){ last=document.activeElement; ov.hidden=false; document.documentElement.classList.add('ylg-lock'); var x=ov.querySelector('.ylg-x'); if(x){try{x.focus();}catch(e){}} }
+  function close(){ ov.hidden=true; document.documentElement.classList.remove('ylg-lock'); try{ if(last&&last.focus) last.focus(); }catch(e){} }
+  document.addEventListener('click', function(e){
+    var el=e.target;
+    while(el && el!==document && !(el.getAttribute && (el.getAttribute('data-ylg-open')!==null||el.getAttribute('data-ylg-close')!==null||el.getAttribute('data-ylg-jump')!==null))) el=el.parentNode;
+    if(!el||el===document) return;
+    if(el.getAttribute('data-ylg-open')!==null){ e.preventDefault(); open(); return; }
+    if(el.getAttribute('data-ylg-close')!==null){ e.preventDefault(); close(); return; }
+    if(el.getAttribute('data-ylg-jump')!==null){ e.preventDefault(); close(); var b=document.querySelector('[data-view="guide"]'); if(b){ setTimeout(function(){ b.click(); }, 60); } }
+  }, true);
+  ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+  document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.keyCode===27) && !ov.hidden) close(); });
+})();</script>
+<!-- YLG-GUIDE-END -->
 </body>
 </html>
