@@ -1,5 +1,5 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v17) */
-var CACHE = 'dealer-studio-v17';
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v18) */
+var CACHE = 'dealer-studio-v18';
 var FILES = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ var FILES = [
   'manifest.json',
   'logistics.html',
   'progress.html',
+  'easy-sheet.html',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
