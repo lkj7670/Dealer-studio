@@ -1058,7 +1058,7 @@
             <button class="btn ghost danger" id="btnMyAllowDel" type="button" hidden>지우기</button>
           </div>
         </div>
-        <div class="mylbl">📈 프리랜서 기본급 · 매출 인센 <small>계약마다 달라서 직접 넣어요 · 안 쓰면 비워 두세요</small></div>
+        <div class="mylbl">📈 프리랜서 기본급 · 매출 인센 <small>예시) 기본급 100만 + 매출 300만 × 40% = 220만 (없으면 비움)</small></div>
         <div class="incbox">
           <div class="incrow">
             <span class="inc-l">기본급</span>
@@ -1142,6 +1142,16 @@
         <label class="field"><span class="flabel">날짜</span>
           <input id="fDate" type="date">
         </label>
+        <div class="field" style="margin-top:10px">
+          <span class="flabel">⏱️ 근무 시간 예시 (누르면 바로 입력 · 직접 수정 가능)</span>
+          <div class="chips" id="chipShiftPreset">
+            <button class="chip" type="button" data-in="09:00" data-out="13:00" data-break="0">🌞 오전 4시간 (09:00~13:00)</button>
+            <button class="chip" type="button" data-in="13:00" data-out="18:00" data-break="0">🌤️ 오후 5시간 (13:00~18:00)</button>
+            <button class="chip" type="button" data-in="10:00" data-out="20:00" data-break="60">✂️ 샵·매장 (10:00~20:00)</button>
+            <button class="chip" type="button" data-in="09:00" data-out="18:00" data-break="60">💼 종일 (09:00~18:00)</button>
+            <button class="chip" type="button" data-in="22:00" data-out="06:00" data-break="60">🌙 야간 (22:00~06:00)</button>
+          </div>
+        </div>
         <div class="time-row">
           <div class="field">
             <span class="flabel">출근</span>
@@ -1149,18 +1159,28 @@
             <div class="chips" id="chipIn">
               <button class="chip" type="button" data-time="07:00">07:00</button>
               <button class="chip" type="button" data-time="08:30">08:30</button>
+              <button class="chip" type="button" data-time="09:00">09:00</button>
               <button class="chip" type="button" data-time="10:00">10:00</button>
-              <button class="chip" type="button" data-time="11:00">11:00</button>
+              <button class="chip" type="button" data-time="12:00">12:00</button>
+              <button class="chip" type="button" data-time="13:00">13:00</button>
+              <button class="chip" type="button" data-time="15:00">15:00</button>
+              <button class="chip" type="button" data-time="18:00">18:00</button>
+              <button class="chip" type="button" data-time="22:00">22:00</button>
             </div>
           </div>
           <div class="field">
             <span class="flabel">퇴근</span>
             <input id="fOut" type="time">
             <div class="chips" id="chipOut">
+              <button class="chip" type="button" data-time="13:00">13:00</button>
+              <button class="chip" type="button" data-time="15:00">15:00</button>
               <button class="chip" type="button" data-time="17:30">17:30</button>
+              <button class="chip" type="button" data-time="18:00">18:00</button>
               <button class="chip" type="button" data-time="19:00">19:00</button>
-              <button class="chip" type="button" data-time="19:30">19:30</button>
-              <button class="chip" type="button" data-time="20:30">20:30</button>
+              <button class="chip" type="button" data-time="20:00">20:00</button>
+              <button class="chip" type="button" data-time="21:00">21:00</button>
+              <button class="chip" type="button" data-time="22:00">22:00</button>
+              <button class="chip" type="button" data-time="06:00">06:00</button>
             </div>
           </div>
         </div>
@@ -3148,6 +3168,12 @@ var L = (function(){
     updatePreview();
   }
   function updateChips(){
+    $$('#chipShiftPreset .chip').forEach(function(b){
+      b.classList.toggle('on',
+        b.getAttribute('data-in') === $('#fIn').value &&
+        b.getAttribute('data-out') === $('#fOut').value &&
+        Number(b.getAttribute('data-break')) === Number($('#fBreak').value));
+    });
     $$('#chipIn .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-time') === $('#fIn').value); });
     $$('#chipOut .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-time') === $('#fOut').value); });
     $$('#chipBreak .chip').forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-break')) === Number($('#fBreak').value)); });
@@ -5128,6 +5154,14 @@ var L = (function(){
       $(sel).addEventListener('input', updatePreview);
       $(sel).addEventListener('change', updatePreview);
     });
+    var sp = $('#chipShiftPreset');
+    if(sp) sp.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      $('#fIn').value = b.getAttribute('data-in');
+      $('#fOut').value = b.getAttribute('data-out');
+      $('#fBreak').value = b.getAttribute('data-break');
+      updatePreview();
+    });
     $('#chipIn').addEventListener('click', function(e){
       var b = e.target.closest('.chip'); if(!b) return;
       $('#fIn').value = b.getAttribute('data-time'); updatePreview();
@@ -5799,7 +5833,7 @@ var L = (function(){
   }
 
   /* ================= 공유 · 새 소식 · 새로고침 (2026-11-27.3) ================= */
-  var APP_VERSION = '2026-11-28f';
+  var APP_VERSION = '2026-11-28g';
   var SEEN_KEY = 'dailypay_seen_ver';
   var SHARE_URL = 'https://lkj7670.github.io/Dealer-studio/daily-pay.html';
   var UPDATES = [
