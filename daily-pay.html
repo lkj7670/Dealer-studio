@@ -1058,8 +1058,13 @@
             <button class="btn ghost danger" id="btnMyAllowDel" type="button" hidden>지우기</button>
           </div>
         </div>
-        <div class="mylbl">📈 매출 인센 <small>계약마다 달라서 직접 넣어요 · 안 쓰면 비워 두세요</small></div>
+        <div class="mylbl">📈 프리랜서 기본급 · 매출 인센 <small>계약마다 달라서 직접 넣어요 · 안 쓰면 비워 두세요</small></div>
         <div class="incbox">
+          <div class="incrow">
+            <span class="inc-l">기본급</span>
+            <input id="incBase" inputmode="numeric" autocomplete="off" placeholder="예) 1000000 (없으면 비움)">
+            <span class="inc-u">원</span>
+          </div>
           <div class="incrow">
             <span class="inc-l">내 매출</span>
             <input id="incRev" inputmode="numeric" autocomplete="off" placeholder="예) 3000000">
@@ -3242,7 +3247,7 @@ var L = (function(){
         var info = dedModeInfo(data.settings);
         toast(L.t('{a}로 바꿨어요. 시트·월 합계도 다시 계산했습니다.', { a:L.t(info.label) }));
         if(b.getAttribute('data-ded') === 'free'){
-          var inc = $('#incRev');
+          var inc = $('#incBase') || $('#incRev');
           if(inc){ var box = inc.closest('.incbox'); if(box) box.scrollIntoView({ behavior:'smooth', block:'center' }); }
         }
       });
@@ -3275,15 +3280,19 @@ var L = (function(){
     (data.settings.myAllow || []).forEach(function(a){ if(a && a.on !== false) t += r0(a.amount); });
     return t;
   }
-  /* ================= 📈 매출 인센 (계약마다 달라서 본인이 직접 입력) ================= */
+  /* ================= 📈 프리랜서 기본급 · 매출 인센 ================= */
   function incData(){
     if(!data.inc || typeof data.inc !== 'object') data.inc = {};
     var k = viewMonth || '';
     var x = data.inc[k];
-    if(!x || typeof x !== 'object') x = data.inc[k] = { rev:0, pct:0, add:true, tax:false };
+    if(!x || typeof x !== 'object') x = data.inc[k] = { base:0, rev:0, pct:0, add:true, tax:false };
+    if(x.base === undefined) x.base = 0;
     if(x.add === undefined) x.add = true;
     if(x.tax === undefined) x.tax = false;
     return x;
+  }
+  function incBaseAmt(){
+    return Math.max(0, r0(incData().base));
   }
   function incAmount(){
     var x = incData();
@@ -3293,7 +3302,7 @@ var L = (function(){
   }
   function incAddGross(){
     var x = incData();
-    return x.add === false ? 0 : incAmount();
+    return x.add === false ? 0 : (incBaseAmt() + incAmount());
   }
   function incDedBreakdownFor(amt, s){
     s = s || data.settings;
@@ -3329,15 +3338,20 @@ var L = (function(){
   }
   function incOutText(){
     var x = incData();
+    var b = incBaseAmt();
     var a = incAmount();
-    if(!a) return L.t('매출과 인센 %를 넣으면 받을 금액이 계산돼요.');
+    var tot = b + a;
+    if(!tot) return L.t('기본급이나 매출·인센 %를 넣으면 받을 금액이 계산돼요.');
     var d = 0;
-    incDedBreakdownFor(a, data.settings).forEach(function(r){ d += r[1]; });
-    var s = L.t('인센 ') + '<b>' + num(a) + L.t('원') + '</b>';
-    if(d) s += ' · ' + L.t('공제 ') + '<b>−' + num(d) + L.t('원') + '</b> → ' + L.t('실수령 ') + '<b>' + num(Math.max(0, a - d)) + L.t('원') + '</b>';
+    incDedBreakdownFor(tot, data.settings).forEach(function(r){ d += r[1]; });
+    var s = '';
+    if(b && a) s = L.t('기본급 ') + '<b>' + num(b) + L.t('원') + '</b> + ' + L.t('인센 ') + '<b>' + num(a) + L.t('원') + '</b> = <b>' + num(tot) + L.t('원') + '</b>';
+    else if(b) s = L.t('기본급 ') + '<b>' + num(b) + L.t('원') + '</b>';
+    else s = L.t('인센 ') + '<b>' + num(a) + L.t('원') + '</b>';
+    if(d) s += ' · ' + L.t('공제 ') + '<b>−' + num(d) + L.t('원') + '</b> → ' + L.t('실수령 ') + '<b>' + num(Math.max(0, tot - d)) + L.t('원') + '</b>';
     s += x.add === false ? ' · ' + L.t('합계에는 안 넣음') : ' · ' + L.t('합계에 더함');
     var shop = Math.max(0, Math.round(Math.max(0, Number(x.rev) || 0)) - a);
-    if(shop && (Number(x.pct) || 0) < 100) s += '<br>' + L.t('샵에 남는 돈 ') + '<b>' + num(shop) + L.t('원') + '</b>';
+    if(a && shop && (Number(x.pct) || 0) < 100) s += '<br>' + L.t('샵에 남는 돈 ') + '<b>' + num(shop) + L.t('원') + '</b>';
     return s;
   }
   function renderMyItems(){
@@ -3389,8 +3403,9 @@ var L = (function(){
 
     var io = $('#incOut');
     if(io) io.innerHTML = incOutText();
-    var revEl = $('#incRev'), pctEl = $('#incPct');
+    var baseEl = $('#incBase'), revEl = $('#incRev'), pctEl = $('#incPct');
     var incd = incData();
+    if(baseEl && document.activeElement !== baseEl) baseEl.value = (Number(incd.base) || 0) ? String(incd.base) : '';
     if(revEl && document.activeElement !== revEl) revEl.value = (Number(incd.rev) || 0) ? String(incd.rev) : '';
     if(pctEl && document.activeElement !== pctEl) pctEl.value = (Number(incd.pct) || 0) ? String(incd.pct) : '';
     $$('#incChips [data-inc]').forEach(function(b){
@@ -3409,9 +3424,12 @@ var L = (function(){
     var preTotal = t.pre + incGross;
     var dedTotal = t.ded + incDed;
     var net = t.net + wh.total + allow + incNet;
+    var incBaseG = (incd.add === false) ? 0 : incBaseAmt();
+    var incAmtG = (incd.add === false) ? 0 : incAmount();
     var box = $('#myNetBox');
     if(box) box.innerHTML =
-      (incGross ? '<div class="mr"><span>' + L.t('매출 인센({p}%)', { p:(Number(incd.pct)||0) }) + '</span><b>+' + money(incGross) + '</b></div>' : '') +
+      (incBaseG ? '<div class="mr"><span>' + L.t('기본급') + '</span><b>+' + money(incBaseG) + '</b></div>' : '') +
+      (incAmtG ? '<div class="mr"><span>' + L.t('매출 인센({p}%)', { p:(Number(incd.pct)||0) }) + '</span><b>+' + money(incAmtG) + '</b></div>' : '') +
       '<div class="mr"><span>' + L.t('이번 달 공제 전') + '</span><b>' + money(preTotal) + '</b></div>' +
       '<div class="mr"><span>' + L.t('떼는 돈(공제)') + '</span><b>−' + money(dedTotal) + '</b></div>' +
       (allow ? '<div class="mr"><span>' + L.t('{m} 수당', { m:monthLabel(viewMonth) }) + '</span><b>+' + money(allow) + '</b></div>' : '') +
@@ -3483,7 +3501,14 @@ var L = (function(){
     });
     var cc = $('#btnMyAllowCancel');
     if(cc) cc.addEventListener('click', closeMyAllow);
-    /* 📈 매출 인센 — 입력칸·스위치 */
+    /* 📈 프리랜서 기본급 · 매출 인센 — 입력칸·스위치 */
+    var ib = $('#incBase');
+    if(ib) ib.addEventListener('input', function(){
+      var v = Number(String(ib.value).replace(/[^0-9]/g, '')) || 0;
+      incData().base = v;
+      save();
+      renderMyItems(); renderDash(); renderSheet();
+    });
     var ir = $('#incRev');
     if(ir) ir.addEventListener('input', function(){
       var v = Number(String(ir.value).replace(/[^0-9]/g, '')) || 0;
@@ -5774,7 +5799,7 @@ var L = (function(){
   }
 
   /* ================= 공유 · 새 소식 · 새로고침 (2026-11-27.3) ================= */
-  var APP_VERSION = '2026-11-28e';
+  var APP_VERSION = '2026-11-28f';
   var SEEN_KEY = 'dailypay_seen_ver';
   var SHARE_URL = 'https://lkj7670.github.io/Dealer-studio/daily-pay.html';
   var UPDATES = [
