@@ -6386,28 +6386,47 @@ function statementDoc(name, month){
   };
 }
 
-/* 카톡·문자로 보낼 글 */
-function statementText(d){
+/* 카톡·문자로 보낼 글 — 직원용 앱의 [받은 명세]가 읽는 형식(회사:·직원:·기간:·공제:·[근무]·[합계])을 그대로 지킵니다. */
+function statementText(d, extra){
+  extra = extra || { lines:[], human:[] };
+  var monthTxt = (d.month === 'all') ? '전체' : d.month + ' (' + monthLabel(d.month) + ')';
   var L = [];
-  L.push('[임금 명세서]  근로기준법 제48조 제2항');
-  L.push('사업장: ' + d.company);
-  L.push('근로자: ' + d.name + (d.empNo ? ' (' + d.empNo + ')' : ''));
-  L.push('정산 기간: ' + d.range + ' · ' + d.days + '일 ' + hm(d.worked));
+  L.push('딜러리의 입금대장 · 임금 명세서');
+  L.push('회사: ' + d.company);
+  L.push('직원: ' + d.name);
+  L.push('기간: ' + monthTxt);
+  L.push('공제: ' + d.modeLabel);
   L.push('임금 지급일: ' + (d.payDay ? stmtDateFull(d.payDay) : '(미정)'));
-  L.push('공제 방식: ' + d.modeLabel);
+  L.push('정산 기간: ' + d.range + ' · ' + d.days + '일 ' + hm(d.worked));
+  if(d.empNo) L.push('사번·생년월일: ' + d.empNo);
   L.push('');
-  L.push('[지급 내역]');
+  L.push('[명세]');
+  L.push(d.name + ' · ' + (d.month === 'all' ? '전체 기간' : monthLabel(d.month)) + ' (' + d.modeLabel + ')');
+  L.push(extra.human.length ? extra.human.join('\n') : '(기록 없음)');
+  L.push('합계 ' + d.days + '일 ' + hm(d.worked) + ' · 지급 ' + num(d.payTotal) +
+    ' · 공제 ' + num(d.dedTotal) + ' · 실수령 ' + num(d.net) + '원');
+  if(d.employer) L.push('회사 부담(사업주) ' + num(d.employer) + '원');
+  L.push('');
+  L.push('[지급 내역]  (근로기준법 제48조 제2항 · 구성항목별 계산방법)');
   if(!d.payRows.length) L.push('(지급 내역 없음)');
   d.payRows.forEach(function(x){ L.push('· ' + x.name + ' : ' + x.calc + ' = ' + num(x.amount) + '원'); });
-  L.push('지급 합계: ' + num(d.payTotal) + '원');
+  L.push('지급 합계(세전): ' + num(d.payTotal) + '원');
   L.push('');
-  L.push('[공제 내역]');
+  L.push('[공제 내역]  (항목별 금액 · 요율/계산 근거)');
   if(!d.dedRows.length) L.push('(공제 없음)');
   d.dedRows.forEach(function(x){ L.push('· ' + x.name + ' : ' + x.calc + ' = ' + num(x.amount) + '원'); });
   L.push('공제 합계: ' + num(d.dedTotal) + '원');
   L.push('');
   L.push('실수령액: ' + num(d.net) + '원');
-  if(d.employer) L.push('회사 부담(사업주, 참고): ' + num(d.employer) + '원');
+  L.push('');
+  L.push('[근무]');
+  L.push(extra.lines.length ? extra.lines.join('\n') : '(기록 없음)');
+  L.push('');
+  L.push('[합계]');
+  L.push('근무 ' + d.days + '일 · ' + hm(d.worked));
+  L.push('지급(세전) ' + num(d.payTotal) + '원');
+  L.push('공제 합계 ' + num(d.dedTotal) + '원');
+  L.push('직원이 받는 돈 ' + num(d.net) + '원');
   L.push('지급완료 ' + num(d.paid) + '원 · 미지급 ' + num(d.unpaid) + '원');
   L.push('');
   L.push('[안내]');
@@ -6475,11 +6494,25 @@ function statementDocHtml(d){
 }
 
 function buildStatement(name, month){
-  var d = statementDoc(name, month);
+  var c = company();
   var list = statementList(name, month);
+  var d = statementDoc(name, month);
+  var lines = [], human = [];
+  list.forEach(function(r){
+    var m = recordMoney(c, r);
+    lines.push(r.date + '|' + (r.start || '') + '|' + (r.end || '') + '|' + r0(r.breakMin) + '|' +
+      m.pay.net + '|' + m.ded.workerTotal + '|' + m.net + '|' + (r.paid ? '지급완료' : '미지급'));
+    var h = dateShort(r.date) + '(' + dowName(r.date) + ') ' +
+      (r.start ? (r.start + '~' + r.end) : '금액 입력') + ' / ' +
+      (m.pay.worked ? hm(m.pay.worked) : '-') + ' / ' + num(m.net) + '원 / ' +
+      (r.paid ? '지급완료' : '미지급');
+    if(m.pay.nightMin) h += ' / 야간 ' + hm(m.pay.nightMin) + ' (+' + num(m.pay.night) + '원)';
+    human.push(h);
+    if(m.allow) human.push('     └ ' + (r.allowances || []).map(function(a){ return a.name + ' ' + num(a.amount); }).join(' · ') + ' = ' + num(m.allow) + '원');
+  });
   var t = { gross:d.payTotal, ded:d.dedTotal, net:d.net, paid:d.paid, unpaid:d.unpaid,
             days:d.days, worked:d.worked, allow:0, fixed:0, employer:d.employer, night:0 };
-  return { text:statementText(d), rows:list, totals:t, type:d.type, total:d.net, doc:d };
+  return { text:statementText(d, { lines:lines, human:human }), rows:list, totals:t, type:d.type, total:d.net, doc:d };
 }
 
 function openStatement(name){
@@ -6560,11 +6593,11 @@ function openStatement(name){
   $('#stmtGuide').onclick = function(){ copyText(employeeGuideText(), '직원 안내문을 복사했어요. 카톡으로 보내세요.'); };
 }
 function refreshStatement(){
-  var d = statementDoc(stmtState.name, stmtState.month);
+  var b = buildStatement(stmtState.name, stmtState.month);
   var host = $('#stmtDoc');
-  if(host) host.innerHTML = statementDocHtml(d);
+  if(host) host.innerHTML = statementDocHtml(b.doc);
   var pre = $('#stmtPreview');
-  if(pre) pre.textContent = statementText(d);
+  if(pre) pre.textContent = b.text;
 }
 window.addEventListener('afterprint', function(){ document.body.classList.remove('ps-print'); });
 
