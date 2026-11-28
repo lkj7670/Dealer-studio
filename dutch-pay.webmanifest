@@ -1,0 +1,33 @@
+{
+  "id": "./dutch-pay.html",
+  "name": "딜러리의 자동 더치페이",
+  "short_name": "더치페이",
+  "description": "영수증·메뉴판·해외여행 3모드로 1/N 금액을 한 번에 계산하는 더치페이 앱",
+  "start_url": "./dutch-pay.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#111827",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "dutch-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "dutch-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "dutch-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

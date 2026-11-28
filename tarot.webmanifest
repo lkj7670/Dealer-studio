@@ -1,0 +1,33 @@
+{
+  "id": "./tarot.html",
+  "name": "신비의 타로 · 78장 풀이",
+  "short_name": "신비의 타로",
+  "description": "78장 타로 카드를 뽑아 오늘의 마음을 읽는 타로 앱",
+  "start_url": "./tarot.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B19",
+  "theme_color": "#0B0B19",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "tarot-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "tarot-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "tarot-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

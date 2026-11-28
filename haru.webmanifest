@@ -1,0 +1,33 @@
+{
+  "id": "./haru/index.html",
+  "name": "쉬운비서 하루",
+  "short_name": "하루",
+  "description": "오늘 챙길 일·건강·생활 정보를 큰 글씨와 음성으로 알려 주는 생활비서",
+  "start_url": "./haru/index.html",
+  "scope": "./haru/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "haru-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "haru-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "haru-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

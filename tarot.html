@@ -9,6 +9,8 @@
 <meta property="og:description" content="78장 카드 · 오늘의 1장 · 고민별 3장 풀이">
 <meta property="og:type" content="website">
 <title>신비의 타로 · 78장 풀이</title>
+  <link rel="manifest" href="tarot.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="tarot-icon-180.png">
 <style>
 :root{
   --navy:#0B0B19;
@@ -283,6 +285,9 @@ h2.sec{font-size:clamp(22px,5.4vw,28px);margin:0 0 8px;font-weight:700;letter-sp
 footer.foot{text-align:center;font-size:11.5px;color:rgba(201,196,183,.45);padding:26px 0 34px;letter-spacing:.02em}
 </style>
 <!-- 카드 앞면: tarot-cards.webp (78장 스프라이트, 8열×10행) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="신비의 타로">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -291,6 +296,7 @@ footer.foot{text-align:center;font-size:11.5px;color:rgba(201,196,183,.45);paddi
 
 <header class="topbar"><div class="topbar-in">
   <div class="brand"><span class="mark">✦</span><span>Mystic Tarot</span></div>
+  <button class="soundbtn" type="button" data-pwa-install aria-label="홈 화면에 추가" title="홈 화면에 추가">📲</button>
   <button class="soundbtn" id="guideBtn" type="button" data-ylg-open aria-label="사용 설명서" title="사용 설명서">📖</button>
   <button class="soundbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="배경음악 켜기/끄기" title="배경음악">🔊</button>
 </div></header>
@@ -905,6 +911,105 @@ root.TarotCombo = { analyze: analyze, ELEM: ELEM, TOPIC: TOPIC, PATTERNS: PATTER
 if (typeof module !== 'undefined' && module.exports) module.exports = root.TarotCombo;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<!-- 📲 홈 화면 추가(설치) — 설치 프롬프트 + 10초 안내 모달. 다른 기능과 독립 -->
+<script>
+(function(){
+  var d=document,w=window,nav=w.navigator||{},ua=nav.userAgent||'';
+  var iOS=/iPad|iPhone|iPod/.test(ua)||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytime/i.test(ua);
+  var standalone=false;
+  try{standalone=(w.matchMedia&&w.matchMedia('(display-mode: standalone)').matches)||nav.standalone===true;}catch(e){}
+  var defer=null,box=null,tick=null;
+  function inject(){
+    if(d.getElementById('pwaHintCss'))return;
+    var s=d.createElement('style');s.id='pwaHintCss';
+    s.textContent='#pwaHint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;width:calc(100% - 24px);max-width:430px;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.12);border-radius:16px;box-shadow:0 18px 48px -12px rgba(2,6,23,.45);padding:15px 15px 12px;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.01em;box-sizing:border-box;animation:pwaIn .16s ease-out}'
+      +'#pwaHint *{box-sizing:border-box}#pwaHint .ph-t{margin:0 0 8px;font-size:15px;font-weight:800;padding-right:28px}#pwaHint p{margin:0 0 6px}#pwaHint ol{margin:0;padding-left:20px}#pwaHint ol li{margin:4px 0}#pwaHint .ph-k{display:inline-block;font-weight:800;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:0 4px;white-space:nowrap}'
+      +'#pwaHint .ph-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:9px;background:#f1f5f9;color:#475569;font-size:14px;line-height:1;cursor:pointer}#pwaHint .ph-f{margin-top:10px;font-size:11.5px;color:#64748b;display:flex;align-items:center;justify-content:space-between;gap:8px}#pwaHint .ph-ok{border:0;border-radius:9px;background:#1d4ed8;color:#fff;font-size:12.5px;font-weight:800;padding:7px 13px;cursor:pointer}'
+      +'@keyframes pwaIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}'
+      +'@media(max-width:399px){.pwa-lbl{display:none}}'
+      +'@media(max-width:430px){.hx-head{gap:.28rem}.hx-head .hx-tools{gap:.2rem}.hx-head .hx-fs{min-width:1.85rem;padding:0 .2rem}}';
+    (d.head||d.documentElement).appendChild(s);
+  }
+  function content(k){
+    var t='📲 홈 화면에 앱처럼 추가하기',b='';
+    if(k==='installed'){
+      t='📲 이미 홈 화면에 추가되어 있어요';
+      b='<p>홈 화면이나 앱 목록에서 이 앱 아이콘을 눌러 바로 열 수 있어요. 브라우저 주소창 없이 앱처럼 열립니다.</p>';
+    }else if(k==='inapp'){
+      t='📲 앱 안에서는 설치가 막혀 있어요';
+      b='<p>지금은 카카오톡·네이버 같은 <b>앱 안 브라우저</b>로 열려 있어요. 아래 순서로 열면 설치할 수 있어요.</p><ol><li>오른쪽 위 <span class="ph-k">⋯</span> 또는 <span class="ph-k">⋮</span> 누르기</li><li><span class="ph-k">다른 브라우저로 열기</span>(<span class="ph-k">Safari로 열기</span>) 누르기</li><li>브라우저에서 <span class="ph-k">📲</span> 버튼을 다시 누르기</li></ol>';
+    }else if(iOS){
+      t='📲 아이폰은 이렇게 추가해요';
+      b='<ol><li><b>사파리</b>로 이 화면을 열어 주세요</li><li>화면 아래 <span class="ph-k">□↑</span> 공유 버튼 누르기</li><li>목록에서 <span class="ph-k">홈 화면에 추가</span> 누르기</li><li>오른쪽 위 <span class="ph-k">추가</span> 누르기</li></ol>';
+    }else if(android){
+      t='📲 안드로이드는 이렇게 추가해요';
+      b='<ol><li>크롬·삼성인터넷에서 오른쪽 위 <span class="ph-k">⋮</span> 또는 <span class="ph-k">≡</span> 누르기</li><li><span class="ph-k">홈 화면에 추가</span>(<span class="ph-k">앱 설치</span>) 누르기</li><li><span class="ph-k">추가</span>를 눌러 확인</li></ol>';
+    }else{
+      b='<p>PC 크롬이면 주소창 오른쪽의 <span class="ph-k">설치</span> 아이콘을 누르면 앱처럼 설치돼요. 휴대폰에서는 이 화면을 열고 다시 눌러 주세요.</p>';
+    }
+    return{t:t,b:b};
+  }
+  function close(){
+    if(tick){clearInterval(tick);tick=null;}
+    if(box){if(box.parentNode)box.parentNode.removeChild(box);box=null;}
+  }
+  function open(k){
+    inject();close();
+    var c=content(k);
+    box=d.createElement('div');
+    box.id='pwaHint';box.setAttribute('role','dialog');box.setAttribute('aria-label','홈 화면 추가 안내');
+    box.innerHTML='<button type="button" class="ph-x" aria-label="닫기">✕</button><p class="ph-t">'+c.t+'</p>'+c.b
+      +'<div class="ph-f"><span class="ph-left">10초 뒤 자동으로 닫혀요</span><button type="button" class="ph-ok">확인</button></div>';
+    d.body.appendChild(box);
+    box.querySelector('.ph-x').onclick=close;
+    box.querySelector('.ph-ok').onclick=close;
+    var left=10,el=box.querySelector('.ph-left');
+    tick=setInterval(function(){
+      left--;
+      if(left<=0){close();return;}
+      if(el)el.textContent=left+'초 뒤 자동으로 닫혀요';
+    },1000);
+  }
+  function targetOf(el){
+    while(el&&el!==d){
+      if(el.getAttribute&&el.getAttribute('data-pwa-install')!==null)return el;
+      el=el.parentNode;
+    }
+    return null;
+  }
+  w.__pwaInstall=function(){
+    if(defer){var p=defer;defer=null;try{p.prompt();return true;}catch(e){}}
+    return false;
+  };
+  w.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();defer=e;
+    try{d.documentElement.setAttribute('data-pwa-ready','1');}catch(err){}
+  });
+  w.addEventListener('appinstalled',function(){standalone=true;defer=null;close();});
+  d.addEventListener('click',function(ev){
+    var t=targetOf(ev.target);
+    if(!t)return;
+    if(ev.preventDefault)ev.preventDefault();
+    if(defer){
+      var p=defer;defer=null;
+      try{p.prompt();}catch(e){open(inApp?'inapp':'manual');return;}
+      if(p.userChoice&&p.userChoice.then){p.userChoice.then(function(r){if(r&&r.outcome==='accepted')standalone=true;}).catch(function(){});}
+      return;
+    }
+    if(standalone){open('installed');return;}
+    open(inApp?'inapp':'manual');
+  },true);
+  try{inject();}catch(e){}
+  try{
+    if('serviceWorker' in nav&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+      nav.serviceWorker.register("./sw.js");
+    }
+  }catch(e){}
+})();
+</script>
+
 <script>
 (function(){
 "use strict";

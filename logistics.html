@@ -9,8 +9,8 @@
 <title>물류 현장 앱 — 입고·피킹·출고·재고 (빈 틀)</title>
 <!-- 홈 화면 아이콘 · 이름 (아이콘은 HTML 안에 내장) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjNkOTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjU2YzkiLz4KICA8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjEyNiIgeT0iMjE0IiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjE4OCIgcng9IjE0IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMjYsMjE0IDE3OCwxNTggNDEyLDE1OCAzNjAsMjE0IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIzNjAsMjE0IDQxMiwxNTggNDEyLDM0NiAzNjAsNDAyIiBmaWxsPSIjZDZlMmY2Ii8+CiAgPHJlY3QgeD0iMjM2IiB5PSIyMTQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxODgiIGZpbGw9IiM5M2M1ZmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjIzNiwyMTQgMjg4LDE1OCAzMDQsMTU4IDI1MiwyMTQiIGZpbGw9IiM5M2M1ZmQiLz4KICA8Y2lyY2xlIGN4PSIzNzIiIGN5PSIzNzIiIHI9Ijc0IiBmaWxsPSIjMTZhMzRhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTAiLz4KICA8cGF0aCBkPSJNMzQxIDM3MyBMMzY1IDM5NyBMNDA1IDM0NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi66y866WYIO2YhOyepSDslbEiLCJzaG9ydF9uYW1lIjoi66y866WYIO2YhOyepSIsImxhbmciOiJrbyIsInN0YXJ0X3VybCI6Ii4vbG9naXN0aWNzLmh0bWwiLCJzY29wZSI6Ii4vIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiYmFja2dyb3VuZF9jb2xvciI6IiNlZWYyZjciLCJ0aGVtZV9jb2xvciI6IiMwYjNkOTEiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFNQUFBQURBQ0FZQUFBQlMzR3dIQUFBSE1FbEVRVlI0MnUyZHkyNWJWUlNHeno3S0JNVlNhMDhZOFFBOFFVc2gxd21rQ1pYcXBPWFNNR0tBZ0FMUEFwU3JHREpLRTFkTmlFZ3F0VGdKRkhnQ0hvQlJKN0VURlRFakRLeWtkdU5qbjl2ZVorMjl2ay95cEUzcmsvVDc5L3JYNldscUltRk1UbjErRWtHdy9IUHdtWkYwUFFiWlFYTW9qSHZwdjBCNkdCR0dUMDJRQVVCOGtCZ0U2Mjh5T1kzNFVDQUkrM2FEWUJBZk5BZkJsQy8rbDRnUEZvUHdTYW5PeHNnUFBsRzJZd2J4UWZNME1NWGx2NFA4VUdFSWJoZHlPRVorOExzU0ZYTXdSbjdRSElKYzQyTnk1aXZrQjNsMWFPL2p6RDdIeUEvQlRJSWNibVpLVEEzNXdRT2VacGdFTWZKRGFHUngxYVQ3RGI5R2Z2QndFbncwMXU4WStTSGNTVERlM1pndkUyakdqRTdRTjV6K0VFQVYrdEJrRGtCdEZ2a2hvQkMwaDRlQUNnU3FpVG45UWNWQ25PRDBSSTdWQUNEY0NWQ2IvWmJUSHdLZEF1ZmRaZ2NBMVpqQmhIekg2US9CODdUOWdSbStBMUQ5UWVzT1VKdmo5QWNsdTBDZjZ4TWMvOEFFQU5BY2dOcmM5OVFmVUZhRGVzNHpBVUExRS9SL1lBY0FVRDBCR0FDZ0ZGT2IvNEVGR0toQUFBUUFnQUFBcUZxQzJZQkJjUURRSDZoQUFHb3JrR0VHQUJNQWdBQUFFQUFBVlRzQXQwR0JDUUJBQUFBVVZpQnVnd0lUQUlBQUFDaXNRTndGQWlZQUFBRUFJQUFBN0FBQWFnS0EvNkI3QWtBVVJkSHhnL2U4dU00N2ovOUwvTG5iVitRMjJyLysvamU2OVA0NkZVaW0vS3ZJYjFuK0h2SmNpNUVmK2QzSUw1TVkrWkZmcS95cUE0RDh5SzkyQnpoK2NBdjVLNUhmQ0F3QU96RHl1MEtnYStvcTBQSHVMZVNuK3Vpc1FNZTc3eUovcGZKekd4VDVPZmxsVFFBTjUvOFI4b3VRWDZKcndWZWdvOTEzMktqRm5QeFVJT1FQNlBUM3RmYW9DQUR5STMrNkNoUmdBenJhUVg2UjhodUpBUWdzQVVjN2J5Ty8ySk9mSFFDaVFQK1dseDJBMHo5MCtVUHAvVUZXb0tPZHQ1QmZ2UHhVSU9UbjVDY0F5SS84QkFENWtWOUVBSXlKZkgxZFdGaUxMaXlzY1N2REFsYStyZ0lkOHI4Qy9Yd1RXL202S3ExQXlBOEY0ZnNDZ1VPNERRcEFBQUNvUUVBRkVoRUEvQWU5L2xPQmdCMEFnQjBBUUdNSFlnSUFGUWlBQ2dSQUJRSlFOZ0VNQXdCY25mLzhQUUFBT3dDd0F6QUJBQWdBQUJVSXFFQk1BQUFDQU9DK0F0R0FRRzhEWWdjQWRnQUFkZ0FBblRzQUZRaW9RQUJVSUFDRkZZam5vU0dCbDE5NklkWEhwZjQyNmtiaTl3VUNLRGtvUHYyL0FsUWdzQktJdE5PRENRQWllZkhIeGRRZisyUjFlK1Jra0R3UnVBMEt1YVJQK25YRHd2QnNHckFEUUNEUzV3bERkMnNwdXZqbVR3UUF3aE4vMUh2MEIwRmFDT0xlV1BMMUJWTGxIL1YrM2EybHFMdTFKTUtoR1ArUnY2cjM3VzR0VnU0UUZRanhuVi9EUUNYYVhJd3VYdHV1c2dJQjh1dTlIbllBNUsvOHVycWJpOVh0QU9nUEV1aHVYcTNFSVNvUXA3K1k2K3RzWHFVQ01RTjB5Sjk4bmE1dmd3THlDN3JlenVhQzAvZm0yNktBUEJ3NlNRWGk5TGRDMGhPaXFhYkEvUVVxRVBqTHFmeFpRMUFGQkFDc252eDVROUM1L3dZQkFML3FUNUxzYVVOUXhmV3pBNENUenA5dkVyQURBTlBKOGdSZ0FDQ1k1ZE0veTdVTjNnMTYzY1hqMEpnRU11UlBya0Vzd2FCU2Z1NENnYWZ5K3dJQmdNd3lwL2w0WDU1SDRqWW84bWNLZ1h2NXVRMEtqazcrTXU3bCsvWWtLZ0ZBL2tJLzdyUDh2UUFZRTNuN0FpdWRQOCtDYTAxK3l3NHhBUlNTUnRZbnE5dXA5d01mVDM0cUVDRW9aVnI0TEQ5M2dSVFZHaHZ5MnBDLy8vT29YMy9JWFNDd1B3bDhQOFdwUU9Dc0VvVlNmWUlJUUc5RVFwRWFsRWRxVy9KWDhYaUYzN2RCdVJYcWZCSzRPdm5yelVkTy9QRytBdFdiajdEV1VRaEMzQlZNL2ZyRGt4QStrY1BXUE9aYUVQVzBsdGlXdjcvK05Cd2Vhc0g4ZzVoRzh4ZlYwaCsyNXNTSEtjTzV6QklNK1E4QTM1N1ZIeno5M1I1a0JDQlFmQWxCMWRkSkFBS2RBajZFNFBucnE2TEd4cDE3ODhidnh5RjQ5YjhhemJhbjRXMDcvMXAxN3MyYitHem40QlhNcTdIY0ZqOEZCbnIvY3J1eVI4bW9RT3dEcXEvSFJGRVUxWnZ0RXpRSmo4T05tWE0vSnUwYmFEV1c5eXE3bms1cjFqQUJRbDZLaDhoVjFla3JUZjZCQ2NBVTBEY05YRTZDYzNkN0JJamZhYzBhQWtBbHNob0VxYWQrUWdEMkNJQ0tFRXduL2x3WllSaFZzUnJMKzJLK0RwM1d6R0FBQ0FGQnlCdUdjWHVGSlBINzVUOGZnR1VDb0M0STY5UDJsdkNWZlpHZmMyY2pJUUM5RU93VEFwVkJtQ3BSL0FPeG4yZG5ZM3JBK1FuKzZHR1l0RmtDSVZuNGNReDk4Sm9wQUNIeS9Pay9ZZ0x3YjIxQkIvSHdwRXlSQUFqczlCL3VOSTlDZ0dwR252VDFsUU4yQWZELzlGOVBialJqcTA1OTVWZENBQjdMLzVySnZBTUFxRjZDc3lRSXdOZlRQMVVGZWxhRmZxTUtnVWZ5djVySzdianMzeERBRi9relRZQlRHa3dDRU14aHhvTTZ0djBHQUZMbHp6VUJ6aWJCamNkTUFwQWovOTBydVZ5T1hiOGhnQlQ1Q3dXQUVJRHY4aGVxUUlOMTZIZnFFRlFnL3l1Ri9TMzFCQ2NJNEl2NHBWUWdteGNHNE1JeGE4STJidnpCTklBU3hiOXN4VlhySnpaQkFJbmlPd3ZBV1JCdUVnVElJUDdhWlNkdU91L3NCQUVraUY5WkFBYkQ4Q2RoZ09odzdWSmxIb3E3YTBNb2tOMGwvd01ibkkyZWFIUXc0UUFBQUFCSlJVNUVya0pnZ2c9PSIsInNpemVzIjoiMTkyeDE5MiIsInR5cGUiOiJpbWFnZS9wbmciLCJwdXJwb3NlIjoiYW55In0seyJzcmMiOiJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWdBQUFBSUFDQVlBQUFEMGVOVDZBQUFTQ1VsRVFWUjQydTNkeTVKZFZSa0g4SFYyN1FtVnJwTFRFMGM4QUU4QVJwTk9NaEJEUU0wTmIzRmtsWllsNnJPbzRBVWRPc0pjVEdJcVlnbTVLZUlUOEFDTW1QUUpWaWhtNGlDUWROcStuYk52YTYzdjk2dnFBVVhTNlY0NzNmLy85NTNkTzdORWxnNGQrY1duVGdHb3djZjNmajV6Q3ZseFVRUThnSUtnQUNEc0FaUUNCUUNCRDZBUUtBQUlmQUNGUUFFSUh2cS9GUG9BV1pTQm44a3lCVURvQXlnREtBQkNIMEFaUUFFUS9BQ0tBQXFBMEFkUUJoUUF3UStBSXFBQXhBaitvNElmSUhRUnVCdTNDSVQ4eEFVL0FOR0xRS2hQV1BBRG9BZ0VLZ0NIanY1SzhBT3dSQkg0YWZYNTJBaC9BSWlYSFRNWER3RGliUU9xKzZRRVB3Q0t3UDZxZWdsQStBTWdZd0p0QUFRL0FMWUJ3VFlBd2g4QTJST3NBQWgvQUdUUWFtWU9IUUM2S2ZFbGdlSSs0RU5IWHhQK0FHUllBbDR0S2xPTGVnbEErQU1nb3dKdEFBUS9BTFlCd1RZQXdoOEEyNEJnQlVENEE2QUVCQ3NBd2g4QUpTQllBUkQrQUNnQndRcUE4QWRBQ1JoZVZuY3BIdG9RL2dEVTYrTTcrZngwUURZZnlLR04xNFUvQUFGS3dFK3l5TjRzWGdJUS9nQkVrVXZtTlE0Q0FPSmxYeFA5QUFBZ1lnWTJVVDl4QUloY0FpYTVFV0ZOK0FQQUl3OG11REZ3OUEyQThBZUE2Yk94cWYwVEJBQWxZTUlDSVB3QklKK3NiR3I3aEFCQUNkaGZPODZuTTNORkFTQWpnMjhBMWpaK2Jmb0hnTXl5c3luOUV3QUFKU0NqQWlEOEFTRGZMRzBjTHdERU0wZ0JNUDBEUU42WjJwVHlnUUtBRXBCcEFSRCtBRkJHQ1hBUEFBQUUxTnNUZXRZMmZtUDZCNENCUGJqejQxNnl1NWQzc25aTStBUEFhQ1hnZHZjUzRDVUFBQWlvY3dFdy9RUEF1UHJJWGhzQUFMQUJNUDBEUUlRdFFEUFZId3dBVEZjQ3ZBUUFBQUd0VkFCTS93QlE5aGFnWGUyUG16bHhBSWkwQVZnNzlsdlRQd0JrdFFWWVBwdmRBd0FBTmdDbWZ3Q0lzQVd3QVFBQUd3RFRQd0JFMkFMWUFBQ0FEWURwSHdBaWJBRnNBQUFnb0FNK0NNaURmd0NnSnZ0dUFOYU8vYzc2SHdBS2NwRHM5aElBQUFTMDUyNS83YmpwSHdCSzllRFdqMlkyQUFDQUFnQUFDc0FPclA4Qm9HeDdaYmtOQUFEWUFBQUFFZXg0ZCtEYThUZXMvd0dnRWc5dS9YQm1Bd0FBS0FBQW9BQWs2MzhBcU0xTzJXNERBQUEyQUFDQUFnQUExRjhBdlA0UEFIWGFudkUyQUFBUVVQdmtmODZjQ0FBRVlBTUFBSkVMd05yeDMzdjlId0FxdGpYcmJRQUFJUElHQUFDSTQvRk5nTzcvQXdBYkFBQ2c4Z0t3ZHNJTmdBQVF3ZWVaYndNQUFBRjlkZytBR3dBQUlCSWJBQUJRQUFBQUJRQUFVQUFBQUFVQUFDalViTzNFSHp3REFBQnNBQUFBQlFBQXFFN3JJVUFBWUFNQUFDZ0FBSUFDQUFBb0FBQkFtVnEzQUFLQURRQUFvQUFBQURWcVBRWUFBR3dBQUlBUUd3QXJBQUN3QVFBQUZBQUFRQUVBQUJRQUFFQUJBQUFVQUFCQUFRQUFGQUFBWURJZUJBUUFOZ0FBZ0FJQUFDZ0FBSUFDQUFBb0FBQ0FBZ0FBS0FBQWdBSUFBRXlvVFRNUEFnSUFHd0FBUUFFQUFCUUFBRUFCQUFBVUFBQkFBUUFBRkFBQVFBRUFBS2JTcHVSQlFBQmdBd0FBS0FBQWdBSUFBQ2dBQUlBQ0FBQW9BQUNBQWdBQUtBQUF3RlE4Q0FnQWJBQUFBQVVBQUtoUzZ4VUFBTEFCQUFBVUFBQkFBUUFBcXRBNkFtcnduNzk5M3lFVTZMVjMvOXY1ZmJ4NjJCeFRpdmMvK0NROTk0T0xEc0lHQUlTLzhCZitrY0tmN0RZQWZneUFrc1AvZ2tNUS9oUVYvakxIQmdDRXYvQVgvaVovRkFBUS9zSmYrQXQvRkFBUS9zSmYrQXQvRkFBUS9zTGZ0eXZoandJQWhDTDhRUUhBOUUvQTZSL1RQd29Bd3A5ZzRXLzZGLzRvQUFoL2hEL0NuNTU0RUJDWmgvLzNISUx3cDZyd2x6azJBQ0Q4aGIvd04vbWpBSUR3Ri83Q1gvaWpBQ0Q4RWY0SWZ4UUFoRC9DSCtGUG4xcjNZNUJOK0w4bC9JVS8xWWUvekxFQkFPRXYvSVcveVI4RkFPR1A4RWY0b3dBZy9CSCtDSCtHNUVGQVRCaiszM1VJd3A5dzRTOXpiQUNBa0lRL0tBQ1kvZ2s0L1JONStrY0JRUGdUTXZ4Ti84SWZCUURoai9CSCtET2gxdTBZak9VajRTLzhDUi8rTXNjR0FPR1A4TWZrandLQThFZjRJL3hSQUJEK0NIK0VQd29Bd2gvaGovQ25YNTRFeUVEaC94MkhJUHdSL2p1UU9UWUFDSCtFUHlaL0ZBQ0VQOElmNFk4Q2dQQkgrQ1A4VVFBUS9naC9oRDhLQUpBRjRROEtBS1ovQWs3L21QNHBWK3NuTXVnVS9uOFYvbEhEMy9Rdi9GY2ljMndBRVA0SWYweitUTGtCVU1kWUtmeS83UkNFUDhMZkNzQUdBT0dQOEVmNG93QWcvQkgrQ0g4VUFJUS93aC9oandLQThFZjRJL3hSQUJEK0NIK0VQd29Bd2gvaGovQkhBVUQ0SS93Ui9pZ0FDSCtFUDhLZkhuZ1FFRHVFLzdjY2d2QkgrQTlFNXRnQUFGa1IvcUFBWVBvbjRQU1A2UjhGQU9GUHNQQTMvUXQvRkFDRVA4SWY0WThDZ1BCSCtDUDhVUUFRL2doL2hEOEtBTUlmNFkvd1J3RkErQ1A4RWY0VW9rMHpEMldJNkFzbjM5eTdJTng4eFNIQnhGK0w3NzN4Y24yZnNNeXhBU0RqN1lEd0IxOXZCTmdBZ0c5RWtNWFgzbjZiT2JBQlFQaURyME5RQVBCTkIzdzlnZ0lBQUNnQW1EYkExeVVvQVBnbUE3NCtRUUVBZ0lqYWxEeVVBWUN4eUJ3YkFDYjEwYzN6RGdGQUFRQUFGQUFBUUFFQUFCUUFBRUFCQUFBVUFBQkFBUUFBOHVOQlFBQ01TT2JZQUFBQUNnQUFNSjdXTmdhQTBjZ2NHd0FBUUFFQUFCUUFBRUFCQUFBVUFBQ2dHdzhDQW1CRU1zY0dBQUJRQUFBQUJRQUFVQUFBQUFVQUFGQUFBQUFGQUFCUUFBQ0E3VHdJQ0lBUnlSd2JBQUJBQVFBQUZBQUFRQUVBQVByVXp0eVBBY0JJWkk0TkFBQ2dBQUFBQ2dBQW9BQUFBUDN5SkVBQVJpUnpiQUFBQUFVQUFGQUFBQUFGQUFCUUFBQUFCUUFBVUFBQUFBVUFBTmpPZzRBQUdKSE1zUUVBQUJRQUFFQUJBQUFVQUFCQUFRQUFPbW5ka0FuQWFHU09EUUFBb0FBQUFDUHlJQ0FBUmlSemJBQUFBQVVBQUZBQUFBQUZBQUJRQUFBQUJRQUFVQUFBQUFVQUFOak9nNEFBR0pITXNRRUFBQlFBQUVBQkFBQVVBQUJBQVFBQUZBQUFRQUVBQUJRQUFHQzdOczA4bEFHQWtjaWNqQW9BQUVWNDlwbW5PcitQOXovNHhFR2lBQURVSHZnSGZaK0tnUUlBZ0xLaEZDZ0FBQ2dGeW9BQ0FJQXlvQXhVd1k4QkFyQjBHUmppL2dSc0FBQ3dGY0FHQUFCYkFRYllBSGdvQXdEOWJnVjIzd2pJSEJzQUFHd0VtSElEQUVBSnZ2akhVNTNmeDRjWGJveGVCTndmb0FBQU1HTFlIL1Q5RGwwSzluOVpBQVVBUU9CUC9tY1BWUWllZmVhcGRQLzZTK25wbC8vaWdpc0FBQUkvOTQrdDcwS2dCQ2dBQUlLL29JKzV6eUtnQkNnQUFFSy93TStqanpKdy8vcExLYVdrQ0NnQUFJSS80bGJBTm1DeUF1Q2hEQUNDZjlvaThMQUUzUENYeHdZQVFQQkhLd0wzcjU5U0FrWXRBQllBQU1LL3gzUG9XZ0pTU3VucHJ5c0NOZ0FBZ2ovZU51RGFLU1ZnWVA0dEFBRGhuK1g1M0wvbWZHMEFBQVIveUcyQVRZQU5BSUR3RDNwdU5nRUtBSUR3VndMb2laY0FBQVQvNkdjNTlqOUx6STRiZ0ZueUZ2RU5FUDVsbmV2RExZRHYzMzI5ZVFrQVFQZ1hWQUplZEhEOWJRQUFFUDVLZ0FJQUlKUWNnaEtnQUFBSUk1eDdoUVhBYlJCdUFRU0VVSW5uZi8vYWk3NmZkM2l6QVFBUS9zVmVoNFdYQWxiZkFEZ0NBRXFtQkNnQUFLWi8xd01GQUVEWVJMa3V0Z0RMYTkwU0JnZ1pjcjAreXoweVdKN1pBQUFRenVMYVNZZWdBQUNZL2lOZUp5VkFBUUFRL3E0WGUyaTlaQUpBVFJiWFRxYjVOMjQ2Q0JzQUFOT2s2NFlDQUFnUk9sdnU3dnp4cjkvaXFuc0JGQUFBQmduL0tVb0FDZ0NBNlQrRHlYL3NFbUFMMEI4UEFnS2djeW5JdDJESk9Cc0F3UFJQcjlQLzl2ODMxamJBOVZRQUFNZ2cvRmY1ZFdOWlhQMmFpNmNBQUtaL2hnei9NVXVBNjZvQUFKQlIrT2U0Q2JBRlVBQUFHREhFL1ppZ0FnQXdDV3ZpOGt1RTY2c0FBRkJvY0kvNUV3Szc4VEtBQWdDWS9wbG9haC9pL2JyT3EvTWdJQUFHRC8rdDczKzYwSlozTmdBQWpCNytVMC9zaTZzdnVNZ0tBQUNSd2g4RkFBaEEwTGplS0FBQW1QNVJBQUFRL3FTVVV1dW1TQURoSHlYOEYxZGZTUE52dnVYaTJ3QUF0VEZ0eGd4LzExMEJBRUFSNHdBOENBakE5QitNM0xNQkFCRCtwbjhGQUFEaEwvd1ZBSURDQ0ovWTRYL1FQMy94NTYvNkM2RUFBQWgvNVVzQkFBRGhyd0FBVU1vRW51T2ZqUUlBRUQ3OHB3aGlxMzhVQUlBTXB1OHhTNER3NXdBRllKYThSWHdEcGdqZ01ZSlorQitFSExBQkFCZzVnSWNNYU9IUEVoc0FBTVlPWURmbm9RQUFCQXYvb1VxQTZSOEZBQ0R6OE84N3RJVS9DZ0JBSWVHZnkrOFgvZ29BQUlWTjhNSWZCUUNnMFBBZk04eUZQd29BUUlaaHZjejc5Wk1FZE5HbW1ZZkNBT1EwcVg5NDRjYStrN2ZWZjBleXp3WUFJTWRnM0N2Z2hUOEtBTURJd1RoMUNSRCszYS8vL1BUZmZiRW9BQURsbEFEaGp3SUFFTFFFQ0g4VUFBQWxBQlFBZ05wTGdJOGZCUUFndzBtNTFCQ3RJZnh0U0JRQUFHRnE4dCtWbndCNHJFM0p3eEFBK2c3VkVpYlNtR3QvbVdjREFDQmNVUUFBNnBITDlKMXpDYWlwb0hqOVh3RUFFTFRCd2g4RmdDWE5UNy90RUNCZzRFWU9mOS8zRkFDQWtNRnI4a2NCQUtxWDQrdkNVd1p3cmVIdjlYOEZnQlZZaDRFZzl2MU9BY0FYQlpnT0t5MEJwbjkyNGtGQUFCT1ZBUCs4NzVoa25RMEFPMndCM25FSVVPRW1RUGo3SHJkM0FaaDlWb3k4aFg2Ym4vRUZRcDF5WHhNUEZkSzFoLzlTMTlYMytCM2ZiQUI0M0pMUHZLTUlRQVVsd09ULzVQYzFkdHNBZ0M4WWJBR3EzUVM0bnV5bWRWc0VPMW5mVWdJMkw1OXdJREJTQ2VnYWJvckVrMlRjSG1jelAvMzJwNDRCS05VeUJiV1VjRnkxQkVRSS8yWE9adDAyYzA5ZUFnREljQk93N0s4MytXTURBTmdDVkRZbDd6YjFSZ3Q5MDMrL1drY0FSQXVSMG9MVGRPL0d2NEVLZ0Zza2dMS3RuN21WTmk4ZmR4QTgrdnNnMi9ibkhnREFOSW5ycFFBQWxEejFDWlhvNGIvczM0UFFCV0J4NVlROUNSQ3lCT0Q2UjdXNGNtSm1Bd0NZTG5GOUltNEFIQUVRZVFvVU1uV0V2K2xmQVFBd2Fib2VLQUNBTFFDdU53b0FJQlJNblZWTi84Si9kYk9VVXBxZnZ1Vnh3RUNWTmk4ZlcrclhlK3BlU2VGLzI2R3RhSEhsdUo4Q0FMQUpjTzRSTlo4M0FVY0IxR2lWS1ZFWTVSLytwdjl1MC8rakFnQ2dCQ2dCd2orV1I1UC8vSXo3QUlDNmJWNDZ0dlR2Y1U5QVp1Ri9WdmgzM2dCY3RnRUFvbTBDVmdnUG13RGhYNnZXRVFBY0xLeHNBNllKZm9iUmJGOEpBTmdDQ0svY3d0LzAzNCt0V2U4bEFFQUpVQUtFZjBCUFRQM3pNN2ZkQ0FpRXNYbHBvOVB2OTVMQThJVnAvZXdkaDlqckJ1Q1lEUUJBMTNDeERSRCsxV3dBYkFFQW13RGJnS21EWC9nUFAvM2JBQUI4RmphMkFmbE0vY0xmQmdEQU5zRFV6MEFiQUFVQVlJQVNFS1VJOUxYNUVQNFpGQUFsQUtDL0VsQnJFZWp6SlEvaFAzNzRLd0FBSXhhQjBzdEEzL2M1Q0g0RkFDQlVDU2l0Q0F4eGc2UHd6N1FBUEN3QmQ1UUFnRWNsNE9pZzd6K25RakQwVHpTc243M3JMOVNvNGIreFk5WXJBQUFaRllFcENzRllQOElvK0JVQUFFVmdvbEl3eGZNS0JIOWhCVUFKQU1pdkJKUkcrT2NaL2ltbDFEb2VnRzdocGdnSS9oSXBBQUNLZ09BUGFMYmZMNWlmOVRJQXdESTJMOFlyQXV2bkJIOXVGcGMyWmpZQUFCT0ZZYzFsUU9oWHZnR3dCUUN3RlJEOGRVMy9TMndBWms0VG9GTm8zdHRTQm80VS9mSExoRHA0Q1FCQUdUaEE2Rk9iQTllNCtkbTdYZ1lBR01FVXBVRFkxMk54NmVpQnN0MEdBS0NReWJ1UFlpRG9XWG9EWUFzQUFIVk0veW1sMURndUFJaG5xUUt3VExNQUFQS2MvbTBBQU1BR3dCWUFBQ0pNL3ltdC9GTUFPZ0FBaE5vQVBHd2FSelFBQU1oaStsOHRrOTBEQUFBMkFMWUFBRkQ3OU45NUE2QUVBRUI1NGQrNUFBQUFaZXBjQUd3QkFLQ3M2ZDhHQUFDQzZtMTZuNSs3NXg4S0FvQ2hwLytML1d6ZWUxM2Z6OC85UXdrQWdNSEMveXU5NWJhWEFBQWdvRjRMUUovTkJBQVlMbU9iM0Q5QUFCRCsvV2RyVThvSENnRENQL01DQUFEa2JiQUNZQXNBQVBsbWFWUHFCdzRBd2ovVEFxQUVBRUNlMmRtTzg2bm9BQUNRazFGdUFseGMvTElHQUFBWlpXWlQyeWNFQU1JL293S2dCQUJBUGhuWjFQNEpBb0R3LzMrVGhmSDZ1WC82bHdNQkNHOXpvc0c0aWZZSkEwRDA4SiswQUNnQkFBai82VFRSRHdBQUltWmY0eUFBSUY3bVpSVzg2K2ZlZFdNZ0FCV0gvK0ZzY2plN3lYdjl2QklBUUlYaC82ZkRXV1Z1NDRBQUlGNjJOUTRLQU9KbFd1UEFBQ0JlbGpVT0RnRGlaVmpqQUFFZ1huWVZGYTUrUWdBQXdSOWtBMkFiQUlDTUNyNEJlTHdKK0pkTkFBQVpoZitYaXN2VG9pZHFSUUFBd2IrYXhzRURRTHdNYWx3QUFJaVhQVldGcDVjRUFCRDhRVFlBdGdFQXlKamdHd0RiQUFBRWYvQUNvQWdBSVBoMzE3aUFBQkF2TzBLRjQvcjU5MndEQU5naitKOFBrNHNocDJORkFJQ293Uis2QUNnQ0FFUU5mZ1ZnYXhGNFJSRUFDQlg4Yno0ZlB2OFVBRVVBUVBBckFDZ0RBRUpmQVVBUkFCRDhDb0F5b0F3QUNIMEZRQmtBUU9nckFKSEx3TCtWQVlCUlEvODUrYVVBS0FRQUFoOEZRQ0VBRVBnb0FFb0JnTEJIQVZBUUFBUThLYVgvQVdaNHRpaDFzYXRLQUFBQUFFbEZUa1N1UW1DQyIsInNpemVzIjoiNTEyeDUxMiIsInR5cGUiOiJpbWFnZS9wbmciLCJwdXJwb3NlIjoiYW55IG1hc2thYmxlIn1dfQ==">
+  <link rel="manifest" href="logistics.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="logistics-icon-180.png">
 <meta name="application-name" content="물류 현장">
 <meta name="apple-mobile-web-app-title" content="물류 현장">
 <meta name="mobile-web-app-capable" content="yes">
@@ -681,6 +681,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
   </div>
   <p class="lock-note">동료에게만 공유된 PIN을 입력하세요.<br>PIN을 잊으면 브라우저 저장 데이터를 지워야 합니다.</p>
   <button type="button" class="btn" data-ylg-open style="margin-top:12px;background:#fff;color:#0f2a6b;font-weight:800">📖 사용 설명서</button>
+<button type="button" class="btn" data-pwa-install style="margin-top:8px;background:#fff;color:#0f2a6b;font-weight:800">📲 홈 화면에 추가</button>
 </div>
 
 <!-- HEADER -->
@@ -691,6 +692,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
       <div class="head-sub" id="headSub">기준표 불러오는 중…</div>
     </div>
     <div class="head-spacer"></div>
+    <button id="btnPwaInstall" class="icon-btn" type="button" data-pwa-install title="홈 화면에 추가" aria-label="홈 화면에 추가">📲</button>
     <button id="btnReload" class="icon-btn reload-btn" title="새로고침" aria-label="새로고침">↻</button>
     <button id="btnSearchOpen" class="icon-btn" title="코드 검색" aria-label="코드 검색">🔎</button>
     <button id="btnGuide" class="icon-btn" data-ylg-open title="사용 설명서" aria-label="사용 설명서">📖</button>
@@ -1596,6 +1598,105 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 📲 홈 화면 추가(설치) — 설치 프롬프트 + 10초 안내 모달. 다른 기능과 독립 -->
+<script>
+(function(){
+  var d=document,w=window,nav=w.navigator||{},ua=nav.userAgent||'';
+  var iOS=/iPad|iPhone|iPod/.test(ua)||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytime/i.test(ua);
+  var standalone=false;
+  try{standalone=(w.matchMedia&&w.matchMedia('(display-mode: standalone)').matches)||nav.standalone===true;}catch(e){}
+  var defer=null,box=null,tick=null;
+  function inject(){
+    if(d.getElementById('pwaHintCss'))return;
+    var s=d.createElement('style');s.id='pwaHintCss';
+    s.textContent='#pwaHint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;width:calc(100% - 24px);max-width:430px;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.12);border-radius:16px;box-shadow:0 18px 48px -12px rgba(2,6,23,.45);padding:15px 15px 12px;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.01em;box-sizing:border-box;animation:pwaIn .16s ease-out}'
+      +'#pwaHint *{box-sizing:border-box}#pwaHint .ph-t{margin:0 0 8px;font-size:15px;font-weight:800;padding-right:28px}#pwaHint p{margin:0 0 6px}#pwaHint ol{margin:0;padding-left:20px}#pwaHint ol li{margin:4px 0}#pwaHint .ph-k{display:inline-block;font-weight:800;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:0 4px;white-space:nowrap}'
+      +'#pwaHint .ph-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:9px;background:#f1f5f9;color:#475569;font-size:14px;line-height:1;cursor:pointer}#pwaHint .ph-f{margin-top:10px;font-size:11.5px;color:#64748b;display:flex;align-items:center;justify-content:space-between;gap:8px}#pwaHint .ph-ok{border:0;border-radius:9px;background:#1d4ed8;color:#fff;font-size:12.5px;font-weight:800;padding:7px 13px;cursor:pointer}'
+      +'@keyframes pwaIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}'
+      +'@media(max-width:399px){.pwa-lbl{display:none}}'
+      +'@media(max-width:430px){.hx-head{gap:.28rem}.hx-head .hx-tools{gap:.2rem}.hx-head .hx-fs{min-width:1.85rem;padding:0 .2rem}}';
+    (d.head||d.documentElement).appendChild(s);
+  }
+  function content(k){
+    var t='📲 홈 화면에 앱처럼 추가하기',b='';
+    if(k==='installed'){
+      t='📲 이미 홈 화면에 추가되어 있어요';
+      b='<p>홈 화면이나 앱 목록에서 이 앱 아이콘을 눌러 바로 열 수 있어요. 브라우저 주소창 없이 앱처럼 열립니다.</p>';
+    }else if(k==='inapp'){
+      t='📲 앱 안에서는 설치가 막혀 있어요';
+      b='<p>지금은 카카오톡·네이버 같은 <b>앱 안 브라우저</b>로 열려 있어요. 아래 순서로 열면 설치할 수 있어요.</p><ol><li>오른쪽 위 <span class="ph-k">⋯</span> 또는 <span class="ph-k">⋮</span> 누르기</li><li><span class="ph-k">다른 브라우저로 열기</span>(<span class="ph-k">Safari로 열기</span>) 누르기</li><li>브라우저에서 <span class="ph-k">📲</span> 버튼을 다시 누르기</li></ol>';
+    }else if(iOS){
+      t='📲 아이폰은 이렇게 추가해요';
+      b='<ol><li><b>사파리</b>로 이 화면을 열어 주세요</li><li>화면 아래 <span class="ph-k">□↑</span> 공유 버튼 누르기</li><li>목록에서 <span class="ph-k">홈 화면에 추가</span> 누르기</li><li>오른쪽 위 <span class="ph-k">추가</span> 누르기</li></ol>';
+    }else if(android){
+      t='📲 안드로이드는 이렇게 추가해요';
+      b='<ol><li>크롬·삼성인터넷에서 오른쪽 위 <span class="ph-k">⋮</span> 또는 <span class="ph-k">≡</span> 누르기</li><li><span class="ph-k">홈 화면에 추가</span>(<span class="ph-k">앱 설치</span>) 누르기</li><li><span class="ph-k">추가</span>를 눌러 확인</li></ol>';
+    }else{
+      b='<p>PC 크롬이면 주소창 오른쪽의 <span class="ph-k">설치</span> 아이콘을 누르면 앱처럼 설치돼요. 휴대폰에서는 이 화면을 열고 다시 눌러 주세요.</p>';
+    }
+    return{t:t,b:b};
+  }
+  function close(){
+    if(tick){clearInterval(tick);tick=null;}
+    if(box){if(box.parentNode)box.parentNode.removeChild(box);box=null;}
+  }
+  function open(k){
+    inject();close();
+    var c=content(k);
+    box=d.createElement('div');
+    box.id='pwaHint';box.setAttribute('role','dialog');box.setAttribute('aria-label','홈 화면 추가 안내');
+    box.innerHTML='<button type="button" class="ph-x" aria-label="닫기">✕</button><p class="ph-t">'+c.t+'</p>'+c.b
+      +'<div class="ph-f"><span class="ph-left">10초 뒤 자동으로 닫혀요</span><button type="button" class="ph-ok">확인</button></div>';
+    d.body.appendChild(box);
+    box.querySelector('.ph-x').onclick=close;
+    box.querySelector('.ph-ok').onclick=close;
+    var left=10,el=box.querySelector('.ph-left');
+    tick=setInterval(function(){
+      left--;
+      if(left<=0){close();return;}
+      if(el)el.textContent=left+'초 뒤 자동으로 닫혀요';
+    },1000);
+  }
+  function targetOf(el){
+    while(el&&el!==d){
+      if(el.getAttribute&&el.getAttribute('data-pwa-install')!==null)return el;
+      el=el.parentNode;
+    }
+    return null;
+  }
+  w.__pwaInstall=function(){
+    if(defer){var p=defer;defer=null;try{p.prompt();return true;}catch(e){}}
+    return false;
+  };
+  w.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();defer=e;
+    try{d.documentElement.setAttribute('data-pwa-ready','1');}catch(err){}
+  });
+  w.addEventListener('appinstalled',function(){standalone=true;defer=null;close();});
+  d.addEventListener('click',function(ev){
+    var t=targetOf(ev.target);
+    if(!t)return;
+    if(ev.preventDefault)ev.preventDefault();
+    if(defer){
+      var p=defer;defer=null;
+      try{p.prompt();}catch(e){open(inApp?'inapp':'manual');return;}
+      if(p.userChoice&&p.userChoice.then){p.userChoice.then(function(r){if(r&&r.outcome==='accepted')standalone=true;}).catch(function(){});}
+      return;
+    }
+    if(standalone){open('installed');return;}
+    open(inApp?'inapp':'manual');
+  },true);
+  try{inject();}catch(e){}
+  try{
+    if('serviceWorker' in nav&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+      nav.serviceWorker.register("./sw.js");
+    }
+  }catch(e){}
+})();
+</script>
 
 <script>
 /* =========================================================
