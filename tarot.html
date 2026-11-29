@@ -2746,7 +2746,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.Tarot
             var g = SE.yearGanJi(y);
             return '<button class="tab" type="button" data-year="' + y + '" aria-selected="' + (y === yearView) + '">' + y + ' ' + g.name + '년</button>';
           }).join('') + '</div></div>';
-        html += '<div class="result-head"><h3>' + yearView + ' ' + yg.name + '년 · ' + yg.zodiac + '</h3><div class="meta">' + (prof ? '[' + esc(prof.name || '내 사주') + '] 일간과 띠 기준으로 골라 보여드려요.' : '저장한 사주가 있으면 일간별로, 없으면 띠별로 보여드려요.') + '</div></div>';
+        html += '<div class="result-head"><h3>' + yearView + ' ' + yg.name + '년' + (prof ? ' · 내 띠 ' + SE.ZODIAC[zippyJi] + '띠(' + hanjaJi(zippyJi) + ')' : ' · ' + yg.zodiac) + '</h3><div class="meta">' + (prof ? '[' + esc(prof.name || '내 사주') + '] 일간과 띠 기준으로 골라 보여드려요.' : '저장한 사주가 있으면 일간별로, 없으면 띠별로 보여드려요.') + '</div></div>';
         var picks = [], pc = null;
         if (prof) { pc = SE.chart(prof); if (!pc.ok) pc = null; }
         if (pc) {
