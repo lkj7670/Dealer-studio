@@ -2741,20 +2741,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.Tarot
       var prof = activeProfile();
       getSectionItems('yearly').then(function (items) {
         var yg = SE.yearGanJi(yearView);
+        var pc = null;
+        if (prof) { pc = SE.chart(prof); if (!pc.ok) pc = null; }
+        if (pc) zippyJi = pc.chart.year.ji;
+        if (zippyJi == null) zippyJi = yg.ji;
         var html = '<div class="tabs-wrap" style="position:static;margin:0 0 12px"><div class="tabs">' +
           [2026, 2027].map(function (y) {
             var g = SE.yearGanJi(y);
             return '<button class="tab" type="button" data-year="' + y + '" aria-selected="' + (y === yearView) + '">' + y + ' ' + g.name + '년</button>';
           }).join('') + '</div></div>';
         html += '<div class="result-head"><h3>' + yearView + ' ' + yg.name + '년' + (prof ? ' · 내 띠 ' + SE.ZODIAC[zippyJi] + '띠(' + hanjaJi(zippyJi) + ')' : ' · ' + yg.zodiac) + '</h3><div class="meta">' + (prof ? '[' + esc(prof.name || '내 사주') + '] 일간과 띠 기준으로 골라 보여드려요.' : '저장한 사주가 있으면 일간별로, 없으면 띠별로 보여드려요.') + '</div></div>';
-        var picks = [], pc = null;
-        if (prof) { pc = SE.chart(prof); if (!pc.ok) pc = null; }
+        var picks = [];
         if (pc) {
           var dg = pc.chart.day.gan;
           picks.push(yearView + ' ' + yg.name + '년 — ' + SE.GAN[dg] + OH_NAME[GAN_OH(dg)] + '(' + hanjaGan(dg) + OH_HANJA[GAN_OH(dg)] + ') 일간');
-          zippyJi = pc.chart.year.ji;
         }
-        if (zippyJi == null) zippyJi = yg.ji;
         picks.push(yearView + ' ' + yg.name + '년 — ' + SE.ZODIAC[zippyJi] + '띠(' + hanjaJi(zippyJi) + ')');
         if (!pc) {
           html += '<div class="chips" style="margin-bottom:10px">' + SE.ZODIAC.map(function (nm, i) {
