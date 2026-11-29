@@ -459,18 +459,17 @@
     var yong, hee, reason;
     if (st.strong) {
       // 신강 → 식상·재성·관성으로 덜어낸다
-      var cand = ['식상', '재성', '관성'];
-      var order = [2, 4, 7];
+      var order = [1, 2, 3];   // 식상 → 재성 → 관성 (오행 순환 간격)
       var pick = null;
       for (var i = 0; i < order.length; i++) {
         if (st.ohaeng[(myElem + order[i]) % 5] > 0) { pick = order[i]; break; }
       }
-      if (pick == null) pick = 2;
+      if (pick == null) pick = 1;
       yong = (myElem + pick) % 5; hee = (myElem + pick + 1) % 5;
       reason = '일간의 힘이 강한 편(신강)이라 기운을 밖으로 쓰는 쪽이 균형에 도움이 됩니다.';
     } else {
       // 신약 → 인성·비겁으로 채운다
-      var pick2 = st.ohaeng[(myElem + 4) % 5] > 0 ? 4 : 0;
+      var pick2 = st.ohaeng[(myElem + 4) % 5] > 0 ? 4 : 0;   // 인성 → 비겁
       yong = (myElem + pick2) % 5;
       hee = pick2 === 4 ? myElem : (myElem + 4) % 5;
       reason = '일간의 힘이 약한 편(신약)이라 나를 도와주는 기운을 채우는 쪽이 균형에 도움이 됩니다.';
