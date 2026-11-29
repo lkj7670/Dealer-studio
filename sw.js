@@ -1,5 +1,5 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v24) */
-var CACHE = 'dealer-studio-v24';
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v25) */
+var CACHE = 'dealer-studio-v25';
 var FILES = [
   './',
   'index.html',
@@ -36,6 +36,12 @@ self.addEventListener('fetch', function (e) {
   var sameOrigin = false;
   try { sameOrigin = new URL(req.url).origin === self.location.origin; } catch (err) { sameOrigin = false; }
   if (!sameOrigin) return;
+
+  /* 주간 알림·버전 확인용 JSON 은 캐시를 끼우지 않는다(항상 새 값). */
+  if (/company-notices\.json|company-version\.json/.test(req.url)) {
+    e.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(
