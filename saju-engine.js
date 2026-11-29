@@ -272,8 +272,10 @@
       var nx = fromOrd(ord0(ct.y, ct.m, ct.d) + 1);
       dayY = nx.y; dayM = nx.m; dayD = nx.d;
     }
-    var yp = yearPillar(ct.y, ct.m, ct.d, ct.h, ct.mi);
-    var mp = monthPillar(ct.y, ct.m, ct.d, ct.h, ct.mi, yp.gan);
+    // 연·월주는 절입 시각(한국 표준시)과 실제 출생 시각을 그대로 비교한다.
+    // (진태양시 보정은 시주·자시 경계에만 적용)
+    var yp = yearPillar(sol.y, sol.m, sol.d, rawH, rawMi);
+    var mp = monthPillar(sol.y, sol.m, sol.d, rawH, rawMi, yp.gan);
     var dp = dayPillar(dayY, dayM, dayD);
     var hp = o.unknownTime ? null : hourPillar(hourH, dp.gan);
     var pil = {

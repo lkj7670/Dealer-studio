@@ -1380,8 +1380,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.Tarot
       var nx = fromOrd(ord0(ct.y, ct.m, ct.d) + 1);
       dayY = nx.y; dayM = nx.m; dayD = nx.d;
     }
-    var yp = yearPillar(ct.y, ct.m, ct.d, ct.h, ct.mi);
-    var mp = monthPillar(ct.y, ct.m, ct.d, ct.h, ct.mi, yp.gan);
+    // 연·월주는 절입 시각(한국 표준시)과 실제 출생 시각을 그대로 비교한다.
+    // (진태양시 보정은 시주·자시 경계에만 적용)
+    var yp = yearPillar(sol.y, sol.m, sol.d, rawH, rawMi);
+    var mp = monthPillar(sol.y, sol.m, sol.d, rawH, rawMi, yp.gan);
     var dp = dayPillar(dayY, dayM, dayD);
     var hp = o.unknownTime ? null : hourPillar(hourH, dp.gan);
     var pil = {
@@ -3383,7 +3385,7 @@ html.ylg-lock,html.ylg-lock body{overflow:hidden!important}
       <section class="ylg-s"><h3><span class="ylg-n">7</span><span>계산 기준 — 절기 경계 안내</span></h3>
         <ol class="ylg-steps">
           <li><b class="ylg-sn">①</b><span>해는 <b>입춘</b>, 달은 <b>12절기(소한·입춘·경칩…)</b>가 드는 순간에 바뀝니다. 그래서 1월 1일이나 음력 설과 띠가 다를 수 있어요.</span></li>
-          <li><b class="ylg-sn">②</b><span>절기 시각은 한국천문연구원 자료(1920~2100)를 한국 표준시로 씁니다. 입력 시각에서 <b>30분을 빼서(진태양시)</b> 보고, 서머타임 기간은 1시간을 더 뺍니다.</span></li>
+          <li><b class="ylg-sn">②</b><span>절기 시각은 한국천문연구원 자료(1920~2100)를 한국 표준시로 씁니다. 연·월주는 절입 시각과 출생 시각을 그대로 비교하고, <b>시주는 입력 시각에서 30분을 뺀 진태양시</b>로 봅니다(서머타임 기간은 1시간 더).</span></li>
           <li><b class="ylg-sn">③</b><span>보정한 시각이 밤 11시를 넘으면 <b>다음 날 일주</b>로 봅니다. 기본값이고, [계산 기준 바꾸기]에서 야자시로 바꿀 수 있어요.</span></li>
           <li><b class="ylg-sn">④</b><span>음력은 1900~2050년은 한국천문연구원 자료, 2051~2100년은 정밀 계산값입니다. 1900년 이전은 볼 수 없어요.</span></li>
         </ol>
