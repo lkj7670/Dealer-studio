@@ -1,5 +1,5 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v19) */
-var CACHE = 'dealer-studio-v19';
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v20) */
+var CACHE = 'dealer-studio-v20';
 var FILES = [
   './',
   'index.html',
@@ -7,6 +7,9 @@ var FILES = [
   'app.js',
   'manifest.json',
   'logistics.html',
+  'tarot.html',
+  'saju-engine.js',
+  'saju-data/index.json',
   'progress.html',
   'easy-sheet.html',
   'icons/icon-192.png',
