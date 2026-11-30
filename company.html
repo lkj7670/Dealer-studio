@@ -178,6 +178,8 @@ html.ylk-locked #ylkGate{
       var cls = document.documentElement.className.replace(/\bylk-locked\b/g, '').replace(/\s+/g, ' ').trim();
       document.documentElement.className = cls;
       gate.hidden = true;
+      /* 본문이 display:none 이었으므로 크기·스크롤 값을 다시 재게 한다 */
+      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
     }
     function submit(){
       if(blocked && Date.now() < blocked){ countdown(); return; }
