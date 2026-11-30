@@ -1,5 +1,5 @@
 /* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v26) */
-var CACHE = 'dealer-studio-v26';
+var CACHE = 'dealer-studio-v27';
 var FILES = [
   './',
   'index.html',
