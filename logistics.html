@@ -1423,7 +1423,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
       <div id="itemBaseInfo" class="hint"></div>
       <label class="fld"><span>제품코드 (6자리)</span><input id="itCode" inputmode="numeric" maxlength="6" placeholder="예) 100016"></label>
       <label class="fld"><span>제품명</span><input id="itName" placeholder="예) 만두 450G*2/냉동"></label>
-      <label class="fld"><span>적치 위치</span><input id="itLoc" placeholder="예) D01-0101 (D방 1번렉)"></label>
+      <label class="fld"><span>적치 위치</span><input id="itLoc" placeholder="예) D01-0101 · 방만 알면 B"></label>
       <div class="qtygrid" id="itQtyWrap">
         <label class="fld"><span>PLT</span><input id="itPlt" type="number" inputmode="numeric" min="0" value="0"></label>
         <label class="fld"><span>잔여 BOX</span><input id="itBox" type="number" inputmode="numeric" min="0" value="0"></label>
@@ -2062,10 +2062,42 @@ function allRows(){
   });
   return rows;
 }
+/* 위치 표기 다듬기 — `b`, `B 방`, `B방` 은 렉 없이 방만 적은 것으로 본다 */
+function normLocInput(loc){
+  let s=String(loc||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(/^[A-I]방$/.test(s)) s=s.charAt(0);
+  return s;
+}
+/* 제품명 앞에 붙은 방 표시(`B)크레잇/…`, `A ) …`, `C방 …`)를 방으로 읽는다.
+   기준표에 정확한 렉이 있거나 사진에서 렉 번호(B02-1101)를 읽었을 때는 쓰지 않는다. */
+function inferRoomFromName(name){
+  const s=String(name||'').replace(/^[\s·•\-]+/,'');
+  const m=/^([A-Ia-i])\s*[)\]}）】]\s*/.exec(s);
+  if(m) return m[1].toUpperCase();
+  const m2=/^([A-Ia-i])\s*방(?![0-9])/.exec(s);
+  return m2?m2[1].toUpperCase():'';
+}
+/* 이름 앞의 방 표시는 이름에서 떼고 적치 위치 칸으로 옮긴다 */
+function stripRoomPrefix(name){
+  return String(name||'').replace(/^\s*([A-Ia-i])\s*[)\]}）】]\s*/,'').trim();
+}
+/* 방만 적은 위치가 기준표 렉과 '다른 위치'인지 — 같은 방이면 다르다고 보지 않는다 */
+function locDiffers(baseLoc,loc){
+  if(!baseLoc||!loc) return false;
+  const a=String(baseLoc).toUpperCase().replace(/\s+/g,''), b=normLocInput(loc);
+  if(a===b) return false;
+  const p=parseLoc(b);
+  if(p.roomOnly && p.room===parseLoc(a).room) return false;
+  return true;
+}
 function parseLoc(loc){
-  const s=String(loc||'').trim().toUpperCase();
+  const s=normLocInput(loc);
   const m=/^([A-I])(\d{2})-(\d{4})$/.exec(s);
-  if(!m) return {room:'미등록',rack:0,slot:'',label:'방·렉 미확인',code:s,valid:false};
+  if(!m){
+    /* 방만 아는 위치(B방·B) — 렉 번호는 몰라도 방은 확실하다 */
+    if(/^[A-I]$/.test(s)) return {room:s,rack:0,slot:'',label:s+'방',code:s,valid:true,roomOnly:true};
+    return {room:'미등록',rack:0,slot:'',label:'방·렉 미확인',code:s,valid:false};
+  }
   const room=m[1], rack=parseInt(m[2],10), slot=m[3];
   if(rack===0) return {room,rack:0,slot,label:room+'방 임시칸',code:s,valid:true};
   return {room,rack,slot,label:room+'방 '+rack+'번렉',code:s,valid:true};
@@ -2073,13 +2105,16 @@ function parseLoc(loc){
 function itemLoc(it){
   if(it.loc) return it.loc;
   const b=lookup(it.code);
-  return b?b.loc:'';
+  if(b&&b.loc) return b.loc;
+  /* 위치 칸이 비어 있으면 이름 앞의 방 표시(B)크레잇/…)로 방을 살린다 */
+  return inferRoomFromName(it.name||it.rawName||'');
 }
 function itemBase(it){return lookup(it.code);}
 function mismatch(it){
   const b=itemBase(it);
   if(!b) return null;
-  if(it.loc && b.loc && String(it.loc).toUpperCase()!==String(b.loc).toUpperCase()){
+  if(it.loc && b.loc){
+    if(!locDiffers(b.loc,it.loc)) return null;
     return {base:b.loc, stmt:it.loc};
   }
   return null;
@@ -4086,8 +4121,8 @@ $('#stiSave').onclick=()=>{
   const code=($('#stiCode').value||'').replace(/[^0-9]/g,'').slice(0,6);
   if(!/^\d{6}$/.test(code)){ $('#stiErr').textContent='제품코드 6자리를 넣으세요.'; return; }
   const b=lookup(code);
-  const loc=$('#stiLoc').value.trim().toUpperCase().replace(/\s+/g,'');
-  if(loc && !/^[A-I]\d{2}-\d{4}$/.test(loc)){ $('#stiErr').textContent='위치는 C02-0101 형식으로 넣으세요.'; return; }
+  const loc=normLocInput($('#stiLoc').value);
+  if(loc && !/^[A-I]\d{2}-\d{4}$/.test(loc) && !/^[A-I]$/.test(loc)){ $('#stiErr').textContent='위치는 C02-0101 형식으로, 방만 알면 B처럼 넣으세요.'; return; }
   const exp=normExp($('#stiExp').value);
   const plt=num($('#stiPlt').value), box=num($('#stiBox').value);
   const bpp=bppOf(code);
@@ -4148,8 +4183,8 @@ function updateCiFormula(){
 ['#ciPlt','#ciBox'].forEach(s=>$(s).addEventListener('input',updateCiFormula));
 $('#ciSave').onclick=()=>{
   if(!ciRef) return;
-  const loc=$('#ciLoc').value.trim().toUpperCase().replace(/\s+/g,'');
-  if(loc && !/^[A-I]\d{2}-\d{4}$/.test(loc)){ $('#ciErr').textContent='위치는 A02-1701 형식으로 넣으세요.'; return; }
+  const loc=normLocInput($('#ciLoc').value);
+  if(loc && !/^[A-I]\d{2}-\d{4}$/.test(loc) && !/^[A-I]$/.test(loc)){ $('#ciErr').textContent='위치는 A02-1701 형식으로, 방만 알면 B처럼 넣으세요.'; return; }
   ciRef.loc=loc||ciRef.loc;
   ciRef.name=$('#ciName').value.trim()||ciRef.name;
   ciRef.plt=num($('#ciPlt').value); ciRef.box=num($('#ciBox').value);
@@ -4240,6 +4275,9 @@ function parseMemoText(text){
       let rest=t.slice(m.index+m[0].length);
       if(loc) rest=rest.replace(loc.raw,' ');
       if(ex) rest=rest.replace(ex.raw,' ');
+      /* 이름 앞의 방 표시(B)크레잇/…) — 괄호를 지우기 전에 방을 읽고, 이름에서는 뗀다 */
+      const prefRoom=inferRoomFromName(rest);
+      if(prefRoom) rest=stripRoomPrefix(rest);
       const nums=(rest.replace(/,/g,'').match(/\d{1,5}/g)||[]).map(Number);
       const plt=nums.length?nums[0]:0;
       const box=nums.length>1?nums[1]:0;
@@ -4248,7 +4286,7 @@ function parseMemoText(text){
         .replace(/PLT|BOX|plt|box|박스|잔여|잔량/gi,' ')
         .replace(/[()\/\[\]]/g,' ').replace(/\s+/g,' ').trim();
       rows.push({code, plt, box, tot, loc:loc?loc.loc:'', dest:detectDest(t), exp:ex?ex.exp:'',
-        rawName:nameText.slice(0,40), raw:t.slice(0,120), date:curDate, room:'',
+        rawName:nameText.slice(0,40), raw:t.slice(0,120), date:curDate, room:prefRoom,
         srcCode:'', matched:false, matchScore:0});
       return;
     }
@@ -4286,7 +4324,14 @@ function parseMemoText(text){
 }
 function memoRow(r,imgIdx,src,checked){
   const b=lookup(r.code);
-  const loc=r.loc||(b?b.loc:'');
+  let loc=r.loc||(b?b.loc:'');
+  /* 위치가 비었으면 표에 적힌 방(room)·이름 앞의 방 표시(B)크레잇/…)로 방을 살린다 */
+  const nmRaw=String(r.rawName||r.name||'');
+  if(!loc&&!b){
+    const mr=String(r.room||'').toUpperCase();
+    loc=/^[A-I]$/.test(mr)?mr:inferRoomFromName(nmRaw);
+  }
+  const nmClean=stripRoomPrefix(nmRaw);
   const bpp=bppOf(r.code);
   const unit=(memoTarget==='costco'&&costcoStd(r.code)>0)?costcoStd(r.code):bpp;
   let plt=num(r.plt), box=num(r.box);
@@ -4298,7 +4343,7 @@ function memoRow(r,imgIdx,src,checked){
     else if(plt*unit===tot){ box=0; }
   }
   return {
-    code:r.code||'', name:(b?b.name:(r.rawName||(r.name||''))), base:!!b, baseLoc:b?b.loc:'', loc,
+    code:r.code||'', name:(b?b.name:(nmClean||nmRaw)), base:!!b, baseLoc:b?b.loc:'', loc,
     plt, box,
     total:(unit>0?plt*unit+box:tot),
     exp:normExp(r.exp||''),
@@ -5123,13 +5168,14 @@ $('#itCode').addEventListener('input',()=>{
 $('#itSave').onclick=()=>{
   const code=$('#itCode').value.replace(/[^0-9]/g,'');
   const name=$('#itName').value.trim();
-  let loc=$('#itLoc').value.trim().toUpperCase().replace(/\s+/g,'');
+  let loc=normLocInput($('#itLoc').value);
   if(!/^\d{6}$/.test(code)){ $('#itErr').textContent='제품코드는 숫자 6자리로 입력하세요.'; return; }
   if(!name){ $('#itErr').textContent='제품명을 입력하세요.'; return; }
   if(loc && !/^[A-I]\d{2}-\d{4}$/.test(loc)){
     const m=/^([A-I])(\d{1,2})(?:-(\d{1,4}))?$/.exec(loc);
     if(m){loc=m[1]+String(m[2]).padStart(2,'0')+'-'+String(m[3]||'0101').padStart(4,'0');}
-    else { $('#itErr').textContent='위치는 D01-0101 형식으로 입력하세요. (D방 1번렉 = D01-0101)'; return; }
+    else if(/^[A-I]$/.test(loc)){ /* 방만 알아도 저장 — 요약·출고에서 그 방으로 묶인다 */ }
+    else { $('#itErr').textContent='위치는 D01-0101 형식으로, 방만 알면 B처럼 입력하세요. (D방 1번렉 = D01-0101)'; return; }
   }
   if(itemMode==='today'){
     const it=itemRef;
@@ -5167,12 +5213,12 @@ $('#itRegister').onclick=()=>{
   if(!itemRef) return;
   const code=itemRef.code;
   const name=$('#itName').value.trim();
-  let loc=$('#itLoc').value.trim().toUpperCase().replace(/\s+/g,'');
+  let loc=normLocInput($('#itLoc').value);
   if(!name){ $('#itErr').textContent='제품명을 입력하세요.'; return; }
   if(loc && !/^[A-I]\d{2}-\d{4}$/.test(loc)){
     const m=/^([A-I])(\d{1,2})(?:-(\d{1,4}))?$/.exec(loc);
     if(m){loc=m[1]+String(m[2]).padStart(2,'0')+'-'+String(m[3]||'0101').padStart(4,'0');}
-    else { $('#itErr').textContent='위치는 D01-0101 형식으로 입력하세요.'; return; }
+    else if(!/^[A-I]$/.test(loc)){ $('#itErr').textContent='위치는 D01-0101 형식으로, 방만 알면 B처럼 입력하세요.'; return; }
   }
   custom.add[code]={loc:loc||'A00-9999',name};
   if(num($('#itBpp').value)>0) bppSave(code,num($('#itBpp').value));
@@ -5455,12 +5501,16 @@ function buildParsedRow(code,seg,ctx,full){
     .replace(/[|│┃]/g,' ')
     .replace(/\s+/g,' ').trim();
   if(rawName.length>80) rawName=rawName.slice(0,80);
+  /* 이름 앞에 붙은 방 표시(B)크레잇/…) — 정확한 렉이 없을 때만 방을 채운다 */
+  const roomHint=inferRoomFromName(rawName);
+  if(roomHint) rawName=stripRoomPrefix(rawName)||rawName;
+  if(!loc && !(b&&b.loc) && roomHint) loc=roomHint;
   const name=b?b.name:(rawName||'(이름 없음)');
   return {
     code, name, rawName, base:!!b, baseLoc:b?b.loc:'', loc,
     plt, box, total,
     needQty, check:needQty||!b,
-    locMismatch:!!(b&&loc&&b.loc!==loc),
+    locMismatch:locDiffers(b?b.loc:'',loc),
     raw:full.slice(0,180), nocode:false
   };
 }
@@ -5523,6 +5573,8 @@ function detectStage(text,rows){
 function renderPreview(sel,rows,kind){
   const host=$(sel);
   if(!rows.length){host.innerHTML='';return;}
+  /* 이름 앞에 방 표시만 있고 위치가 빈 줄은 보여 줄 때도 방을 채워 준다 */
+  rows.forEach(r=>{ if(!r.loc&&!r.baseLoc) r.loc=inferRoomFromName(r.name||r.rawName||''); });
   const miss=rows.filter(r=>!r.base).length;
   const bad=rows.filter(r=>r.locMismatch).length;
   const qty=rows.filter(r=>r.check).length;
@@ -5567,12 +5619,12 @@ function renderPreview(sel,rows,kind){
         r.base=!!bb; r.baseLoc=bb?bb.loc:'';
         if(bb){ r.name=bb.name; if(!r.loc){r.loc=bb.loc; const li=pv.querySelector('input[data-f=loc]'); if(li) li.value=bb.loc;} }
         else { r.name=r.rawName||'(이름 없음)'; }
-        r.locMismatch=!!(bb&&r.loc&&r.loc!==bb.loc);
+        r.locMismatch=locDiffers(bb?bb.loc:'',r.loc);
         const nm=pv.querySelector('.pv-name'); if(nm) nm.textContent=r.name;
         const bd=pv.querySelector('.pv-head .badge');
         if(bd){ bd.textContent=r.base?'기준표':'미등록'; bd.className='badge '+(r.base?'ok':'bad'); }
       }
-      else if(f==='loc'){r.loc=inp.value.toUpperCase().replace(/\s+/g,'');r.locMismatch=!!(r.base&&r.loc&&r.baseLoc!==r.loc);}
+      else if(f==='loc'){r.loc=normLocInput(inp.value);inp.value=r.loc;r.locMismatch=locDiffers(r.baseLoc,r.loc);}
       else if(f==='exp'){r.exp=normExp(inp.value);}
       else if(f==='plt'||f==='box'||f==='total'){r[f]=num(inp.value);r.check=false;}
     });
@@ -5594,7 +5646,7 @@ function renderPreview(sel,rows,kind){
       r.code=code;
       const bb=lookup(code);
       r.base=!!bb; r.baseLoc=bb?bb.loc:''; r.name=bb?bb.name:r.rawName;
-      r.locMismatch=!!(bb&&r.loc&&r.loc!==bb.loc);
+      r.locMismatch=locDiffers(bb?bb.loc:'',r.loc);
       if(bb&&!r.loc) r.loc=bb.loc;
       renderPreview(sel,arr,kind);
     });
@@ -5611,7 +5663,7 @@ function renderPreview(sel,rows,kind){
 }
 function baseCandidates(loc,nameHint){
   const p=parseLoc(loc);
-  if(!p.valid) return [];
+  if(!p.valid||p.roomOnly) return [];
   let rows=allRows().filter(r=>parseLoc(r.loc).code===loc);
   if(!rows.length) rows=allRows().filter(r=>parseLoc(r.loc).room===p.room&&parseLoc(r.loc).rack===p.rack);
   const hint=String(nameHint||'').replace(/\s+/g,'');
@@ -5637,8 +5689,10 @@ function addInRows(rows,tripId){
   valid.forEach(r=>{
     const code=String(r.code);
     const b=lookup(code);
-    const loc=String(r.loc||'').toUpperCase().replace(/\s+/g,'');
     const name=r.name||(b?b.name:'');
+    let loc=normLocInput(r.loc||'');
+    /* 위치가 비었고 기준표에도 렉이 없으면 이름 앞의 방 표시(B)크레잇/…)로 방을 채운다 */
+    if(!loc&&!(b&&b.loc)) loc=inferRoomFromName(name||r.rawName||'');
     const trip=tripId||'';
     const ex=today.items.find(i=>i.code===code&&String(i.loc||'').toUpperCase()===loc&&(i.trip||'')===trip);
     const plt=num(r.plt), box=num(r.box), total=num(r.total);
@@ -5676,8 +5730,9 @@ function addPickRows2(valid,stageVal){
   valid.forEach(r=>{
     const code=String(r.code);
     const b=lookup(code);
-    const loc=String(r.loc||(b?b.loc:'')).toUpperCase();
     const name=r.name||(b?b.name:'');
+    let loc=normLocInput(r.loc||(b?b.loc:''));
+    if(!loc) loc=inferRoomFromName(name||r.rawName||'');
     const qty=num(r.pickQty)||num(r.total)||num(r.plt);
     const exp=normExp(r.exp||'');
     const destRow=dest||String(r.dest||'').trim();
@@ -8074,13 +8129,18 @@ function ocrAiToRows(obj){
     const name=String(o.name||'').replace(/\s+/g,' ').trim();
     /* 코드·이름·수량이 모두 빈 줄은 버린다(꼬리 빈 줄) */
     if(!code&&!name&&!num(o.plt)&&!num(o.box)&&!num(o.total)) return;
+    /* 이름 앞의 방 표시(B)크레잇/…)는 읽어 두고 이름에서는 적치 위치 칸으로 옮김 */
+    const roomHint=inferRoomFromName(name);
+    const nmClean=roomHint?(stripRoomPrefix(name)||name):name;
     let b=code?lookup(code):null, byName=false;
-    if(!b&&name){ const mt=matchName(name,''); if(mt.code){ code=mt.code; b=lookup(code); byName=true; } }
-    let loc=String(o.loc||'').toUpperCase().replace(/\s+/g,'');
+    if(!b&&nmClean){ const mt=matchName(nmClean,''); if(mt.code){ code=mt.code; b=lookup(code); byName=true; } }
+    let loc=normLocInput(o.loc||'');
     const lm=/^([A-I])-?(\d{1,2})-?(\d{3,4})$/.exec(loc);
     if(lm) loc=lm[1]+String(lm[2]).padStart(2,'0')+'-'+String(lm[3]).padStart(4,'0');
-    if(loc&&!/^[A-I]\d{2}-\d{4}$/.test(loc)) loc='';
+    if(loc&&!/^[A-I]\d{2}-\d{4}$/.test(loc)&&!/^[A-I]$/.test(loc)) loc='';
     if(!loc&&b&&stage!=='pick'&&stage!=='out') loc=b.loc;
+    /* 렉 번호를 못 읽었고 기준표에도 위치가 없으면 이름 앞의 방 표시로 방을 살린다 */
+    if(!loc&&!b&&roomHint) loc=roomHint;
     let plt=num(o.plt), box=num(o.box), total=num(o.total);
     const bpp=num(o.bpp);
     const perPlt=bpp||(b?bppOf(code):0);
@@ -8092,11 +8152,11 @@ function ocrAiToRows(obj){
     if(!total&&!plt&&box>0) total=box;
     const exp=o.exp?normExp(o.exp):'';
     const pickQty=stage==='pick'?(plt*perPlt+box):(total||plt*perPlt+box||plt);
-    const row={code, name:name||(b?b.name:'')||'(이름 없음)', rawName:name,
+    const row={code, name:nmClean||(b?b.name:'')||'(이름 없음)', rawName:nmClean,
       base:!!b, baseLoc:b?b.loc:'', loc, plt, box, total,
       needQty:!plt&&!total, check:!b||byName||(!plt&&!total)||(stage==='in'&&!loc),
-      locMismatch:!!(b&&loc&&b.loc!==loc),
-      raw:String(o.raw||[code,name,loc].filter(Boolean).join(' ')).slice(0,180),
+      locMismatch:locDiffers(b?b.loc:'',loc),
+      raw:String(o.raw||[code,nmClean,loc].filter(Boolean).join(' ')).slice(0,180),
       nocode:!code, ai:true, table, src:'AI',
       pickQty, bppIn:perPlt, bpp, exp, dest:''};
     const key=row.code+'|'+row.loc+'|'+(stage==='pick'?row.exp:'');
@@ -8611,7 +8671,7 @@ document.addEventListener('input',e=>{
     }
   }else if(f==='name'){ r.name=inp.value; }
   else if(f==='exp'){ r.exp=normExp(inp.value); }
-  else if(f==='loc'){ r.loc=String(inp.value||'').toUpperCase().replace(/\s+/g,''); }
+  else if(f==='loc'){ r.loc=normLocInput(inp.value); }
   else r[f]=num(inp.value);
   if(f==='plt'||f==='box'||f==='code'){
     const b=bppOf(String(r.code||''));
@@ -9127,9 +9187,10 @@ function toast(msg){
 }
 
 /* ---------- 새 버전 안내 · 자동 새로고침 ---------- */
-const APP_VERSION='2026-11-30i';
+const APP_VERSION='2026-11-30j';
 const VER_SEEN_KEY='wl_seen_ver';
 const VER_NOTES={
+  '2026-11-30j':['제품명 앞에 적힌 방 표시(B)크레잇/… · A) …)를 읽어 적치 위치를 자동으로 채웁니다','기준표에 없는 품목도 B방·F방으로 오늘 목록·🗺️ 요약·코스트코 출고에 제대로 묶입니다','기준표 렉(B02-1401)이나 사진에서 읽은 렉은 그대로 두고, 비어 있을 때만 방을 채웁니다','적치 위치 칸에 B방처럼 방만 적어도 저장됩니다'],
   '2026-11-30i':['사진 인식 자가점검이 멀쩡한 모델을 \'안 되는 모델\'로 잘못 기억하던 문제를 고쳤습니다','앱을 한 번 새로 불러오기만 하면 AI 사진 인식이 다시 살아납니다(설정 누를 필요 없음)','지금 실제로 답하는 3.1·flash-lite-latest 모델을 앞세웠습니다'],  '2026-11-30h':['AI 사진 인식이 스스로를 점검합니다 — 안 되면 폰 안 인식으로 알아서 넘어갑니다','사진 인식 화면에 지금 상태를 쉬운 말로 보여 줍니다(키 없음·키 만료·AI 대신 폰 안 인식)','한 번 안 되는 AI 모델은 기억해 두고 다시 부르지 않습니다(설정에서 비울 수 있음)'],
   '2026-11-30g':['사진 인식이 느리거나 실패하던 문제를 고쳤습니다','AI 사진은 빠른 라이트 모델부터 씁니다(느린 모델은 건너뜀)','새 버전이 나오면 앱을 열 때 한 번만 다시 불러옵니다']
 };
