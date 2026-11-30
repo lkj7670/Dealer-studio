@@ -460,6 +460,7 @@
   var RETIRED_IDS = ['a02', 'a61'];
 
   var DEFAULT_ARCHIVE = [
+    { id: 'a73', date: '2026-11-30', cat: '웹앱', title: '🤖 AI 군단 연결창구 — OpenRouter 무료 AI 동시 비교', note: 'OpenRouter 키(sk-or-...) 하나로 무료 모델 최대 40개를 불러와 같은 질문을 여러 AI에게 동시에 보내고 답을 나란히 비교하는 도구. 클로드 제작 원본, 4863 잠금 적용.', url: 'https://lkj7670.github.io/Dealer-studio/ai-gateway.html', path: 'work/archive/ai-gateway-2026-11-30.html' },
     { id: 'a72', date: '2026-11-29', cat: '공모전·문서', title: '🤖 노션 AI 사단 본부 첫 화면 개편', note: '맨 위 「한 줄 지시칸」 + 지금 진행 중인 일 + 결정 대기 4개만 남기고, 옛 보고서·편성표·프롬프트 70블록은 하위 페이지 「지난 기록·프롬프트」로 옮겨 보관했다. 「나의 공간」에는 사단 본부·작업실·와작 바로가기 3개를 위로 올렸고, 사주·명리 33회차 지시서도 이 본부에 연결했다.', url: 'https://app.notion.com/p/AI-42178fe6d7a18123b6aee8c15f9fa843', path: 'work/notion/' },
     { id: 'a71', date: '2026-11-29', cat: '블로그·티스토리', title: '🌿 네이버 건강 — KIST 치매 「뇌 청소」 연구 정리', note: 'YTN 보도를 KIST 보도자료(2026-09-15)와 원논문(Signal Transduction and Targeted Therapy, DOI 10.1038/s41392-026-02789-z)까지 대조해 3,482자로 발행. 생쥐 실험 단계라 「치료·완치」 표현 0건, 퀴놀린산이 먹는 영양제가 아니라는 점을 분명히 적었다.', url: 'https://blog.naver.com/lkj7670/224497396772', path: 'work/blog/' },
     { id: 'a70', date: '2026-11-29', cat: '블로그·티스토리', title: '🏠 티스토리 전월세 비상 대응 가이드 (세입자 편)', note: 'MBC 보도(2023년 전셋값 저점 계약 4년 만기)를 국토부·HUG·LH 공식 자료 18건과 묶어 발행. 표 6개·클릭 링크 24개·태그 7개, 첫 발행이 빈 본문으로 올라간 것을 8분 만에 재발행해 고쳤다.', url: 'https://lkj7670.tistory.com/90', path: 'work/blog/' },

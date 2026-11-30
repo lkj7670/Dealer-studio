@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko" class="ylk-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 연결창구</title>
+<style>
+:root{--bg:#eef1f5;--fg:#14202b;--card:#fff;--bd:#cfd6df;--ac:#1f5fbf;--on:#fff;--mu:#5b6876}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--fg:#e6ebf1;--card:#18212b;--bd:#2c3846;--ac:#6ea4f2;--on:#0b1118;--mu:#93a0af}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:20px 16px 48px;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+h1{font-size:1.5rem;margin:0 0 4px}
+p.sub{margin:0 0 20px;color:var(--mu)}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+textarea{min-height:96px;resize:vertical}
+button{padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#list{margin-top:10px;max-height:220px;overflow:auto;border:1px solid var(--bd);border-radius:8px;background:var(--card);padding:6px 12px}
+#list label{display:block;padding:5px 0;font-size:.9rem;word-break:break-all}
+#msg{color:var(--mu);margin:8px 0 0;min-height:1.5em}
+.card{margin-top:12px;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px}
+.card b{display:block;font-size:.85rem;color:var(--mu);word-break:break-all;margin-bottom:6px}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<style id="ylkGateCss">/* ===== 비밀번호 잠금 게이트 (ylk) ===== */
+html.ylk-locked,html.ylk-locked body{overflow:hidden!important}
+html.ylk-locked body>*:not(#ylkGate){display:none!important}
+#ylkGate{display:none}
+html.ylk-locked #ylkGate{
+  display:flex;position:fixed;inset:0;z-index:2147483600;
+  align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto;
+  background:radial-gradient(120% 90% at 50% 0%,#163a30 0%,#11302a 46%,#0a1f1b 100%);
+  color:#fff;-webkit-tap-highlight-color:transparent;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+#ylkGate *{box-sizing:border-box}
+#ylkGate .ylk-card{width:100%;max-width:340px;text-align:center}
+#ylkGate .ylk-mark{width:58px;height:58px;margin:0 auto 14px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:27px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+#ylkGate .ylk-h{font-size:19px;font-weight:900;letter-spacing:-.02em;margin:0}
+#ylkGate .ylk-sub{font-size:12.5px;color:#a9bdd9;margin:7px 0 0;line-height:1.6}
+#ylkGate .ylk-dots{display:flex;justify-content:center;gap:12px;margin:20px 0 4px}
+#ylkGate .ylk-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);transition:transform .12s,background .12s,border-color .12s}
+#ylkGate .ylk-dot.on{background:#1f6f5c;border-color:#1f6f5c;transform:scale(1.1)}
+#ylkGate .ylk-err{min-height:18px;font-size:12px;font-weight:700;color:#ff9c9c;margin:4px 0 0;line-height:1.45}
+#ylkGate .ylk-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+#ylkGate .ylk-key{
+  height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:20px;font-weight:800;
+  cursor:pointer;touch-action:manipulation;transition:background .1s
+}
+#ylkGate .ylk-key:active{background:rgba(255,255,255,.2)}
+#ylkGate .ylk-key.fn{font-size:13px;font-weight:800;background:rgba(255,255,255,.03)}
+#ylkGate .ylk-key.go{background:#1f6f5c;border-color:#1f6f5c;font-size:14.5px;letter-spacing:.02em}
+#ylkGate .ylk-key:disabled{opacity:.4}
+#ylkGate .ylk-foot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;color:#6f86a8;line-height:1.7}
+#ylkGate .ylk-shake{animation:ylkShake .32s ease-in-out}
+@keyframes ylkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media (max-width:360px){
+  #ylkGate .ylk-key{height:46px;font-size:18px}
+  #ylkGate .ylk-h{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){#ylkGate .ylk-shake{animation:none}}</style>
+<script>/* 잠금 해제 상태면 본문을 바로 보여 준다(깜빡임 없음) */
+(function(){try{if(sessionStorage.getItem('ylk:ds')==='1'){document.documentElement.className=document.documentElement.className.replace(/\bylk-locked\b/g,'').replace(/\s+/g,' ').trim();}}catch(e){}})();</script>
+<script id="ylkGateJs">(function(){
+  var CFG = { key:'ylk:ds', salt:'ylk.v1:ds:', hash:'d85308137f68426af03f095065bf43d654a7431790866309deefa4a47fc30285', max:5, wait:30000 };
+  function ss(k, v){
+    try{
+      if(v === undefined) return sessionStorage.getItem(k);
+      if(v === null){ sessionStorage.removeItem(k); return null; }
+      sessionStorage.setItem(k, v);
+    }catch(e){ return null; }
+    return null;
+  }
+  function toBytes(s){
+    if(window.TextEncoder){ return new TextEncoder().encode(s); }
+    var a = [], i, c;
+    for(i = 0; i < s.length; i++){
+      c = s.charCodeAt(i);
+      if(c < 128){ a.push(c); }
+      else if(c < 2048){ a.push(192 | (c >> 6), 128 | (c & 63)); }
+      else { a.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
+    }
+    return new Uint8Array(a);
+  }
+  var K256 = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+  function sha256Js(bytes){
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var len = bytes.length, padded = Math.ceil((len + 9) / 64) * 64;
+    var m = new Uint8Array(padded);
+    m.set(bytes); m[len] = 0x80;
+    var dv = new DataView(m.buffer);
+    dv.setUint32(padded - 8, Math.floor(len / 536870912));
+    dv.setUint32(padded - 4, (len * 8) >>> 0);
+    var w = new Uint32Array(64), i, t, a, b, c, d, e, f, g, h, s0, s1, S0, S1, ch, maj, t1, t2;
+    for(i = 0; i < padded; i += 64){
+      for(t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+      for(t = 16; t < 64; t++){
+        s0 = rotr(w[t-15], 7) ^ rotr(w[t-15], 18) ^ (w[t-15] >>> 3);
+        s1 = rotr(w[t-2], 17) ^ rotr(w[t-2], 19) ^ (w[t-2] >>> 10);
+        w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
+      }
+      a=H[0];b=H[1];c=H[2];d=H[3];e=H[4];f=H[5];g=H[6];h=H[7];
+      for(t = 0; t < 64; t++){
+        S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + S1 + ch + K256[t] + w[t]) >>> 0;
+        S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (S0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d + t1) >>> 0; d=c; c=b; b=a; a=(t1 + t2) >>> 0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    var out = '';
+    for(i = 0; i < 8; i++) out += ('00000000' + H[i].toString(16)).slice(-8);
+    return out;
+  }
+  function sha256Hex(str){ return sha256Js(toBytes(str)); }
+
+  function bind(){
+    var gate = document.getElementById('ylkGate');
+    if(!gate) return;
+    var card = gate.querySelector('.ylk-card');
+    var dots = [].slice.call(gate.querySelectorAll('.ylk-dot'));
+    var err = document.getElementById('ylkErr');
+    var keys = [].slice.call(gate.querySelectorAll('[data-k]'));
+    var pin = '';
+    var fails = parseInt(ss(CFG.key + ':f'), 10) || 0;
+    var blocked = parseInt(ss(CFG.key + ':b'), 10) || 0;
+    var timer = null;
+
+    function paint(){
+      for(var i = 0; i < dots.length; i++) dots[i].className = 'ylk-dot' + (i < pin.length ? ' on' : '');
+    }
+    function msg(s){ err.textContent = s || ''; }
+    function shake(){
+      card.classList.remove('ylk-shake');
+      void card.offsetWidth;
+      card.classList.add('ylk-shake');
+    }
+    function enable(on){
+      for(var i = 0; i < keys.length; i++) keys[i].disabled = !on;
+    }
+    function countdown(){
+      var left = Math.ceil((blocked - Date.now()) / 1000);
+      if(left > 0){
+        msg('여러 번 틀렸습니다. ' + left + '초 뒤에 다시 넣어 주세요');
+        return;
+      }
+      blocked = 0; fails = 0;
+      ss(CFG.key + ':b', null); ss(CFG.key + ':f', null);
+      enable(true);
+      if(timer){ clearInterval(timer); timer = null; }
+      msg('다시 넣어 주세요');
+    }
+    function startWait(){
+      blocked = Date.now() + CFG.wait;
+      ss(CFG.key + ':b', String(blocked));
+      ss(CFG.key + ':f', '0');
+      enable(false);
+      countdown();
+      if(timer) clearInterval(timer);
+      timer = setInterval(countdown, 500);
+    }
+    function openBoard(){
+      ss(CFG.key, '1');
+      ss(CFG.key + ':f', null);
+      ss(CFG.key + ':b', null);
+      if(timer){ clearInterval(timer); timer = null; }
+      var cls = document.documentElement.className.replace(/\bylk-locked\b/g, '').replace(/\s+/g, ' ').trim();
+      document.documentElement.className = cls;
+      gate.hidden = true;
+      /* 본문이 display:none 이었으므로 크기·스크롤 값을 다시 재게 한다 */
+      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+    }
+    function submit(){
+      if(blocked && Date.now() < blocked){ countdown(); return; }
+      if(pin.length < 4){ msg('비밀번호 4자리를 넣어 주세요'); shake(); return; }
+      if(sha256Hex(CFG.salt + pin) === CFG.hash){ msg(''); openBoard(); return; }
+      fails++;
+      pin = ''; paint(); shake();
+      ss(CFG.key + ':f', String(fails));
+      msg(fails >= 3 ? '비밀번호가 맞지 않습니다 (' + fails + '번)' : '비밀번호가 맞지 않습니다');
+      if(fails >= CFG.max) startWait();
+    }
+    function press(k){
+      if(blocked && Date.now() < blocked){ countdown(); return; }
+      if(blocked && Date.now() >= blocked) countdown();
+      if(k === 'del'){ pin = pin.slice(0, -1); paint(); msg(''); return; }
+      if(k === 'ok'){ submit(); return; }
+      if(pin.length >= 4) return;
+      pin += k; paint(); msg('');
+    }
+
+    for(var i = 0; i < keys.length; i++){
+      (function(btn){
+        btn.addEventListener('click', function(){ press(btn.getAttribute('data-k')); });
+      })(keys[i]);
+    }
+    document.addEventListener('keydown', function(e){
+      if(document.getElementById('ylkGate').hidden) return;
+      if(!document.documentElement.className.match(/ylk-locked/)) return;
+      var k = e.key;
+      if(k >= '0' && k <= '9' && k.length === 1){ press(k); e.preventDefault(); }
+      else if(k === 'Backspace'){ press('del'); e.preventDefault(); }
+      else if(k === 'Enter'){ press('ok'); e.preventDefault(); }
+    });
+
+    if(blocked && blocked > Date.now()){
+      enable(false); countdown(); timer = setInterval(countdown, 500);
+    }else{
+      blocked = 0;
+      if(fails >= CFG.max){ fails = 0; ss(CFG.key + ':f', null); }
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bind);
+  }else{
+    bind();
+  }
+})();</script>
+</head>
+<body>
+<!-- ===== 비밀번호 잠금 게이트 ===== -->
+<div id="ylkGate" role="dialog" aria-modal="true" aria-labelledby="ylkTitle">
+  <div class="ylk-card">
+    <div class="ylk-mark" aria-hidden="true">🔒</div>
+    <h1 class="ylk-h" id="ylkTitle">딜러리세상 작업실</h1>
+    <p class="ylk-sub">비공개 작업 공간입니다.<br>입장 비밀번호 4자리를 넣어 주세요.</p>
+    <div class="ylk-dots" aria-hidden="true"><span class="ylk-dot"></span><span class="ylk-dot"></span><span class="ylk-dot"></span><span class="ylk-dot"></span></div>
+    <p class="ylk-err" id="ylkErr" role="status" aria-live="polite"></p>
+    <div class="ylk-pad">
+      <button class="ylk-key" type="button" data-k="1">1</button>
+      <button class="ylk-key" type="button" data-k="2">2</button>
+      <button class="ylk-key" type="button" data-k="3">3</button>
+      <button class="ylk-key" type="button" data-k="4">4</button>
+      <button class="ylk-key" type="button" data-k="5">5</button>
+      <button class="ylk-key" type="button" data-k="6">6</button>
+      <button class="ylk-key" type="button" data-k="7">7</button>
+      <button class="ylk-key" type="button" data-k="8">8</button>
+      <button class="ylk-key" type="button" data-k="9">9</button>
+      <button class="ylk-key fn" type="button" data-k="del" aria-label="한 자리 지우기">⌫</button>
+      <button class="ylk-key" type="button" data-k="0">0</button>
+      <button class="ylk-key go" type="button" data-k="ok">확인</button>
+    </div>
+    <div class="ylk-foot">🔒 비공개 화면입니다 · 비밀번호는 화면 소스에 남기지 않습니다</div>
+  </div>
+</div>
+<!-- ===== /비밀번호 잠금 게이트 ===== -->
+
+<h1>AI 연결창구</h1>
+<p class="sub">같은 질문을 무료 AI 여러 개에게 한 번에 보내고 답을 나란히 비교해요.</p>
+
+<label class="f" for="key">OpenRouter 키</label>
+<input id="key" type="password" placeholder="sk-or-..." autocomplete="off">
+<p><button class="ghost" id="chk" type="button">키 확인하기</button></p>
+
+<label class="f">무료 모델</label>
+<button class="ghost" id="load" type="button">무료 모델 불러오기</button>
+<div id="list" hidden></div>
+
+<label class="f" for="q">질문</label>
+<textarea id="q" placeholder="예: 쉬운 말로 AI 에이전트가 뭔지 설명해 줘"></textarea>
+<p><button id="send" type="button">선택한 AI에게 보내기</button></p>
+<p id="msg" role="status"></p>
+<div id="out"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const API = 'https://openrouter.ai/api/v1';
+try { $('#key').value = localStorage.getItem('or_key') || ''; } catch (e) {}
+$('#key').addEventListener('change', () => {
+  try { localStorage.setItem('or_key', $('#key').value.trim()); } catch (e) {}
+});
+
+$('#load').onclick = async () => {
+  $('#msg').textContent = '불러오는 중…';
+  try {
+    const r = await fetch(API + '/models');
+    const j = await r.json();
+    const free = j.data
+      .filter(m => m.pricing && Number(m.pricing.prompt) === 0 && Number(m.pricing.completion) === 0)
+      .map(m => m.id).slice(0, 40);
+    $('#list').hidden = false;
+    $('#list').innerHTML = free.map((id, i) =>
+      '<label><input type="checkbox" value="' + id + '"' + (i < 3 ? ' checked' : '') + '> ' + id + '</label>').join('');
+    $('#msg').textContent = '무료 모델 ' + free.length + '개를 찾았어요. 보낼 모델을 고르세요.';
+  } catch (e) {
+    $('#msg').textContent = '불러오지 못했어요. 인터넷 연결을 확인하세요.';
+  }
+};
+
+function explain(st, m) {
+  if (st === 401) return '키가 인식되지 않았어요. OpenRouter에서 새로 만든 키(sk-or- 로 시작)를 다시 붙여넣고 “키 확인하기”를 눌러 보세요.';
+  if (st === 429) return '무료 모델이 붐비거나 하루 한도에 닿았어요. 잠시 뒤 다시 보내거나 모델 수를 줄여 보세요.';
+  if (st === 402) return '이 모델은 크레딧이 필요해요. 다른 무료 모델을 골라 보세요.';
+  return '답을 받지 못했어요(' + st + '): ' + (m || '알 수 없는 오류');
+}
+
+$('#chk').onclick = async () => {
+  const key = $('#key').value.replace(/\s+/g, '');
+  if (!key) { $('#msg').textContent = '키를 먼저 붙여넣어 주세요.'; return; }
+  try {
+    const r = await fetch(API + '/auth/key', { headers: { 'Authorization': 'Bearer ' + key } });
+    $('#msg').textContent = r.ok ? '키가 정상이에요. 이제 질문을 보내세요.' : explain(r.status, '');
+  } catch (e) { $('#msg').textContent = '연결에 실패했어요: ' + e.message; }
+};
+
+$('#send').onclick = () => {
+  const key = $('#key').value.replace(/\s+/g, ''), q = $('#q').value.trim();
+  const sel = [...document.querySelectorAll('#list input:checked')].map(x => x.value);
+  if (!key || !q || !sel.length) { $('#msg').textContent = '키, 모델, 질문을 모두 채워 주세요.'; return; }
+  if (!key.startsWith('sk-or-')) { $('#msg').textContent = 'OpenRouter 키는 sk-or- 로 시작해요. 다른 사이트 키가 아닌지 확인하세요.'; return; }
+  $('#msg').textContent = sel.length + '개 AI에게 보냈어요.';
+  $('#out').innerHTML = '';
+  sel.forEach(async id => {
+    const card = document.createElement('div'); card.className = 'card';
+    const h = document.createElement('b'); h.textContent = id;
+    const p = document.createElement('div'); p.className = 'ans'; p.textContent = '답을 기다리는 중…';
+    card.append(h, p); $('#out').append(card);
+    try {
+      const r = await fetch(API + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: id, messages: [{ role: 'user', content: q }] })
+      });
+      const j = await r.json();
+      p.textContent = (j.choices && j.choices[0] && j.choices[0].message.content)
+        || explain(r.status, j.error && j.error.message);
+    } catch (e) {
+      p.textContent = '연결에 실패했어요: ' + e.message;
+    }
+  });
+};
+</script>
+</body>
+</html>
