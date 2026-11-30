@@ -7435,8 +7435,12 @@ async function readGaanPhoto(worker,item,onProg){
    키는 이 폰 localStorage 에만 저장하고, 사진은 키가 있을 때만 구글로 보낸다.
    ========================================================= */
 const GEM_LS='wl_rack_gemini_v1';
+/* 현장 실측(2026-11-30): 3.8-flash 는 16초 넘게 답이 없고, 3.5-flash 는 15초 걸린 뒤 JSON 이 깨진다.
+   → 빠른 라이트 모델을 기본으로 두고, 폰에 저장된 느린 모델은 부팅할 때 바로 갈아 끼운다. */
+const GEM_FIRST='gemini-3.5-flash-lite';
+const GEM_STALE=/^gemini-3\.8-flash|^gemini-3\.5-flash$/;
 let gemCfg=(function(){
-  try{ const o=JSON.parse(localStorage.getItem(GEM_LS)||'{}'); return {key:String(o.key||'').trim(),auto:!!o.auto,model:String(o.model||'').trim()}; }
+  try{ const o=JSON.parse(localStorage.getItem(GEM_LS)||'{}'); let m=String(o.model||'').trim(); if(GEM_STALE.test(m)) m=GEM_FIRST; return {key:String(o.key||'').trim(),auto:!!o.auto,model:m}; }
   catch(e){ return {key:'',auto:false,model:''}; }
 })();
 let gemLastErr='';
@@ -7485,8 +7489,7 @@ function gemImageData(item){
    모델 이름을 코드에 박아두면 구글이 그 모델을 신규 사용자에게서 닫는 순간 앱 전체가 멈춘다.
    그래서 키로 지금 쓸 수 있는 모델 목록을 받아 그중에서 고른다. */
 const GEM_PREF=[
-  'gemini-3.8-flash','gemini-3-flash','gemini-3.8-flash-lite','gemini-3.5-flash','gemini-3.5-flash-lite','gemini-3-flash-lite',
-  'gemini-2.5-flash','gemini-2.5-flash-lite'
+  'gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-3.1-flash-lite','gemini-2.5-flash','gemini-3-flash-lite','gemini-3.5-flash'
 ];
 /* 글자(JSON)로 답하지 않는 모델은 뺀다 — 소리·그림·검색 전용 */
 const GEM_SKIP=/(tts|image|banana|transcribe|lyria|computer-use|robotics|deep-research|antigravity|embedding|gemma|pro)/;
@@ -7522,11 +7525,11 @@ async function gemModels(force){
   }
   const pick=[];
   GEM_PREF.forEach(n=>{ if(names.indexOf(n)>=0) pick.push(n); });
-  names.filter(n=>n.indexOf('flash')>=0&&pick.indexOf(n)<0)
+  names.filter(n=>n.indexOf('flash')>=0&&!GEM_STALE.test(n)&&pick.indexOf(n)<0)
        .sort((a,b)=>gemVerScore(b)-gemVerScore(a))
        .forEach(n=>pick.push(n));
   /* 지난번에 실제로 답한 모델이 있으면 그것부터 — 매번 같은 모델을 찾느라 기다리지 않게 */
-  const last=String(gemCfg.model||'');
+  const last=GEM_STALE.test(String(gemCfg.model||''))?'':String(gemCfg.model||'');
   if(last&&pick.indexOf(last)>0){ pick.splice(pick.indexOf(last),1); pick.unshift(last); }
   if(!pick.length){ gemPool={at:now,list:null,why:'목록에 쓸 수 있는 flash 모델 없음'}; return null; }
   gemPool={at:now,list:pick.slice(0,8),why:''};
@@ -8873,10 +8876,10 @@ function toast(msg){
 }
 
 /* ---------- 새 버전 안내 · 자동 새로고침 ---------- */
-const APP_VERSION='2026-11-28b';
+const APP_VERSION='2026-11-30g';
 const VER_SEEN_KEY='wl_seen_ver';
 const VER_NOTES={
-  '2026-11-28b':['상단에 새로고침(↻) 버튼을 달았습니다','새 버전이 나오면 앱을 열 때 한 번만 다시 불러옵니다']
+  '2026-11-30g':['사진 인식이 느리거나 실패하던 문제를 고쳤습니다','AI 사진은 빠른 라이트 모델부터 씁니다(느린 모델은 건너뜀)','새 버전이 나오면 앱을 열 때 한 번만 다시 불러옵니다']
 };
 function baseStateText(){
   /* 폰에 저장된 기준표(내장+추가−삭제)까지 합쳐서 센다 */
