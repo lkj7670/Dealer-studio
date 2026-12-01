@@ -696,6 +696,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
     <button id="btnReload" class="icon-btn reload-btn" title="새로고침" aria-label="새로고침">↻</button>
     <button id="btnSearchOpen" class="icon-btn" title="코드 검색" aria-label="코드 검색">🔎</button>
     <button id="btnGuide" class="icon-btn" data-ylg-open title="사용 설명서" aria-label="사용 설명서">📖</button>
+    <button id="btnFb" class="icon-btn" type="button" title="불편한 점 말로 보내기" aria-label="불편한 점 말로 보내기">🎤</button>
     <button id="btnMenu" class="icon-btn" title="메뉴" aria-label="메뉴">☰</button>
   </div>
   <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="업무 단계">
@@ -876,6 +877,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
         <button class="btn ghost" id="btnStockAdd">➕ 직접 재고 수정</button>
         <button class="btn primary" id="btnStockKakao">📋 방별 재고 카톡 복사</button>
       </div>
+      <button class="btn ghost wide mt8" id="btnStockFile">📥 재고 파일 불러오기 (JSON·TXT)</button>
       <div class="tiny" style="margin-top:4px">사무실 <b>재고 조사표(CJGLS_463)</b>를 사진으로 찍으면 <b>품목마다 유통기한별 줄</b>로 코드·PLT·잔여를 읽어 옵니다. <b>전산(기존)</b>과 <b>실사(이번)</b> 차이를 같이 보여 주고, <b>확인 체크한 줄만</b> 재고에 반영합니다. 이 재고가 ③ 코스트코 자동 계산에 그대로 쓰입니다.</div>
     </div>
     <div class="section-title">재고 목록 <span class="sub" id="stockSub"></span><span class="sp"></span>
@@ -1254,6 +1256,28 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
   </div>
 </div>
 
+<!-- ============ 의견 보내기 (말로) ============ -->
+<style>
+  .fb-text{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px;font-size:14px;font-weight:600;min-height:96px;line-height:1.45}
+  .fb-state{font-size:12px;font-weight:800;color:#475569;margin:7px 0 3px}
+  .fb-warn{font-size:11.5px;font-weight:800;color:#b45309;margin-top:4px}
+  .fb-micbtn{background:#eef2ff;border:1.5px solid #c7d2fe;color:#1e3a8a;font-weight:900}
+  .fb-micbtn.on{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+</style>
+<div class="sheet" id="sheetFb" role="dialog" aria-modal="true" aria-label="말로 의견 보내기">
+  <div class="sheet-panel">
+    <div class="sheet-head"><h2>🎤 불편한 점 말로 보내기</h2><button class="x" data-close="sheetFb" aria-label="닫기">✕</button></div>
+    <div class="sheet-body">
+      <div class="hint" style="margin-top:0">일하다 <b>불편한 점 · 안 되는 기능 · 헷갈리는 화면</b>을 편하게 말해 주세요. 글로 적어도 됩니다. 보낼 때 앞에 <b>[물류앱]</b> 표시가 붙어 어느 앱 의견인지 바로 보입니다.</div>
+      <button class="btn wide mt8 fb-micbtn" id="fbMic" type="button">🎙️ 눌러서 말하기</button>
+      <div class="fb-state" id="fbState">버튼을 누르고 말하면 글로 바뀝니다</div>
+      <textarea class="fb-text" id="fbText" rows="4" placeholder="말한 내용이 여기에 글로 나옵니다. 직접 적어도 됩니다."></textarea>
+      <div class="fb-warn" id="fbWarn"></div>
+    </div>
+    <div class="sheet-foot"><button class="btn primary wide" id="fbSend" type="button">바로 보내기</button></div>
+  </div>
+</div>
+
 <!-- ============ ICON GUIDE SHEET ============ -->
 <div class="sheet" id="sheetIcon" role="dialog" aria-modal="true" aria-label="바탕화면 아이콘 추가 방법">
   <div class="sheet-panel">
@@ -1515,6 +1539,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
         <button class="btn ghost" id="mnuIcon">📱 바탕화면 아이콘 추가 방법</button>
         <button class="btn ghost" id="mnuNewDay">🗓 오늘 목록 비우기 (새 날 시작)</button>
         <button class="btn ghost" id="mnuPin">🔒 현장 PIN 잠금</button>
+        <button class="btn ghost" id="mnuFb">🎤 불편한 점 말로 보내기</button>
       </div>
       <div class="privacy mt12">🔐 이 페이지는 <b>빈 틀 버전</b>이라 회사 품목표가 들어 있지 않습니다. 추가한 품목·오늘 목록은 <b>이 기기 브라우저에만</b> 저장되고 서버로 보내지 않습니다.</div>
       <div class="hint center" style="margin:10px 0 16px">물류 현장 앱 · 기준표 <span id="footCount">0</span>건 · 오프라인 작동 · 2026-11-24</div>
@@ -1575,6 +1600,7 @@ details.rawbox pre{white-space:pre-wrap;font-size:10.5px;line-height:1.3;max-hei
           <button class="btn ghost wide" id="btnBackup">💾 JSON 백업 파일 저장</button>
           <button class="btn ghost wide" id="btnRestore">📥 JSON 백업 복원</button>
           <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+          <input type="file" id="stockFile" accept=".json,.txt,application/json,text/plain" hidden>
         </div>
         <div class="hint">공유 코드는 <b>오늘 입고 목록 + 피킹 코스·진행률 + 내가 추가·수정한 기준표</b>를 담습니다.</div>
       </div>
@@ -3263,6 +3289,13 @@ function stockRowHtml(r){
     const d=stockDiff(st);
     bs.push(d===0?'<span class="badge ok">전산 일치</span>':'<span class="badge bad">전산 대비 '+(d>0?'+':'')+fmt(d)+'</span>');
     if(b<=0) bs.push('<span class="badge warn">BOX/PLT 미확인</span>');
+    /* 유통기한 임박 표시 — 선입선출 판단을 돕는다 */
+    if(expKey(st.exp)){
+      const dd=Math.round((Date.parse(expKey(st.exp)+'T00:00:00')-Date.parse(todayStr()+'T00:00:00'))/86400000);
+      if(dd<0) bs.push('<span class="badge bad">기한 지남 '+fmt(-dd)+'일</span>');
+      else if(dd<=30) bs.push('<span class="badge bad">임박 D-'+fmt(dd)+'</span>');
+      else if(dd<=60) bs.push('<span class="badge warn">D-'+fmt(dd)+'</span>');
+    }
     if(st.src) bs.push('<span class="badge src">'+esc(st.src)+'</span>');
     qty='<b>'+fmt(num(st.plt))+'</b> PLT + <b>'+fmt(num(st.box))+'</b> BOX = <b>'+fmt(stockTotal(st))+'</b> BOX';
   }
@@ -4041,6 +4074,78 @@ $('#btnWideClear').onclick=()=>{
 /* ---------- ④ 재고 이벤트 ---------- */
 $('#btnStockOcr').onclick=()=>openMemo('photo','stock');
 $('#btnStockPaste').onclick=()=>openMemo('paste','stock');
+
+/* ---------- ④ 재고 파일 불러오기 (JSON·TXT) ----------
+   백업·공유코드와 달리 재고 줄만 골라 넣는다.
+   오늘 입고·피킹 목록과 내가 고친 기준표는 그대로 둔다. */
+function stockFileRows(txt){
+  const t=String(txt||'').replace(/^\uFEFF/,'').trim();
+  if(!t) return {rows:[],date:'',src:''};
+  let o=null;
+  try{ o=JSON.parse(t); }catch(e){ o=null; }
+  if(o&&typeof o==='object'){
+    const bag=(o.stock&&Array.isArray(o.stock.items))?o.stock:(Array.isArray(o.items)?o:null);
+    const arr=bag?(bag.items||[]):[];
+    const src=String(o.source||'파일');
+    const date=normDayKey(o.date||((o.stock&&o.stock.date)||''))||'';
+    const rows=arr.map(it=>{
+      if(Array.isArray(it)){
+        return {code:it[0],name:it[1],loc:it[2],plt:it[3],box:it[4],total:it[5],exp:it[12]||''};
+      }
+      return {code:it.code,name:it.name,loc:it.loc,exp:it.exp,ipsu:it.ipsu,plt:it.plt,box:it.box,total:it.total,
+        bookPlt:it.bookPlt,bookBox:it.bookBox,bookTotal:it.bookTotal};
+    });
+    return {rows, date, src};
+  }
+  /* JSON이 아니면 붙여넣기와 같은 글 형식 — 코드 위치 유통기한 PLT BOX */
+  return {rows:parseMemoText(t).filter(r=>/^\d{6}$/.test(r.code)), date:'', src:'글 파일'};
+}
+function stockImportApply(rows, meta){
+  let add=0, upd=0;
+  (rows||[]).forEach(r=>{
+    const code=String(r.code==null?'':r.code).replace(/[^0-9]/g,'').slice(0,6);
+    if(!/^\d{6}$/.test(code)) return;
+    const b=lookup(code)||{};
+    const exp=normExp(r.exp||'');
+    const loc=String(r.loc||b.loc||'').toUpperCase().replace(/\s+/g,'');
+    const bpp=bppOf(code)>0?bppOf(code):(num(r.ipsu)||0);
+    let total=num(r.total);
+    if(bpp>0 && (!total || num(r.plt)*bpp+num(r.box)!==total)) total=num(r.plt)*bpp+num(r.box);
+    const rec={code, name:String(r.name||b.name||'').trim(), loc, exp,
+      plt:num(r.plt), box:num(r.box), total,
+      bookPlt:num(r.bookPlt)||num(r.plt), bookBox:num(r.bookBox)||num(r.box),
+      bookTotal:num(r.bookTotal)||total,
+      verified:true, src:(meta&&meta.src)||'파일', updated:(meta&&meta.date)||todayStr()};
+    if(num(r.ipsu)>0) bppSave(code, num(r.ipsu));   /* 입수PLT를 BOX/PLT로 기억 — 총BOX 계산이 바로 맞게 */
+    const i=stock.items.findIndex(x=>x.code===code && expKey(x.exp)===expKey(exp));
+    if(i>=0){ stock.items[i]=rec; upd++; } else { stock.items.push(rec); add++; }
+  });
+  return {add, upd};
+}
+if($('#btnStockFile')) $('#btnStockFile').onclick=()=>$('#stockFile').click();
+if($('#stockFile')) $('#stockFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let got={rows:[],date:'',src:''};
+    try{ got=stockFileRows(rd.result); }catch(err){ got={rows:[],date:'',src:''}; }
+    const rows=got.rows||[];
+    if(!rows.length){
+      alert('이 파일에서 재고 줄을 찾지 못했어요.\n재고 JSON 파일이거나 “코드 위치 유통기한 PLT BOX” 줄로 된 글 파일을 골라 주세요.');
+      e.target.value=''; return;
+    }
+    if(!confirm('재고 '+rows.length+'줄'+(got.date?' ('+got.date+')':'')+'을(를) 넣을까요?\n\n같은 품목·유통기한 줄만 덮어씁니다.\n오늘 입고·피킹 목록과 내가 고친 기준표는 그대로 둡니다.')){ e.target.value=''; return; }
+    const before=stock.items.length;
+    const res=stockImportApply(rows, got);
+    if(got.date) stock.date=got.date;
+    storeSet(LS.stock, stock); snapshotDay();
+    renderStockRooms(); renderStock(); updateHead();
+    try{ lgImportStock(); }catch(err){}
+    toast('재고 '+(res.add+res.upd)+'줄 반영 · 새 '+res.add+' · 덮어씀 '+res.upd+(got.date?' · '+got.date:'')+' (이전 '+before+'줄)');
+    e.target.value='';
+  };
+  rd.readAsText(f);
+});
 $('#btnStockKakao').onclick=async()=>{
   if(!stock.items.length) return toast('재고가 아직 없어요');
   try{await copyText(buildStockText());toast('방별 재고 요약 복사 완료! 카톡에 붙여넣으세요');}catch(e){openShareText(buildStockText());}
@@ -4225,7 +4330,7 @@ function memoTotalText(r){
   let t;
   if(b>0) t='= '+fmt(cur)+' BOX'+(memoTarget==='costco'?'  (표준 '+b+')':'');
   else if(num(r.total)>0) t='= '+fmt(cur)+' BOX';
-  else t='BOX/PLT 미확인';
+  if(memoTarget!=='stock' && num(r.remainBox)>0) t+=' · 손글씨 잔여 '+fmt(num(r.remainBox))+' BOX';
   if(memoTarget==='stock'){
     const ex=stockFind(r.code,r.exp);
     if(ex){
@@ -4351,6 +4456,7 @@ function memoRow(r,imgIdx,src,checked){
     date:r.date||'', room:r.room||'', srcCode:r.srcCode||'',
     matched:!!r.matched||!r.code, matchScore:(typeof r.matchScore==='number'?r.matchScore:(parseFloat(r.matchScore)||0)),
     alts:(r.alts||[]),
+    remainBox:num(r.remainBox)||0,
     check:!!checked, imgIdx:(imgIdx==null?-1:imgIdx), src:src||'메모', raw:r.raw||''
   };
 }
@@ -6609,6 +6715,123 @@ $('#manageList').addEventListener('click',e=>{
 
 /* ---------- 메뉴 ---------- */
 $('#btnMenu').onclick=()=>openSheet('sheetMenu');
+
+/* =========================================================
+   🎤 불편한 점 말로 보내기 — 사내앱과 같은 구글 설문으로 보낸다.
+   본문 앞에 [물류앱]을 붙여 어느 앱 의견인지 구분한다.
+   카톡 인앱처럼 마이크가 막힌 곳에서도 칸에 직접 적어 보낼 수 있다.
+   ========================================================= */
+const FB_URL='https://docs.google.com/forms/d/e/1FAIpQLScPCbe80xvAYPrKAwByAXgeVMuziMGIIEdajQaz3wVsjcYsTw/formResponse';
+const FB_ENTRY={text:'entry.1571862827',biz:'entry.1264310360',name:'entry.1186661673'};
+const FB_TAG='[물류앱]';
+let fbRec=null, fbOn=false, fbBusy=false;
+function fbSet(kind,msg){
+  const st=$('#fbState'); if(!st) return;
+  st.textContent=msg;
+  st.style.color=(kind==='on')?'#1d4ed8':(kind==='warn'?'#b45309':'#475569');
+  const b=$('#fbMic'); if(b){ b.textContent=fbOn?'⏹ 말하기 멈추기':'🎙️ 눌러서 말하기'; b.classList.toggle('on',fbOn); }
+}
+function fbWarn(msg){ const w=$('#fbWarn'); if(w) w.textContent=msg||''; }
+function fbSR(){
+  const w=window;
+  return w.SpeechRecognition||w.webkitSpeechRecognition||null;
+}
+function fbStop(){
+  fbOn=false;
+  try{ if(fbRec) fbRec.stop(); }catch(e){}
+  fbSet('', $('#fbText')&&$('#fbText').value ? '다 됐으면 [바로 보내기]를 눌러 주세요' : '아직 들은 내용이 없어요 — 다시 눌러 말하거나 칸에 적어 주세요');
+}
+function fbToggle(){
+  if(fbOn) return fbStop();
+  const SR=fbSR();
+  if(!SR) return fbWarn('이 브라우저는 말로 입력을 지원하지 않아요 — 아래 칸에 적어 주세요'), fbSet('warn','아래 칸에 직접 적어 주세요');
+  const el=$('#fbText');
+  try{ fbRec=new SR(); }catch(e){ fbRec=null; }
+  if(!fbRec) return fbSet('warn','아래 칸에 직접 적어 주세요');
+  fbRec.lang='ko-KR'; fbRec.continuous=true; fbRec.interimResults=true;
+  let base=(el&&el.value?el.value.replace(/\s+$/,''):'');
+  fbRec.onstart=()=>{ fbOn=true; fbWarn(''); fbSet('on','듣고 있어요… 말을 마치면 [말하기 멈추기]를 누르세요'); };
+  fbRec.onresult=(ev)=>{
+    let fin='', mid='';
+    for(let i=ev.resultIndex;i<ev.results.length;i++){
+      const t=ev.results[i], s=(t[0]&&t[0].transcript)?t[0].transcript:'';
+      if(t.isFinal) fin+=s; else mid+=s;
+    }
+    if(fin) base=((base?base+' ':'')+fin.replace(/\s+/g,' ').trim());
+    const all=(base+(mid?' '+mid:'')).replace(/\s+/g,' ').trim();
+    if(el) el.value=all;
+    if(mid) fbSet('on','듣는 중 · '+mid);
+    else if(fin) fbSet('on','듣고 있어요… 계속 말해 주세요');
+  };
+  fbRec.onerror=(e)=>{
+    const er=(e&&e.error)||'';
+    fbOn=false; fbSet('warn','마이크를 쓸 수 없어요 — 아래 칸에 적어 주세요');
+    if(er==='not-allowed'||er==='service-not-allowed') fbWarn('카톡 안 브라우저 등에서는 마이크가 막힙니다 — 칸에 적어 주세요');
+    fbSet('warn','말로 입력이 안 됐어요 — 아래 칸에 적어 주세요');
+  };
+  fbRec.onend=()=>{ fbOn=false; fbSet('',(el&&el.value)?'다 됐으면 [바로 보내기]를 눌러 주세요':'아직 들은 내용이 없어요 — 다시 눌러 말하거나 칸에 적어 주세요'); };
+  try{ fbRec.start(); }catch(e){ fbOn=false; fbSet('warn','마이크를 열지 못했어요 — 아래 칸에 적어 주세요'); }
+}
+function fbOpenSheet(){
+  fbWarn(''); fbOn=false;
+  const t=$('#fbText'); if(t) t.value='';
+  openSheet('sheetFb');
+  fbSet('', fbSR()?'버튼을 누르고 말하면 글로 바뀝니다':'이 브라우저는 말로 입력을 지원하지 않아요 — 칸에 적어 주세요');
+}
+function fbFramePost(body){
+  let f=document.getElementById('fbFrame');
+  if(f) f.parentNode.removeChild(f);
+  f=document.createElement('iframe'); f.id='fbFrame'; f.name='fbFrame';
+  f.style.display='none'; f.setAttribute('aria-hidden','true');
+  document.body.appendChild(f);
+  const fm=document.createElement('form');
+  fm.method='POST'; fm.action=FB_URL; fm.target='fbFrame'; fm.style.display='none';
+  fm.appendChild(fbHidden(FB_ENTRY.text, body));
+  fm.appendChild(fbHidden(FB_ENTRY.biz, '물류앱'));
+  fm.appendChild(fbHidden(FB_ENTRY.name, '물류 현장 앱'));
+  document.body.appendChild(fm); fm.submit();
+  setTimeout(()=>{ try{ fm.remove(); }catch(e){} },5000);
+}
+function fbHidden(name,val){
+  const i=document.createElement('input');
+  i.type='hidden'; i.name=name; i.value=val||''; return i;
+}
+function fbSendNow(){
+  if(fbBusy) return;
+  const el=$('#fbText');
+  const txt=(el&&el.value?el.value:'').trim();
+  if(!txt) return toast('먼저 말하거나 적어 주세요');
+  if(fbOn) fbStop();
+  const body=FB_TAG+' '+txt.slice(0,3900);
+  fbBusy=true;
+  const btn=$('#fbSend'); if(btn){ btn.disabled=true; btn.textContent='보내는 중…'; }
+  const done=()=>{
+    fbBusy=false;
+    if(btn){ btn.disabled=false; btn.textContent='바로 보내기'; }
+    try{ storeSet('wl_fb_last_v1',{at:new Date().toISOString(),text:body}); }catch(e){}
+    closeSheet('sheetFb');
+    toast('의견이 전달됐어요 · 앱을 고치는 데 씁니다');
+    if(el) el.value='';
+  };
+  try{
+    const q=new URLSearchParams();
+    q.append(FB_ENTRY.text, body);
+    q.append(FB_ENTRY.biz, '물류앱');
+    q.append(FB_ENTRY.name, '물류 현장 앱');
+    fetch(FB_URL,{method:'POST',mode:'no-cors',body:q,keepalive:true}).then(done).catch(()=>{
+      try{ fbFramePost(body); }catch(e){}
+      setTimeout(done,900);
+    });
+  }catch(e){
+    try{ fbFramePost(body); }catch(_e){}
+    setTimeout(done,900);
+  }
+}
+if($('#btnFb')) $('#btnFb').onclick=()=>fbOpenSheet();
+if($('#mnuFb')) $('#mnuFb').onclick=()=>{ closeSheet('sheetMenu'); fbOpenSheet(); };
+if($('#fbMic')) $('#fbMic').onclick=()=>fbToggle();
+if($('#fbSend')) $('#fbSend').onclick=()=>fbSendNow();
+
 $('#mnuManage').onclick=()=>{closeSheet('sheetMenu');renderRoomChips();renderManage();openSheet('sheetManage');};
 $('#mnuSummary').onclick=()=>{closeSheet('sheetMenu');showStage('in');summaryOpen=true;$('#summaryWrap').classList.remove('hidden');$('#todayList').classList.add('hidden');$('#btnSummaryToggle').textContent='📥 목록 보기';renderSummary();};
 $('#mnuGaan').onclick=()=>{closeSheet('sheetMenu');showStage('gaan');};
@@ -7948,18 +8171,23 @@ async function gemJson(item,prompt,schema){
   },null,validate);
   return arr;
 }
-const GEM_GAAN_PROMPT='이 사진은 냉동 물류센터의 종이 표 "코스트코 일일출고(무조건 제품 별 완파렛트 기준)"이다. '
+const GEM_GAAN_PROMPT='이 사진은 냉동 물류센터의 종이 표 “코스트코 일일출고(무조건 제품 별 완파렛트 기준! 파렛트 소수점 있을경우 확인필요)”이다. 오른쪽 위에 날짜(예: 2026년 12월 2일, 보통 매일 오전 10시 30분경 작성)가 적혀 있다. '
+  +'열은 자재코드 | 제품명 | 적재량 | 유통기한(손글씨) | 2단 가능 | 1단 적재방수 | 1PLT당 적재단수 | 출고박스 | 파렛트환산 순서이고, 맨 아래 비고 줄에 총 출고박스와 총 파렛트수(예: 20(20))가 적힌다. '
   +'표의 모든 데이터 줄을 한 줄도 빠짐없이 읽어라. 제목줄·머리글·합계줄·비고줄은 넣지 마라. '
+  +'가장 오른쪽 파렛트환산 칸은 인쇄된 숫자가 출고 파렛트 수(plt)이고, 그 왼쪽에 손글씨로 적힌 숫자는 그 품목이 출고되고 남은 재고 BOX(remain_box)다. 두 숫자를 붙여 한 숫자로 읽지 마라(손글씨 314 + 인쇄 5를 3145로 읽으면 안 된다). 손글씨를 plt로 적지도 마라. '
+  +'적재량(박스/PLT) × 파렛트환산 = 출고박스 가 맞는지로 줄을 확인하고, 1단 적재방수 × 1PLT당 적재단수 = 적재량 이다. 혼적(混積)은 한 파렛트에 서로 다른 품목이나 다른 유통기한을 섞어 쌓는 것이다. 이 표는 원칙적으로 품목·유통기한별 완파렛트 기준이고, 파렛트 소수점이나 잔량이 생길 때 확인·혼적 표시가 붙는다. '
   +'필드: code(자재코드 6자리 숫자), name(제품명 그대로), cap(적재량), exp(유통기한을 읽을 수 있으면 YYYY-MM-DD, 아니면 빈 문자열), '
-  +'stack2(2단 가능 칸에 표시가 있으면 true), layer(1단 적재방수), tier(1PLT당 적재단수), box(출고박스), plt(파렛트환산), ipsu(입수/PLT, 읽을 수 있으면). '
+  +'stack2(2단 가능 칸에 표시가 있으면 true), layer(1단 적재방수), tier(1PLT당 적재단수), box(출고박스), plt(파렛트환산 인쇄 숫자), ipsu(입수/PLT, 읽을 수 있으면), remain_box(파렛트환산 왼쪽 손글씨 잔여 재고 BOX, 없으면 0). '
   +'숫자는 쉼표 없이 정수로. 값이 없으면 0. 줄 순서는 사진 위에서 아래 순서로.';
-const GEM_STOCK_PROMPT='이 사진은 냉동 물류센터의 재고표 "CJGLS_463_수정(단)"이다. 열은 단, 상품코드, 상품명, 유통기한, 입수PLT, LOC, 재고PLT, BOX, 총BOX 순서다. '
-  +'유통기한별 데이터 줄을 전부 읽어라. 소계·합계 줄, 상품코드가 없는 줄은 넣지 마라. '
+const GEM_STOCK_PROMPT='이 사진은 재고 현황표 “CJGLS_463_수정(단)”이다. 제목·오른쪽 위 쪽수(Page 1 of 26)와 출력일시·맨 아래 센터 표기가 함께 찍혀 있을 수 있다. 열은 단, 상품코드, 상품명, 유통기한, 입수PLT, LOC, 재고PLT, BOX, 총BOX 순서다. '
+  +'단 1은 A방, 단 2는 B방이다(단은 방 번호이지 수량이 아니다). 유통기한별로 한 줄씩 데이터 줄을 전부 읽어라. 소계·합계 줄(상품코드가 비고 LOC·수량만 있는 줄), 상품코드가 없는 줄은 넣지 마라. '
+  +'입수PLT는 1파렛트에 든 박스 수(박스/PLT)라서 총BOX = 재고PLT×입수PLT + BOX 가 줄마다 맞는다(이 식으로 검산해라). 재고 PLT·BOX·총BOX가 비어 있는 줄은 0으로 적고 줄은 남겨라. '
+  +'연필 동그라미·체크·밑줄 같은 사람 표시는 무시하고 인쇄된 숫자를 읽어라. 품목명의 1.1KG·900G 같은 무게는 수량이 아니다. '
   +'필드: code(상품코드 6자리), name(상품명 그대로), exp(유통기한 YYYY-MM-DD), ipsu(입수PLT), loc(LOC 예 A06-1701), plt(재고PLT), box(BOX), total_box(총BOX). '
   +'빈 칸은 0. 숫자는 쉼표 없이. 줄 순서는 사진 위에서 아래 순서로.';
 const GEM_SCHEMA_GAAN={type:'array',items:{type:'object',properties:{
   code:{type:'string'},name:{type:'string'},cap:{type:'integer'},exp:{type:'string'},stack2:{type:'boolean'},
-  layer:{type:'integer'},tier:{type:'integer'},box:{type:'integer'},plt:{type:'number'},ipsu:{type:'integer'}
+  layer:{type:'integer'},tier:{type:'integer'},box:{type:'integer'},plt:{type:'number'},ipsu:{type:'integer'},remain_box:{type:'integer'}
 }}};
 const GEM_SCHEMA_STOCK={type:'array',items:{type:'object',properties:{
   code:{type:'string'},name:{type:'string'},exp:{type:'string'},ipsu:{type:'integer'},loc:{type:'string'},
@@ -7986,7 +8214,7 @@ async function gemRowsGaan(item){
     if(!plt&&cap&&box) plt=Math.round(box/cap*100)/100;
     if(!box&&cap&&plt) box=Math.round(cap*plt);
     out.push({code, name:String(o.name||(b?b.name:'')).replace(/\s+/g,' ').trim(), cap, layer, tier, box, plt,
-      expText:'', stack2:!!o.stack2, chk:false, src:'AI'});
+      remainBox:num(o.remain_box)||0, expText:'', stack2:!!o.stack2, chk:false, src:'AI'});
   });
   return out;
 }
@@ -8030,44 +8258,72 @@ renderGemUi();
    실패하면 그 사진만 기존 폰 안 인식(Tesseract)으로 넘긴다.
    ========================================================= */
 const OCR_AI_PROMPT=[
-'이 사진은 물류센터에서 쓰는 종이 표나 전산 화면을 찍은 사진이다. 표의 데이터 줄을 한 줄도 빠뜨리지 말고 읽어 JSON으로만 답해라. 설명·인사말은 쓰지 마라.',
+'이 사진은 냉동 물류센터(A~I방 냉동 창고)에서 쓰는 종이 표·화이트보드·전산 화면을 찍은 사진이다. 표의 데이터 줄을 한 줄도 빠뜨리지 말고 읽어 JSON으로만 답해라. 설명·인사말은 쓰지 마라.',
+'',
+'[우리 현장에서 하는 일] — 사진을 읽을 때 이 흐름을 알고 읽어라.',
+'- 하루 흐름: ① 오전 입고·적치(전표의 상품코드·품명으로 방/렉 위치 확인) → ② 오전 10시 30분쯤 코스트코 일일출고 가안(칠판에 있는 A·B방 코스트코 품목만, 유통기한 빠른 것부터 선입선출·완파렛트) → ③ 오후 2시 30분쯤 피킹지가 나오면 피킹(휴무자가 있으면 그 방 물량을 구역 단위로 쪼개 여러 작업자가 나눠 맡는다) → ④ 5시 20분쯤 재고지가 나오면 재고조사, 6시쯤 피킹지 수량을 뺀 남은 재고로 칠판과 재고 현황을 마감 → ⑤ 배차 지시서대로 파렛트를 미리 준비·검수해 두면 다음날 새벽에 그대로 출고된다.',
+'- 창고는 A~I 9개 방, 렉과 6자리 상품코드로 관리한다. A·B방은 코스트코 전용 출고, C~I방은 광역 출고다. 이 센터는 일요일도 쉬지 않고 매일 돈다.',
+'- 방마다 담당 작업자가 따로 있다. 담당자가 휴무면 그 방 피킹을 통째로 한 사람에게 넘기지 않고 구역(렉·품목) 단위로 쪼개 나눠 맡는다.',
+'- 코스트코 출고 대상은 A·B방에만 있다(A·B방 중에서도 칠판에 적힌 품목). C~I방 나머지 챔버에는 코스트코 제품이 전혀 없고 전부 광역으로 나간다.',
+'- A·B방 벽의 화이트보드(현황표)에 적힌 품목이 그 방의 코스트코 출고 대상이다. 칠판에 없는 품목(예: 베이컨 130111·195965, 잠봉 슬라이스 219497, 스팸계란볶음밥 214208)은 코스트코로 나가지 않고 광역으로 빠진다.',
+'- 배차 지시서에 적힌 날짜(예: 12/02 총 20(20))는 출고일이다. 그 전날 오후에 차수별 파렛트를 준비·검수해 두면 다음날 새벽에 그대로 실려 나간다. 그래서 지시서의 파렛트 칸에는 손글씨 유통기한과 검수 체크(✓)가 적힌다.',
+'- 그래서 같은 품목이라도 오전에 찍은 칠판과 저녁에 찍은 칠판의 수량이 다르다.',
+'- 올라오는 사진: 입고·피킹·재고 전표, 코스트코 가안표, 배차 지시서, 방별 화이트보드 현황판(작업 전/작업 후), 전산 화면.',
 '',
 '[나올 수 있는 양식]',
 '1) 이동량 표: 자재코드 | 자재명 | 1차 오전 PLT | 1차 오전 BOX | 2차 오후 PLT | 2차 오후 BOX. 위쪽에 센터명·파렛트수·차량대수가 따로 적혀 있을 수 있고, 날짜 열(11월 28일·11월 30일)이 둘 이상 나란히 적혀 있을 수 있다.',
-'2) 출고예정 표: 단량코드 | 단량명 | 소비기한 | 박스수 | 박스/파렛트 | PLT수 | 실PLT수 | 잔여박스. 제목이 "○○ → 물류센터 출고예정"처럼 적혀 있다.',
+'2) 출고예정 표: 단량코드 | 단량명 | 소비기한 | 박스수 | 박스/파렛트 | PLT수 | 실PLT수 | 잔여박스. 제목이 “○○ → 우리 센터 출고예정”처럼 적혀 있다.',
 '3) 입고예정 표: NO | SUM | 센터 | 전표번호 | 입고처명 | 적치로케이션 | 상품 | 상품명 | PLT | BOX | 총BOX. 적치로케이션은 B03-0101·A07-1701처럼 영문+숫자다.',
 '4) 입고·적치 표: 자재코드 | 품목명 | PLT | BOX | 총BOX 와 적치로케이션(A07-1701)이 함께 있는 표.',
 '5) 피킹 지시서(CJGLS359): 피킹LOC | 상품코드 | PLT입수 | 할당 PLT/BOX | 유통기한.',
-'6) 재고표(CJGLS_463): 단 | 상품코드 | 상품명 | 유통기한 | 입수PLT | LOC | 재고PLT | BOX | 총BOX.',
+'6) 재고 현황표(CJGLS_463_수정(단)): 제목 “CJGLS_463_수정(단)”, 오른쪽 위 “Page 1 of 26”·출력일시, 맨 아래 “○○/운영6)OO냉동센터/날짜”. 열은 단 | 상품 코드 | 상품 명 | 유통기한 | 입수 PLT | LOC | 재고 PLT | BOX | 총BOX 순서다. “단 1”은 A방, “단 2”는 B방이고, 단은 방 번호이지 수량이 아니다. 품목마다 유통기한별로 한 줄씩 나오고, LOC마다 소계, 단마다 합계가 붙는다. 입수 PLT는 1파렛트에 든 박스 수(박스/PLT)라서 총BOX = 재고PLT×입수PLT + BOX 가 맞는다(이 식으로 줄마다 검산해라). 박스·파렛트 수 옆에 연필 동그라미·체크·밑줄이 그려져 있을 수 있는데, 그것은 현장 확인 표시일 뿐이니 무시하고 인쇄된 숫자를 읽어라. 재고 PLT·BOX·총BOX 칸이 비어 있는 줄(예: 159402 2027-07-30)은 0으로 적되 줄은 남겨라. 한 품목이 앞 쪽 아래와 다음 쪽 위에 나뉘어 나올 수 있으니 사진마다 그 사진에 보이는 줄만 읽어라.',
+'7) 코스트코 일일출고 가안표: 제목 “코스트코 일일출고(무조건 제품 별 완파렛트 기준! 파렛트 소수점 있을경우 확인필요)”, 오른쪽 위 날짜(예: 2026년 12월 2일, 보통 매일 오전 10:30경 작성). 열은 자재코드 | 제품명 | 적재량 | 유통기한(손글씨로 적는 경우가 많다) | 2단 가능 | 1단 적재방수 | 1PLT당 적재단수 | 출고박스 | 파렛트환산 순서이고, 맨 아래 비고 줄에 총 출고박스와 총 파렛트수(예: 20(20))가 적힌다. 적재량은 1PLT에 몇 박스 싣는지(박스/PLT)이고 1단 적재방수×1PLT당 적재단수와 같으며, 적재량×파렛트환산=출고박스가 맞는다. 가장 오른쪽 파렛트환산 칸은 인쇄된 숫자가 출고 파렛트 수이고, 그 왼쪽에 손글씨로 적힌 숫자는 그 품목이 출고되고 남은 재고(BOX)다. 두 숫자를 붙여 읽지 마라(손글씨 314와 인쇄 5를 3145로 읽으면 안 된다). 손글씨는 plt가 아니라 remain_box에 적어라. 혼적(混積)은 한 파렛트에 서로 다른 품목이나 서로 다른 유통기한을 섞어 쌓는 것이다. 이 표는 원칙적으로 품목·유통기한별 완파렛트 기준이고, 파렛트 소수점이나 잔량이 생길 때 확인·혼적 표시가 붙는다.',
+'8) 방별 화이트보드 현황판(A방·B방): 칸마다 위쪽 줄에 품목약칭 6자리상품코드 <센터입수->코스트코표준적재량> 이 적혀 있고(예: 소바양념 216121 <35->28>, 물만두 216058 <30->24>, 고기짜장 219258 <48->40>), 그 아래 줄에 PLT수 | BOX수 | 월.일(유통기한) 순서로 적혀 있다(예: 12 8 6.22 = 12PLT·8BOX·유통기한 6월 22일, 11 8.10 처럼 가운데 BOX수가 비어 있으면 0BOX). 이 칸에 적힌 품목이 그 방의 코스트코 출고 대상이고, 칠판에 없는 품목은 코스트코로 나가지 않고 광역으로 빠진다. 빨간 글씨 특이사항 칸에는 “뿌리즐 광역 8.26 출고”처럼 광역 출고 예외 메모가 적힌다. 오른쪽 아래 날짜와 숫자만 있는 목록(11/19 483 같은 것)은 그날그날 출고 집계이지 품목 줄이 아니다. 화이트보드는 지우고 다시 쓰기 때문에 한 사진에는 한 시점(오전 작업 전 또는 저녁 피킹·재고조사 뒤)만 담기고, 같은 품목이라도 두 시점의 수량은 서로 다르다.',
+'- 화이트보드 사진은 보이는 숫자를 그대로 읽어라. 피킹 수량을 빼거나 더해 저녁 수량을 추정하지 마라.',
 '',
+'9) 배차 지시서(22P기준): 제목 “배차 지시서 (22P기준)”, 오른쪽 위 “12/02  총 20(20)” = 배차일자(출고일)와 총 파렛트수(계). 열은 자재코드 | 제품명 | 파렛트 | 배차 순서이고, 제품명은 “고객사/제품명_중량_포장/보관온도” 형식(예: 고메/흑백요리사_짜장_1360G_CC/냉동)이다. 파렛트 칸은 인쇄된 숫자가 그 품목의 파렛트 수이고, 그 왼쪽에 손글씨로 유통기한(월.일)이 적히며 옆에 ✓(파렛트 검수 확인)가 붙는다. 손글씨 날짜는 파렛트 수와 절대 합치지 말고 exp로 따로 적어라(“10.28 ✓ 1”은 plt 1 · exp 2027-10-28). ✓가 없는 줄은 아직 검수하지 않은 줄이다. 배차 칸에 차수(예: 1호)가 적히고, 맨 아래에 “1호차 계 20(20)”처럼 차수별 소계 행이 온다(소계 행은 넣지 마라). 하단 안내문 “파렛트 검수 하셔야 됩니다 / 먼저오는차를 1호차로 지정하시고 인보이스도 맞게주세요”는 데이터가 아니다. 코스트코 가안표와 다른 서식이니 혼동하지 마라.',
+'10) 입고 기록지(입고 전표): 클립보드에 끼운 종이로, 위에 “이름:”과 “입고적치/계고이등”이 적혀 있고, 표 열은 순번 | 로케이션 | 코드 | 수량 | 유통기한 이며 순번이 1~20까지 있다. 맨 아래에 “○○님/운영6)OO냉동센터/출력일시”가 찍혀 있다. 수량은 “6P 58”처럼 파렛트(P)와 개수가 함께 적히므로 plt=6, box=58로 나눠 적고 한 숫자로 합치지 마라(658로 읽지 마라). 유통기한은 “27.5.28”처럼 두 자리 연도이므로 2027-05-28처럼 YYYY-MM-DD로 펴서 적어라. 로케이션 칸은 비어 있는 경우가 많다(비면 빈 문자열. 방·렉이 적혀 있으면 그대로). 순번은 줄의 번호일 뿐이라 code로 쓰지 말고, 코드·수량·유통기한이 모두 빈 줄은 건너뛰되 중간에 비어 있어도 다음 순번 줄은 그대로 읽어라. 입고분이므로 table은 in, stage도 in이다. 예를 들어 이 양식에 130111 · 6P 58 · 27.5.28 한 줄과 195965 · 6P 44 · 27.5.25 한 줄이 적혀 있으면 rows에는 plt 6·box 58·exp 2027-05-28, plt 6·box 44·exp 2027-05-25 두 줄이 들어간다.',
+'- 칸이 대부분 비어 있는 입고 기록지도 손글씨가 한 줄이라도 있으면 rows를 비우지 마라(빈 양식으로 보고 넘기지 마라).',
+
 '[줄 하나마다]',
 'code: 6자리 숫자 코드(자재코드·단량코드·상품코드·상품). 6자리 숫자가 아니면 빈 문자열. NO·SUM·전표번호 같은 긴 숫자는 코드가 아니다.',
-'name: 표에 적힌 품목명 그대로(잘려 있으면 잘린 그대로).',
-'loc: 적치로케이션(예: "B03-0101", "A07-1701"). 없으면 빈 문자열.',
-'plt: PLT 수 — 이동량 표는 그 줄(1차 또는 2차)의 PLT, 출고예정 표는 실PLT수, 입고예정 표는 PLT.',
-'box: 남은 낱BOX 수 — 출고예정 표는 잔여박스, 입고예정 표는 BOX 칸 값. 이동량 표의 BOX 열은 total로만 적고 box는 0. 단위·쉼표 없이 정수.',
-'total: 박스 총량이 적힌 칸의 값 — 출고예정 표는 박스수, 입고예정 표는 총BOX, 이동량 표는 BOX 열. 없으면 0.',
-'bpp: 박스/파렛트(1PLT에 몇 BOX인지)가 적혀 있으면 그 값. 없으면 0.',
-'exp: 소비기한·유통기한이 있으면 YYYY-MM-DD. 없으면 빈 문자열.',
-'round: 이동량 표에서 1차 오전 줄이면 "1차 오전", 2차 오후 줄이면 "2차 오후". 다른 표는 빈 문자열.',
+'name: 표에 적힌 품목명 그대로(잘려 있으면 잘린 그대로). 화이트보드는 품목약칭 그대로.',
+'loc: 적치로케이션(예: “B03-0101”, “A07-1701”). 없으면 빈 문자열. 화이트보드는 방 글자(A 또는 B).',
+'plt: PLT 수 — 이동량 표는 그 줄(1차 또는 2차)의 PLT, 출고예정 표는 실PLT수, 입고예정 표는 PLT, 재고표는 재고 PLT, 가안표는 파렛트환산의 인쇄 숫자, 화이트보드는 줄의 첫 숫자.',
+'box: 남은 낱BOX 수 — 출고예정 표는 잔여박스, 입고예정 표는 BOX 칸 값, 재고표는 BOX 칸 값, 화이트보드는 줄의 두 번째 숫자(비어 있으면 0). 이동량 표의 BOX 열은 total로만 적고 box는 0. 단위·쉼표 없이 정수.',
+'total: 박스 총량이 적힌 칸의 값 — 출고예정 표는 박스수, 입고예정 표는 총BOX, 이동량 표는 BOX 열, 재고표는 총BOX. 없으면 0. 화이트보드는 PLT×센터입수+BOX로 계산해 적어라.',
+'bpp: 박스/파렛트(1PLT에 몇 BOX인지)가 적혀 있으면 그 값. 재고표는 입수PLT, 화이트보드는 <센터입수->코스트코표준> 중 센터입수. 없으면 0.',
+'exp: 소비기한·유통기한이 있으면 YYYY-MM-DD. 없으면 빈 문자열. 화이트보드처럼 연도가 없으면 2027년으로 적고(지난 12월처럼 보이면 2026년), 가안표 손글씨 날짜도 같은 방식으로 적어라.',
+'remain: 출고하고 남은 재고. 가안표 파렛트환산 칸 왼쪽 손글씨 숫자만 여기에 적는다. 다른 표는 0.',
+'round: 이동량 표에서 1차 오전 줄이면 “1차 오전”, 2차 오후 줄이면 “2차 오후”. 다른 표는 빈 문자열.',
 '',
 '[표 전체]',
-'table: move | out | in | pick | stock | etc 중 하나.',
-'stage: 이 표를 어느 화면에 넣을지 — 물량이 들어오면 "in", 나가면 "out", 피킹 지시서면 "pick". 다른 센터가 우리 센터(물류센터)로 보낸 출고예정 표("○○ → 물류센터 출고예정")는 우리가 받는 물량이므로 "in"이고, 이동량 표도 우리 센터 입고분을 확인하는 표라서 "in"이다.',
-'title: 표 제목 글자 그대로.',
+'table: move | out | in | pick | stock | costco | done | board | etc 중 하나. 재고 현황표(CJGLS_463)는 stock, 코스트코 일일출고 가안표는 costco, 방별 화이트보드 현황판은 board, 배차 지시서는 out, 입고 기록지는 in.',
+'stage: 이 표를 어느 화면에 넣을지 — 물량이 들어오면 “in”, 나가면 “out”, 피킹 지시서면 “pick”. 다른 센터가 우리 센터(냉동 물류센터)로 보낸 출고예정 표(“○○ → 냉동 물류센터 출고예정”)는 우리가 받는 물량이므로 “in”이고, 이동량 표도 우리 센터 입고분을 확인하는 표라서 “in”이다. 재고 현황표·화이트보드는 “stock”, 코스트코 가안표와 배차 지시서는 “out”이다.',
+'title: 표 제목 글자 그대로. 화이트보드 특이사항 메모(예: 뿌리즐 광역 8.26 출고)는 title에 적어라.',
 'center: 센터명(있으면). vehicles: 차량대수(있으면 숫자). plt_total: 표에 적힌 파렛트 합계(있으면 숫자).',
 '',
 '[규칙]',
 '- 제목줄·머리글·합계/소계·비고 줄은 rows에 넣지 마라.',
 '- table과 stage는 어떤 양식이든 반드시 적어라(비우지 마라).',
 '- 숫자는 정수 또는 소수 한 자리까지만 적어라(10001.000000…처럼 소수점 아래를 길게 늘어놓지 마라).',
-'- 표 위 가운데의 10001 같은 번호는 차량대수가 아니다. "차량 5.0대"처럼 대수라고 적힌 값만 vehicles에 적고, 없으면 0으로 둔다.',
-'- 사진에 보이는 값만 적고 추측하지 마라. 숫자는 쉼표·단위 없이 정수, 빈 칸은 0.',
+'- 표 위 가운데의 10001 같은 번호는 차량대수가 아니다. “차량 5.0대”처럼 대수라고 적힌 값만 vehicles에 적고, 없으면 0으로 둔다.',
+'- 사진에 보이는 값만 적고 추측하지 마라. 숫자는 쉼표·단위 없이 정수, 빈 칸은 0. 단, 품목명 안의 1.1KG·1.4KG·900G 같은 무게와 날짜(2027-06-22)는 수량이 아니다.',
 '- 이동량 표에 날짜 열이 둘 이상 나란히 있으면(예: 11월 28일 | 11월 30일) 맨 오른쪽의 가장 최근 날짜 열만 읽어라. 빨간 체크·동그라미·형광펜처럼 강조된 날짜가 있으면 그 날짜 열을 읽어라. 날짜끼리 더하지 말고, 맨 아래 합계 줄은 읽지 마라.',
 '- 이동량 표는 고른 날짜 열 안에서 1차 오전·2차 오후 중 값이 있는 쪽만 읽어라. PLT·BOX가 0인 쪽은 줄로 만들지 마라. 양쪽 다 값이 있으면 줄을 두 개로 나눠 round를 적어라.',
 '- 출고예정 표는 모든 줄을 읽고 소비기한은 YYYY-MM-DD, 박스수는 total, 박스/파렛트는 bpp, 실PLT수는 plt, 잔여박스는 box로 적어라. 잔여박스는 계산해서 0으로 맞추지 말고 그 칸에 적힌 숫자를 그대로 적어라.',
 '- 입고예정 표는 그 줄의 적치로케이션(loc)·상품(code 6자리)·상품명(name)·PLT(plt)·BOX(box)·총BOX(total)를 서로 바꾸지 말고 적어라. 전표번호·NO·SUM은 code가 아니다.',
+'- 재고 현황표는 유통기한별 줄을 전부 읽되 소계·합계 줄(상품코드가 비고 LOC·수량만 있는 줄)은 넣지 마라. 총BOX=PLT×입수PLT+BOX가 안 맞으면 세 숫자를 다시 확인하고, 그래도 안 맞으면 인쇄된 값을 그대로 적어라. 사람이 그린 동그라미·체크는 무시하고 인쇄 숫자를 읽어라.',
+'- 코스트코 가안표는 파렛트환산의 인쇄 숫자만 plt로, 왼쪽 손글씨 잔여 재고는 remain으로 적어라. 둘을 합쳐 한 숫자로 읽지 마라. 비고 줄의 총 출고박스·총 파렛트수는 rows에 넣지 말고 plt_total에 파렛트수만 적어라.',
+'- 화이트보드는 구역 위쪽 줄의 6자리 코드와 <센터입수->코스트코표준>을 먼저 읽고, 그 아래 줄마다 plt·box·exp를 읽어 code를 이어 붙여라. 가운데 BOX가 비면 0. 날짜만 있는 집계 목록은 줄로 만들지 마라.',
+'- 화이트보드에 없는 품목을 코스트코 출고 대상으로 만들지 마라(그 품목은 광역 출고다). 칠판에 적힌 수량은 그 시점의 남은 재고이므로 보이는 그대로만 적는다.',
 '- 품목명이 …로 잘려 있어도 잘린 그대로 적어라(기준표 이름은 앱이 채운다).',
+'- 배차 지시서는 파렛트 칸의 손글씨 유통기한을 exp로, 인쇄 숫자를 plt로, 배차 칸의 차수를 round로 적고, 옆에 검수 체크(✓)가 있으면 checked를 true, 없으면 false로 적어라(다른 표는 checked를 true로 둔다). 코스트코 가안표와 섞지 마라.',
+'- 유통기한이 가장 중요한 값이다. 줄마다 유통기한(exp)을 가장 먼저, 가장 정확히 읽어라. 손글씨라도 읽을 수 있으면 읽고, 흐리거나 잘려서 확실하지 않으면 추측하지 말고 exp를 빈 문자열로, exp_unknown을 true로 적어라(다른 표는 false).',
+'- 연도가 없는 “월.일” 표기는 오늘(출고일) 기준 가장 가까운 미래 연도로 해석한다(예: 오늘이 12월이면 1.5는 다음 해 1월 5일, 8.20은 내년 8월 20일). 그래도 애매하면 exp_unknown을 true로 두어라.',
+'- 손글씨 숫자(유통기한·잔여 재고)를 파렛트 수와 합치지 마라. 검수 체크(✓)는 checked로만 적어라.',
+'- 입고 기록지는 코드·수량(6P 58 → plt 6·box 58)·유통기한을 그대로 적어 재고에 +로 더해진다. 유통기한이 이 기록의 핵심이니 흐리면 추측하지 말고 exp_unknown을 true로 적어라.',
+'- 코스트코 대상은 A·B방 칠판 품목뿐이다. C~I방 품목을 코스트코 출고(costco)로 분류하지 마라.',
 '- 줄 순서는 사진 위에서 아래 순서로.'
 ].join('\n');
 const OCR_AI_SCHEMA={type:'object',properties:{
@@ -8076,7 +8332,9 @@ const OCR_AI_SCHEMA={type:'object',properties:{
   rows:{type:'array',items:{type:'object',properties:{
     code:{type:'string'}, name:{type:'string'}, loc:{type:'string'},
     plt:{type:'number'}, box:{type:'number'}, total:{type:'number'}, bpp:{type:'number'},
-    exp:{type:'string'}, round:{type:'string'}
+    exp:{type:'string'}, round:{type:'string'}, remain:{type:'number'},   /* 가안표 파렛트환산 왼쪽 손글씨 잔여 재고 */
+    checked:{type:'boolean'},   /* 배차 지시서 파렛트 검수 체크(✓) 여부 */
+    exp_unknown:{type:'boolean'}   /* 유통기한을 못 읽음(추측 금지) */
   }}}
 }};
 function ocrJsonOf(txt){
@@ -8115,7 +8373,7 @@ async function ocrAiCall(item){
 }
 function ocrTableStage(t){
   t=String(t||'').toLowerCase();
-  if(t==='out') return 'out';
+  if(t==='out'||t==='costco'||t==='done') return 'out';   /* 가안표·배차 지시서 = 출고 화면 */
   if(t==='pick') return 'pick';
   if(t==='in'||t==='move'||t==='stock') return 'in';
   return '';
@@ -8160,7 +8418,7 @@ function ocrAiToRows(obj){
     const pickQty=stage==='pick'?(plt*perPlt+box):(total||plt*perPlt+box||plt);
     const row={code, name:nmClean||(b?b.name:'')||'(이름 없음)', rawName:nmClean,
       base:!!b, baseLoc:b?b.loc:'', loc, plt, box, total,
-      needQty:!plt&&!total, check:!b||byName||(!plt&&!total)||(stage==='in'&&!loc),
+      needQty:!plt&&!total, check:(o.exp_unknown===true)?true:((o.checked===true)?false:(o.checked===false?true:(!b||byName||(!plt&&!total)||(stage==='in'&&!loc)))),
       locMismatch:locDiffers(b?b.loc:'',loc),
       raw:String(o.raw||[code,nmClean,loc].filter(Boolean).join(' ')).slice(0,180),
       nocode:!code, ai:true, table, src:'AI',
@@ -9193,9 +9451,10 @@ function toast(msg){
 }
 
 /* ---------- 새 버전 안내 · 자동 새로고침 ---------- */
-const APP_VERSION='2026-11-30k';
+const APP_VERSION='2026-12-01b';
 const VER_SEEN_KEY='wl_seen_ver';
 const VER_NOTES={
+  '2026-12-01b':['제미나이가 우리 현장 작업 순서를 알고 사진을 읽습니다 — 오전 입고·적치, 오전 10시 30분 코스트코 가안, 오후 피킹·출고와 재고 보정','재고 현황표(CJGLS_463)는 유통기한별 한 줄씩, 총BOX=PLT×입수PLT+BOX로 검산해 읽고 소계·합계 줄은 뺍니다','코스트코 가안표는 파렛트환산의 인쇄 숫자만 출고 파렛트로, 왼쪽 손글씨는 출고하고 남은 재고로 나눠 읽습니다','방별 화이트보드는 품목약칭·6자리코드·<센터입수->코스트코표준> 아래 줄의 PLT·BOX·유통기한을 읽습니다','배차 지시서는 손글씨 유통기한·검수 체크(✓)·차수별 소계를 구분해 읽습니다 — 지시서대로 준비하면 다음날 새벽 출고입니다','유통기한을 가장 먼저·정확히 읽고, 못 읽으면 추측하지 않고 확인 필요로 표시합니다. 재고 목록은 유통기한 빠른 순서이고 임박(D-n)은 빨갛게 보입니다','④ 재고에 「📥 재고 파일 불러오기」를 넣었습니다 — 재고 JSON·글 파일을 넣어도 오늘 입고·피킹 목록은 그대로입니다'],
   '2026-11-30k':['날짜가 두 개 나란히 적힌 이동량 표(11월 28일 | 11월 30일)는 맨 오른쪽 최신 날짜 열만 읽습니다 — 이전 날짜와 더하지 않습니다','출고예정 표(○○ → 진천냉동센터)는 우리 센터로 들어오는 입고 물량으로 보고, 소비기한·실PLT수·박스수·잔여박스·박스/파렛트를 칸에 맞게 읽습니다','입고예정 표는 적치로케이션·상품코드(6자리)·PLT·BOX·총BOX를 서로 바꾸지 않고 읽습니다','출고·피킹 사진처럼 표에 적치 위치가 없는 줄도 기준표 위치가 있으면 위치 칸을 채워 줍니다'],
   '2026-11-30j':['제품명 앞에 적힌 방 표시(B)크레잇/… · A) …)를 읽어 적치 위치를 자동으로 채웁니다','기준표에 없는 품목도 B방·F방으로 오늘 목록·🗺️ 요약·코스트코 출고에 제대로 묶입니다','기준표 렉(B02-1401)이나 사진에서 읽은 렉은 그대로 두고, 비어 있을 때만 방을 채웁니다','적치 위치 칸에 B방처럼 방만 적어도 저장됩니다'],
   '2026-11-30i':['사진 인식 자가점검이 멀쩡한 모델을 \'안 되는 모델\'로 잘못 기억하던 문제를 고쳤습니다','앱을 한 번 새로 불러오기만 하면 AI 사진 인식이 다시 살아납니다(설정 누를 필요 없음)','지금 실제로 답하는 3.1·flash-lite-latest 모델을 앞세웠습니다'],  '2026-11-30h':['AI 사진 인식이 스스로를 점검합니다 — 안 되면 폰 안 인식으로 알아서 넘어갑니다','사진 인식 화면에 지금 상태를 쉬운 말로 보여 줍니다(키 없음·키 만료·AI 대신 폰 안 인식)','한 번 안 되는 AI 모델은 기억해 두고 다시 부르지 않습니다(설정에서 비울 수 있음)'],
