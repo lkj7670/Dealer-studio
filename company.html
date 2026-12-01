@@ -59,7 +59,7 @@ html.ylk-locked #ylkGate{
 <script>/* 잠금 해제 상태면 본문을 바로 보여 준다(깜빡임 없음) */
 (function(){try{if(sessionStorage.getItem('ylk:co')==='1'){document.documentElement.className=document.documentElement.className.replace(/\bylk-locked\b/g,'').replace(/\s+/g,' ').trim();}}catch(e){}})();</script>
 <script id="ylkGateJs">(function(){
-  var CFG = { key:'ylk:co', salt:'ylk.v1:co:', hash:'ef1c9002811278d7c89f0c10bb0a2217568840895e22da4aadb50e80ea0124a1', max:5, wait:30000 };
+  var CFG = { key:'ylk:co', salt:'ylk.v1:co:', hash:'2db88d1df2c71ea3250351291f4161717c0027132d8f3d684be9eaf4260a83c9', max:5, wait:30000 };
   function ss(k, v){
     try{
       if(v === undefined) return sessionStorage.getItem(k);
