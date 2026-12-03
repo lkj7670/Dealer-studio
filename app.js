@@ -10,7 +10,7 @@
   var KEY_V1 = 'dealer-studio-v1';
 
   /* 화면 기준 시각 — 배포할 때마다 이 값만 고치면 배지가 바뀝니다. */
-  var SYNCED_AT = '2026-12-03 05:00 KST';
+  var SYNCED_AT = '2026-12-04 05:00 KST';
 
   /* =========================================================
      1. 기본 데이터
@@ -86,20 +86,20 @@
   STAFF.forEach(function (s) { OWNER_NAME[s.id] = s.name; });
 
   var DEFAULT_TASKS = [
-    { title: '🟣 파이 DEX·AMM 7부작 — 2편 초안 (12/2 18:00)', owner: 'asset', stage: 'doing' },
-    { title: '🚚 물류앱 — 동료 배포용 무료 중계 서버 연결 결정 (Cloudflare 월 0원)', owner: 'leader', stage: 'doing' },
+    { title: '🟣 파이 DEX·AMM 7부작 — 2편 수정·4편 대기 (12/4 18:00)', owner: 'asset', stage: 'doing' },
     { title: '🧹 티스토리 파이 11편 초대코드 삭제 — 카카오 QR 5분 안에 스캔', owner: 'content', stage: 'doing' },
     { title: '🧹 네이버 옛 글 2곳·프로필 소개글·꼬리말 정리', owner: 'content', stage: 'doing' },
-    { title: '🛒 쿠팡 파트너스 — 12월 방한·냉동 현직 소재로 검색 걸리는 글 12~20편', owner: 'market', stage: 'doing' },
-    { title: '📝 레몬즙 제휴 초안 보류 → 다른 소재로 교체', owner: 'market', stage: 'doing' },
+    { title: '💄 마켓 뷰티 시리즈 12편 발행 승인·뷰티 컬렉션 정리', owner: 'market', stage: 'review' },
+    { title: '🏛️ 티스토리 연금저축·IRP·ISA(12-03) & 근로장려금(12-02) 발행 승인', owner: 'content', stage: 'review' },
+    { title: '🌿 네이버 건강(한파·혈압 5가지) 초안 발행 승인', owner: 'content', stage: 'review' },
     { title: '🎬 틱톡 미스터리 「메리 셀레스트」 65초 쇼츠', owner: 'shorts', stage: 'doing' },
     { title: '🎬 유튜브 「12월 자동차세, 31일 넘기면 3% 더」 쇼츠', owner: 'shorts', stage: 'doing' },
     { title: '🎨 음성군 장애인식개선 표어 후보 5개 작성', owner: 'contest', stage: 'doing' },
     { title: '🏠 딜러리 가계부 — 고정비·카드값 설계서 화면 시안', owner: 'leader', stage: 'doing' },
-    { title: '🟣 파이 DEX·AMM 1편 초안 발행 승인', owner: 'asset', stage: 'review' },
     { title: '🖼️ 딜러리리뷰 첫 글 태그·프로필 정리 (기본 #첫글·기본 이미지)', owner: 'content', stage: 'review' },
     { title: '📜 폐업 소상공인 재기 지원 청원 등록 (국민동의청원, 찬성 100명)', owner: 'contest', stage: 'review' },
-    { title: '🚚 물류앱 기준표 2건 수정·방별 담당자 휴무 분담 폰에서 확인', owner: 'leader', stage: 'review' },
+    { title: '📦 12월 4일 입고 전표 신규 코드 221763·렉 차이 2건 현장 확인', owner: 'leader', stage: 'review' },
+    { title: '✅ 네이버 파이 DEX·AMM 3편 유동성 풀 글 발행 (224503007475)', owner: 'asset', stage: 'done' },
     { title: '✅ 티스토리 2027 최저임금 글 발행 (/93)', owner: 'content', stage: 'done' },
     { title: '✅ 딜러리리뷰 개설 + 순수 리뷰 첫 글 2편 발행', owner: 'content', stage: 'done' }
   ];
@@ -458,8 +458,8 @@
   ];
   /* 날짜가 정해진 확인 — scheduled-actions 의 once 일정 */
   var WEEKLY_DATES = [
-    { date: '2026-12-03', time: '18:00', name: '🟣 파이 DEX·AMM 3편', note: '7부작 세 번째 — 초안 검수' },
-    { date: '2026-12-03', time: '20:00', name: '💄 올리브영 큐레이터·향수 글 이어하기', note: '앱 큐레이터 약관 동의 + 향수 글 링크 연동' },
+    { date: '2026-12-04', time: '18:00', name: '🟣 파이 DEX·AMM 4편', note: '7부작 네 번째 — AMM 무인 자동 가격 계산기' },
+    { date: '2026-12-04', time: '19:00', name: '💰 애드센스 재검토 알림', note: '새 글 누적 확인 후 재신청 검토' },
     { date: '2026-12-07', time: '18:00', name: '🟣 파이 DEX·AMM 7부작 마지막', note: '7편째 초안 검수' },
     { date: '2026-12-11', time: '10:00', name: '🎨 음성 표어·블로그 공모전 마감', note: '표어 메일 접수 · 블로그 글 마감' },
     { date: '2026-12-15', time: '09:00', name: '🤖 모두의 AI 출시 확인 알림', note: '전 국민 오픈·무료 여부·활용 확인' },
@@ -474,6 +474,13 @@
   var RETIRED_IDS = ['a02', 'a61'];
 
   var DEFAULT_ARCHIVE = [
+    { id: 'a105', date: '2026-12-03', cat: '물류', title: '📦 12월 4일 진천센터 입고 전표 3종 정리 (272PLT·12,195박스)', note: '이동량·푸드웨어 입고예정·출고예정(입고분) 3장을 방·렉 위치별로 합산했다. 신규 코드 221763과 기준표·적치로케이션 차이 2건을 짚어 현장 확인을 남겼다.' },
+    { id: 'a104', date: '2026-12-03', cat: '공모전·문서', title: '🏫 디지털 학원 출시·외국인 홍보 보고서(2,513줄) & 드론관제사 검증', note: '학원법·원격평생교육시설 신고·체류외국인 유입 전략을 11장 보고서로 정리했다. 국민평생교육원 드론관제사 1급은 등록 민간자격(발급비 8~9만 원)으로 법적 조종 자격을 대신하지 못함을 확인했다.', path: 'work/digital-academy/2026-12-03-출시-조사보고서.md' },
+    { id: 'a103', date: '2026-12-03', cat: '공모전·문서', title: '📘 피클 50문 50답 인터뷰 보고서 완성 & 개인 작업실 수록', note: '10개 주제 50문 50답(9,630자)을 보고서로 묶고 개인 작업실 미니앱 「자료·읽기」 탭에 전문을 실었다. 크몽 AI 창작물 기준(2026-01)상 실전 질문법 재구성 또는 일반 전자책 서점을 권했다.', path: 'work/kmong/2026-12-03-피클-50문50답-인터뷰-보고서.md' },
+    { id: 'a102', date: '2026-12-03', cat: '마켓', title: '💄 핫템 뷰티 775종 대량조사 & 마켓 뷰티 시리즈 12편 완성', note: '9개 뷰티 카테고리 775종을 가격·재구매·인기 기준으로 조사하고, 마켓 보유 뷰티 상품 12편 블로그 시리즈를 새로 완성했다.', path: 'work/research/2026-12-03-뷰티-제휴상품-대량조사.md' },
+    { id: 'a101', date: '2026-12-03', cat: '블로그·티스토리', title: '🌿 네이버 건강 블로그(한파·혈압 관리 5가지) 초안 완성', note: '12월 1일 질병관리청 한랭질환 감시체계 시작 보도자료 등 공식 출처 6건을 반영해 1,260자 초안을 작성했다. 발행 승인 대기 중.', path: 'work/blog/2026-12-03-건강-블로그.md' },
+    { id: 'a100', date: '2026-12-03', cat: '블로그·티스토리', title: '🏛️ 티스토리 연금저축·IRP·ISA 원고 초안 완성 (8,063자)', note: '연금저축·IRP 900만 원 세액공제와 ISA 만기 전환 300만 원(공식 출처 14건, 2027 개정안 구분) 원고를 완성했다. 발행 승인 대기 중.', path: 'work/blog/2026-12-03-티스토리-국가정보.md' },
+    { id: 'a99', date: '2026-12-03', cat: '블로그·티스토리', title: '🟣 네이버 파이 DEX·AMM 3편 발행 완료 (유동성 풀)', note: '제목 1번으로 전체공개 발행(224503007475)하고 공식 출처 7건·꼬리말 3건 클릭 링크와 비로그인 HTML 일치까지 검증했다.', url: 'https://blog.naver.com/lkj7670/224503007475', path: 'work/blog/2026-12-03-파이-DEX-3편.md' },
     { id: 'a98', date: '2026-12-03', cat: '웹앱', title: '📊 딜러리세상 주간 성과표 미니앱 신설 + 일요일 20시 자동 수집', note: '인기 글 TOP 5·검색어·고객 고민·다음 주 추천 주제를 한눈에 보는 주간 성과표 미니앱을 만들고, 매주 일요일 20:00 네이버·티스토리 통계와 독자 고민을 자동 수집해 갱신하도록 묶었다.', path: 'work/mini-apps/dealer-analytics/index.html' },
     { id: 'a97', date: '2026-12-02', cat: '공모전·문서', title: '📄 개인 체납 정리·생계형 소멸특례 보고서 (PDF 6쪽·원본)', note: '홈택스·건강보험공단 확정 자료를 바탕으로 시효·특례 요건·확인할 일 순서를 객관적 수치 중심으로 6쪽 PDF와 수정용 원본으로 정리했다. 세무서·공단 확인 전 선납은 보류.', path: 'work/research/2026-12-02-체납-정리-및-특례-보고서.pdf' },
     { id: 'a96', date: '2026-12-02', cat: '마켓', title: '💄 CJ ONE 통합회원 전환·올리브영 로그인 + 5곳 SEO·마케팅 진단', note: '선불폰 본인인증으로 CJ ONE 통합회원 전환과 올리브영 온라인몰 로그인을 마쳤다(큐레이터 약관 동의는 모바일 앱 전용). 같은 날 3개 AI 매뉴얼을 클론해 홈페이지·전자명함·티스토리·네이버·크리에이터샵 5곳의 긴급 Top 5 진단 보고서도 완성했다.', path: 'work/research/2026-12-02-자사사이트-SEO-마케팅-진단보고서.md' },
