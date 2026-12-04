@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6f5c">
-<meta name="description" content="딜러리세상 작업실 — 지금 돌아가는 축과 자동 루틴, 모션 효과 사전, 공모전·체험단 판, 지난 작업 보관실을 한 화면에서.">
+<meta name="description" content="딜러리세상 작업실 — 지금 돌아가는 축과 자동 루틴, 모션 효과 사전, 공모전·체험단 판, 지난 작업 보관실, 공부자료(교육자료)를 한 화면에서.">
 <meta property="og:title" content="딜러리세상 작업실">
 <meta property="og:description" content="AI 사무실 현황 · 모션 사전 · 공모전 판 · 작업 보관실">
 <meta property="og:image" content="og-image.png">
@@ -292,6 +292,9 @@ html.ylk-locked #ylkGate{
     <button class="tab" type="button" data-view="archive">
       <span class="tab-ico" aria-hidden="true">📦</span><span class="tab-label">보관실</span>
     </button>
+    <button class="tab" type="button" data-view="study">
+      <span class="tab-ico" aria-hidden="true">📚</span><span class="tab-label">교육자료</span>
+    </button>
   </nav>
   </div>
 
@@ -550,7 +553,62 @@ html.ylk-locked #ylkGate{
       </div>
     </section>
 
-    <!-- ================= 4. 보관실 ================= -->
+    <!-- ================= 4. 교육자료 ================= -->
+    <section id="view-study" class="view" hidden aria-label="교육자료">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>📚 교육자료</h2>
+          <span class="chip soft">2건</span>
+        </div>
+        <p class="lead">유튜브에서 본 공부자료를 <b>요약 없이 전체 내용</b>으로 정리해 두었습니다. 카드를 누르면 새 창에서 열리고, 위쪽 <b>목차</b>를 눌러 원하는 대목으로 바로 갈 수 있습니다.</p>
+        <div class="study-list" id="studyList">
+          <a class="study-card" href="study/park-jonghoon-money.html" target="_blank" rel="noopener">
+            <span class="study-top">
+              <span class="study-ico gold" aria-hidden="true">💰</span>
+              <span class="study-cat">경제 · 돈</span>
+              <span class="study-len">1시간 45분</span>
+            </span>
+            <b class="study-title">박종훈 「가짜 돈, 진짜 부」 풀버전</b>
+            <span class="study-desc">지식인초대석 전체 자막 정리 · 영상 목차 순서대로 상세 · 용어 8묶음 · 복습 질문 15개</span>
+            <span class="study-tags"><i>#돈의두번배신</i><i>#자산배분</i><i>#금리</i><i>#달러·금</i><i>#부동산</i></span>
+            <span class="study-foot">
+              <span class="study-src">지식인사이드 · 2026-11-25</span>
+              <span class="study-go">공부자료 열기 →</span>
+            </span>
+          </a>
+
+          <a class="study-card" href="study/ai-webdesign-sidehustle.html" target="_blank" rel="noopener">
+            <span class="study-top">
+              <span class="study-ico green" aria-hidden="true">🖥️</span>
+              <span class="study-cat">부업 · 홈페이지</span>
+              <span class="study-len">전체 자막</span>
+            </span>
+            <b class="study-title">AI 웹사이트 부업 — 디자인 1도 몰라도 (김육아 풀버전)</b>
+            <span class="study-desc">레퍼런스 분석 → 기획서 → 클로드 코드 제작 → 아임웹 업로드 → 판매·관리비 구조까지</span>
+            <span class="study-tags"><i>#클로드코드</i><i>#아임웹</i><i>#랜딩페이지</i><i>#첫화면3초</i><i>#월관리비</i></span>
+            <span class="study-foot">
+              <span class="study-src">김육아유튜브 · 2026-11-28</span>
+              <span class="study-go">공부자료 열기 →</span>
+            </span>
+          </a>
+        </div>
+        <p class="study-note">📌 영상에 나온 매출·단가 숫자는 <b>말한 사람의 주장</b>이고, 확인된 사실과 구분해 표시해 두었습니다. 자료는 공부용으로만 열람하세요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>🗂️ 어떻게 쓰면 좋을까</h2>
+        </div>
+        <ul class="study-how">
+          <li><b>처음 볼 때</b> — 맨 위 목차만 훑고, 궁금한 대목으로 바로 이동</li>
+          <li><b>두 번째 볼 때</b> — 각 자료 맨 끝의 <b>복습 체크리스트</b>로 스스로 질문에 답해 보기</li>
+          <li><b>실제로 쓸 때</b> — 「우리 사업에 적용할 핵심 포인트」만 펼쳐 두고 하나씩 실행</li>
+          <li><b>새 자료를 넣을 때</b> — <code>work/study/</code>에 정리본을 만들고 <code>study/</code>에 HTML을 넣은 뒤 이 방에 카드 한 장 추가</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 5. 보관실 ================= -->
     <section id="view-archive" class="view" hidden aria-label="보관실">
       <div class="panel">
         <div class="panel-head">

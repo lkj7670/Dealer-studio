@@ -1,5 +1,5 @@
 /* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v35) */
-var CACHE = 'dealer-studio-v42';
+var CACHE = 'dealer-studio-v43';
 var FILES = [
   './',
   'index.html',
@@ -12,6 +12,8 @@ var FILES = [
   'saju-data/index.json',
   'progress.html',
   'easy-sheet.html',
+  'study/park-jonghoon-money.html',
+  'study/ai-webdesign-sidehustle.html',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',

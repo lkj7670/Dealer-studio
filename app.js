@@ -10,7 +10,7 @@
   var KEY_V1 = 'dealer-studio-v1';
 
   /* 화면 기준 시각 — 배포할 때마다 이 값만 고치면 배지가 바뀝니다. */
-  var SYNCED_AT = '2026-12-04 05:00 KST';
+  var SYNCED_AT = '2026-12-04 17:05 KST';
 
   /* =========================================================
      1. 기본 데이터
@@ -779,7 +779,7 @@
      4. 탭 · 날짜
      ========================================================= */
   function switchView(name) {
-    ['office', 'motion', 'contest', 'archive'].forEach(function (v) {
+    ['office', 'motion', 'contest', 'archive', 'study'].forEach(function (v) {
       var sec = $('#view-' + v);
       if (sec) sec.hidden = (v !== name);
     });
