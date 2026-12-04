@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="robots" content="noindex">
+<title>기획안 · 모의투자 앱 1장 (딜러리 연습장) — 시세 라이선스·법률·화면 구성</title>
+<style>
+:root{--fg:#1d2321;--muted:#5f6d68;--line:#e3e7e4;--accent:#1f6f5c;--accent-2:#2c8b73;--soft:#f2f8f5;--bg:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 72px;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:17px;line-height:1.82;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+a{color:#14614f}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;gap:8px}
+.topbar a{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#12513f;text-decoration:none;
+  background:var(--soft);border:1px solid #d6e8e0;border-radius:999px;padding:9px 14px;min-height:40px}
+.topbar a:active{background:#e3f2ec}
+header.hero{padding:26px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.kicker{display:inline-block;font-size:12.5px;font-weight:800;color:#8a6a12;background:#fbf3dd;border-radius:999px;padding:4px 11px;letter-spacing:.01em}
+h1{font-size:1.46rem;line-height:1.45;margin:.55em 0 .5em;letter-spacing:-.03em}
+.meta{font-size:14.5px;color:var(--muted);line-height:1.75;margin:0}
+.meta b{color:#2b3a35}
+.meta a{word-break:break-all}
+h2{font-size:1.2rem;line-height:1.5;margin:2.4em 0 .75em;padding:.55em .7em;background:var(--soft);
+  border-left:5px solid var(--accent);border-radius:8px;letter-spacing:-.02em;scroll-margin-top:64px}
+h3{font-size:1.05rem;margin:1.9em 0 .55em;color:#12493b;letter-spacing:-.02em;scroll-margin-top:64px}
+h4{font-size:1rem;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0 1em;padding-left:1.3em}
+li{margin:.34em 0}
+li>ul,li>ol{margin:.3em 0}
+strong{color:#0d4136;font-weight:800}
+hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+blockquote{margin:1em 0;padding:.8em 1em;background:#f7faf9;border-left:4px solid #b9d8cc;border-radius:0 8px 8px 0;
+  color:#33453f;font-size:.97em}
+blockquote p{margin:.35em 0}
+code{background:#f1f4f2;padding:.12em .38em;border-radius:4px;font-size:.92em;word-break:break-all}
+pre{background:#12211d;color:#e8f3ee;padding:14px 15px;border-radius:12px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0;color:inherit}
+.toc{margin:6px 0 22px;background:#fbfcfb;border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px}
+.toc h2{background:none;border:0;padding:0;margin:.2em 0 .6em;font-size:1.05rem;color:#12493b}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc>ol>li{margin:.1em 0}
+.toc>ol>li>a{display:block;padding:9px 2px;font-size:15.5px;font-weight:700;text-decoration:none;color:#1c4a3e;
+  border-bottom:1px dashed #e7ecea;line-height:1.5}
+.toc .toc-sub{list-style:none;margin:.1em 0 .5em .4em;padding:0}
+.toc .toc-sub li a{display:block;padding:5px 2px;font-size:14px;color:#54655f;text-decoration:none;line-height:1.5}
+.toc a:active{color:var(--accent-2)}
+.table-wrap{overflow-x:auto;margin:1em 0 1.6em;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;min-width:100%}
+table.wide{min-width:520px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;font-weight:800;white-space:nowrap;font-size:14.5px;color:#20463c}
+tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{border-right:0}
+td:first-child{font-weight:700;color:#22322d}
+.note{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:12px 14px;font-size:15.5px;color:#5d4a12;margin:1.1em 0}
+.warn{background:#fdf1ef;border:1px solid #f2d3cc;border-radius:12px;padding:12px 14px;font-size:15.5px;color:#7a3226;margin:1.1em 0}
+.ok{background:#eef7f2;border:1px solid #cfe8dc;border-radius:12px;padding:12px 14px;font-size:15.5px;color:#1d5844;margin:1.1em 0}
+.foot{margin:3em 0 0;padding-top:1.4em;border-top:1px solid var(--line)}
+.backbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;
+  background:var(--accent);color:#fff!important;font-weight:800;font-size:16px;text-decoration:none;margin:1.2em 0 0}
+.backbtn:active{background:#195a4b}
+.src{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:14px;word-break:break-all}
+.src ol{padding-left:1.4em}
+.src li{margin:.45em 0}
+@media (max-width:480px){
+  table{font-size:13.5px;line-height:1.6}
+  th{white-space:normal;font-size:13px}
+  th,td{padding:8px 9px}
+}
+@media (max-width:420px){
+  body{font-size:16.5px;line-height:1.78}
+  h1{font-size:1.3rem}
+  h2{font-size:1.12rem;padding:.5em .6em}
+  h3{font-size:1rem}
+  table{font-size:14px}
+  th,td{padding:9px 10px}
+  .wrap{padding:0 13px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 딜러리 작업실로 돌아가기</a></div>
+<div class="wrap">
+<header class="hero">
+  <span class="kicker">📚 기획안 · 교육자료 방</span>
+  <h1>모의투자 앱 1장 기획안 — 「딜러리 연습장」</h1>
+  <p class="meta">작성 2026-12-05 · 조사·근거 확인일 2026-12-05 · <b>아직 만들지 않음. 이 글은 회의용 기획안</b></p>
+  <p class="meta">한 장으로 읽는 순서: <b>① 요약 → ③ 시세(어디까지 무료인가) → ④ 법률(무엇을 넣으면 안 되는가) → ⑩ 정할 것</b></p>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#s1">1. 1장 요약 (한 화면)</a></li>
+    <li><a href="#s2">2. 기획 요구를 그대로 옮기면</a></li>
+    <li><a href="#s3">3. 시장별 실시간 시세 — 어떤 길이 열려 있나</a>
+      <ul class="toc-sub">
+        <li><a href="#s3-1">3-1. 먼저 알아야 할 구조</a></li>
+        <li><a href="#s3-2">3-2. 시장별 실제 가능 범위</a></li>
+        <li><a href="#s3-3">3-3. 무료 플랜의 숨은 함정 3가지</a></li>
+        <li><a href="#s3-4">3-4. 「세 시장 조합」 3안</a></li>
+        <li><a href="#s3-5">3-5. 추천 순서</a></li>
+      </ul>
+    </li>
+    <li><a href="#s4">4. 법적 체크 (가장 중요)</a>
+      <ul class="toc-sub">
+        <li><a href="#s4-1">4-1. 금융투자업인가</a></li>
+        <li><a href="#s4-2">4-2. 유사투자자문업인가</a></li>
+        <li><a href="#s4-3">4-3. 넣으면 신고 대상이 되는 기능</a></li>
+        <li><a href="#s4-4">4-4. 시세 표시 라이선스</a></li>
+        <li><a href="#s4-5">4-5. 개인정보</a></li>
+        <li><a href="#s4-6">4-6. 저작권</a></li>
+        <li><a href="#s4-7">4-7. 넣어야 할 고지 문구 초안</a></li>
+      </ul>
+    </li>
+    <li><a href="#s5">5. 비슷한 서비스 비교</a></li>
+    <li><a href="#s6">6. 매일 쓰게 만드는 장치 5개</a></li>
+    <li><a href="#s7">7. 블로그 유입 → 광고 흐름</a></li>
+    <li><a href="#s8">8. 화면 구성 초안</a></li>
+    <li><a href="#s9">9. 무료로 시작할 때의 한계와 유료 전환 지점</a></li>
+    <li><a href="#s10">10. 정해야 할 것 (선택 항목)</a></li>
+    <li><a href="#s11">11. 확인이 더 필요한 것 (지어내지 않음)</a></li>
+    <li><a href="#s12">12. 근거 출처</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<h2 id="s1">1. 1장 요약 (한 화면)</h2>
+<div class="table-wrap">
+<table class="wide">
+<tbody>
+<tr>
+  <td>① 풀려는 문제</td>
+  <td>투자를 배우고 싶어도 ① 진짜 돈을 넣기는 무섭고 ② 증권사 모의투자는 계좌·앱 설치·3개월 기간 제한으로 매일 하기가 귀찮고 ③ 유튜브·리딩방은 남의 종목만 따라 하게 된다. <b>“진짜 시세로, 내 돈 안 쓰고, 매일 3분 연습”</b> 할 곳이 없다.</td>
+</tr>
+<tr>
+  <td>② 누구를 위해</td>
+  <td>20~50대 투자 입문자·재테크 관심층. 그중에서도 <b>블로그 검색으로 들어오는 방문자</b>. 이들이 글을 읽고 → 앱을 눌러 3분 연습하고 → 다시 블로그로 돌아와 광고를 보는 구조를 만든다.</td>
+</tr>
+<tr>
+  <td>③ 어떤 방법</td>
+  <td>실제 시장 시세를 받아(국내·미국·코인) 가상 자금으로 매매 연습하는 <b>웹앱(PWA)</b>. 하루 시작 자금을 정해 주고, 연속 참여일수·주간 리그·복기 노트로 매일 오게 만든다. <b>앱은 무료 배포</b>하고, 수익은 <b>블로그 광고</b>로 낸다. 앱 안에는 광고·결제·추천 종목을 넣지 않는다.</td>
+</tr>
+<tr>
+  <td>④ 다른 대안</td>
+  <td>(A) 앱 없이 <b>매일 시장 브리핑 글만</b> 쓴다 — 비용 0, 지금 바로 가능, 다만 “직접 해 보는 재미”가 없다. (B) <b>나만 쓰는 연습장</b>으로 만든다 — 3시장 실시간이 무료·합법, 다만 블로그 유입 장치가 안 된다. (C) <b>코인만 공개 앱</b>으로 만든다 — 월 4만 원대로 합법 공개 가능, 다만 “세 시장” 요구가 줄어든다. (D) 증권사 모의투자를 그대로 쓰라고 안내한다 — 만들 게 없지만 우리 쪽에 남는 게 없다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>한 줄 결론</h3>
+<blockquote>
+  <p><b>“세 시장 실시간 + 무료 공개 배포 + 광고” 세 개를 동시에 만족하는 무료 합법 조합은 없습니다.</b></p>
+  <p>가장 현실적인 1단계는 <b>(B) 나만 쓰는 연습장을 먼저 만들어 매일 써 보고</b>, 블로그에는 <b>(A) 브리핑 글</b>로 사람을 모은 뒤, 광고(애드센스) 승인 후 <b>(C) 코인 공개 앱</b>으로 넓히는 순서입니다.</p>
+</blockquote>
+<p><b>이유(가장 중요):</b> 국내 주식 시세는 <b>한국거래소(KRX)가 배포 권한을 갖고 코스콤이 유통</b>하는데, <b>개인·비영리·교육 면제 조항이 없습니다.</b> 증권사 API도 “내 투자 목적”까지만 허용됩니다. 즉 <b>남에게 보여 주는 순간</b> 라이선스가 필요합니다. (3장·4장에 근거)</p>
+
+<h2 id="s2">2. 기획 요구를 그대로 옮기면</h2>
+<p>이 기획안은 아래 다섯 가지 요구에서 출발했습니다. 요구와 기획서 반영 내용을 나란히 둡니다.</p>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>요구</th><th>기획서에 반영한 내용</th></tr></thead>
+<tbody>
+<tr><td>“가상의 투자 앱 … 매일 연습”</td><td>매일 3분 안에 끝나는 연습 루프 (6장)</td></tr>
+<tr><td>“지금 시장이 똑같아야 돼, 움직임이”</td><td>실제 시세 연동 — 가능한 범위와 비용은 3장</td></tr>
+<tr><td>“가상 투자금을 만들어서 투자하면 실시간으로 연동”</td><td>가상 계좌 + 실시간 평가금액</td></tr>
+<tr><td>“국내 주식, 미국 주식, 코인. 다 해야지”</td><td>3시장. 단 <b>공개 배포 시 국내는 사실상 불가</b> (3장)</td></tr>
+<tr><td>“블로그에 뿌려서 무료로 나눠 주고, 사람들 쓰게 한 다음 광고”</td><td>앱 = 블로그 유입 장치, 수익 = 블로그 광고 (7장)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s3">3. 시장별 실시간 시세 — 어떤 길이 열려 있나</h2>
+
+<h3 id="s3-1">3-1. 먼저 알아야 할 구조 (쉬운 말로)</h3>
+<ul>
+  <li>주식 가격은 <b>공짜 정보가 아닙니다.</b> 거래소가 “이 가격을 누구에게 보여 줄 권리”를 팔고, 한국은 <b>코스콤</b>이 그 유통 창구입니다.</li>
+  <li>코스콤 문서에 <b>“비영리·개인·교육이라서 면제”라는 조항이 없습니다.</b> 반대로 <b>“개인가입자는 자기 자산 관리 목적에만, 제3자에게 분배·제공 금지”</b>라고 못 박혀 있습니다. (코스콤 정보이용정책, 2024-01-01 시행 / 확인 2026-12-05)</li>
+  <li>증권사 오픈API(한국투자·키움·LS)는 <b>“내 계좌, 내 투자”</b> 용입니다. 남에게 보여 주는 서비스는 <b>법인 제휴</b> 영역이고, 제휴를 해도 <b>시세는 KRX·해외거래소와 따로 계약</b>해야 합니다.</li>
+</ul>
+
+<h3 id="s3-2">3-2. 시장별 실제 가능 범위</h3>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>시장</th><th>무료로 “나 혼자” 쓸 때</th><th>무료로 “남에게 공개”</th><th>공개할 때 최저 유료 경로</th></tr></thead>
+<tbody>
+<tr>
+  <td>국내 주식</td>
+  <td>✅ 한국투자증권 KIS Developers <b>모의투자 앱키</b>(이용료 0원) — 모의 도메인 <code>openapivts.koreainvestment.com:29443</code>. 실시간 체결·호가는 WebSocket</td>
+  <td>❌ <b>불가.</b> KIS 약관 “시세정보는 개인의 업무에 한하여, 제3자 제공 금지”. KRX OPEN API도 “비상업적 목적만, 대가 청구 금지, 제3자 제공 불가”(1일 1만 회). 공공데이터포털 주식시세정보는 공공누리 4유형 + “상업적 여부와 무관하게 재배포 엄격 금지”</td>
+  <td><b>코스콤 정보이용계약.</b> 단 오픈API 플랫폼은 <b>법인(핀테크 업종)만</b> 계약 가능 → 개인 불가. 「옵션3 웹사이트 체결가서비스용」은 정액제이나 <b>단가 비공개(견적)</b></td>
+</tr>
+<tr>
+  <td>미국 주식</td>
+  <td>✅ <b>Finnhub 무료</b> — 실시간 미국 주가, 분당 60회, WebSocket 50종목. 또는 KIS 해외 현재가(<code>HHDFS00000300</code>)</td>
+  <td>❌ <b>불가.</b> Finnhub는 <b>모든 self-serve 플랜이 personal use</b>(유료 $199짜리도). Alpaca 공식 답변 “재배포 불가”</td>
+  <td><b>Twelve Data Venture $149/월</b>(연 결제 $124/월) — 상업 표시 허용. Finnhub 상업은 Enterprise 견적</td>
+</tr>
+<tr>
+  <td>코인</td>
+  <td>✅ <b>업비트·빗썸 공개 WebSocket</b> (인증·키 불필요, 무료, 실시간)</td>
+  <td>❌ <b>불가(약관상).</b> 업비트는 “<b>타인의 투자 판단을 돕기 위한 서비스·플랫폼에 사용</b>”을 명시적으로 금지. 코인원도 2026-12-18부터 제3자 제공·대가 수취 금지로 개정</td>
+  <td><b>CoinGecko Basic $29/월</b>(연 결제) — 상업 표시 + 출처 표기 허용, 갱신 10초. 무료 Demo는 상업 불가</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s3-3">3-3. 무료 플랜의 숨은 함정 3가지</h3>
+<div class="warn">
+<ol>
+  <li><b>“광고 붙이면 상업용”</b>: 바이낸스 약관은 “<b>광고·추천 수수료로 이익을 얻는 앱</b>”을 상업 이용으로 규정합니다(2020~2023년 판본 기준, 현행 문구 확인 필요). 즉 <b>블로그 광고를 붙이는 순간</b> 무료 플랜 자격이 사라지는 제공자가 많습니다.</li>
+  <li><b>과거 차트도 유료</b>: Finnhub 무료는 <b>현재가만</b> 주고 <b>OHLC(차트) 캔들 없음</b>. 연습 앱은 차트가 필수라 이게 발목을 잡습니다.</li>
+  <li><b>모의투자 도메인의 시세는 정확도가 떨어질 수 있음</b>: KIS 공식 저장소 경고 — “모의투자 환경은 유동성이 제한되어 <b>일부 종목·기간에서 시세가 누락되거나 부정확</b>할 수 있다.”</li>
+</ol>
+</div>
+
+<h3 id="s3-4">3-4. 「세 시장 조합」 3안</h3>
+<h4>안 1 — 나만 쓰는 연습장 (무료, 합법)</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>항목</th><th>소스</th><th>비용</th></tr></thead>
+<tbody>
+<tr><td>국내+미국</td><td>한국투자증권 KIS Developers (모의 앱키)</td><td>0원</td></tr>
+<tr><td>코인</td><td>업비트 공개 WebSocket</td><td>0원</td></tr>
+<tr><td>호스팅</td><td>GitHub Pages 같은 정적 호스팅</td><td>0원</td></tr>
+<tr><td><b>합계</b></td><td><b>월 0원</b>(통신비·전기료 제외)</td><td><b>0원</b></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li>장점: 지금 바로 가능. 세 시장 실시간. 계좌·API 모두 본인 것.</li>
+  <li>한계: <b>블로그에 못 올림.</b> 본인 폰·PC에서만. 모의 앱키는 <b>초당 1건</b>(2026-04-20 공지)이라 여러 종목 동시 갱신은 느림 → WebSocket(앱키당 1세션·41건 등록)으로 보완.</li>
+</ul>
+
+<h4>안 2 — 블로그 유입용 공개 앱 (코인만)</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>항목</th><th>소스</th><th>비용</th></tr></thead>
+<tbody>
+<tr><td>코인</td><td>CoinGecko Basic (상업 라이선스 + “Data powered by CoinGecko” 표기)</td><td><b>$29/월</b>(연 결제, 월 결제 시 $35) ≈ 월 4만 원 안팎</td></tr>
+<tr><td>국내·미국</td><td><b>표시하지 않음</b>(또는 후순위)</td><td>—</td></tr>
+<tr><td>호스팅</td><td>Cloudflare Workers 무료(1일 10만 요청, 정적 파일 무제한)</td><td>0원</td></tr>
+<tr><td><b>합계</b></td><td>—</td><td><b>약 월 4만 원</b></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li>장점: <b>합법적으로 공개 배포 + 광고 가능.</b> 코인은 24시간 움직여서 “매일 연습”에 유리.</li>
+  <li>한계: “국내·미국도”라는 요구를 못 채움. 갱신 10초(체감 실시간은 아님).</li>
+</ul>
+
+<h4>안 3 — 유료 라이선스로 3시장 공개 (현실성 낮음)</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>항목</th><th>소스</th><th>비용</th></tr></thead>
+<tbody>
+<tr><td>코인</td><td>CoinGecko Basic</td><td>월 $29</td></tr>
+<tr><td>미국</td><td>Twelve Data Venture</td><td>월 $149~</td></tr>
+<tr><td>국내</td><td>코스콤 정보이용계약</td><td><b>견적(비공개)</b> — 2017년 업계 보도 기준 “1인당 월 1,500원 + 기본료 월 2,000만 원” 사례가 있었음(구버전·확인 필요)</td></tr>
+<tr><td><b>합계</b></td><td>—</td><td><b>월 수십만 원 ~ 수천만 원</b></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li>결론: <b>개인 블로그 광고 수익으로 회수 불가능한 구조.</b> 게다가 국내는 <b>법인·핀테크 업종</b>이 아니면 계약 자체가 안 됩니다.</li>
+</ul>
+
+<h3 id="s3-5">3-5. 추천 순서</h3>
+<div class="ok">
+  <p><b>1단계는 안 1(나만 쓰는 연습장)로 만든다.</b></p>
+  <p>이유: ① 비용 0원 ② 지금 바로 합법 ③ 세 시장 실시간 ④ “매일 쓰는 재미”를 먼저 검증할 수 있음.</p>
+  <p><b>2단계에서 안 2(코인 공개 앱)로 넓힌다.</b> 단 광고(애드센스) 승인 후.</p>
+</div>
+
+<h2 id="s4">4. 법적 체크 (가장 중요)</h2>
+
+<h3 id="s4-1">4-1. 이 앱이 “금융투자업”인가? → <b>아니다</b></h3>
+<ul>
+  <li>실제 주문 중개·자금 운용이 없으므로 투자매매·중개·투자일임에 해당하지 않습니다.</li>
+  <li><b>투자자문업</b>은 1:1 자문이어야 하므로 해당 없음(자본시장법 §7⑦, §18).</li>
+</ul>
+
+<h3 id="s4-2">4-2. “유사투자자문업”인가? → <b>조언을 넣지 않으면 아니다</b></h3>
+<ul>
+  <li>법 조문(§101①): <b>“고객으로부터 일정한 대가를 받고</b> … 금융투자상품에 대한 <b>투자판단 또는 가치에 관한 개별성 없는 조언</b>”이 요건입니다. <b>대가 + 조언</b> 두 개가 모두 있어야 합니다.</li>
+  <li>이 앱: <b>무료</b>, <b>종목·매수·매도 시점을 권하지 않음</b>(사용자가 스스로 판단) → 요건 미충족.</li>
+  <li>금감원 자료도 같은 취지입니다: “<b>광고수익만 발생</b>하거나 시청자의 자발적 후원만 받는 경우 → 유사투자자문업 신고가 <b>불필요</b>” (금융감독원 보도자료, 2024-07-22).</li>
+  <li>즉 <b>블로그 광고 수익만으로는 유사투자자문업이 되지 않습니다.</b></li>
+</ul>
+
+<h3 id="s4-3">4-3. 그런데 “이걸 넣으면” 신고 대상이 됩니다</h3>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>넣고 싶은 기능</th><th>판정</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>“오늘의 추천 종목” / “AI가 골라 주는 종목”</td><td>❌ <b>위험</b></td><td>종목 선택 조언 = 유사투자자문. 대가성(광고)이 붙으면 신고 대상 주장 여지</td></tr>
+<tr><td>“수익률 1위 따라 하기” / “리딩 따라 매수”</td><td>❌ <b>위험</b></td><td>매매 시점·종목 제공</td></tr>
+<tr><td>유료 회원 + 댓글로 종목 질문·답변</td><td>❌ <b>금지</b></td><td><b>유료 고객과 온라인 의견 교환 = 투자자문업 등록</b> 영역(§7③, 2024-02-13 개정). 미등록 시 <b>3년 이하 징역 또는 1억 원 이하 벌금</b>(§445)</td></tr>
+<tr><td>수익률 과장 광고(“이 앱으로 300% 달성”)</td><td>❌ <b>금지</b></td><td>유사투자자문업자에게는 <b>미실현·허위 수익률 표시 금지</b>(§101의2②3)</td></tr>
+<tr><td><b>랭킹·기록·복기·연속일수</b></td><td>✅ <b>안전</b></td><td>게임 기록일 뿐, 투자 판단 제공 아님</td></tr>
+<tr><td><b>“가상 자금” 명시 + 출처 표기</b></td><td>✅ <b>필수</b></td><td>오인 방지</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+  <p><b>한 가지 더 — 신고 자체가 쉽지 않습니다.</b> 유사투자자문업 신고에는 <b>사업자등록증</b>(업종: 증권정보제공업·온라인정보제공업 등)과 <b>금융투자교육원 사전교육(8시간)</b>이 필요합니다. 그래서 신고가 필요해지는 순간 <b>앱이 막힙니다.</b> → <b>추천·리딩 기능은 처음부터 넣지 않는 것</b>이 유일하게 안전한 설계입니다.</p>
+</div>
+
+<h3 id="s4-4">4-4. 시세 표시(라이선스) — 이게 진짜 벽</h3>
+<ul>
+  <li>3장에 정리한 그대로입니다. <b>국내 주식은 공개 배포 불가</b>, 코인·미국은 <b>유료 라이선스</b> 필요.</li>
+  <li>위반 시: 계약 위반(손해배상·이용정지)이 1차 위험이고, KRX 약관 위반은 <b>이용승인 철회·손해배상 청구</b> 조항이 있습니다.</li>
+</ul>
+
+<h3 id="s4-5">4-5. 개인정보</h3>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>설계</th><th>개인정보 발생</th><th>해야 할 일</th></tr></thead>
+<tbody>
+<tr><td><b>회원 없이 기기 저장</b>(localStorage)</td><td>거의 없음</td><td>개인정보처리방침은 <b>애드센스 쿠키</b> 때문에 필요(구글 요구 문구 3종)</td></tr>
+<tr><td>로그인(이메일·소셜)</td><td>발생</td><td>수집·이용 동의, 보관·파기, 위탁 고지. <b>만 14세 미만은 법정대리인 동의</b> 필요</td></tr>
+<tr><td><b>청소년</b></td><td>—</td><td>토스 모의투자는 만 7~18세용. 아동까지 열면 14세 미만 동의 절차가 필요 → <b>“만 14세 이상” 또는 “로그인 없이 기기 저장”</b> 권장</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s4-6">4-6. 저작권</h3>
+<ul>
+  <li>종목명·티커는 사실 정보라 문제 없음. <b>기업 로고·뉴스 캡처·증권사 화면 캡처는 금지</b>.</li>
+  <li>차트 라이브러리는 <b>TradingView <code>lightweight-charts</code>(Apache-2.0, 출처 표기)</b> 사용 가능.</li>
+  <li>블로그에 앱 화면을 올릴 때도 <b>타사 앱 화면을 캡처해 쓰지 않기.</b></li>
+</ul>
+
+<h3 id="s4-7">4-7. 넣어야 할 고지 문구 (초안)</h3>
+<p><b>앱 첫 화면 하단 고정</b></p>
+<blockquote><p>이 앱은 <b>가상의 돈으로 연습하는 게임</b>입니다. 실제 투자 상품이 아니고, 실제 돈이 오가지 않습니다. 여기 있는 어떤 내용도 <b>투자 권유가 아닙니다.</b> 투자 판단과 손실은 모두 본인 책임입니다.</p></blockquote>
+<p><b>시세 옆 표기</b></p>
+<blockquote><p>시세 출처: ○○(예: 한국투자증권 OpenAPI) · ○○초 지연 · 연습용</p></blockquote>
+<p><b>결과·리그 화면</b></p>
+<blockquote><p>이 수익률은 <b>가상 자금 기준 게임 기록</b>이며 실제 수익이 아닙니다. 미래의 수익을 보장하지 않습니다.</p></blockquote>
+<p><b>블로그 글 하단</b></p>
+<blockquote><p>본 앱은 연습용 게임이며 투자 자문·추천을 하지 않습니다. (애드센스 승인 후) 이 글에는 광고가 포함됩니다.</p></blockquote>
+
+<h2 id="s5">5. 비슷한 서비스 비교</h2>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>서비스</th><th>무료</th><th>실시간/지연</th><th>3시장</th><th>화면·특징</th><th>매일 오게 하는 장치</th></tr></thead>
+<tbody>
+<tr><td><b>토스 모의투자</b>(미니앱)</td><td>무료</td><td>실시간</td><td>미국 중심</td><td>만 7~18세, 시작 $1,000, 분야별 랜덤 기업 추천</td><td><b>매일 랜덤박스</b>로 투자금 지급, 친구 초대 보상</td></tr>
+<tr><td><b>키움 상시 모의투자</b></td><td>무료(고객)</td><td>실시간</td><td>국내·해외</td><td>1~3개월 기간, 100만~5억 선택, 실제 HTS 화면</td><td>기간제 대회, 수익률 순위</td></tr>
+<tr><td><b>미래에셋 m.Stock 모의투자</b></td><td>무료</td><td>실시간</td><td>국내·해외·선물옵션</td><td>상시/그룹 모의투자, 성과 비교</td><td>그룹전(지인끼리)</td></tr>
+<tr><td><b>Investopedia Simulator</b></td><td>무료</td><td><b>20분 지연</b></td><td>미국만</td><td>6,000+ 종목·옵션, 기본 $100,000, 가상 수수료 $19.95</td><td>학급·친구 리그</td></tr>
+<tr><td><b>차트퀘스트</b>(1인 개발)</td><td>무료+광고</td><td>과거 차트 리플레이</td><td>국내</td><td><b>종목·날짜를 가린</b> 블라인드 매매, 20거래일, 30배속</td><td>‘오늘의 도전’, 봇 9개와 순위, 16가지 플레이 유형</td></tr>
+<tr><td><b>esi 주간 리그</b>(웹)</td><td>무료</td><td>지연(수십 분)</td><td><b>3시장</b></td><td>1,000만 원, 닉네임만, 브라우저 저장, 바이낸스+야후</td><td><b>주간 리그</b>(월요일 리셋)</td></tr>
+<tr><td><b>eToro 데모 / Stocktwits</b></td><td>무료</td><td>실시간/지연</td><td>미국·코인</td><td>소셜 커뮤니티 결합</td><td>팔로우·피드</td></tr>
+</tbody>
+</table>
+</div>
+<h3>읽을 점</h3>
+<ol>
+  <li><b>차트퀘스트가 가장 참고할 만합니다</b> — 1인 개발, 광고로 무료, 한국 주식, “판이 끝나면 정체 공개”라는 재미. 다만 <b>과거 시세 라이선스 근거는 공개돼 있지 않아</b> 그대로 따라 하면 위험합니다.</li>
+  <li><b>esi 리그</b>는 “3시장 웹앱”과 거의 같은 형태입니다. 시세를 <b>야후 파이낸스</b>에서 받고 “수십 분 지연”이라고 적어 두었는데, <b>야후 파이낸스는 공식 라이선스 API가 아니라</b> 약관상 안전하지 않습니다. → 우리는 그 방식을 택하지 않습니다.</li>
+  <li>증권사 모의투자는 <b>“3개월 뒤 계좌가 사라진다”</b>는 점이 최대 약점. 우리는 <b>끊기지 않는 기록</b>으로 차별화합니다.</li>
+</ol>
+
+<h2 id="s6">6. 매일 쓰게 만드는 장치 5개 (기획 요소)</h2>
+<ol>
+  <li><b>매일 아침 7시 “오늘의 시작 자금”</b> — 하루 100만 원 리셋. 어제 남은 종목은 자동 청산하고 <b>복기 카드 1장</b>을 먼저 보여 준다. (해외·코인은 24시간이라 주말에도 끊기지 않음)</li>
+  <li><b>연속 참여일수(스트릭)</b> — 하루 1회 매매 또는 복기 노트 작성 시 +1. 7일·30일·100일 배지. 끊기면 “오늘 1분이면 살아납니다” 알림.</li>
+  <li><b>주간 리그(닉네임만)</b> — 월요일 00:00 리셋, 1,000만 원 시작. <b>“수익률”이 아니라 “게임 기록”</b>으로 표기. 로그인 없이 닉네임+브라우저 저장.</li>
+  <li><b>복기 노트 3문장</b> — ① 왜 샀나 ② 왜 팔았나 ③ 다음엔 어떻게. 저장하면 그날 스트릭 인정. 나중에 “내가 가장 자주 한 실수”를 보여 준다.</li>
+  <li><b>기록 이미지 저장</b> — 오늘의 결과를 카드 이미지로 만들어 저장. 블로그·SNS에 올리면 자연 유입. (앱 안에 공유 버튼은 두되, <b>종목 추천 문구는 넣지 않음</b>)</li>
+</ol>
+<p><b>보조:</b> 관심종목 5개 알림(±3% 변동), “오늘의 시장 3줄”(지수·환율·비트코인).</p>
+
+<h2 id="s7">7. 블로그 유입 → 광고 흐름 (이 앱의 진짜 목적)</h2>
+
+<h3>7-1. 흐름도</h3>
+<pre><code>블로그 검색 유입
+   ↓ (글 안 버튼·QR)
+앱 열기 → 3분 연습 → 기록 이미지 저장
+   ↓                    ↓
+블로그로 복귀      SNS·지인 공유 → 새 유입
+   ↓
+애드센스 광고 노출 → 수익</code></pre>
+
+<h3>7-2. 블로그에 앱을 붙이는 방법 (제약 포함)</h3>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>방법</th><th>가능성</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td><b>글 안에 링크 버튼</b>(이미지+링크)</td><td>✅ 가장 안전</td><td>티스토리는 HTML 편집 가능. 앱을 새 창/새 탭으로</td></tr>
+<tr><td><b>QR 코드 이미지 삽입</b></td><td>✅ 안전</td><td>모바일 독자가 폰에서 바로 열기 좋음</td></tr>
+<tr><td><b>iframe으로 글 안에 앱 삽입</b></td><td>⚠️ 가능하나 비권장</td><td>티스토리는 iframe·스크립트 제한이 없다고 알려져 있으나(2차 자료), <b>애드센스 심사에서 상업성·품질 문제로 보일 수 있고</b>, 모바일에서 높이·뒤로가기 문제. → <b>링크 방식 권장</b></td></tr>
+<tr><td><b>PWA 홈화면 추가</b></td><td>✅</td><td>앱에 manifest를 넣어 “홈 화면에 추가” 안내. 티스토리 자체 앱은 없음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7-3. 전제 조건 — <b>광고 수익은 애드센스 승인 이후</b></h3>
+<ul>
+  <li>승인 전에는 <b>광고 수익 0원</b>입니다. 앱 링크·후기는 승인 전에도 올릴 수 있지만 광고만 없습니다.</li>
+  <li><b>애드핏은 선택지가 아닙니다</b>: 티스토리 <b>카카오 애드핏 신규 연동이 2026-06-29 종료</b>(기존 연동만 유지). 게다가 애드핏은 일평균 PV 500 등 자격 조건이 있었습니다.</li>
+  <li><b>티스토리 자체 광고</b>(2023-06~, 글 위/아래 1곳) 수익은 <b>티스토리 몫</b>입니다.</li>
+  <li>→ <b>현실적 선택은 구글 애드센스 하나.</b></li>
+  <li>참고: 애드센스 거절 사유 1순위가 <b>“가치가 별로 없는 콘텐츠”</b>입니다. <b>투자 앱을 붙이는 것만으로는 승인에 도움이 안 되고</b>, 오히려 주제가 섞이면 불리할 수 있습니다.</li>
+</ul>
+
+<h3>7-4. 승인 전 / 승인 후 — 할 수 있는 일 구분</h3>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>구분</th><th>승인 전 (지금)</th><th>승인 후</th></tr></thead>
+<tbody>
+<tr><td>앱</td><td>나만 쓰는 연습장(안 1) 제작·매일 사용</td><td>코인 공개 앱(안 2) 배포</td></tr>
+<tr><td>블로그</td><td><b>매일 시장 브리핑 글</b>(지수·환율·비트코인 3줄)로 유입 만들기, 앱 화면·기록 이미지 소개</td><td>글마다 앱 버튼 고정, 광고 노출</td></tr>
+<tr><td>사람 모으기</td><td>지인·가족에게 링크, 후기 댓글 쌓기</td><td>리그 참가자 모집</td></tr>
+<tr><td>수익</td><td><b>0원</b> (승인 전 광고 수익 없음)</td><td>애드센스 수익(지급 기준 $100)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7-5. 블로그를 어디에 붙일지 — <b>먼저 정해야 함</b></h3>
+<ul>
+  <li>이미 운영 중인 블로그의 주제가 <b>정부지원금·세금</b>처럼 투자와 다르면, 여기에 투자 앱을 붙이면 <b>주제가 섞여</b> 광고 심사에 불리할 수 있습니다.</li>
+  <li>개인 리뷰 블로그처럼 <b>광고·홍보·제휴를 넣지 않기로 한 채널</b>에는 이 앱을 붙이면 안 됩니다.</li>
+  <li>→ <b>투자 전용 블로그를 따로 두는 쪽</b>이 안전합니다. (10장 선택 항목 ⑤)</li>
+</ul>
+
+<h2 id="s8">8. 화면 구성 초안 (한 화면에 다 보이는 버튼식)</h2>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>화면</th><th>위쪽</th><th>가운데</th><th>아래쪽</th></tr></thead>
+<tbody>
+<tr><td><b>① 홈</b></td><td>오늘 날짜·연속 7일 배지</td><td><b>내 자산 큰 숫자</b>(가상 1,000,000원) + 어제 대비</td><td>큰 버튼 3개: <code>사고팔기</code> <code>시세</code> <code>복기</code></td></tr>
+<tr><td><b>② 시세</b></td><td>시장 탭: <code>국내</code> <code>미국</code> <code>코인</code></td><td>관심종목 5개 카드(가격·등락)</td><td><code>종목 찾기</code> 검색</td></tr>
+<tr><td><b>③ 사고팔기</b></td><td>종목명·현재가</td><td>수량 버튼(−/+), 금액 버튼(10%·25%·50%·전액)</td><td>빨강 <code>사기</code> / 파랑 <code>팔기</code></td></tr>
+<tr><td><b>④ 내 자산</b></td><td>총 평가금액</td><td>보유 종목 목록(평단·현재가·손익)</td><td><code>오늘의 복기 쓰기</code></td></tr>
+<tr><td><b>⑤ 복기</b></td><td>달력(참여한 날 색칠)</td><td>오늘의 3문장 입력</td><td><code>이미지로 저장</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li>하단 고정 탭 5개. 글자는 크게, 어려운 말은 괄호로 풀이(예: 평가금액 → “지금 팔면 받는 돈”).</li>
+  <li>첫 화면에 <b>면책 문구 1줄 상시 표시</b>(4-7).</li>
+</ul>
+
+<h2 id="s9">9. 무료로 시작할 때의 한계와 유료 전환 지점</h2>
+
+<h3>9-1. 무료로 하면 막히는 것</h3>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>한계</th><th>내용</th><th>언제 문제가 되나</th></tr></thead>
+<tbody>
+<tr><td><b>브라우저 CORS</b></td><td>코인 거래소 WebSocket은 브라우저에서 직접 붙지만, 일부 REST API는 막힘</td><td>미국·국내 REST를 브라우저에서 직접 부를 때</td></tr>
+<tr><td><b>API 키 노출</b></td><td>정적 웹앱에 키를 넣으면 <b>누구나 꺼내 씀</b></td><td>공개 배포하는 순간</td></tr>
+<tr><td><b>호출 한도</b></td><td>KIS 모의 초당 1건, Finnhub 분당 60회, CoinGecko Demo 월 1만 회</td><td>참가자 100명만 넘어도 부족</td></tr>
+<tr><td><b>정적 호스팅</b></td><td>GitHub Pages 무료로 충분</td><td>트래픽 늘어도 정적이면 무료</td></tr>
+<tr><td><b>서버가 필요한 지점</b></td><td>① 키 숨기기 ② 리그 순위 집계 ③ 여러 명 기록 저장</td><td><b>공개 배포 = 서버 필요</b></td></tr>
+<tr><td><b>서버 최소 비용</b></td><td><b>Cloudflare Workers 무료: 1일 10만 요청</b>(정적 자산 무제한). 유료 $5/월부터</td><td>하루 활성 1,000명 × 20요청 = 2만 → 아직 무료</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>9-2. 유료로 넘어가는 지점</h3>
+<ol>
+  <li><b>참가자가 50명을 넘고 “리그 순위”를 서버에서 집계하고 싶을 때</b> → Workers 무료로 시작(0원), 넘치면 $5/월.</li>
+  <li><b>앱에 광고를 붙여 공개하려 할 때</b> → 시세 라이선스가 먼저(코인 월 $29).</li>
+  <li><b>“국내·미국도 실시간으로”를 공개용으로 원할 때</b> → 미국 월 $149+, <b>국내는 법인·코스콤 계약 필요(개인 불가)</b> → 이때는 사업자·법인 논의가 먼저입니다.</li>
+</ol>
+
+<h2 id="s10">10. 정해야 할 것 (선택 항목)</h2>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>번호</th><th>고를 것</th><th>보기</th><th>제안</th></tr></thead>
+<tbody>
+<tr><td>①</td><td><b>첫 출시 범위</b></td><td>(가) 나만 쓰는 연습장 [3시장·0원·합법] / (나) 코인만 공개 앱 [월 4만 원·합법] / (다) 3시장 공개 [국내 불가·수십만 원]</td><td><b>(가) 먼저</b> → 검증 후 (나)</td></tr>
+<tr><td>②</td><td><b>블로그에 앱을 언제 올릴지</b></td><td>(가) 애드센스 승인 후 / (나) 승인 전부터 링크만</td><td><b>(나)</b> — 승인 전에도 앱 링크·후기는 가능. 광고만 없음</td></tr>
+<tr><td>③</td><td><b>회원 방식</b></td><td>(가) 로그인 없이 기기 저장(localStorage) / (나) 이메일 로그인</td><td><b>(가)</b> — 개인정보·청소년 이슈 회피, 리그는 닉네임만</td></tr>
+<tr><td>④</td><td><b>시작 자금·기간</b></td><td>(가) 매일 100만 원 리셋 / (나) 1,000만 원 1주일 리그 / (다) 둘 다</td><td><b>(다)</b> — 매일은 습관, 주간은 재미</td></tr>
+<tr><td>⑤</td><td><b>어느 블로그에 붙일지</b></td><td>(가) 지금 쓰는 블로그 / (나) 투자 전용 새 블로그</td><td><b>투자 전용 분리</b> — 주제 섞임이 광고 심사에 영향</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s11">11. 확인이 더 필요한 것 (지어내지 않음)</h2>
+<div class="table-wrap">
+<table class="wide">
+<thead><tr><th>항목</th><th>상태</th><th>어떻게 확인하나</th></tr></thead>
+<tbody>
+<tr><td>코스콤 정보이용 실제 단가</td><td><b>확인 필요</b> (견적제, 공개 가격표 미확인)</td><td>코스콤 시장데이터영업팀 <code>fintechdata@koscom.co.kr</code> / 02-767-7537</td></tr>
+<tr><td>KRX Data Marketplace 유료 단가</td><td><b>확인 필요</b></td><td><code>krxdata@krx.co.kr</code></td></tr>
+<tr><td>KIS 고객약관 제5조③ 원문</td><td><b>2차 인용</b> (개발자 블로그가 FAQ 인용)</td><td>KIS Developers FAQ 직접 확인</td></tr>
+<tr><td>Finnhub·바이낸스 현행 약관 문구</td><td><b>2차 인용·구판본</b></td><td>각 사 약관 페이지 직접 확인</td></tr>
+<tr><td>티스토리 iframe·스크립트 현행 정책</td><td><b>확인 필요</b> (2차 자료는 “제한 없음”)</td><td>티스토리 공지·고객센터</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s12">12. 근거 출처 (확인일 2026-12-05)</h2>
+<div class="src">
+<p><b>시세·라이선스</b></p>
+<ol>
+<li>KRX 정보데이터시스템 데이터 수신방법 — <a href="https://openapi.krx.co.kr/contents/OPP/DATA/OPPDATA003.jsp" target="_blank" rel="noopener nofollow">openapi.krx.co.kr/…/OPPDATA003.jsp</a> (개인 단순참고 외 재배포·수익사업은 별도 계약)</li>
+<li>KRX OPEN API 이용약관 — <a href="https://openapi.krx.co.kr/contents/OPP/INFO/OPPINFO002.jsp" target="_blank" rel="noopener nofollow">openapi.krx.co.kr/…/OPPINFO002.jsp</a> (제6조② 비상업 목적만·대가 청구 금지 / 제11조② 제3자 제공 금지 / 1일 1만 회)</li>
+<li>코스콤 정보이용정책(2024-01-01) — <a href="https://data.krx.co.kr/inc/datasale/Market%20Data%20Usage%20Polices_ko.pdf" target="_blank" rel="noopener nofollow">data.krx.co.kr/…/Market Data Usage Polices_ko.pdf</a> (개인가입자: 자기 자산 목적·제3자 분배 금지, 지연정보도 리포트 대상, 옵션3 정액제)</li>
+<li>코스콤 오픈API 이용 대상·수수료 — <a href="https://koscom.gitbook.io/open-api/how-to-use/procedure/charge" target="_blank" rel="noopener nofollow">koscom.gitbook.io/open-api/…/charge</a> (법인 기업만)</li>
+<li>코스콤 시세 v3 — <a href="https://koscom.gitbook.io/open-api/api/marketv3" target="_blank" rel="noopener nofollow">koscom.gitbook.io/open-api/api/marketv3</a> (가공·축적에 라이선스 필요)</li>
+<li>한국투자증권 공식 저장소 — <a href="https://github.com/koreainvestment/open-trading-api" target="_blank" rel="noopener nofollow">github.com/koreainvestment/open-trading-api</a> (모의 도메인·초당 1건·시세 정확도 경고)</li>
+<li>KIS 이용 조건 정리(2차) — <a href="https://kyeyangdak.tistory.com/entry/%ED%95%9C%EA%B5%AD%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C-REST-API-%EC%82%AC%EC%9A%A9%EB%B2%95-%EC%B4%9D%EC%A0%95%EB%A6%AC" target="_blank" rel="noopener nofollow">kyeyangdak.tistory.com</a> (2026-10-21 기준: 실전 초당 18건, 모의 1건)</li>
+<li>KIS 시세 제3자 제공 금지 사례(2차) — <a href="https://velog.io/@dh82680/SlateKR-188-%EC%8B%9C%EC%84%B8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%95%BD%EA%B4%80-%EC%A0%84%EC%88%98-%EC%A1%B0%EC%82%AC%EC%99%80-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%A4%91%EB%8B%A8" target="_blank" rel="noopener nofollow">velog.io/@dh82680</a> (2026-11-04)</li>
+<li>LS증권 API 투자전략센터 — <a href="https://openapi.ls-sec.co.kr/howto-use" target="_blank" rel="noopener nofollow">openapi.ls-sec.co.kr/howto-use</a> (TR별 초당 1~10건)</li>
+<li>키움 REST API — <a href="https://openapi.kiwoom.com/guide/apiGuideContents" target="_blank" rel="noopener nofollow">openapi.kiwoom.com/guide/apiGuideContents</a> (모의 <code>mockapi.kiwoom.com</code>)</li>
+<li>Finnhub 요금·라이선스 — <a href="https://www.finnhub.io/pricing-stock-api-market-data" target="_blank" rel="noopener nofollow">finnhub.io/pricing-stock-api-market-data</a> (모든 self-serve = personal use)</li>
+<li>Alpaca 시세 플랜 — <a href="https://docs.alpaca.markets/us/docs/about-market-data-api" target="_blank" rel="noopener nofollow">docs.alpaca.markets/…/about-market-data-api</a> (무료는 IEX만 실시간)</li>
+<li>Alpaca 재배포 불가 — <a href="https://alpaca.markets/support/redistribute-alpaca-api" target="_blank" rel="noopener nofollow">alpaca.markets/support/redistribute-alpaca-api</a></li>
+<li>Twelve Data 상업용 — <a href="https://twelvedata.com/pricing-business" target="_blank" rel="noopener nofollow">twelvedata.com/pricing-business</a> (Basic 상업 불가, Venture $149/월)</li>
+<li>CoinGecko 라이선스 — <a href="https://support.coingecko.com/articles/1043089972" target="_blank" rel="noopener nofollow">support.coingecko.com/articles/1043089972</a> (Demo 상업 불가, Basic $29/월)</li>
+<li>업비트 Historical Market Data 이용 제한 — <a href="https://www.upbit.com/historical_data/main" target="_blank" rel="noopener nofollow">upbit.com/historical_data/main</a> (“타인의 투자 판단을 돕기 위한 서비스·플랫폼” 금지)</li>
+<li>업비트 Open API 약관 — <a href="https://www.upbit.world/open_api_agreement" target="_blank" rel="noopener nofollow">upbit.world/open_api_agreement</a> (제6조③④)</li>
+<li>코인원 Open API 약관 개정(2026-12-18 시행) — <a href="https://coinone.co.kr/info/notice/5961" target="_blank" rel="noopener nofollow">coinone.co.kr/info/notice/5961</a></li>
+<li>빗썸 Public WebSocket — <a href="https://apidocs.bithumb.com/reference/%EA%B8%B0%EB%B3%B8-%EC%A0%95%EB%B3%B4" target="_blank" rel="noopener nofollow">apidocs.bithumb.com</a> (무료, 2026-12-29부터 세션당 250코드)</li>
+<li>바이낸스 Vision 데이터 약관 — <a href="https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md" target="_blank" rel="noopener nofollow">github.com/binance/binance-public-data</a> (CC BY-NC-SA 4.0)</li>
+</ol>
+<p><b>법률</b></p>
+<ol start="21">
+<li>자본시장법 §101·§101의2·§101의3 — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1017472761" target="_blank" rel="noopener nofollow">law.go.kr</a></li>
+<li>자본시장법 §445·§446 벌칙 — <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032433143" target="_blank" rel="noopener nofollow">law.go.kr</a> (미신고 유사투자자문 1년/3천만 원, 미등록 투자자문 3년/1억)</li>
+<li>금융감독원 유사투자자문업 안내 — <a href="https://www.fss.or.kr/fss/fib/fibInvtAdvisoryAply/guide01.do?menuNo=201164" target="_blank" rel="noopener nofollow">fss.or.kr/…/guide01.do</a> (신고제·자기자본 요건 없음)</li>
+<li>금감원 보도자료(2024-07-22) — <a href="https://eiec.kdi.re.kr/policy/callDownload.do?dtime=20240816194656&amp;filenum=1&amp;num=254730" target="_blank" rel="noopener nofollow">eiec.kdi.re.kr</a> (광고수익만 → 신고 불필요 / 유료 양방향 → 투자자문업 등록)</li>
+<li>금융위 보도자료(2026-04-20) — <a href="https://www.fsc.go.kr/no010101/86747" target="_blank" rel="noopener nofollow">fsc.go.kr/no010101/86747</a> (표시·광고 필수 기재 3종)</li>
+</ol>
+<p><b>블로그·광고·호스팅</b></p>
+<ol start="26">
+<li>티스토리 애드센스 안내(2차) — <a href="https://jehuji.com/guide/tistory-adsense/" target="_blank" rel="noopener nofollow">jehuji.com/guide/tistory-adsense</a> (애드핏 2026-06-29 신규 종료, 자격·거절 사유)</li>
+<li>애드핏 운영정책 요약(2차) — <a href="https://mcpy.kr/ko/blog/blog-monetization-methods-guide" target="_blank" rel="noopener nofollow">mcpy.kr</a> (사전 승인제, 지급 5만 원)</li>
+<li>Cloudflare Workers 요금·한도 — <a href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener nofollow">developers.cloudflare.com/workers/platform/pricing</a> (무료 1일 10만 요청, 정적 자산 무제한)</li>
+</ol>
+<p><b>경쟁</b></p>
+<ol start="29">
+<li>토스 모의투자 — <a href="https://toss.im/tossfeed/article/teens-stock-service" target="_blank" rel="noopener nofollow">toss.im/tossfeed/article/teens-stock-service</a></li>
+<li>차트퀘스트 — <a href="https://m.ruliweb.com/news/read/231012" target="_blank" rel="noopener nofollow">m.ruliweb.com/news/read/231012</a></li>
+<li>esi 주간 리그 — <a href="https://esi-trade.vercel.app/league" target="_blank" rel="noopener nofollow">esi-trade.vercel.app/league</a></li>
+<li>Investopedia Simulator(20분 지연) — <a href="https://support.investopedia.com/hc/en-us/articles/30224691921431" target="_blank" rel="noopener nofollow">support.investopedia.com</a></li>
+<li>키움 상시 모의투자(2차) — <a href="https://stocksell.tistory.com/entry/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C-%EB%AA%A8%EC%9D%98%ED%88%AC%EC%9E%90-%EC%8B%A0%EC%B2%AD-%EB%B0%A9%EB%B2%95" target="_blank" rel="noopener nofollow">stocksell.tistory.com</a></li>
+</ol>
+</div>
+
+<div class="note">
+  <p><b>이 자료를 읽을 때의 주의점</b></p>
+  <ul>
+    <li>가격·약관·한도는 <b>2026-12-05에 확인한 값</b>입니다. 요금제와 약관은 자주 바뀌므로 실제 제작 전에 각 사 페이지에서 다시 확인해야 합니다.</li>
+    <li>2차 자료(블로그·요약글)에서 가져온 항목은 <b>표에 “2차”로 표시</b>했습니다. 원문 확인 전에는 사실로 확정하지 않습니다.</li>
+    <li>법률 판단은 <b>일반적인 조문 해석</b>이며 법률 자문이 아닙니다. 실제 공개 배포 전에는 변호사·금융감독원 상담을 권합니다.</li>
+  </ul>
+</div>
+
+</main>
+
+<div class="foot">
+  <a class="backbtn" href="../index.html">← 딜러리 작업실로 돌아가기</a>
+  <p class="src">작성 2026-12-05 · 딜러리 작업실 교육자료 · 이 문서는 <b>만들기 전 회의용 기획안</b>이며 실제 제작은 승인 뒤에 진행합니다.</p>
+</div>
+</div>
+<script>
+(function(){
+  var t = document.querySelectorAll('table');
+  for (var i=0;i<t.length;i++){
+    if (t[i].parentNode.classList.contains('table-wrap')) continue;
+    var w = document.createElement('div'); w.className='table-wrap';
+    t[i].parentNode.insertBefore(w, t[i]); w.appendChild(t[i]);
+  }
+})();
+</script>
+</body></html>
