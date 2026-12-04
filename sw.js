@@ -1,34 +1,177 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v35) */
-var CACHE = 'dealer-studio-v44';
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v45)
+ *
+ * v45에서 바뀐 것 (2026-12-05)
+ *  1) 사전 캐시 목록에 실제 앱 진입 화면을 빠짐없이 넣었다.
+ *     — 회사 사내앱(company.html), 쉬운비서 하루(haru/index.html), 신비의 타로·사주(tarot.html
+ *       + 카드 이미지·사주 자료), 급여·더치페이·쉬운표까지.
+ *     — 예전 목록에는 없어서, 한 번도 온라인으로 열지 않은 앱은 오프라인에서
+ *       하얀 화면이 되거나 작업실 index로 튕겼다.
+ *  2) 설치는 파일마다 따로 넣는다. 한 파일이 404여도(cache.addAll은 하나만 실패해도
+ *     설치가 통째로 죽는다) 서비스워커가 살아남는다.
+ *  3) 오프라인 화면 폴백을 단단하게: 정확히 일치 → 주소의 ?쿼리 무시 →
+ *     '/haru' ↔ 'haru/index.html' 정규화 → 마지막에 작업실 index.
+ *  4) 캐시 청소는 이 서비스워커 이름표(dealer-studio-)로 시작하는 것만 지운다.
+ *     같은 출처(lkj7670.github.io)의 YL솔루션 쪽 캐시를 지워 버리면
+ *     장사의 비서·한글 공부방이 오프라인에서 안 뜨기 때문이다.
+ */
+var CACHE = 'dealer-studio-v45';
 var FILES = [
+  /* 작업실 본체 */
   './',
   'index.html',
   'styles.css',
   'app.js',
   'manifest.json',
-  'logistics.html',
-  'tarot.html',
-  'saju-engine.js',
-  'saju-data/index.json',
-  'progress.html',
-  'easy-sheet.html',
-  'study/park-jonghoon-money.html',
-  'study/ai-webdesign-sidehustle.html',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
-  'icons/favicon-32.png'
+  'icons/favicon-32.png',
+  'icons/favicon-64.png',
+
+  /* 회사·업무 앱 */
+  'company.html',
+  'logistics.html',
+  'progress.html',
+  'daily-pay.html',
+  'daily-pay-admin.html',
+  'dutch-pay.html',
+  'easy-sheet.html',
+  'easy-excel.html',
+  'study/park-jonghoon-money.html',
+  'study/ai-webdesign-sidehustle.html',
+
+  /* 쉬운비서 하루 */
+  'haru/index.html',
+  'haru.webmanifest',
+  'haru-icon-180.png',
+  'haru-icon-192.png',
+  'haru-icon-512.png',
+  'haru-icon-512-maskable.png',
+
+  /* 신비의 타로·사주 */
+  'tarot.html',
+  'tarot.webmanifest',
+  'tarot-icon-180.png',
+  'tarot-icon-192.png',
+  'tarot-icon-512.png',
+  'tarot-icon-512-maskable.png',
+  'tarot-cards.webp',
+  'saju-engine.js',
+  'saju-data/index.json',
+  'saju-data/daeun.json',
+  'saju-data/daily.json',
+  'saju-data/encyclo.json',
+  'saju-data/gunghap-1.json',
+  'saju-data/gunghap-2.json',
+  'saju-data/gunghap-3.json',
+  'saju-data/gyeokguk.json',
+  'saju-data/hapchung.json',
+  'saju-data/ilgan.json',
+  'saju-data/ilju-1.json',
+  'saju-data/ilju-2.json',
+  'saju-data/ilju-3.json',
+  'saju-data/ilju-4.json',
+  'saju-data/ilju-5.json',
+  'saju-data/ilju-6.json',
+  'saju-data/monthly.json',
+  'saju-data/naming.json',
+  'saju-data/ohaeng.json',
+  'saju-data/sinsal-1.json',
+  'saju-data/sinsal-2.json',
+  'saju-data/sipseong.json',
+  'saju-data/taekil.json',
+  'saju-data/unsung.json',
+  'saju-data/yearly-1.json',
+  'saju-data/yearly-2.json',
+  'saju-data/yearly-3.json',
+  'saju-data/yearly-4.json',
+  'saju-data/yongsin.json'
 ];
 
+/* 작업실 주소(예: /Dealer-studio/) — 폴백의 기준점 */
+var BASE = (function () {
+  try { return new URL('./', self.location).pathname; } catch (err) { return '/'; }
+})();
+
+var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+  + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+  + '<title>오프라인 — 딜러리세상 작업실</title>'
+  + '<style>body{margin:0;padding:28px 20px;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;'
+  + 'background:#f7f4ee;color:#1b2a24;line-height:1.7}'
+  + 'h1{font-size:1.25rem;margin:0 0 6px}p{color:#5b6660;margin:0 0 18px;font-size:.95rem}'
+  + 'a{display:block;padding:14px 16px;margin:0 0 10px;background:#fff;border:1px solid #ddd6c8;border-radius:12px;'
+  + 'color:#1f6f5c;font-weight:700;text-decoration:none}</style></head><body>'
+  + '<h1>인터넷이 끊겨 있어요</h1>'
+  + '<p>이 화면은 아직 폰에 저장되지 않았습니다. 아래 저장된 앱은 그대로 열립니다.</p>'
+  + '<a href="' + BASE + '">🗂 작업실</a>'
+  + '<a href="' + BASE + 'daily-pay.html">💰 딜러리 급여</a>'
+  + '<a href="' + BASE + 'daily-pay-admin.html">📒 딜러리 입금대장</a>'
+  + '<a href="' + BASE + 'easy-sheet.html">📊 딜러리 쉬운표</a>'
+  + '<a href="' + BASE + 'dutch-pay.html">🧾 자동 더치페이</a>'
+  + '<a href="' + BASE + 'haru/index.html">🌤 쉬운비서 하루</a>'
+  + '<a href="' + BASE + 'tarot.html">🔮 신비의 타로·사주</a>'
+  + '<a href="' + BASE + 'logistics.html">📦 물류 도우미</a>'
+  + '</body></html>';
+
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(FILES.map(function (u) {
+        /* 파일마다 따로: 하나가 실패해도 설치 전체가 죽지 않는다.
+           cache:'reload' 로 HTTP 캐시에 남은 옛 파일을 건너뛴다. */
+        return c.add(new Request(u, { cache: 'reload' }))['catch'](function () { /* 무시 */ });
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) {
+        /* 내 이름표로 시작하는 옛 캐시만 지운다(같은 출처의 다른 앱 캐시는 건드리지 않음). */
+        return k.indexOf('dealer-studio-') === 0 && k !== CACHE;
+      }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
 });
+
+/* 오프라인일 때 화면 요청에 답할 후보 순서를 만들어 캐시에서 찾는다. */
+function offlineNavigate(req) {
+  var cands = [];
+  function add(p) { if (p && cands.indexOf(p) < 0) cands.push(p); }
+  try {
+    var path = new URL(req.url).pathname;
+    add(path);
+    if (path.charAt(path.length - 1) === '/') {
+      add(path + 'index.html');
+    } else if (!/\.[a-zA-Z0-9]+$/.test(path)) {
+      add(path + '/');
+      add(path + '/index.html');
+    }
+  } catch (err) { /* 주소를 못 읽으면 기본 후보만 */ }
+  add(BASE + 'index.html');
+  add(BASE);
+
+  return caches.open(CACHE).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      var i = 0;
+      function step() {
+        if (i >= cands.length) return null;
+        var key = cands[i++];
+        return c.match(key, { ignoreSearch: true }).then(function (h) { return h || step(); });
+      }
+      return hit || step();
+    }).then(function (res) {
+      if (res) return res;
+      return new Response(OFFLINE_HTML, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      });
+    });
+  });
+}
 
 /* 화면(navigate)은 네트워크 우선 — 재배포하자마자 새 화면이 뜬다.
    나머지 파일은 캐시를 먼저 주고 뒤에서 갱신한다. */
@@ -41,30 +184,37 @@ self.addEventListener('fetch', function (e) {
 
   /* 주간 알림·버전 확인용 JSON 은 캐시를 끼우지 않는다(항상 새 값). */
   if (/company-notices\.json|company-version\.json/.test(req.url)) {
-    e.respondWith(fetch(req, { cache: 'no-store' }));
+    e.respondWith(fetch(req, { cache: 'no-store' })['catch'](function () {
+      return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }));
     return;
   }
 
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
-      }).catch(function () {
-        return caches.match(req).then(function (hit) { return hit || caches.match('index.html'); });
-      })
+      })['catch'](function () { return offlineNavigate(req); })
     );
     return;
   }
 
   e.respondWith(
     caches.match(req).then(function (hit) {
+      /* ?v=4 같은 주소 꼬리표가 붙어 와도 저장해 둔 파일을 찾아 준다. */
+      return hit || caches.match(req, { ignoreSearch: true });
+    }).then(function (hit) {
       var net = fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
-      }).catch(function () { return hit || caches.match('index.html'); });
+      })['catch'](function () { return hit || Response.error(); });
       return hit || net;
     })
   );
