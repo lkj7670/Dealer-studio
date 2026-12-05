@@ -5204,7 +5204,7 @@ function paint(){
     }).join('');
     var spell=(cfg.span==='week'? ('주봉 '+ (n?nf(n):'') +'개(약 '+Math.round((n||0)/52*10)/10+'년)') : ('일봉 '+(n?nf(n):'')+'개'));
     el('auModeHint').innerHTML='지금 시세 아님 · 실제 '+spell+' 되감기 · 봉 고저에 닿은 가격으로 체결'
-      + (cfg.span==='day' && n>0 && n<=210 ? ' <button type="button" class="au-qbtn">주봉(약 4년)으로</button>' : '');
+      + (cfg.span==='day' && n>0 && n<=210 && !run.running ? ' <button type="button" class="au-qbtn">주봉(약 4년)으로</button>' : '');
   } else {
     chips=[[10,'10초'],[20,'20초'],[30,'30초']];
     el('auChips').innerHTML=chips.map(function(c){
