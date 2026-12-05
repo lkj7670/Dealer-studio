@@ -5327,7 +5327,7 @@ function paintSrv(){
       +'<div class="sv"><b>'+mdd.toFixed(1)+'%</b><small>최대낙폭</small></div>'
       +'</div>'
       +'<div class="au-smeta"><span>비용 '+won(Number(v.totalFees)||0)+'</span><span>본전 '+Math.round(Number(v.breakevenWinRatePct)||0)+'%</span>'
-      +'<span>'+(v.holding && v.position? '평단 '+pxFmt(v.position.entryPrice):'현금 '+pxFmt(v.equity||0))+'</span>'
+      +'<span>'+(v.holding && v.position? '평단 '+pxFmt(v.position.entryPrice):'자산 '+((Number(v.equity)||0)/10000).toFixed(2)+'만')+'</span>'
       +'<em class="'+cls+'">'+st+'</em></div>';
     }).join('');
   }catch(e){
@@ -5341,12 +5341,16 @@ function paintSrv(){
   });
   var recHtml='';
   if(recs.length){
-    recHtml='<div class="au-slog">최근 기록 · '+recs.slice(-4).reverse().map(function(r){
+    recs.sort(function(x,y){
+      return (Date.parse(y.e.exitAt||y.e.at||0)||0)-(Date.parse(x.e.exitAt||x.e.at||0)||0);
+    });
+    recHtml='<div class="au-slog">최근 기록 · '+recs.slice(0,4).map(function(r){
       var e=r.e;
       var what=e.why||e.reason||e.side||e.kind||'체결';
-      var when2=e.at||e.time||e.d||e.t||'';
-      var pc=(e.pct!=null? e.pct : (e.pnlPct!=null? e.pnlPct : (e.returnPct!=null? e.returnPct : null)));
-      return r.id+' '+what+(when2? ' '+String(when2).slice(-5):'')+(pc!=null? ' '+pct1(pc):'');
+      var when2=e.exitAt||e.at||e.time||e.d||e.t||'';
+      var tstr=when2? (String(when2).length>10? kst(when2).slice(0,5) : String(when2).slice(-5)) : '';
+      var pc=(e.netPct!=null? e.netPct : (e.pct!=null? e.pct : (e.pnlPct!=null? e.pnlPct : (e.returnPct!=null? e.returnPct : null))));
+      return r.id+' '+(e.n? '#'+e.n+' ':'')+what+(tstr? ' '+tstr:'')+(pc!=null? ' '+pct1(pc):'');
     }).join(' · ')+'</div>';
   } else {
     recHtml='<div class="au-slog">아직 체결 0건 — 서버가 1분봉마다 보고 있어요. 목표(익절·손절)에 닿으면 기록이 쌓여요.</div>';
