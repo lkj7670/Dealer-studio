@@ -1782,6 +1782,12 @@ function fmtBig(n){
 }
 function histPrice(h,v){
   if(h.m==='kr') return nf(Math.round(v))+'원';
+  if(h.m==='coin'){
+    if(v>=1000) return nf(Math.round(v))+'원';
+    if(v>=1) return nf(v,2)+'원';
+    if(v>=0.01) return nf(v,4)+'원';
+    return nf(v,6)+'원';
+  }
   if(v>=1000) return '$'+nf(v,0);
   if(v>=1) return '$'+nf(v,2);
   return '$'+nf(v,4);
@@ -1808,12 +1814,21 @@ function parrotGrid(){
     if(more) html+='<button class="pgmore" data-pg="'+gi+'">＋'+more+'개 더</button>';
     html+='</div>';
   });
-  if(q && PRQ.q===q && PRQ.items.length){
+  if(q && PRQ.q===q && (PRQ.items.length || UPMK.length)){
     var rows='';
     PRQ.items.forEach(function(it){
       var k=it.code||it.symbol;
       if(histIdx(k)>=0) return;
       rows+='<button data-ph="'+escapeHtml(it.symbol)+'" data-pk="'+escapeHtml(k)+'" data-pn="'+escapeHtml(it.name)+'" data-pm="'+(it.market==='KR'?'kr':'us')+'">'+escapeHtml(it.name)+'</button>';
+    });
+    /* 업비트 코인도 껄무새에서 볼 수 있게 (월별 종가는 중계 서버가 업비트 캔들로 받아 준다) */
+    var cn=0;
+    UPMK.forEach(function(c){
+      if(cn>=8) return;
+      if(histIdx(c.k)>=0) return;
+      if(normQ(c.name+' '+c.e+' '+c.k).indexOf(q)<0) return;
+      rows+='<button data-ph="'+escapeHtml(c.market)+'" data-pk="'+escapeHtml(c.k)+'" data-pn="'+escapeHtml(c.name)+'" data-pm="coin">'+escapeHtml(c.name)+'</button>';
+      cn++;
     });
     if(rows) html+='<div class="mkrow" style="margin-top:9px"><span>전 종목에서 찾음 · 눌러서 그래프 보기</span></div><div class="symgrid">'+rows+'</div>';
   }
@@ -1932,7 +1947,7 @@ function openParrotFromSearch(symbol, name, m, k){
   proxyGet('/history',{symbol:symbol}).then(function(d){
     var ms=(d.months||[]);
     if(ms.length<2){ toast('그래프를 그릴 만큼 자료가 없어요'); return; }
-    addSymbolLocal({k:k, m:m, name:name, e:name, base:ms[ms.length-1][2], ysym:symbol, live:true});
+    addSymbolLocal({k:k, m:m, name:name, e:name, base:ms[ms.length-1][2], ysym:symbol, live:true, up:(m==='coin'?symbol:'')});
     var seed=[ms[0][0], ms[0][1]-1, ms[0][2]];
     if(seed[1]===0) seed=[ms[0][0]-1, 12, ms[0][2]];
     HIST.push({k:k, n:name, m:m, d:[seed].concat(ms)});
