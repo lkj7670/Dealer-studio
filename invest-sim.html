@@ -1341,10 +1341,10 @@ function addFromSearch(it, then){
   if(SYM[k]){ done(SYM[k]); return; }
   proxyGet('/quote', {symbol:it.symbol}).then(function(d){
     done(addSymbolLocal({k:k, m:mk, name:it.name||d.name, e:d.name||it.name,
-      base:d.price, prev:d.prev, ysym:(mk==='us'?it.symbol:''), okx:(d.usd?it.symbol:''), usd:!!d.usd, live:true}));
+      base:d.price, prev:d.prev, ysym:(mk==='coin'?'':it.symbol), okx:(d.usd?it.symbol:''), usd:!!d.usd, live:true}));
   }).catch(function(){
     done(addSymbolLocal({k:k, m:mk, name:it.name, e:it.name,
-      base:(mk==='coin'?0.05:1000), ysym:(mk==='us'?it.symbol:''), live:true}));
+      base:(mk==='coin'?0.05:1000), ysym:(mk==='coin'?'':it.symbol), live:true}));
   });
 }
 function refreshLiveOne(k){
