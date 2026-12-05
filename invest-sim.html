@@ -2250,9 +2250,11 @@ function bindParrot(){
 
 /* ══════════════════ 📰 뉴스 (중계 서버 /news) ══════════════════
    제목·출처·시각·원문 링크만 보여 준다. 본문은 저장하지 않고, 누르면 새 창으로 원문에 간다.
-   중계 서버가 구글 뉴스를 잠깐 못 받아올 때가 있어서 ① 조용히 다시 시도 ② 카테고리별로 나눠 재시도
-   ③ 마지막으로 성공한 목록을 기기에 남겨 두는 세 겹으로 버틴다. */
-var NEWS={cat:'all', items:{}, at:{}, loading:false, busy:false};
+   중계 서버가 구글 뉴스를 잠깐 못 받아올 때가 있어서
+   ① '전체'는 국내·미국·코인을 동시에 요청해 하나라도 오면 바로 그린다
+   ② 한 갈래가 실패하면 조용히 한 번 더
+   ③ 마지막으로 성공한 목록을 기기에 남겨 둔다 — 세 겹으로 버틴다. */
+var NEWS={cat:'all', items:{}, at:{}, loading:false, busy:{}};
 var NEWS_TTL=5*60*1000;
 var NEWS_KEY='dealeri-invest-news-v1';
 var NEWS_CAT={kr:'국내', us:'미국', coin:'코인'};
@@ -2288,8 +2290,10 @@ function newsRender(){
     b.classList.toggle('on', b.getAttribute('data-cat')===NEWS.cat);
   });
   if(!items.length){
-    box.innerHTML='<div class="nempty"><b>📰</b>지금은 뉴스를 받아오지 못했어요.<br>잠시 뒤 다시 시도해 주세요.'
-      +'<div><button class="nretry" id="newsRetry" type="button">다시 시도</button></div></div>';
+    box.innerHTML='<div class="nempty"><b>📰</b>'
+      +(NEWS.busy[NEWS.cat]?'뉴스를 받아오는 중이에요…':'지금은 뉴스를 받아오지 못했어요.<br>잠시 뒤 다시 시도해 주세요.')
+      +(NEWS.busy[NEWS.cat]?'':'<div><button class="nretry" id="newsRetry" type="button">다시 시도</button></div>')
+      +'</div>';
     return;
   }
   box.innerHTML=items.map(function(it){
@@ -2302,45 +2306,69 @@ function newsRender(){
       + (it.pubDate?' · '+newsRel(it.pubDate):'')+'</span></a>';
   }).join('');
 }
-function newsFinish(cat, items){
-  items=(items||[]).filter(function(x){ return x && x.title; });
-  if(items.length){
-    NEWS.items[cat]=items.slice(0,24); NEWS.at[cat]=Date.now();
-    NEWS.loading=false; newsSave();
-    newsStatus(NEWS.items[cat].length+'건 · 조금 전에 받아옴');
-    newsRender();
-    return true;
-  }
-  NEWS.loading=false; newsStatus(''); newsRender();
-  return false;
+function newsMerge(list){
+  var seen={}, out=[];
+  list.forEach(function(it){
+    if(!it || !it.title) return;
+    var k=it.link||it.title;
+    if(seen[k]) return; seen[k]=1; out.push(it);
+  });
+  out.sort(function(a,b){ return (Date.parse(b.pubDate||0)||0)-(Date.parse(a.pubDate||0)||0); });
+  return out;
 }
-/* 전체가 비면 국내·미국·코인을 따로따로 한 번 더 시도해 합친다. */
-function newsSplit(done){
-  var cats=['kr','us','coin'];
-  Promise.all(cats.map(function(c){
-    return proxyGet('/news',{cat:c, limit:8}).then(function(d){ return d.items||[]; })['catch'](function(){ return []; });
-  })).then(function(lists){
-    var all=[]; lists.forEach(function(l){ all=all.concat(l); });
-    newsFinish('all', all);
-    if(done) done();
-  })['catch'](function(){ if(done) done(); });
+function newsPut(cat, items, note){
+  if(!items || !items.length) return false;
+  NEWS.items[cat]=items.slice(0,30); NEWS.at[cat]=Date.now();
+  newsSave();
+  if(NEWS.cat===cat) newsStatus(items.length+'건 · '+(note||'조금 전에 받아옴'));
+  newsRender();
+  return true;
 }
-function newsFetch(cat, tries){
-  tries=tries||0;
-  if(NEWS.busy) return;
-  if(!PROXY){ newsStatus('중계 서버가 연결되지 않아 뉴스를 볼 수 없어요.'); newsRender(); return; }
-  NEWS.busy=true; NEWS.loading=true;
+/* '전체' — 세 갈래를 동시에 받아, 하나라도 도착하면 바로 그린다. */
+function newsFetchAll(){
+  if(NEWS.busy.all) return;
+  NEWS.busy.all=true; NEWS.loading=true;
   newsStatus('뉴스를 받아오는 중이에요…');
-  var retry=function(){
-    if(tries<2){ setTimeout(function(){ NEWS.busy=false; newsFetch(cat, tries+1); }, 1800); return; }
-    if(cat==='all'){ newsSplit(function(){ NEWS.busy=false; }); return; }
-    NEWS.busy=false; newsFinish(cat, []);
+  var cats=['kr','us','coin'], bucket=[], left=cats.length, ok=0;
+  cats.forEach(function(c){
+    proxyGet('/news',{cat:c, limit:10}).then(function(d){
+      var items=(d.items||[]).filter(function(x){ return x && x.title; });
+      if(items.length){
+        ok++;
+        bucket=bucket.concat(items);
+        newsPut('all', newsMerge(bucket), '조금 전에 받아옴');
+      }
+    })['catch'](function(){})
+    .then(function(){
+      left--;
+      if(left===0){
+        NEWS.busy.all=false; NEWS.loading=false;
+        if(!ok){ newsStatus(''); newsRender(); }
+      }
+    });
+  });
+}
+/* 한 갈래 — 실패하면 1.8초 뒤 한 번 더. */
+function newsFetchOne(cat, tries){
+  tries=tries||0;
+  if(NEWS.busy[cat]) return;
+  NEWS.busy[cat]=true; NEWS.loading=true;
+  newsStatus('뉴스를 받아오는 중이에요…'); newsRender();
+  var fail=function(){
+    NEWS.busy[cat]=false; NEWS.loading=false;
+    if(tries<1){ setTimeout(function(){ newsFetchOne(cat, tries+1); }, 1800); return; }
+    newsStatus(''); newsRender();
   };
   proxyGet('/news',{cat:cat, limit:12}).then(function(d){
     var items=(d.items||[]).filter(function(x){ return x && x.title; });
-    if(items.length){ NEWS.busy=false; newsFinish(cat, items); return; }
-    retry();
-  })['catch'](retry);
+    if(!items.length){ fail(); return; }
+    NEWS.busy[cat]=false; NEWS.loading=false;
+    newsPut(cat, items, '조금 전에 받아옴');
+  })['catch'](fail);
+}
+function newsFetch(cat, tries){
+  if(cat==='all') newsFetchAll();
+  else newsFetchOne(cat, tries||0);
 }
 function newsLoad(cat, force){
   if(cat) NEWS.cat=cat;
@@ -2348,14 +2376,20 @@ function newsLoad(cat, force){
   if(!force && have && (Date.now()-(NEWS.at[NEWS.cat]||0))<NEWS_TTL){
     newsStatus(have.length+'건'); newsRender(); return;
   }
-  if(!force && have){ newsStatus(have.length+'건 · 예전에 받아둔 뉴스'); newsRender(); }
-  if(NEWS.busy){ if(force) toast('아직 뉴스를 받아오는 중이에요'); return; }
+  if(!force && have){
+    newsStatus(have.length+'건 · 예전에 받아둔 뉴스');
+    newsRender();
+    if(NEWS.busy[NEWS.cat]) return;
+    newsFetch(NEWS.cat, 0);      /* 예전 것을 보여 주고, 새 소식은 조용히 받아 온다 */
+    return;
+  }
+  if(NEWS.busy[NEWS.cat]){ if(force) toast('아직 뉴스를 받아오는 중이에요'); newsRender(); return; }
   newsFetch(NEWS.cat, 0);
 }
 function newsEnter(){ newsLoad(NEWS.cat, false); }
 (function bindNews(){
   newsRestore();
-  setTimeout(function(){ if(!NEWS.items.all) newsFetch('all', 0); }, 4000);
+  setTimeout(function(){ if(!NEWS.items.all) newsFetchAll(); }, 3500);
   var cats=document.getElementById('newsCats');
   if(cats) cats.addEventListener('click', function(e){
     var b=e.target.closest('button[data-cat]'); if(!b) return;
