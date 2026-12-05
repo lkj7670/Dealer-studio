@@ -686,6 +686,12 @@ var SYMS=[
 ];
 var SYM={}; SYMS.forEach(function(s){ SYM[s.k]=s; });
 
+/* ══════════ 전 종목 시세 중계 서버 (Cloudflare Worker, 무료) ══════════ */
+var PROXY='https://dealer-quote-proxy.dealeri.workers.dev';   /* 무료 중계 서버. 비어 있으면 기존 50종만 동작한다. */
+var UPMK=[];                  /* 업비트 KRW 전체 마켓 (검색용) */
+var RQ={q:'', items:[], loading:false};   /* 시세 탭 전 종목 검색 상태 */
+var PRQ={q:'', items:[], loading:false};  /* 껄무새 탭 전 종목 검색 상태 */
+
 /* ═══════════ 과거 월별 실제 종가 (야후 파이낸스, 2016-01~2026-12 · USD·KRW 원래 통화) ═══════════ */
 var HIST=[
 {k:"005930",n:"삼성전자",m:"kr",d:[[2015,12,23000],[2016,1,23560],[2016,2,26240],[2016,3,24900],[2016,4,25840],[2016,5,28500],[2016,6,30780],[2016,7,32400],[2016,8,31960],[2016,9,32780],[2016,10,34920],[2016,11,36040],[2016,12,39460],[2017,1,38440],[2017,2,41200],[2017,3,44620],[2017,4,44700],[2017,5,47540],[2017,6,48200],[2017,7,46320],[2017,8,51280],[2017,9,55080],[2017,10,50800],[2017,11,50960],[2017,12,49900],[2018,1,47060],[2018,2,49220],[2018,3,53000],[2018,4,50700],[2018,5,46650],[2018,6,46250],[2018,7,48450],[2018,8,46450],[2018,9,42400],[2018,10,41850],[2018,11,38700],[2018,12,46150],[2019,1,45100],[2019,2,44650],[2019,3,45850],[2019,4,42500],[2019,5,47000],[2019,6,45350],[2019,7,44000],[2019,8,49050],[2019,9,50400],[2019,10,50300],[2019,11,55800],[2019,12,56400],[2020,1,54200],[2020,2,47750],[2020,3,50000],[2020,4,50700],[2020,5,52800],[2020,6,57900],[2020,7,54000],[2020,8,58200],[2020,9,56600],[2020,10,66700],[2020,11,81000],[2020,12,82000],[2021,1,82500],[2021,2,81400],[2021,3,81500],[2021,4,80500],[2021,5,80700],[2021,6,78500],[2021,7,76700],[2021,8,74100],[2021,9,69800],[2021,10,71300],[2021,11,78300],[2021,12,73300],[2022,1,71900],[2022,2,69600],[2022,3,67400],[2022,4,67400],[2022,5,57000],[2022,6,61400],[2022,7,59700],[2022,8,53100],[2022,9,59400],[2022,10,62200],[2022,11,55300],[2022,12,61400],[2023,1,60600],[2023,2,64000],[2023,3,65500],[2023,4,71400],[2023,5,72200],[2023,6,69800],[2023,7,66900],[2023,8,68400],[2023,9,66900],[2023,10,72800],[2023,11,78500],[2023,12,72700],[2024,1,73400],[2024,2,82400],[2024,3,77500],[2024,4,73500],[2024,5,81500],[2024,6,83900],[2024,7,74300],[2024,8,61500],[2024,9,59200],[2024,10,54200],[2024,11,53200],[2024,12,52400],[2025,1,54500],[2025,2,57800],[2025,3,55500],[2025,4,56200],[2025,5,59800],[2025,6,71400],[2025,7,69700],[2025,8,83900],[2025,9,107500],[2025,10,100500],[2025,11,119900],[2025,12,160500],[2026,1,216500],[2026,2,167200],[2026,3,220500],[2026,4,317000],[2026,5,334000],[2026,6,262500],[2026,7,260000],[2026,8,268500],[2026,9,225000],[2026,10,191700],[2026,11,201000],[2026,12,188800]]},
@@ -764,6 +770,7 @@ function blankDB(){
     v:1, mode:'daily',
     streak:{days:[]},
     settings:{upbit:true, upbitVer:1, krKey:'', krSec:'', usKey:'', usSec:'', finnhub:'', fx:1380},
+    extras:[],
     daily:blankMode('daily'),
     weekly:blankMode('weekly')
   };
@@ -785,6 +792,7 @@ function load(){
     // 코인 실시간을 기본으로: 예전 저장분에도 딱 한 번만 켠다(이후 사용자가 끄면 그대로 둔다)
     if(!(o.settings && o.settings.upbitVer)) db.settings.upbit=true;
     db.settings.upbitVer=1;
+    if(!Array.isArray(db.extras)) db.extras=[];
     save();
   }catch(e){ db=blankDB(); }
 }
@@ -841,6 +849,7 @@ function gauss(){
 }
 function tickPrices(){
   SYMS.forEach(function(s){
+    if(s.live) return;                 /* 실제 시세로 담은 종목은 중계 서버 값 그대로 둔다 */
     var o=SP[s.k]; if(!o) return;
     var pull=(s.base-o.price)/s.base*0.035;              // 살짝 원래 값으로 되돌리는 힘
     var np=o.price*(1+pull+gauss()*s.vol);
@@ -870,6 +879,93 @@ function chgOf(k){
   return {d:d, r:o.prev?d/o.prev*100:0};
 }
 function cls(v){ return v>0?'up':(v<0?'down':'flat'); }
+
+/* ══════════ 중계 서버 호출·전 종목 담기 ══════════ */
+function proxyUrl(path, params){
+  if(!PROXY) return '';
+  var qs=[];
+  Object.keys(params||{}).forEach(function(k){ qs.push(k+'='+encodeURIComponent(params[k])); });
+  return PROXY.replace(/\/+$/,'')+path+(qs.length?'?'+qs.join('&'):'');
+}
+function proxyGet(path, params){
+  var u=proxyUrl(path, params);
+  if(!u) return Promise.reject(new Error('no_proxy'));
+  var ctl=(window.AbortController?new AbortController():null);
+  var timer=ctl?setTimeout(function(){ try{ctl.abort();}catch(e){} }, 8000):null;
+  return fetch(u, ctl?{signal:ctl.signal}:{}).then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.json();
+  }).then(function(d){
+    if(timer) clearTimeout(timer);
+    if(!d||!d.ok) throw new Error('bad');
+    return d;
+  }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+function mergeExtras(){
+  (db.extras||[]).forEach(function(x){ addSymbolLocal(x, true); });
+}
+function addSymbolLocal(x, quiet){
+  if(!x||!x.k||!x.name) return null;
+  if(SYM[x.k]) return SYM[x.k];
+  var s={k:x.k, m:(x.m==='us'?'us':(x.m==='coin'?'coin':'kr')), name:x.name, e:x.e||x.name,
+         base:(Number(x.base)>0?Number(x.base):1000), vol:(x.m==='us'?.004:.003)};
+  if(x.ysym) s.ysym=x.ysym;
+  if(x.up) s.up=x.up;
+  if(x.live) s.live=true;
+  SYMS.push(s); SYM[s.k]=s;
+  var p=s.base;
+  SP[s.k]={price:p, prev:(Number(x.prev)>0?Number(x.prev):p), spark:[p]};
+  if(!quiet){
+    var ex=(db.extras||[]).filter(function(y){ return y && y.k!==s.k; });
+    ex.push({k:s.k, m:s.m, name:s.name, e:s.e, base:s.base, ysym:s.ysym||'', up:s.up||'', live:!!s.live, prev:SP[s.k].prev});
+    db.extras=ex.slice(-80);
+    save();
+  }
+  return s;
+}
+function remoteSearch(text, state, after){
+  if(!PROXY){ state.loading=false; if(after) after(); return; }
+  proxyGet('/search',{q:text}).then(function(d){
+    state.q=normQ(text); state.items=(d.items||[]); state.loading=false; if(after) after();
+  }).catch(function(){ state.loading=false; if(after) after(); });
+}
+function watchKey(it){ return it.code || it.symbol; }
+function addFromSearch(it, then){
+  var k=watchKey(it);
+  var done=function(s){ if(s){ toast(s.name+' 관심 목록에 담았어요'); renderMarketList(); try{ parrotGrid(); }catch(e){} } if(s&&then) then(s); };
+  if(SYM[k]){ done(SYM[k]); return; }
+  proxyGet('/quote', {symbol:it.symbol}).then(function(d){
+    done(addSymbolLocal({k:k, m:(it.market==='KR'?'kr':'us'), name:it.name||d.name, e:d.name||it.name,
+      base:d.price, prev:d.prev, ysym:it.symbol, live:true}));
+  }).catch(function(){
+    done(addSymbolLocal({k:k, m:(it.market==='KR'?'kr':'us'), name:it.name, e:it.name,
+      base:1000, ysym:it.symbol, live:true}));
+  });
+}
+function refreshLiveOne(k){
+  var s=SYM[k]; if(!s||!s.live) return;
+  var ysym=s.ysym||(s.m==='kr'? s.k+'.KS' : s.k);
+  proxyGet('/quote',{symbol:ysym}).then(function(d){
+    var o=SP[k]; if(!o||!(d.price>0)) return;
+    o.price=d.price; o.prev=d.prev||d.price;
+    o.spark.push(o.price); if(o.spark.length>26) o.spark.shift();
+    paintPrices(); if(SH.open && SH.sym===k) paintSheet();
+  }).catch(function(){});
+}
+function refreshLive(){
+  var n=0;
+  SYMS.forEach(function(s){ if(s.live && !s.up && n<12){ n++; refreshLiveOne(s.k); } });
+}
+function loadUpbitMarkets(){
+  if(!window.fetch) return;
+  fetch('https://api.upbit.com/v1/market/all?isDetails=false').then(function(r){ return r.json(); }).then(function(list){
+    if(!Array.isArray(list)) return;
+    UPMK=list.filter(function(x){ return x && /^KRW-/.test(x.market); }).map(function(x){
+      return {market:x.market, k:x.market.slice(4), name:x.korean_name||x.market.slice(4), e:x.english_name||''};
+    });
+    renderMarketList();
+  }).catch(function(){});
+}
 
 /* 업비트 실시간 (옵션) */
 var upbitTried=false, upbitOk=false;
@@ -1066,12 +1162,36 @@ function renderMarketList(){
       + '<span class="chg '+cls(c.r)+'" data-pid="'+s.k+'" data-role="chg">'+pct(c.r)+'</span></div>'
       + '</button>';
   });
+  /* ── 전 종목(국내·미국·업비트 코인) 검색 결과 ── */
+  var extraN=0, extra='';
+  if(searching && RQ.q===q){
+    RQ.items.forEach(function(it){
+      var k=watchKey(it);
+      if(SYM[k]) return;                       /* 이미 목록에 있으면 위쪽에 보인다 */
+      extra+='<button class="srow" data-rsym="'+escapeHtml(it.symbol)+'" data-rkey="'+escapeHtml(k)+'" data-rname="'+escapeHtml(it.name)+'" data-rmkt="'+it.market+'" data-rex="'+escapeHtml(it.exchange||'')+'">'
+        + '<div class="nm"><b>'+escapeHtml(it.name)+'</b><small>'+escapeHtml(it.symbol)+' · '+(it.market==='KR'?'국내':'미국')+(it.exchange?' '+escapeHtml(it.exchange):'')+'</small></div>'
+        + '<div class="px"><span class="p" style="color:var(--brand)">＋ 담기</span><span class="chg flat">실제 시세</span></div></button>';
+      extraN++;
+    });
+    UPMK.forEach(function(c){
+      if(extraN>40) return;
+      if(normQ(c.name+' '+c.e+' '+c.k).indexOf(q)<0) return;
+      if(SYM[c.k]) return;
+      extra+='<button class="srow" data-uc="'+escapeHtml(c.market)+'" data-rk="'+escapeHtml(c.k)+'" data-rname="'+escapeHtml(c.name)+'" data-re="'+escapeHtml(c.e)+'">'
+        + '<div class="nm"><b>'+escapeHtml(c.name)+'</b><small>'+escapeHtml(c.market)+' · 업비트</small></div>'
+        + '<div class="px"><span class="p" style="color:var(--brand)">＋ 담기</span><span class="chg flat">코인</span></div></button>';
+      extraN++;
+    });
+    if(extra) html+='<div class="mkrow" style="margin-top:10px"><span>전 종목에서 찾음 · 눌러서 담기</span></div>'+extra;
+    if(RQ.loading) html+='<div class="empty" style="padding:10px"><b>⏳</b>전 종목에서 찾는 중…</div>';
+    else if(!extraN && !arr.length && !PROXY) html+='<div class="empty" style="padding:10px"><b>🔌</b>전 종목 검색 서버가 아직 연결되지 않았어요.</div>';
+  }
   if(!html) html='<div class="empty"><b>🔍</b>찾는 종목이 없어요.<br>이름이나 티커를 짧게 쳐 보세요. (예: 삼성, 엔비, BTC)</div>';
   box.innerHTML=html;
   var h=$('mktHint'), cnt={kr:0,us:0,coin:0};
   SYMS.forEach(function(s){ cnt[s.m]++; });
   if(searching){
-    h.innerHTML = arr.length ? '검색 결과 <b>'+arr.length+'개</b>예요. 국내·미국·코인 전체에서 찾았어요.' : '';
+    h.innerHTML = (arr.length+extraN) ? ('찾은 종목 <b>'+(arr.length+extraN)+'개</b>예요. 국내·미국 주식과 업비트 코인 전체에서 찾아요.') : '';
   } else if(curMkt==='kr'){
     h.innerHTML='국내 주식 <b>'+cnt.kr+'종</b>이에요. <b>연습 시세</b>라서 실제 시장 가격과 달라요. 종목을 누르면 사고팔 수 있어요.';
   } else if(curMkt==='us'){
@@ -1303,7 +1423,16 @@ setTimeout(syncTopH, 400);
   var qi=$('qSym'), qc=$('qClear');
   if(!qi) return;
   var sync=function(){ if(qc) qc.classList.toggle('on', !!qi.value); };
-  qi.addEventListener('input',function(){ sync(); renderMarketList(); });
+  var tmr=null;
+  qi.addEventListener('input',function(){
+    sync(); renderMarketList();
+    if(tmr) clearTimeout(tmr);
+    var v=qi.value.trim();
+    RQ.q=normQ(v); RQ.loading=!!v && !!PROXY;
+    if(!v){ RQ.items=[]; renderMarketList(); return; }
+    renderMarketList();
+    tmr=setTimeout(function(){ remoteSearch(v, RQ, function(){ renderMarketList(); }); }, 300);
+  });
   qi.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); this.blur(); } });
   if(qc) qc.addEventListener('click',function(){ qi.value=''; sync(); renderMarketList(); qi.focus(); });
 })();
@@ -1321,6 +1450,7 @@ function openSheet(k, side){
   $('sAmt').value='';
   paintSheet();
   applyRatio(0.25);   // 열면 25% 금액을 미리 채워 둔다
+  if(s.live) refreshLiveOne(k);
   $('sheetWrap').classList.add('on');
   $('sheetWrap').setAttribute('aria-hidden','false');
   document.getElementById('app').style.overflow='hidden';
@@ -1451,10 +1581,45 @@ $('sExec').addEventListener('click',executeTrade);
 document.getElementById('views').addEventListener('click',function(e){
   var memoBtn=e.target.closest('[data-memo]');
   if(memoBtn){ editMemo(memoBtn.getAttribute('data-memo')); return; }
+  var rb=e.target.closest('[data-rsym]');
+  if(rb){
+    openFromSearch({symbol:rb.getAttribute('data-rsym'), code:rb.getAttribute('data-rkey'), name:rb.getAttribute('data-rname'), market:rb.getAttribute('data-rmkt'), exchange:rb.getAttribute('data-rex')||''});
+    return;
+  }
+  var ub=e.target.closest('[data-uc]');
+  if(ub){
+    addCoinFromSearch(ub.getAttribute('data-uc'), ub.getAttribute('data-rname'), ub.getAttribute('data-re'), ub.getAttribute('data-rk'));
+    return;
+  }
   var b=e.target.closest('[data-open]');
   if(!b) return;
   openSheet(b.getAttribute('data-open'), b.getAttribute('data-side')||'buy');
 });
+
+/* 전 종목 검색 결과 담고 바로 사기 시트 열기 */
+function openFromSearch(it){
+  addFromSearch(it, function(s){
+    if(!s) return;
+    openSheet(s.k,'buy');
+    setTimeout(function(){ refreshLiveOne(s.k); }, 250);
+  });
+}
+function addCoinFromSearch(market, name, e, code){
+  if(SYM[code]){ openSheet(code,'buy'); return; }
+  var s=addSymbolLocal({k:code, m:'coin', name:name, e:e||name, base:1000, up:market, live:false});
+  if(!s) return;
+  toast(name+' 코인을 담았어요');
+  renderMarketList();
+  fetch('https://api.upbit.com/v1/ticker?markets='+encodeURIComponent(market))
+    .then(function(r){ return r.json(); })
+    .then(function(list){
+      var t=list&&list[0]; if(!t) return;
+      var o=SP[code]; if(!o) return;
+      o.price=t.trade_price; if(t.prev_closing_price>0) o.prev=t.prev_closing_price;
+      paintPrices(); if(SH.open && SH.sym===code) paintSheet();
+    }).catch(function(){});
+  openSheet(code,'buy');
+}
 
 /* 한 줄 메모 고치기 */
 function editMemo(id){
@@ -1620,6 +1785,16 @@ function parrotGrid(){
     if(more) html+='<button class="pgmore" data-pg="'+gi+'">＋'+more+'개 더</button>';
     html+='</div>';
   });
+  if(q && PRQ.q===q && PRQ.items.length){
+    var rows='';
+    PRQ.items.forEach(function(it){
+      var k=it.code||it.symbol;
+      if(histIdx(k)>=0) return;
+      rows+='<button data-ph="'+escapeHtml(it.symbol)+'" data-pk="'+escapeHtml(k)+'" data-pn="'+escapeHtml(it.name)+'" data-pm="'+(it.market==='KR'?'kr':'us')+'">'+escapeHtml(it.name)+'</button>';
+    });
+    if(rows) html+='<div class="mkrow" style="margin-top:9px"><span>전 종목에서 찾음 · 눌러서 그래프 보기</span></div><div class="symgrid">'+rows+'</div>';
+  }
+  if(!html && PRQ.loading) html='<div class="empty" style="padding:14px"><b>⏳</b>전 종목에서 찾는 중…</div>';
   if(!html) html='<div class="empty" style="padding:14px"><b>🔍</b>찾는 종목이 없어요.<br>이름이나 티커를 짧게 쳐 보세요.</div>';
   $('pSym').innerHTML=html;
 }
@@ -1727,6 +1902,23 @@ function drawParrotChart(r){
   $('pCapR').textContent=d[n-1][0]+'년 '+d[n-1][1]+'월 '+histPrice(r.h,d[n-1][2]);
 }
 
+function openParrotFromSearch(symbol, name, m, k){
+  var ix=histIdx(k);
+  if(ix>=0){ P.i=ix; afterParrotChange(); return; }
+  toast(name+' 그래프를 받아오는 중…');
+  proxyGet('/history',{symbol:symbol}).then(function(d){
+    var ms=(d.months||[]);
+    if(ms.length<2){ toast('그래프를 그릴 만큼 자료가 없어요'); return; }
+    addSymbolLocal({k:k, m:m, name:name, e:name, base:ms[ms.length-1][2], ysym:symbol, live:true});
+    var seed=[ms[0][0], ms[0][1]-1, ms[0][2]];
+    if(seed[1]===0) seed=[ms[0][0]-1, 12, ms[0][2]];
+    HIST.push({k:k, n:name, m:m, d:[seed].concat(ms)});
+    P.i=HIST.length-1;
+    try{ renderMarketList(); }catch(e){}
+    afterParrotChange();
+  }).catch(function(){ toast('전 종목 서버에서 그래프를 못 받았어요'); });
+}
+
 function showTip(e){
   if(!CH) return;
   var svg=$('pChart'), rect=svg.getBoundingClientRect();
@@ -1757,10 +1949,16 @@ function afterParrotChange(){
 function bindParrot(){
   var pq=$('pQ'), pqc=$('pQClear');
   if(pq){
+    var ptmr=null;
     pq.addEventListener('input',function(){
       PQ=normQ(this.value);
       if(pqc) pqc.classList.toggle('on', !!this.value);
+      if(ptmr) clearTimeout(ptmr);
+      PRQ.q=PQ; PRQ.loading=!!PQ && !!PROXY;
       parrotGrid();
+      var v=this.value.trim();
+      if(!v){ PRQ.items=[]; parrotGrid(); return; }
+      ptmr=setTimeout(function(){ remoteSearch(v, PRQ, function(){ parrotGrid(); }); }, 300);
     });
     pq.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); this.blur(); } });
   }
@@ -1777,6 +1975,8 @@ function bindParrot(){
   document.getElementById('pSym').addEventListener('click',function(e){
     var mg=e.target.closest('button[data-pg]');
     if(mg){ PEX[mg.getAttribute('data-pg')]=1; parrotGrid(); return; }
+    var rb=e.target.closest('button[data-ph]');
+    if(rb){ openParrotFromSearch(rb.getAttribute('data-ph'), rb.getAttribute('data-pn'), rb.getAttribute('data-pm'), rb.getAttribute('data-pk')); return; }
     var b=e.target.closest('button[data-hi]'); if(!b) return;
     P.i=Number(b.getAttribute('data-hi')); afterParrotChange();
   });
@@ -1806,12 +2006,15 @@ function bindParrot(){
 load();
 ensurePeriod('daily'); ensurePeriod('weekly');
 initPrices();
+mergeExtras();
 buildParrot(); bindParrot();
 renderAll();
 paintParrot();
 pollUpbit();
+loadUpbitMarkets();
 setInterval(function(){ tickPrices(); paintPrices(); }, 1400);
 setInterval(pollUpbit, 8000);
+setInterval(refreshLive, 60000);
 setInterval(function(){
   var m=db.mode;
   ensurePeriod(m); paintHead(); paintAssets();
