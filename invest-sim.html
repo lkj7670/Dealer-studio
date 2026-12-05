@@ -393,6 +393,87 @@ input{font:inherit;color:inherit}
 .nretry{margin-top:9px;background:var(--soft);border:1px solid #cfe2d9;color:var(--brand2);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:900}
 .nhint{font-size:10px;color:var(--mute);line-height:1.55;margin:9px 2px 0;letter-spacing:-.2px}
 
+/* ── 🏦 증권사 모드 · 자동 조건주문 ── */
+.chip.broker{background:rgba(120,235,180,.24);color:#d6ffe8;max-width:174px;overflow:hidden;text-overflow:ellipsis}
+.condline{display:flex;align-items:center;gap:6px;width:100%;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);background:none;font-size:10.5px;font-weight:800;color:var(--brand2);letter-spacing:-.2px;text-align:left}
+.condline.hide{display:none}
+.condline .cn{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.condline .cn b{font-weight:900;color:var(--brand)}
+.condline .cn2{flex:0 0 auto;font-weight:900;color:var(--brand)}
+.condline .go{flex:0 0 auto;font-size:12px;color:#8a9a92}
+#mBroker{z-index:85}
+.bksec{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px}
+.bksec .bknow{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:-.3px}
+.bksec .bksub{font-size:10.5px;color:var(--mute);line-height:1.5;margin-top:3px;letter-spacing:-.2px}
+.bksec .bkbtn{width:100%;margin-top:7px;background:var(--soft);border:1px solid #cfe2d9;color:var(--brand2);border-radius:9px;padding:8px;font-size:11.5px;font-weight:900;letter-spacing:-.3px}
+.bklist{display:flex;flex-direction:column;gap:6px}
+.bkcard{display:block;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.bkcard.on{border-color:var(--brand);background:#f1f8f4;box-shadow:inset 0 0 0 1px #cfe2d9}
+.bkcard .bkh{display:flex;align-items:center;gap:6px}
+.bkcard .bkh b{font-size:12.5px;font-weight:900;letter-spacing:-.3px;flex:1 1 auto;min-width:0}
+.bkcard .bkon{font-size:9px;font-weight:900;color:#fff;background:var(--brand);border-radius:6px;padding:1px 6px;flex:0 0 auto}
+.bkcard .bkmeta{font-size:10px;color:var(--mute);margin-top:2px;letter-spacing:-.2px;line-height:1.4}
+.bkcard .bktype{font-size:10px;color:var(--brand2);font-weight:800;margin-top:2px;letter-spacing:-.2px;line-height:1.4}
+.bkcard .bktrap{font-size:10px;color:#8a5b1f;background:#fdf6e7;border-radius:7px;padding:3px 6px;margin-top:4px;line-height:1.4;letter-spacing:-.2px}
+.bcard{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:7px}
+.bcard.hide{display:none}
+.bcard .brow{display:flex;gap:6px;font-size:10.5px;line-height:1.5;padding:2px 0;letter-spacing:-.2px}
+.bcard .brow span{flex:0 0 62px;color:var(--mute);font-weight:800}
+.bcard .brow b{flex:1 1 auto;min-width:0;font-weight:800;color:#2c3b35;word-break:keep-all}
+.bcard .bwarn{margin-top:5px;font-size:10px;color:#8a5b1f;background:#fdf6e7;border:1px solid #f1e2c4;border-radius:8px;padding:5px 7px;line-height:1.5;letter-spacing:-.2px}
+.legal{font-size:9.5px;color:#7d8c85;line-height:1.55;letter-spacing:-.2px;background:#f6f8f7;border-radius:8px;padding:6px 8px;margin-top:7px}
+.btypes{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.btypes button{border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;font-size:10.5px;font-weight:800;color:var(--mute);letter-spacing:-.3px;background:#fff}
+.btypes button.on{border-color:var(--brand);background:#e6f1ea;color:var(--brand2)}
+.cfield{display:flex;gap:6px;margin-bottom:7px}
+.cfield label{flex:1;min-width:0;display:block;font-size:10px;font-weight:800;color:var(--mute);letter-spacing:-.2px}
+.cfield input,.cfield select{display:block;width:100%;margin-top:2px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;font:inherit;font-size:13px;font-weight:800;background:#fbfdfc;outline:0;letter-spacing:-.2px;color:var(--ink)}
+.cfield input:focus,.cfield select:focus{outline:2px solid #bcdccd;border-color:#bcdccd}
+.cfield input:disabled{background:#f0f3f1;color:#8a9a92}
+.cdesc{font-size:10.5px;color:var(--mute);line-height:1.5;letter-spacing:-.2px;margin:0 1px 7px}
+.ccalc{font-size:10.5px;color:var(--brand2);background:var(--soft);border-radius:8px;padding:6px 8px;line-height:1.5;letter-spacing:-.2px;margin-bottom:6px}
+.ccalc b{font-weight:900}
+.cerr{display:none;font-size:11px;font-weight:800;color:#a23a2a;background:#fdeeee;border:1px solid #f3cfc9;border-radius:9px;padding:7px 9px;line-height:1.45;letter-spacing:-.2px;margin-bottom:6px}
+.cerr.on{display:block}
+.exec.cond{background:var(--brand)}
+.exec.cond:active{background:var(--brand2)}
+.condbtn{width:100%;margin-top:7px;border:1.5px dashed #cfe2d9;border-radius:10px;padding:8px;font-size:11.5px;font-weight:900;color:var(--brand2);background:#f7fbf9;letter-spacing:-.3px}
+.condbtn:active{background:#e9f3ee}
+.ctabs{display:flex;gap:5px;padding:2px;background:#e7ede9;border-radius:11px;margin-bottom:7px}
+.ctabs button{flex:1;font-size:11.5px;font-weight:800;color:var(--mute);border-radius:9px;padding:6px 2px;letter-spacing:-.3px}
+.ctabs button.on{background:#fff;color:var(--brand2);box-shadow:0 1px 3px rgba(20,40,32,.1)}
+.cgroup{margin-bottom:9px}
+.cgh{display:flex;align-items:center;gap:5px;padding:2px 2px 5px}
+.cgh b{font-size:12px;font-weight:900;letter-spacing:-.3px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cgh>span{font-size:9.5px;color:var(--mute);font-weight:800;letter-spacing:-.2px;flex:0 0 auto}
+.cgh .cgb{font-size:9px;font-weight:900;color:#fff;background:var(--brand);border-radius:5px;padding:1px 5px}
+.crow{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 9px;margin-bottom:5px}
+.crow .crt{display:flex;align-items:center;gap:5px}
+.crow .crt b{font-size:12.5px;font-weight:900;letter-spacing:-.3px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstat{font-size:9px;font-weight:900;border-radius:6px;padding:1.5px 6px;color:#fff;flex:0 0 auto}
+.cstat.watching{background:var(--brand)}
+.cstat.saved{background:var(--gold)}
+.cstat.done{background:#2f6fd0}
+.cstat.expired,.cstat.canceled{background:#8a9a92}
+.cstat.missed,.cstat.failed{background:var(--up)}
+.crow .crd{font-size:11px;color:#2c3b35;margin-top:2px;letter-spacing:-.25px;line-height:1.45;font-variant-numeric:tabular-nums}
+.crow .crm{font-size:9.5px;color:var(--mute);margin-top:1px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.crow .crb{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.crow .crb button{font-size:10px;font-weight:900;border-radius:7px;padding:4px 8px;background:var(--soft);color:var(--brand2);border:1px solid #cfe2d9;letter-spacing:-.2px}
+.crow .crb button.warn{background:#fdf6e7;color:#8a5b1f;border-color:#f1e2c4}
+.crow .crb button.dim{background:#f2f5f3;color:#7d8c85;border-color:var(--line)}
+.cnote{display:flex;gap:6px;font-size:10px;color:#8a5b1f;background:#fdf6e7;border:1px solid #f1e2c4;border-radius:8px;padding:5px 7px;line-height:1.45;letter-spacing:-.2px;margin-bottom:5px}
+.cnote b{flex:0 0 auto}
+.cnote em{font-style:normal;color:#a2936c}
+.cnlist{margin-bottom:7px}
+.cfoot{font-size:9.5px;color:var(--mute);line-height:1.55;letter-spacing:-.2px;margin-top:8px;background:#f6f8f7;border-radius:8px;padding:6px 8px}
+.auto-tag{display:inline-block;font-size:9px;font-weight:900;border-radius:5px;padding:1px 5px;color:#fff;background:var(--gold);vertical-align:1px}
+.autogroup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.autogroup .agh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:900;letter-spacing:-.3px}
+.autogroup .agh span{margin-left:auto;font-size:10px;color:var(--mute);font-weight:800}
+.autogroup .agr{font-size:10.5px;color:var(--mute);margin-top:3px;letter-spacing:-.2px;line-height:1.5;font-variant-numeric:tabular-nums}
+.autogroup .agr b{color:var(--ink);font-weight:800}
+
 </style>
 </head>
 <body>
@@ -412,6 +493,7 @@ input{font:inherit;color:inherit}
     </div>
     <div class="chips">
       <span class="chip" id="chipMode">연습 시세</span>
+      <span class="chip broker hide" id="chipBroker">🏦 모드</span>
       <span class="chip dim" id="chipFx">$1=1,380원</span>
       <span class="chip fire" id="chipStreak">🔥 0일</span>
     </div>
@@ -437,6 +519,11 @@ input{font:inherit;color:inherit}
       <button class="reset" id="btnReset">하루 리셋</button>
     </div>
     <div class="capline hide" id="capLine"></div>
+    <button class="condline hide" id="condLine" type="button">
+      <span class="cn">🏦 <b id="condLineBk">자동 조건주문</b></span>
+      <span class="cn2" id="condLineN">걸린 조건 없음</span>
+      <span class="go">›</span>
+    </button>
   </section>
 
   <main class="views" id="views">
@@ -479,6 +566,8 @@ input{font:inherit;color:inherit}
         <button class="save" id="btnNoteSave">복기 노트 저장</button>
       </div>
       <div class="stats" id="noteStats"></div>
+      <div class="sec-h"><h2>🏦 증권사별 자동주문</h2><span id="autoSum">0건</span></div>
+      <div id="autoGroup"></div>
       <div class="sec-h"><h2>내 복기 노트</h2><span id="noteCount">0개</span></div>
       <div id="noteList"></div>
       <div class="sec-h" style="margin-top:12px"><h2>지난 기록</h2><span id="resCount"></span></div>
@@ -615,6 +704,7 @@ input{font:inherit;color:inherit}
     <div class="rrline hide" id="sRR"></div>
 
     <input class="memo" id="sMemo" maxlength="60" placeholder="왜 이렇게 했어요? 한 줄 메모 (선택)" autocomplete="off">
+    <button class="condbtn" id="sCond" type="button">🏦 이 종목에 자동 조건주문 걸기</button>
     <button class="exec" id="sExec">사기 (매수)</button>
     <p class="snote">가상 체결입니다 · 실제 주문이 나가지 않아요</p>
   </div>
@@ -668,7 +758,18 @@ input{font:inherit;color:inherit}
     <p>화면을 열 때·매수 직전·손실 구간에 <b>원칙 한 줄</b>을 띄우는 앱 속 캐릭터예요. <b>실제 투자자·전문가가 아닌 앱 캐릭터의 원칙·습관 안내이며 투자 권유가 아닙니다.</b> 종목을 추천하거나 수익을 보장하지 않고, 숫자는 예시이며 정답이 아니에요.</p>
     <p>매수 시트에서 <b>손절가·목표가</b>를 적으면 손익비를 계산해 주고, 설정에서 <b>하루 손실 한도</b>를 정하면 넘었을 때 경고해요. <b>엄격 모드</b>는 매수 전 3문항을 확인해야 살 수 있어요.</p>
 
-    <h3>9. 꼭 알아 두세요</h3>
+    <h3>9. 🏦 증권사 모드 (자동 조건주문)</h3>
+    <p><b>설정 → 증권사 모드</b>에서 회사 카드를 고르면, 이 연습장이 그 회사의 조건주문 규칙을 <b>흉내</b> 냅니다. 기본은 <b>연습장 기본</b>이라 지금까지 쓰던 그대로예요.</p>
+    <ol>
+      <li>종목을 눌러 사고팔기 시트를 열고 <b>🏦 이 종목에 자동 조건주문 걸기</b>를 눌러요.</li>
+      <li>그 회사가 받는 <b>조건 유형·유효기간·주문 방식</b>만 고를 수 있어요. 규칙에 어긋나면 저장 전에 그 회사 말투로 이유를 알려 줘요.</li>
+      <li>자산 요약 아래 <b>🏦 자동주문 줄</b>을 누르면 걸어 둔 조건을 <b>회사별로 묶어서</b> 볼 수 있어요. 남은 기간·상태 확인과 취소도 여기서 해요.</li>
+      <li>조건에 닿으면 <b>가상 체결</b>되고, 기록·복기에 <b>자동(회사)</b>로 남아요.</li>
+    </ol>
+    <p><b>키움증권</b>은 실제처럼 <b>"저장"과 "감시 시작"이 따로</b>예요. 저장만 하면 감시가 돌지 않아요. <b>토스증권</b>은 OCO·OTO가 지정가만 되고 종목당 1건, <b>NH</b>는 30일까지만, <b>신한</b>은 종목당 5건까지예요.</p>
+    <p>앱을 닫아 두면 감시가 돌지 않아요. 증권사 서버 감시와 달라요. 실제 계좌·API와 연결하지 않고, 실제 주문·실제 돈이 나가지 않아요.</p>
+
+    <h3>10. 꼭 알아 두세요</h3>
     <ul>
       <li>여기 숫자는 <b>게임 기록</b>이에요. 실제 수익이 아니고, 미래 수익을 보장하지 않아요.</li>
       <li>이 앱은 <b>종목 추천·매수 신호를 하지 않아요.</b> 판단과 책임은 나에게 있어요.</li>
@@ -684,6 +785,15 @@ input{font:inherit;color:inherit}
   <div class="mbox">
     <h2>설정</h2>
     <p class="sub">키는 이 기기 브라우저에만 저장되고 외부로 보내지 않아요. 비워 두면 연습 시세로 돌아가요.</p>
+
+    <h3>증권사 모드 🏦</h3>
+    <div class="bksec">
+      <div class="bknow"><span>🏦</span><span id="setBkName">연습장 기본 (제한 없음)</span></div>
+      <div class="bksub" id="setBkSub">회사 규칙 없이 연습장 그대로예요.</div>
+      <button class="bkbtn" id="btnBkPick" type="button">증권사 9곳 카드로 보고 고르기</button>
+    </div>
+    <div class="bcard hide" id="setBkCard"></div>
+    <p class="legal">실제 증권사 서비스가 아니에요. 실제 주문·실제 돈이 나가지 않고, 투자 권유도 아니에요. 회사 이름은 비교·학습용 글자로만 씁니다. 로고·상표 이미지는 쓰지 않고, 실제 계좌·API 키 입력란도 없어요.</p>
 
     <h3>연습장 선생님 🦉</h3>
     <div class="scoach hide" id="setCoachBox"></div>
@@ -766,6 +876,63 @@ input{font:inherit;color:inherit}
     <div class="mbtns">
       <button class="sec" data-close="1">취소</button>
       <button class="pri" id="stGo" disabled>이대로 사기</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 🏦 증권사 모드 고르기 -->
+<div class="modal" id="mBroker">
+  <div class="bd" data-close="1"></div>
+  <div class="mbox">
+    <h2>증권사 모드 🏦</h2>
+    <p class="sub">회사마다 조건주문 규칙이 달라요. 카드를 누르면 이 연습장이 그 회사 규칙을 <b>흉내</b> 냅니다. 실제 계좌·API 연결은 하지 않아요.</p>
+    <div class="bklist" id="bkList"></div>
+    <p class="legal">실제 증권사 서비스가 아니고, 실제 주문·실제 돈이 나가지 않으며 투자 권유도 아니에요. 회사 이름은 비교·학습용 글자로만 씁니다. 회사 로고·상표 이미지는 쓰지 않아요.</p>
+    <div class="mbtns"><button class="pri" data-close="1">이 모드로 연습하기</button></div>
+  </div>
+</div>
+
+<!-- 🏦 자동 조건주문 걸기 -->
+<div class="modal" id="mCond">
+  <div class="bd" data-close="1"></div>
+  <div class="mbox">
+    <h2 id="condTitle">🏦 자동 조건주문</h2>
+    <p class="sub" id="cfSub">가상 감시·가상 체결입니다. 실제 주문이 나가지 않아요.</p>
+    <div class="bcard" id="cfBkCard"></div>
+    <h3>조건 유형</h3>
+    <div class="btypes" id="bcTypes"></div>
+    <p class="cdesc" id="bcDesc"></p>
+    <div id="bcFields"></div>
+    <div class="cfield">
+      <label>주문 방식<select id="bcOrder"><option value="limit">지정가</option><option value="market">시장가</option></select></label>
+      <label>수량(주)<input id="bcQty" inputmode="decimal" value="1" autocomplete="off"></label>
+    </div>
+    <div class="cfield" id="bcValidBox"></div>
+    <div class="ccalc" id="bcCalc">—</div>
+    <div class="cerr" id="bcErr"></div>
+    <button class="exec cond" id="bcSave" type="button">조건 저장</button>
+    <p class="snote">가상 감시·가상 체결입니다 · 실제 주문이 나가지 않아요</p>
+    <div class="mbtns"><button class="sec" data-close="1">닫기</button></div>
+  </div>
+</div>
+
+<!-- 🏦 걸어 둔 조건 (회사별 분류) -->
+<div class="modal" id="mCondList">
+  <div class="bd" data-close="1"></div>
+  <div class="mbox">
+    <h2>🏦 자동 조건주문</h2>
+    <p class="sub" id="clSub">회사별로 묶어서 보여 줘요.</p>
+    <div class="ctabs" id="condTabs">
+      <button type="button" data-clv="group" class="on">회사별</button>
+      <button type="button" data-clv="flat">전체</button>
+    </div>
+    <div class="cnlist" id="clNotices"></div>
+    <div id="clBody"></div>
+    <p class="cfoot" id="clFoot">앱을 닫아 두면 감시가 돌지 않아요. 증권사 서버 감시와 달라요.</p>
+    <div class="mbtns">
+      <button class="sec" id="clPick" type="button">증권사 모드 바꾸기</button>
+      <button class="pri" data-close="1">닫기</button>
     </div>
   </div>
 </div>
@@ -925,8 +1092,9 @@ function blankDB(){
   return {
     v:1, mode:'daily',
     streak:{days:[]},
-    settings:{upbit:true, upbitVer:1, krKey:'', krSec:'', usKey:'', usSec:'', finnhub:'', fx:1380,
+    settings:{upbit:true, upbitVer:1, krKey:'', krSec:'', usKey:'', usSec:'', finnhub:'', fx:1380, broker:'basic',
               coach:{on:true, mode:'normal', cap:5}},
+    cond:[], condNotices:[],
     extras:[],
     daily:blankMode('daily'),
     weekly:blankMode('weekly')
@@ -950,6 +1118,9 @@ function load(){
     if(!(o.settings && o.settings.upbitVer)) db.settings.upbit=true;
     db.settings.upbitVer=1;
     if(!Array.isArray(db.extras)) db.extras=[];
+    if(!Array.isArray(db.cond)) db.cond=[];
+    if(!Array.isArray(db.condNotices)) db.condNotices=[];
+    if(typeof BROKER==='undefined' || !BROKER[db.settings.broker]) db.settings.broker='basic';
     save();
   }catch(e){ db=blankDB(); }
 }
@@ -1140,7 +1311,7 @@ function loadUpbitMarkets(tries){
 var upbitTried=false, upbitOk=false;
 function setModeChip(){
   var el=document.getElementById('chipMode');
-  if(upbitOk){ el.textContent='코인 실시간 · 나머지 연습'; el.className='chip live'; }
+  if(upbitOk){ el.textContent=(bk().id!=='basic'?'코인 실시간':'코인 실시간 · 나머지 연습'); el.className='chip live'; }
   else { el.textContent='연습 시세'; el.className='chip'; }
 }
 function pollUpbit(){
@@ -1237,6 +1408,7 @@ function ensurePeriod(m){
       if(s.results.length>40) s.results=s.results.slice(0,40);
     }
     s.cash=s.start; s.holdings={};
+    cancelCondsForMode(m,'연습장이 새로 시작돼 자동 조건도 취소됐어요');
     if(m==='daily') s.dayKey=target; else s.weekKey=target;
     save();
   } else if(!have){
@@ -1403,7 +1575,8 @@ function renderHoldings(){
     var val=h.qty*toKRW(sym,o.price), cost=h.avg*h.qty, pl=val-cost;
     html+='<div class="hrow" data-hq="'+k+'">'
       + '<div class="h1"><b>'+sym.name+'</b><span class="val" data-h="val">'+won(val)+'</span></div>'
-      + '<div class="h2"><span>'+qtyText(sym,h.qty)+' · 평단 '+won(h.avg)+' · 지금 <b data-h="price">'+localPrice(sym,o.price)+'</b></span>'
+      + '<div class="h2"><span>'+qtyText(sym,h.qty)+' · 평단 '+won(h.avg)+' · 지금 <b data-h="price">'+localPrice(sym,o.price)+'</b>'
+      + (h.auto ? ' · <span class="auto-tag">자동('+((BROKER[h.auto]||{}).short||h.auto)+')</span>' : '') + '</span>'
       + '<span class="pl '+cls(pl)+'" data-h="pl">'+signed(pl)+' ('+pct(cost?pl/cost*100:0)+')</span></div>'
       + '<div class="h2" style="margin-top:6px"><span>가상 평가금액</span><button class="sbtn" data-open="'+k+'" data-side="sell">팔기</button></div>'
       + '</div>';
@@ -1427,6 +1600,7 @@ function renderTrades(){
     var when=(d.getMonth()+1)+'/'+d.getDate()+' '+(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
     html+='<div class="trow">'
       + '<div class="t1"><span class="side-tag '+t.side+'">'+(t.side==='buy'?'매수':'매도')+'</span>'
+      + (t.auto ? '<span class="auto-tag">자동('+((BROKER[t.auto]||{}).short||t.auto)+')</span>' : '')
       + '<span class="nm">'+sym.name+'</span>'
       + '<span class="amt">'+won(t.amount)+'</span></div>'
       + '<div class="t2">'+qtyText(sym,t.qty)+' × '+won(t.pxKRW)+' · '+when
@@ -1478,6 +1652,8 @@ function renderNotes(){
       return '<div class="ncard"><div class="nd"><span>'+n.k+'</span><span>'+(n.mode==='daily'?'매일 100만':'주간 1,000만')+'</span></div>'+lines.join('')+'</div>';
     }).join('');
   }
+
+  try{ renderAutoGroups(); }catch(e){}
 
   // 지난 기록
   var res=(s.results||[]);
@@ -1765,7 +1941,7 @@ function doTrade(){
     var spend=q*pxKRW;
     st.cash=Math.max(0, st.cash-spend);
     var h=st.holdings[SH.sym];
-    if(h){ h.avg=(h.avg*h.qty+spend)/(h.qty+q); h.qty+=q; }
+    if(h){ h.avg=(h.avg*h.qty+spend)/(h.qty+q); h.qty+=q; delete h.auto; }
     else st.holdings[SH.sym]={qty:q, avg:spend/q};
     st.trades.push({id:'t'+Date.now()+Math.random().toString(36).slice(2,6), t:Date.now(), pk:pk,
       sym:SH.sym, name:s.name, side:'buy', qty:q, pxKRW:pxKRW, amount:spend, memo:memo, pl:0});
@@ -1880,6 +2056,7 @@ $('btnReset').addEventListener('click',function(){
       if(s.results.length>40) s.results=s.results.slice(0,40);
     }
     s.cash=s.start; s.holdings={};
+    cancelCondsForMode(m,'연습장을 새로 시작해서 자동 조건도 취소됐어요');
     save(); renderAll(); toast('새로 시작했어요 · '+won(s.start));
   });
 });
@@ -1918,6 +2095,7 @@ $('btnSet').addEventListener('click',function(){
   if($('setCoach')) $('setCoach').checked=cc.on!==false;
   if($('setCoachMode')) $('setCoachMode').value=cc.mode==='strict'?'strict':'normal';
   if($('setCap')) $('setCap').value=String(cc.cap||0);
+  paintBrokerUI(); renderCondList();
   openModal('mSet');
   coachShow('G1'); coachRender();
 });
@@ -1936,13 +2114,14 @@ $('btnSetSave').addEventListener('click',function(){
   if(cc.on && !CO.id) coachShow('G1', true);
   if(!cc.on) CO.id=null;
   save(); closeModal('mSet'); renderAll(); renderNotes(); coachRender(); paintCapLine();
+  paintBrokerUI(); renderCondList();
   if(st.upbit) pollUpbit();
   toast('설정을 저장했어요');
 });
 $('btnWipe').addEventListener('click',function(){
   confirmBox('기록 전부 지우기','이 기기의 연습 기록·복기·설정이 모두 지워져요. 되돌릴 수 없어요.','전부 지우기',function(){
     try{ localStorage.removeItem(KEY); }catch(e){}
-    db=blankDB(); save(); closeModal('mSet'); renderAll(); toast('모두 지웠어요');
+    db=blankDB(); save(); closeModal('mSet'); renderAll(); paintBrokerUI(); renderCondList(); toast('모두 지웠어요');
   });
 });
 
@@ -2792,6 +2971,823 @@ function coachAfterTrade(side){
   coachRender();
 }
 
+/* ══════════════════ 🏦 증권사 모드 · 자동 조건주문 (연습용 흉내) ══════════════════
+   · 실제 증권사 계좌·API와 연결하지 않는다. 실제 주문·실제 돈이 나가지 않는다.
+   · 회사 이름은 비교·학습 목적으로 글자만 쓴다. 로고·상표 이미지는 쓰지 않는다.
+   · 회사별 규칙(조건 종류·유효기간·건수·시간 제한·1회성)을 이 연습장 안에서 흉내 낸다. */
+var BROKER_ORDER=['basic','toss','kihum','hantu','mirae','kb','samsung','nh','shinhan','kakao'];
+var BROKER={
+  basic:{name:'연습장 기본',short:'기본',markets:'국내·미국·코인',types:'손절 · 익절 · 트레일링',valid:'무제한',limit:'제한 없음',hours:'언제든',
+    traps:['회사 규칙 없이 지금까지 쓰던 그대로예요.'],
+    typesList:['loss','profit','trail'], orderTypes:['limit','market'], validOpts:[0], maxSym:0, maxAll:0,
+    recon:'감시·체결 모두 이 연습장 엔진이 흉내 냅니다.'},
+  toss:{name:'토스증권',short:'토스',markets:'국내·해외 주식',types:'SINGLE · OCO · OTO',valid:'2주 / 1개월 / 3개월',limit:'종목당 1건 · 최대 1,000건',hours:'국내 정규장(09:00~15:20)만 발동',
+    traps:['손절·익절 중 하나만 체결되고 나머지는 사라져요.','만료일이 꼭 있어요. 만료되면 조용히 사라져요.'],
+    typesList:['loss','profit','oco','oto'], orderTypes:['limit','market'], validOpts:[14,30,90], maxSym:1, maxAll:1000,
+    limitOnly:['oco','oto'], noFraction:true, krxOnly:true, oneShot:true,
+    recon:'OCO·OTO 지정가 제한, 종목당 1건, 만료일 필수, 국내 정규장만 발동을 재현합니다. 시세는 연습·중계 시세예요.'},
+  kihum:{name:'키움증권',short:'키움',markets:'국내·해외 주식',types:'손실제한 · 이익실현 · 이익보존 · 트레일링',valid:'국내 90일 / 미국 30일',limit:'감시 50건',hours:'KRX(09:00~15:20) 또는 NXT(08:00~20:00)',
+    traps:['"저장"과 "감시 시작"이 따로예요. 저장만 하면 아무 일도 안 일어나요.','한 번 실행되면 그 조건은 사라져요.'],
+    typesList:['loss','profit','protect','trail'], orderTypes:['limit','market'], validOpts:[7,30,90], maxSym:0, maxAll:50,
+    requireStart:true, oneShot:true, validByMarket:{kr:90,us:30},
+    recon:'저장→감시 시작 2단계, 국내 90일/미국 30일, 50건 제한, 1회 실행 소멸을 재현합니다.'},
+  hantu:{name:'한국투자증권',short:'한투',markets:'국내·해외 주식',types:'현재가 · 등락률 · 평가손익',valid:'최대 60일',limit:'계좌별 조건',hours:'정규장 · 03:00~04:30 접수 제한',
+    traps:['03:00~04:30에는 조건을 새로 접수할 수 없어요.','장전·장후 예상체결가는 감지하지 않아요.'],
+    typesList:['price','pct','pnl'], orderTypes:['limit','market'], validOpts:[7,30,60], maxSym:0, maxAll:0, oneShot:true, blockTime:[180,270],
+    recon:'03:00~04:30 접수 차단과 최대 60일을 재현합니다. 예상체결가 미감지는 화면에 표시만 합니다.'},
+  mirae:{name:'미래에셋증권',short:'미래에셋',markets:'국내·해외',types:'가격 · 비율 · 트레일링',valid:'최대 90일',limit:'조건별 1회',hours:'KRX 09:00~15:20 / NXT 08:00~20:00',
+    traps:['한 번 실행되면 감시가 자동으로 풀려요.','권리락·배당락이 있으면 감시가 자동 해제돼요(모의 표시).'],
+    typesList:['price','pct','trail'], orderTypes:['limit','market'], validOpts:[7,30,90], maxSym:0, maxAll:0, oneShot:true, rights:true,
+    recon:'1회 실행 후 감시 해제와 권리락·배당락 자동 해제(흉내 버튼)를 재현합니다.'},
+  kb:{name:'KB증권',short:'KB',markets:'국내·해외',types:'가격 · 비율 (+분할주문·자동정정)',valid:'국내 90일 / 해외 그 달 말일',limit:'조건별 1회',hours:'정규장',
+    traps:['해외 조건은 그 달 말일에 한꺼번에 사라져요.','감시 실행을 켜야 작동해요.'],
+    typesList:['price','pct','trail'], orderTypes:['limit','market'], validOpts:[7,30,90], maxSym:0, maxAll:0, oneShot:true, overseasMonthEnd:true,
+    recon:'해외 종목이면 유효기간이 이번 달 말일로 고정됩니다. 분할주문·자동정정은 문구로만 알려요.'},
+  samsung:{name:'삼성증권',short:'삼성',markets:'국내·해외(따로)',types:'가격 · 비율 · 트레일링',valid:'효력만기일 직접 선택',limit:'국내·해외 따로',hours:'정규장',
+    traps:['해외는 국내와 별도로 걸어야 해요.'],
+    typesList:['price','pct','trail'], orderTypes:['limit','market'], validOpts:'date', maxSym:0, maxAll:0, oneShot:true, dateValidity:true,
+    recon:'만기일 직접 선택(오늘~90일)과 국내/해외 조건 분리를 재현합니다.'},
+  nh:{name:'NH투자증권',short:'NH',markets:'국내(KRX)만',types:'가격 · 거래량 · 트레일링',valid:'최대 30일',limit:'1회성 · 신규편입 10건',hours:'KRX만',
+    traps:['유효기간이 30일로 가장 짧아요.','한 번 실행되면 끝 — 미체결이어도 다시 안 걸려요.'],
+    typesList:['price','volume','trail'], orderTypes:['limit','market'], validOpts:[1,7,14,30], maxSym:0, maxAll:0, oneShot:true, krOnly:true,
+    recon:'30일 상한, KRX(국내)만, 거래량 조건(모의 거래량), 1회 실행 소멸을 재현합니다.'},
+  shinhan:{name:'신한투자증권',short:'신한',markets:'국내·해외',types:'가격 · 비율 · 저가 트레일링',valid:'최대 90일',limit:'종목당 5건',hours:'정규장',
+    traps:['같은 종목에 6건째는 거부돼요.','SMS 수신번호 등록이 필요해요(연습장에선 생략).'],
+    typesList:['price','pct','trail','lowtrail'], orderTypes:['limit','market'], validOpts:[7,30,90], maxSym:5, maxAll:0, oneShot:true,
+    recon:'종목당 5건 제한과 저가 트레일링(매수)을 재현합니다. SMS 등록은 화면 문구로만 알려요.'},
+  kakao:{name:'카카오페이증권',short:'카카오페이',markets:'국내 중심',types:'수익률 스탑로스 · 수익률 자동',valid:'기간 설정 없음',limit:'각 최대 100건',hours:'정규장',
+    traps:['복잡한 트레일링·OCO가 없어요.','-1% 추가매수, +3·5·10% 분할매도는 정해진 값이에요.'],
+    typesList:['ret','kakao'], orderTypes:['market','limit'], validOpts:[0], maxSym:0, maxAll:200, oneShot:false,
+    recon:'수익률 스탑로스(-N%)와 -1%/+3·5·10% 자동 묶음을 재현합니다. 100건 제한은 묶음당으로 셉니다.'}
+};
+BROKER_ORDER.forEach(function(id){ BROKER[id].id=id; });
+var CTYPES={
+  loss:{label:'손실제한',side:'sell',field:'price',desc:'가격이 감시가 이하로 내려오면 팔아요. 손절이에요.'},
+  profit:{label:'이익실현',side:'sell',field:'price',desc:'가격이 감시가 이상으로 올라가면 팔아요. 익절이에요.'},
+  protect:{label:'이익보존',side:'sell',field:'price',desc:'이익 구간에서 감시가 아래로 내려오면 팔아요.'},
+  trail:{label:'트레일링',side:'sell',field:'trail',desc:'최고가에서 정한 %만큼 빠지면 팔아요.'},
+  lowtrail:{label:'저가 트레일링',side:'buy',field:'trail',desc:'최저가에서 정한 %만큼 오르면 사요.'},
+  price:{label:'현재가 조건',side:'sell',field:'price',desc:'가격이 감시가에 닿으면 주문해요.'},
+  pct:{label:'등락률',side:'sell',field:'pct',desc:'전일 종가 대비 정한 %에 닿으면 주문해요.'},
+  pnl:{label:'평가손익',side:'sell',field:'pnl',desc:'내 평단 대비 정한 % 손실이 되면 팔아요.'},
+  volume:{label:'거래량',side:'sell',field:'volume',desc:'모의 거래량이 정한 주수를 넘으면 주문해요.'},
+  oco:{label:'OCO (손절+익절)',side:'sell',field:'oco',desc:'지정가 두 개를 걸고, 먼저 닿는 하나만 체결돼요.'},
+  oto:{label:'OTO (매수 후 매도감시)',side:'buy',field:'oto',desc:'매수 지정가가 체결되면 그때부터 매도 감시를 시작해요.'},
+  ret:{label:'수익률 스탑로스',side:'sell',field:'ret',desc:'평단 대비 정한 % 손실이 되면 팔아요.'},
+  kakao:{label:'수익률 자동',side:'sell',field:'none',desc:'-1% 추가매수, +3·5·10% 분할매도를 한 번에 걸어요.'}
+};
+var COND_STATUS={watching:'감시중',saved:'저장됨',done:'체결',expired:'만료',missed:'미체결',failed:'실패',canceled:'취소'};
+var VOLSIM={};
+var CLV='group';
+var CF=null;
+var condBusy=false;
+
+function bk(){ var b=BROKER[db.settings.broker]; return b||BROKER.basic; }
+function isActiveCond(c){ return c && (c.status==='watching'||c.status==='saved'); }
+function modeHolding(m,k){ var st=db[m]; var h=st&&st.holdings[k]; return (h&&h.qty>0)?h:null; }
+function cfNow(sym){ var o=SP[sym]; return o?o.price:0; }
+function cfRound(sym,v){
+  var s=SYM[sym]; if(!s) return Math.round(v);
+  if(s.m==='us') return Math.round(v*100)/100;
+  if(s.m==='coin') return v>=100?Math.round(v*10)/10:(v>=1?Math.round(v*100)/100:Math.round(v*10000)/10000);
+  var t=v>=100000?100:(v>=10000?50:(v>=1000?10:1));
+  return Math.round(v/t)*t;
+}
+function condOpt(v,label,sel){ return '<option value="'+v+'"'+(sel?' selected':'')+'>'+label+'</option>'; }
+function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function condKindWord(c){ return c.type==='loss'?'손절':(c.type==='profit'?'익절':((CTYPES[c.type]||{}).label||'조건')); }
+
+/* ── 설정·상단 배지·조건 줄 ── */
+function paintBrokerUI(){
+  var b=bk();
+  var fxc=$('chipFx');
+  if(fxc) fxc.classList.toggle('hide', b.id!=='basic');
+  try{ setModeChip(); }catch(e){}
+  var chip=$('chipBroker');
+  if(chip){
+    if(b.id==='basic'){ chip.classList.add('hide'); chip.textContent=''; }
+    else { chip.classList.remove('hide'); chip.textContent='🏦 '+b.name+' 모드'; }
+  }
+  var line=$('condLine');
+  if(line){
+    var act=(db.cond||[]).filter(isActiveCond).length;
+    var wcnt=(db.cond||[]).filter(function(c){ return c.status==='watching'; }).length;
+    var scnt=(db.cond||[]).filter(function(c){ return c.status==='saved'; }).length;
+    var show=(b.id!=='basic')||act>0;
+    line.classList.toggle('hide', !show);
+    if(show){
+      if($('condLineBk')) $('condLineBk').textContent=(b.id==='basic'?'자동 조건주문':b.name+' 자동주문');
+      if($('condLineN')) $('condLineN').textContent=act?((wcnt?wcnt+'건 감시중':'')+(scnt?(wcnt?' · ':'')+scnt+'건 저장됨':'')):'걸린 조건 없음';
+    }
+  }
+  if($('setBkName')){
+    $('setBkName').textContent=(b.id==='basic'?'연습장 기본 (제한 없음)':'🏦 '+b.name+' 모드');
+    if($('setBkSub')) $('setBkSub').textContent=(b.id==='basic'?'회사 규칙 없이 연습장 그대로예요.':(b.markets+' · '+b.valid+' · '+b.limit));
+    renderBrokerCard($('setBkCard'), b.id, false);
+  }
+}
+function renderBrokerCard(el,id,compact){
+  if(!el) return;
+  var b=BROKER[id];
+  if(!b){ el.classList.add('hide'); return; }
+  el.classList.remove('hide');
+  var trap=b.traps.map(function(t){ return '⚠ '+t; }).join('<br>');
+  el.innerHTML='<div class="brow"><span>지원 조건</span><b>'+b.types+'</b></div>'
+    +'<div class="brow"><span>유효기간</span><b>'+b.valid+'</b></div>'
+    +'<div class="brow"><span>건수·제한</span><b>'+b.limit+'</b></div>'
+    +'<div class="brow"><span>시간</span><b>'+b.hours+'</b></div>'
+    +'<div class="bwarn">'+trap+'</div>'
+    +(compact?'':'<div class="legal">연습장이 재현하는 것: '+b.recon+'</div>');
+}
+function renderBrokerPicker(){
+  var cur=bk().id, box=$('bkList'); if(!box) return;
+  box.innerHTML=BROKER_ORDER.map(function(id){
+    var b=BROKER[id], on=(id===cur);
+    return '<button type="button" class="bkcard'+(on?' on':'')+'" data-bk="'+id+'">'
+      +'<div class="bkh"><b>'+b.name+'</b>'+(on?'<span class="bkon">사용 중</span>':'')+'</div>'
+      +'<div class="bkmeta">'+b.markets+' · '+b.valid+' · '+b.limit+'</div>'
+      +'<div class="bktype">'+b.types+'</div>'
+      +'<div class="bktrap">⚠ '+b.traps[0]+'</div>'
+      +'</button>';
+  }).join('');
+}
+function openModalTop(id){
+  var m=$(id);
+  if(!m) return;
+  var box=m.querySelector('.mbox');
+  if(box) box.scrollTop=0;
+  openModal(id);
+}
+function openBrokerPicker(){
+  renderBrokerPicker();
+  openModalTop('mBroker');
+}
+function setBroker(id){
+  if(!BROKER[id]) id='basic';
+  db.settings.broker=id; save();
+  paintBrokerUI(); renderBrokerPicker(); renderCondList();
+  toast(id==='basic'?'연습장 기본 모드로 바꿨어요 — 회사 규칙 없이 연습해요':'🏦 '+BROKER[id].name+' 모드 — 규칙을 흉내 냅니다');
+}
+
+/* ── 조건 목록 (회사별 분류) ── */
+function condWhen(t){
+  if(!t) return '-';
+  var d=new Date(t);
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+}
+function condRemain(c){
+  if(!c.expireAt) return '기간 없음';
+  var ms=c.expireAt-Date.now();
+  if(ms<=0) return '만료';
+  var d=Math.ceil(ms/86400000);
+  if(d<=1) return '오늘 만료';
+  return 'D-'+d;
+}
+function condQtyText(s,q){
+  if(s && s.m!=='coin' && Math.abs(q-Math.round(q))<1e-6) return nf(Math.round(q))+'주';
+  return qtyText(s,q);
+}
+function condLevelText(c,v){
+  var s=SYM[c.sym]; if(!s||!(v>0)) return '-';
+  return localPrice(s, s.m==='us'?(v/fx()):v);
+}
+function condMarketOpen(c){
+  var s=SYM[c.sym]; if(!s) return false;
+  var d=new Date(), wd=d.getDay(), mins=d.getHours()*60+d.getMinutes();
+  var krx=(wd>=1&&wd<=5&&mins>=540&&mins<=920);
+  if(c.broker==='toss' && s.m==='kr') return krx;
+  if(c.broker==='nh') return krx;
+  return true;
+}
+function condRowHtml(c){
+  var b=BROKER[c.broker]||BROKER.basic;
+  var s=SYM[c.sym]||{name:c.name,m:'kr'};
+  var t=CTYPES[c.type]||{label:c.type,field:''};
+  var st=COND_STATUS[c.status]||COND_STATUS.canceled;
+  var bits=[t.label];
+  if(c.type==='oco'){
+    bits.push('익절 '+condLevelText(c,c.level2)+' / 손절 '+condLevelText(c,c.level));
+  } else if(c.type==='oto'){
+    bits.push('매수 '+condLevelText(c,c.level)+' → 매도 '+condLevelText(c,c.level2)+(c.phase==='sell'?' (매도 감시 중)':''));
+  } else if(t.field==='price'){
+    bits.push('감시가 '+condLevelText(c,c.level)+(c.dir==='up'?' 이상':' 이하'));
+  } else if(t.field==='trail'){
+    bits.push((c.type==='lowtrail'?'저점 대비 +':'고점 대비 -')+(c.trail||0)+'%');
+  } else if(t.field==='pct'){
+    bits.push('전일 대비 '+(c.dir==='up'?'+':'-')+(c.pct||0)+'%');
+  } else if(t.field==='pnl'||t.field==='ret'){
+    bits.push('평단 대비 -'+(c.pct||0)+'%');
+  } else if(t.field==='volume'){
+    bits.push('거래량 '+nf(c.volume||0)+'주 이상');
+  } else if(c.type==='kakao'){
+    bits.push('-1% 추가매수 · +3/5/10% 분할매도');
+  }
+  bits.push(condQtyText(s,c.qty));
+  bits.push(c.orderType==='market'?'시장가':'지정가');
+  var meta=[(c.mode==='daily'?'매일':'주간'), condRemain(c)];
+  if(c.status==='watching' && !condMarketOpen(c)) meta.push('지금은 정규장 밖(대기)');
+  if(c.status==='missed') meta.push('시장가로 바꾸면 다시 감시해요');
+  meta.push('걸은 때 '+condWhen(c.createdAt));
+  var btns='';
+  if(c.status==='saved') btns+='<button type="button" data-cact="start" data-cid="'+c.id+'">감시 시작</button>';
+  if(c.status==='missed') btns+='<button type="button" data-cact="market" data-cid="'+c.id+'">시장가로 바꾸기</button>';
+  if(isActiveCond(c)) btns+='<button type="button" class="warn" data-cact="cancel" data-cid="'+c.id+'">취소</button>';
+  if(b.rights && c.status==='watching') btns+='<button type="button" class="dim" data-cact="rights" data-cid="'+c.id+'">권리락·배당락 흉내</button>';
+  if(!isActiveCond(c)) btns+='<button type="button" class="dim" data-cact="del" data-cid="'+c.id+'">지우기</button>';
+  return '<div class="crow">'
+    +'<div class="crt"><b>'+s.name+'</b><span class="cstat '+c.status+'">'+st+'</span></div>'
+    +'<div class="crd">'+bits.join(' · ')+'</div>'
+    +'<div class="crm">'+meta.filter(Boolean).join(' · ')+'</div>'
+    +(btns?'<div class="crb">'+btns+'</div>':'')
+    +'</div>';
+}
+function condNotify(msg){
+  db.condNotices=db.condNotices||[];
+  db.condNotices.unshift({t:Date.now(), msg:msg});
+  if(db.condNotices.length>30) db.condNotices=db.condNotices.slice(0,30);
+  save();
+  toast(msg);
+  renderCondList();
+}
+function renderCondList(){
+  var body=$('clBody'); if(!body) return;
+  var b=bk();
+  if($('clSub')){
+    $('clSub').innerHTML='이건 실제 증권사 서비스가 아니라 <b>연습장 흉내</b>예요. 지금 <b>'+b.name+'</b> 규칙으로 걸려 있고, 회사별로 묶어서 보여 줘요. 실제 주문·실제 돈이 나가지 않고 투자 권유도 아니에요.';
+  }
+  var ns=(db.condNotices||[]).slice(0,4);
+  var nbox=$('clNotices');
+  if(nbox){
+    nbox.innerHTML=ns.length
+      ? ns.map(function(n){ return '<div class="cnote"><b>알림</b><span>'+escapeHtml(n.msg)+' <em style="font-style:normal;color:#a2936c">'+condWhen(n.t)+'</em></span></div>'; }).join('')
+        +'<button type="button" class="nretry" data-nclear="1" style="margin:0 0 7px">알림 지우기</button>'
+      : '';
+  }
+  var list=(db.cond||[]).slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+  if(!list.length){
+    body.innerHTML='<div class="empty" style="padding:18px"><b>🏦</b>아직 걸린 조건이 없어요.<br>종목을 눌러 <b>🏦 자동 조건주문</b>을 걸어 보세요.</div>';
+  } else if(CLV==='flat'){
+    body.innerHTML=list.slice(0,60).map(condRowHtml).join('');
+  } else {
+    var html='';
+    BROKER_ORDER.forEach(function(id){
+      var arr=list.filter(function(c){ return c.broker===id; });
+      if(!arr.length) return;
+      var watching=arr.filter(function(c){ return c.status==='watching'; }).length;
+      var saving=arr.filter(function(c){ return c.status==='saved'; }).length;
+      var sum=arr.length+'건';
+      if(watching||saving) sum+=' · '+(watching?'감시중 '+watching:'')+(saving?(watching?' · ':'')+'저장됨 '+saving:'');
+      html+='<div class="cgroup"><div class="cgh"><b>🏦 '+BROKER[id].name+'</b>'+(id===b.id?'<span class="cgb">사용 중</span>':'')+'<span>'+sum+'</span></div>'
+        +arr.slice(0,12).map(condRowHtml).join('')
+        +(arr.length>12?'<div class="cfoot">… 외 '+(arr.length-12)+'건</div>':'')
+        +'</div>';
+    });
+    body.innerHTML=html;
+  }
+  if($('clFoot')) $('clFoot').textContent='앱을 닫아 두면 감시가 돌지 않아요. 증권사 서버 감시와 달라요. · 실제 주문·실제 돈이 나가지 않고 투자 권유도 아니에요.';
+}
+function cancelCondsForMode(m,msg){
+  var n=0;
+  (db.cond||[]).forEach(function(c){
+    if(c.mode===m && isActiveCond(c)){ c.status='canceled'; c.endedAt=Date.now(); n++; }
+  });
+  if(n){ save(); if(msg) condNotify(msg+' ('+n+'건)'); }
+  return n;
+}
+
+/* ── 조건 걸기 시트 ── */
+function cfDefaults(type,sym,h){
+  var px=cfNow(sym), d={dir:'down', level:0, level2:0, pct:3, trail:5, volume:100000, ret:5};
+  if(type==='loss'||type==='protect'){ d.level=cfRound(sym,px*0.97); d.dir='down'; }
+  if(type==='profit'){ d.level=cfRound(sym,px*1.05); d.dir='up'; }
+  if(type==='price'){ d.level=cfRound(sym,px*0.99); d.dir='down'; }
+  if(type==='pct'){ d.pct=3; d.dir='down'; }
+  if(type==='pnl'||type==='ret'){ d.ret=5; d.pct=5; }
+  if(type==='oco'){ d.level=cfRound(sym,px*0.97); d.level2=cfRound(sym,px*1.05); }
+  if(type==='oto'){ d.level=cfRound(sym,px*0.98); d.level2=cfRound(sym,px*1.05); }
+  return d;
+}
+function openCond(sym){
+  var s=SYM[sym]; if(!s) return;
+  var b=bk(), h=holdOf(sym);
+  CF={broker:b.id, sym:sym, type:(b.typesList.indexOf('loss')>=0?'loss':b.typesList[0]), order:'limit'};
+  var q0=h?h.qty:(s.m==='coin'?0.001:1);
+  if(b.noFraction) q0=Math.max(1,Math.floor(q0));
+  if($('bcQty')) $('bcQty').value=String(q0);
+  renderCondForm();
+  openModalTop('mCond');
+}
+function renderCondForm(){
+  if(!CF) return;
+  var b=BROKER[CF.broker], s=SYM[CF.sym], px=cfNow(CF.sym);
+  if($('condTitle')) $('condTitle').textContent='🏦 '+b.name+' 조건주문';
+  if($('cfSub')) $('cfSub').innerHTML=s.name+' · 지금 <b>'+localPrice(s,px)+'</b> · <b>'+b.name+'</b> 규칙으로 걸어요.';
+  renderBrokerCard($('cfBkCard'), CF.broker, true);
+  if($('bcTypes')){
+    $('bcTypes').innerHTML=b.typesList.map(function(id){
+      var t=CTYPES[id];
+      return '<button type="button" data-ctype="'+id+'" class="'+(id===CF.type?'on':'')+'">'+t.label+'</button>';
+    }).join('');
+  }
+  if($('bcDesc')) $('bcDesc').textContent=CTYPES[CF.type].desc;
+  if($('bcFields')) $('bcFields').innerHTML=cfFieldsHtml();
+  if($('bcOrder')){
+    $('bcOrder').innerHTML=b.orderTypes.map(function(x){ return condOpt(x, x==='limit'?'지정가':'시장가'); }).join('');
+    var forceLimit=(b.limitOnly && b.limitOnly.indexOf(CF.type)>=0);
+    $('bcOrder').value=(CF.order==='market'?'market':'limit');
+    $('bcOrder').disabled=false;   /* 지정가만 받는 회사는 저장할 때 그 회사 말투로 거부한다 */
+    CF.order=$('bcOrder').value;
+  }
+  if($('bcValidBox')) $('bcValidBox').innerHTML=cfValidityHtml(b);
+  if($('bcQty')&&!$('bcQty').value) $('bcQty').value=String(holdOf(CF.sym)?holdOf(CF.sym).qty:(s.m==='coin'?0.001:1));
+  hideCondErr();
+  paintCondCalc();
+}
+function cfFieldsHtml(){
+  var t=CTYPES[CF.type].field, s=SYM[CF.sym], h=holdOf(CF.sym), d=cfDefaults(CF.type,CF.sym,h);
+  var unit=(s.m==='us'?'$':'원');
+  function pin(id,label,val){ return '<label>'+label+' ('+unit+')<input id="'+id+'" inputmode="decimal" value="'+val+'" autocomplete="off"></label>'; }
+  if(t==='price'){
+    var dirSel=(CF.type==='price')?('<label>닿는 방향<select id="cfDir">'+condOpt('down','아래로 닿으면',true)+condOpt('up','위로 닿으면')+'</select></label>'):'';
+    return '<div class="cfield">'+pin('cfLevel','감시가',d.level)+dirSel+'</div>';
+  }
+  if(t==='trail'){
+    return '<div class="cfield"><label>'+(CF.type==='lowtrail'?'저점 대비 오름 %':'고점 대비 빠짐 %')+'<input id="cfTrail" inputmode="decimal" value="'+d.trail+'" autocomplete="off"></label></div>';
+  }
+  if(t==='pct'){
+    return '<div class="cfield"><label>전일 대비 %<input id="cfPct" inputmode="decimal" value="'+d.pct+'" autocomplete="off"></label>'
+      +'<label>닿는 방향<select id="cfDir">'+condOpt('down','아래로 닿으면',true)+condOpt('up','위로 닿으면')+'</select></label></div>';
+  }
+  if(t==='pnl'||t==='ret'){
+    return '<div class="cfield"><label>평단 대비 손실 %<input id="cfRet" inputmode="decimal" value="'+d.pct+'" autocomplete="off"></label></div>';
+  }
+  if(t==='volume'){
+    return '<div class="cfield"><label>거래량(주)<input id="cfVol" inputmode="numeric" value="'+d.volume+'" autocomplete="off"></label></div>'
+      +'<p class="cdesc">거래량은 이 연습장이 흉내 내는 <b>모의 숫자</b>예요. 실제 시장 거래량이 아니에요.</p>';
+  }
+  if(t==='oco'){
+    return '<div class="cfield">'+pin('cfLevel2','익절가',d.level2)+pin('cfLevel','손절가',d.level)+'</div>'
+      +'<p class="cdesc">익절가 &gt; 현재가 &gt; 손절가 순서여야 해요. 지정가만 돼요.</p>';
+  }
+  if(t==='oto'){
+    return '<div class="cfield">'+pin('cfLevel','매수 지정가',d.level)+pin('cfLevel2','매도 감시가',d.level2)+'</div>'
+      +'<p class="cdesc">매수 지정가가 체결되면, 그때부터 매도 감시가로 감시해요. 지정가만 돼요.</p>';
+  }
+  if(t==='kakao'){
+    return '<p class="cdesc">걸면 네 갈래가 함께 붙어요: <b>-1% 추가매수</b> 1갈래, <b>+3% / +5% / +10% 분할매도</b> 3갈래. 수량은 셋으로 나눠 걸어요.</p>';
+  }
+  return '';
+}
+function cfValidityHtml(b){
+  var opts=condValidityOpts(b,CF.sym);
+  if(opts==='date'){
+    var t=new Date(Date.now()+30*86400000), min=new Date(), max=new Date(Date.now()+90*86400000);
+    return '<label>효력만기일<input type="date" id="bcValidDate" min="'+ymd(min)+'" max="'+ymd(max)+'" value="'+ymd(t)+'"></label>';
+  }
+  if(opts==='monthend'){
+    var e=new Date(new Date().getFullYear(),new Date().getMonth()+1,0);
+    return '<label>유효기간<select id="bcValid"><option value="monthend">이번 달 말일('+(e.getMonth()+1)+'/'+e.getDate()+')</option></select></label>';
+  }
+  return '<label>유효기간<select id="bcValid">'+opts.map(function(d){ return condOpt(d, d?validLabel(b,d):'기간 없음'); }).join('')+'</select></label>';
+}
+function condValidityOpts(b,sym){
+  if(b.dateValidity) return 'date';
+  if(b.overseasMonthEnd && SYM[sym].m==='us') return 'monthend';
+  if(b.validByMarket){
+    var d=b.validByMarket[SYM[sym].m]||90;
+    var out=[];
+    [7,30,d].forEach(function(x){ if(out.indexOf(x)<0 && x<=d) out.push(x); });
+    return out;
+  }
+  return b.validOpts;
+}
+function validLabel(b,d){
+  if(!d) return '기간 없음';
+  if(b.id==='toss') return d===14?'2주':(d===30?'1개월':(d===90?'3개월':d+'일'));
+  return d+'일';
+}
+function paintCondCalc(){
+  if(!CF||!$('bcCalc')) return;
+  var s=SYM[CF.sym], b=BROKER[CF.broker], px=cfNow(CF.sym);
+  var q=parseNum($('bcQty')?$('bcQty').value:0);
+  var extra='';
+  if(CF.type==='oco') extra=' · 익절/손절 두 갈래';
+  if(CF.type==='kakao') extra=' · 4갈래(추가매수 1 · 분할매도 3)';
+  $('bcCalc').innerHTML='약 <b>'+won(q*px)+'</b> 어치 · '+qtyText(s,q)+extra+' · <b>'+b.short+'</b> 규칙으로 저장';
+  if($('bcNow')) $('bcNow').value=localPrice(s,px);
+  if($('cfSub')) $('cfSub').innerHTML=s.name+' · 지금 <b>'+localPrice(s,px)+'</b> · <b>'+b.name+'</b> 규칙으로 걸어요.';
+}
+function showCondErr(msg){
+  var el=$('bcErr'); if(!el) return;
+  el.textContent=msg; el.classList.add('on');
+}
+function hideCondErr(){ var el=$('bcErr'); if(el){ el.textContent=''; el.classList.remove('on'); } }
+function condExpire(b,sym){
+  if(b.dateValidity){
+    var el=$('bcValidDate');
+    if(!el||!el.value) return null;
+    var p=el.value.split('-');
+    var dd=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]),23,59,59,999);
+    return isFinite(dd.getTime())?dd.getTime():null;
+  }
+  if(b.overseasMonthEnd && SYM[sym].m==='us'){
+    var n=new Date();
+    return new Date(n.getFullYear(),n.getMonth()+1,0,23,59,59,999).getTime();
+  }
+  var v=$('bcValid');
+  var str=v?v.value:'0';
+  if(str==='monthend'){
+    var n2=new Date();
+    return new Date(n2.getFullYear(),n2.getMonth()+1,0,23,59,59,999).getTime();
+  }
+  var days=Number(str)||0;
+  if(!days) return null;
+  return Date.now()+days*86400000;
+}
+function condFromForm(){
+  var b=BROKER[CF.broker], t=CTYPES[CF.type], s=SYM[CF.sym], px=cfNow(CF.sym);
+  var c={id:'c'+Date.now()+Math.random().toString(36).slice(2,6), broker:CF.broker, mode:db.mode,
+    sym:CF.sym, name:s.name, type:CF.type, side:t.side,
+    orderType:($('bcOrder')?$('bcOrder').value:'limit')||'limit',
+    qty:parseNum($('bcQty')?$('bcQty').value:0),
+    createdAt:Date.now(), status:(b.requireStart?'saved':'watching'),
+    high:null, low:null, phase:'watch', level:0, level2:0, pct:0, trail:0, volume:0, dir:'down',
+    lastPx:px, expireAt:null, legs:null, fillPx:0, fillQty:0};
+  var f=t.field;
+  if(f==='price'){
+    c.level=toKRW(s,parseNum($('cfLevel')?$('cfLevel').value:0));
+    c.dir=(CF.type==='price')?(($('cfDir')?$('cfDir').value:'down')||'down'):(CF.type==='profit'?'up':'down');
+  }
+  if(f==='trail') c.trail=Math.max(0.1,parseNum($('cfTrail')?$('cfTrail').value:0));
+  if(f==='pct'){ c.pct=Math.max(0.1,parseNum($('cfPct')?$('cfPct').value:0)); c.dir=($('cfDir')?$('cfDir').value:'down')||'down'; }
+  if(f==='pnl'||f==='ret'){ c.pct=Math.max(0.1,parseNum($('cfRet')?$('cfRet').value:0)); c.dir='down'; }
+  if(f==='volume') c.volume=Math.max(1,parseNum($('cfVol')?$('cfVol').value:0));
+  if(f==='oco'){
+    c.level=toKRW(s,parseNum($('cfLevel')?$('cfLevel').value:0));
+    c.level2=toKRW(s,parseNum($('cfLevel2')?$('cfLevel2').value:0));
+    c.dir='oco';
+    c.legs=[{kind:'profit',level:c.level2},{kind:'loss',level:c.level}];
+  }
+  if(f==='oto'){
+    c.level=toKRW(s,parseNum($('cfLevel')?$('cfLevel').value:0));
+    c.level2=toKRW(s,parseNum($('cfLevel2')?$('cfLevel2').value:0));
+    c.phase='buy';
+  }
+  if(CF.type==='kakao'){
+    var q=Math.max(3,Math.floor(c.qty));
+    var each=Math.floor(q/3), last=q-each*2;
+    c.legs=[{kind:'add',pct:-1,qty:Math.max(1,each),done:false},
+            {kind:'sell',pct:3,qty:each,done:false},
+            {kind:'sell',pct:5,qty:each,done:false},
+            {kind:'sell',pct:10,qty:last,done:false}];
+  }
+  c.expireAt=condExpire(b,CF.sym);
+  return c;
+}
+function condRuleErr(c){
+  var b=BROKER[c.broker], s=SYM[c.sym], h=holdOf(c.sym), t=CTYPES[c.type];
+  var now=new Date(), mins=now.getHours()*60+now.getMinutes();
+  if(b.blockTime && mins>=b.blockTime[0] && mins<b.blockTime[1]) return '한국투자증권은 03:00~04:30에 조건주문을 새로 접수하지 않아요. 일일정산 시간이에요.';
+  if(b.krOnly && s.m!=='kr') return b.name+'은 KRX(국내 주식)만 감시해요. 코인·미국 주식에는 조건을 걸 수 없어요.';
+  if(b.limitOnly && b.limitOnly.indexOf(c.type)>=0 && c.orderType!=='limit') return b.name+'은 '+t.label+'를 지정가로만 받아요. 주문 방식을 지정가로 바꿔 주세요.';
+  if(b.noFraction && Math.abs(c.qty-Math.round(c.qty))>1e-9) return b.name+' 조건주문은 1주 단위만 돼요. 소수점 수량은 안 받아요.';
+  if(!(c.qty>0)) return '수량을 1주 이상 넣어 주세요.';
+  if(c.side==='sell'){
+    if(!h) return '이 종목을 가진 수량이 없어 매도 조건을 걸 수 없어요. 먼저 가상으로 사 두세요.';
+    if(c.qty>h.qty+1e-9) return '가진 수량보다 많이 걸 수 없어요. 보유 '+qtyText(s,h.qty)+'까지예요.';
+  } else {
+    var estPx=(c.type==='oto'&&c.level>0)?c.level:cfNow(c.sym);
+    if(c.qty*estPx>cur().cash+0.5) return '현금이 부족해 매수 조건을 걸 수 없어요. 금액을 줄이거나 가상으로 현금을 늘려 주세요.';
+  }
+  if(c.type==='kakao' && c.qty<3) return '카카오페이 수익률 자동은 3주 이상이어야 +3·5·10%로 나눌 수 있어요.';
+  if(c.type==='oco'){
+    if(!(c.level>0)||!(c.level2>0)) return '익절가와 손절가를 모두 넣어 주세요.';
+    var px=cfNow(c.sym);
+    if(!(c.level2>px && px>c.level)) return '토스 OCO는 익절가 > 현재가 > 손절가 순서여야 해요.';
+  }
+  if(c.type==='oto'){
+    if(!(c.level>0)||!(c.level2>0)) return '매수 지정가와 매도 감시가를 모두 넣어 주세요.';
+    if(!(c.level2>c.level)) return '매도 감시가는 매수 지정가보다 높아야 해요.';
+  }
+  if(c.type==='trail' && !(c.trail>0)) return '트레일링 %를 넣어 주세요.';
+  if(c.type==='volume' && !(c.volume>0)) return '거래량을 넣어 주세요.';
+  if((c.type==='pnl'||c.type==='ret') && !(c.pct>0)) return '손실 %를 넣어 주세요.';
+  if(b.id==='nh' && c.expireAt && c.expireAt>Date.now()+30*86400000+60000) return '나무(NH)는 30일까지만 걸 수 있어요. 31일은 안 받아요.';
+  if(b.id==='hantu' && c.expireAt && c.expireAt>Date.now()+60*86400000+60000) return '한국투자증권은 최대 60일까지만 걸 수 있어요.';
+  if(b.id==='toss' && !c.expireAt) return '토스증권은 만료일이 꼭 있어요. 무기한 감시는 안 돼요.';
+  if(b.dateValidity){
+    if(!c.expireAt) return '효력만기일을 골라 주세요.';
+    if(c.expireAt<Date.now()) return '효력만기일이 지났어요. 오늘 이후로 골라 주세요.';
+    if(c.expireAt>Date.now()+91*86400000) return '삼성증권 효력만기일은 오늘부터 90일 안에서 골라 주세요.';
+  }
+  var act=(db.cond||[]).filter(function(x){ return x.broker===c.broker && isActiveCond(x); });
+  if(b.maxSym){
+    var same=act.filter(function(x){ return x.sym===c.sym; }).length;
+    if(same>=b.maxSym){
+      return b.name+'은 같은 종목에 '+(b.maxSym===1?'1건만':(b.maxSym+'건까지'))+' 받아요. '
+        +(b.maxSym===1?'이미 걸린 조건을 먼저 지우거나 취소해 주세요.':(b.maxSym+1)+'건째는 거부돼요.');
+    }
+  }
+  if(b.maxAll && act.length>=b.maxAll) return b.name+'은 조건을 최대 '+nf(b.maxAll)+'건까지 받아요.';
+  return '';
+}
+function saveCond(){
+  if(!CF) return;
+  var c=condFromForm();
+  var err=condRuleErr(c);
+  if(err){ showCondErr(err); return; }
+  db.cond=db.cond||[];
+  db.cond.unshift(c);
+  if(db.cond.length>100) db.cond=db.cond.slice(0,100);
+  save();
+  paintBrokerUI(); renderCondList();
+  closeModal('mCond');
+  var b=BROKER[c.broker];
+  toast('🏦 '+b.name+' 조건을 걸었어요'+(b.requireStart?' · 감시 시작을 눌러야 작동해요':''));
+}
+
+/* ── 가상 감시 엔진 ── */
+function autoTrade(c,side,qty,pxKRW,why){
+  var st=db[c.mode]; if(!st) return {ok:false,msg:'연습장을 찾을 수 없어요'};
+  var s=SYM[c.sym]; if(!s) return {ok:false,msg:'종목을 찾을 수 없어요'};
+  var pk=(c.mode==='daily')?st.dayKey:st.weekKey;
+  if(side==='sell'){
+    var h0=st.holdings[c.sym];
+    if(!h0||h0.qty<=0) return {ok:false,msg:'가진 수량이 없어요'};
+    if(qty>h0.qty) qty=h0.qty;
+  }
+  if(!(qty>0)) return {ok:false,msg:'수량이 0이에요'};
+  if(side==='buy'){
+    var need=qty*pxKRW;
+    if(need>st.cash+0.5) return {ok:false,msg:'현금이 부족해요'};
+    st.cash=Math.max(0,st.cash-need);
+    var h=st.holdings[c.sym];
+    if(h){ h.avg=(h.avg*h.qty+need)/(h.qty+qty); h.qty+=qty; h.auto=c.broker; }
+    else st.holdings[c.sym]={qty:qty, avg:need/qty, auto:c.broker};
+    st.trades.push({id:'t'+Date.now()+Math.random().toString(36).slice(2,6), t:Date.now(), pk:pk,
+      sym:c.sym, name:s.name, side:'buy', qty:qty, pxKRW:pxKRW, amount:need, memo:'자동 조건주문',
+      pl:0, auto:c.broker, condType:c.type, why:why||''});
+  } else {
+    var hh=st.holdings[c.sym];
+    var got=qty*pxKRW, pl=(pxKRW-hh.avg)*qty;
+    st.cash+=got; hh.qty-=qty;
+    if(hh.qty<qtyStep(s)*1.01) delete st.holdings[c.sym];
+    st.trades.push({id:'t'+Date.now()+Math.random().toString(36).slice(2,6), t:Date.now(), pk:pk,
+      sym:c.sym, name:s.name, side:'sell', qty:qty, pxKRW:pxKRW, amount:got, memo:'자동 조건주문',
+      pl:pl, auto:c.broker, condType:c.type, why:why||''});
+  }
+  markActive(); save();
+  return {ok:true,qty:qty};
+}
+function condFilled(c,side,qty,px,why){
+  var b=BROKER[c.broker], s=SYM[c.sym];
+  var r=autoTrade(c,side,qty,px,why);
+  if(!r.ok){
+    c.status='failed'; c.endedAt=Date.now();
+    condNotify('⚠ '+b.name+' 자동 주문이 실패했어요 — '+r.msg);
+    return false;
+  }
+  c.fillPx=px; c.fillQty=r.qty; c.filledAt=Date.now();
+  condNotify('🏦 '+b.name+' 자동'+(side==='buy'?'매수':'매도')+' 체결 — '+s.name+' '+qtyText(s,r.qty)+' · '+won(r.qty*px));
+  renderAll();
+  return true;
+}
+function condMissed(c){
+  c.status='missed'; c.endedAt=Date.now();
+  condNotify('🏦 '+BROKER[c.broker].name+' 지정가라 못 팔았어요 · 시장가로 바꿀까요?');
+}
+function tickConds(){
+  if(condBusy) return;
+  condBusy=true;
+  var changed=false;
+  try{
+    var list=db.cond||[];
+    for(var i=0;i<list.length;i++){
+      var c=list[i];
+      if(c.status!=='watching') continue;
+      var s=SYM[c.sym], o=SP[c.sym];
+      if(!s||!o) continue;
+      if(c.expireAt && Date.now()>=c.expireAt){
+        c.status='expired'; c.endedAt=Date.now();
+        condNotify('⏰ '+BROKER[c.broker].name+' 조건 만료로 '+condKindWord(c)+'이 사라졌어요');
+        changed=true; continue;
+      }
+      VOLSIM[c.sym]=(VOLSIM[c.sym]||60000)+Math.round(150+Math.random()*2400);
+      if(!condMarketOpen(c)){ c.lastPx=o.price; continue; }
+      var px=o.price, prev=c.lastPx||px, b=BROKER[c.broker];
+      if(c.type==='oco'){
+        if(px>=c.level2){
+          if(condFilled(c,'sell',c.qty,px,'OCO 익절')){
+            c.status='done'; changed=true;
+            condNotify('🏦 '+b.name+' OCO — 익절이 체결돼 손절 조건은 사라졌어요');
+          }
+        } else if(px<=c.level){
+          if(c.orderType==='limit' && prev>c.level && px<c.level*0.994){
+            condMissed(c); changed=true;
+          } else {
+            var fp=(px<c.level?px:c.level);
+            if(condFilled(c,'sell',c.qty,fp,'OCO 손절')){
+              c.status='done'; changed=true;
+              condNotify('🏦 '+b.name+' OCO — 손절이 체결돼 익절 조건은 사라졌어요');
+            }
+          }
+        }
+        c.lastPx=px; continue;
+      }
+      if(c.type==='oto'){
+        if(c.phase==='buy'){
+          if(px<=c.level){
+            if(condFilled(c,'buy',c.qty,Math.min(px,c.level),'OTO 매수')){
+              c.phase='sell'; changed=true;
+              condNotify('🏦 '+b.name+' OTO 매수 체결 — 이제 매도 감시를 시작해요');
+            }
+          }
+        } else if(px>=c.level2){
+          if(condFilled(c,'sell',c.qty,Math.max(px,c.level2),'OTO 매도')){ c.status='done'; changed=true; }
+        }
+        c.lastPx=px; continue;
+      }
+      if(c.type==='kakao'){
+        var hh=modeHolding(c.mode,c.sym);
+        if(!hh){ c.status='failed'; c.endedAt=Date.now(); changed=true; condNotify('⚠ '+b.name+' 보유가 없어 수익률 자동을 멈췄어요'); continue; }
+        var ret=(px-hh.avg)/hh.avg*100;
+        (c.legs||[]).forEach(function(L){
+          if(L.done || c.status==='failed') return;
+          if(L.kind==='add' && ret<=-1){
+            if(condFilled(c,'buy',L.qty,px,'-1% 추가매수')){ L.done=true; changed=true; }
+          } else if(L.kind==='sell' && ret>=L.pct){
+            var cur=(stHoldingQty(c.mode,c.sym));
+            if(condFilled(c,'sell',Math.min(L.qty,cur),px,'+'+L.pct+'% 분할매도')){ L.done=true; changed=true; }
+          }
+        });
+        if((c.legs||[]).every(function(L){ return L.done; })){ c.status='done'; changed=true; }
+        c.lastPx=px; continue;
+      }
+      var trig=false, fillPx=px;
+      if(c.type==='loss'||c.type==='protect'){
+        if(px<=c.level){
+          if(c.orderType==='limit' && prev>c.level && px<c.level*0.994){ condMissed(c); changed=true; c.lastPx=px; continue; }
+          trig=true; fillPx=(px<c.level?px:c.level);
+        }
+      } else if(c.type==='profit'){
+        if(px>=c.level){ trig=true; fillPx=px; }
+      } else if(c.type==='trail'){
+        if(!c.high||px>c.high) c.high=px;
+        if(c.high&&px<=c.high*(1-c.trail/100)){ trig=true; fillPx=px; }
+      } else if(c.type==='lowtrail'){
+        if(!c.low||px<c.low) c.low=px;
+        if(c.low&&px>=c.low*(1+c.trail/100)){ trig=true; fillPx=px; }
+      } else if(c.type==='price'){
+        var hit=(c.dir==='up')?(px>=c.level):(px<=c.level);
+        if(hit){
+          if(c.dir==='down' && c.orderType==='limit' && prev>c.level && px<c.level*0.994){ condMissed(c); changed=true; c.lastPx=px; continue; }
+          trig=true; fillPx=px;
+        }
+      } else if(c.type==='pct'){
+        var base=o.prev||px, ch=(px-base)/(base||1)*100;
+        if(c.dir==='up'?(ch>=c.pct):(ch<=-c.pct)){ trig=true; fillPx=px; }
+      } else if(c.type==='pnl'||c.type==='ret'){
+        var h2=modeHolding(c.mode,c.sym);
+        if(!h2){ c.status='failed'; c.endedAt=Date.now(); changed=true; condNotify('⚠ '+b.name+' 보유가 없어 '+((CTYPES[c.type]||{}).label||'조건')+'을 멈췄어요'); c.lastPx=px; continue; }
+        var r2=(px-h2.avg)/h2.avg*100;
+        if(r2<=-c.pct){ trig=true; fillPx=px; }
+      } else if(c.type==='volume'){
+        if((VOLSIM[c.sym]||0)>=c.volume){ trig=true; fillPx=px; }
+      }
+      if(trig){
+        var side=(c.type==='lowtrail'?'buy':'sell');
+        if(condFilled(c,side,c.qty,fillPx,CTYPES[c.type].label)){ c.status='done'; changed=true; }
+      }
+      c.lastPx=px;
+    }
+  } finally { condBusy=false; }
+  if(changed){ save(); paintBrokerUI(); renderCondList(); renderAutoGroups(); }
+}
+function stHoldingQty(m,sym){ var h=modeHolding(m,sym); return h?h.qty:0; }
+
+/* ── 복기: 증권사별 자동주문 묶음 ── */
+function renderAutoGroups(){
+  var box=$('autoGroup'); if(!box) return;
+  var s=cur(), list=(s.trades||[]).filter(function(t){ return !!t.auto; });
+  if($('autoSum')) $('autoSum').textContent=list.length+'건';
+  if(!list.length){
+    box.innerHTML='<div class="empty" style="padding:12px"><b>🏦</b>아직 증권사 규칙으로 걸린 자동 주문이 없어요.<br>증권사 모드를 고르고 조건주문을 걸면 여기에 회사별로 쌓여요.</div>';
+    return;
+  }
+  var groups={};
+  list.forEach(function(t){ (groups[t.auto]=groups[t.auto]||[]).push(t); });
+  var html='';
+  BROKER_ORDER.forEach(function(id){
+    var arr=groups[id]; if(!arr||!arr.length) return;
+    var pl=arr.reduce(function(a,t){ return a+(t.side==='sell'?(t.pl||0):0); },0);
+    var b=BROKER[id]||{name:id,short:id};
+    html+='<div class="autogroup"><div class="agh">🏦 '+b.name
+      +' <span>'+arr.length+'건 · 실현 <b class="'+(pl>0?'up':(pl<0?'down':'flat'))+'">'+signed(pl)+'</b></span></div>';
+    arr.slice().reverse().slice(0,4).forEach(function(t){
+      var sym=SYM[t.sym]||{name:t.name,m:'kr'};
+      var d=new Date(t.t);
+      html+='<div class="agr">'+(t.side==='buy'?'매수':'매도')+' <b>'+sym.name+'</b> '+qtyText(sym,t.qty)+' · '+won(t.pxKRW)
+        +' · '+((d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2))
+        +(t.why?' · '+(t.why||''):'')+'</div>';
+    });
+    if(arr.length>4) html+='<div class="agr">… 외 '+(arr.length-4)+'건</div>';
+    html+='</div>';
+  });
+  box.innerHTML=html||'';
+}
+
+/* ── 이벤트 ── */
+(function bindBroker(){
+  var bkList=document.getElementById('bkList');
+  if(bkList) bkList.addEventListener('click',function(e){
+    var b=e.target.closest('[data-bk]'); if(!b) return;
+    setBroker(b.getAttribute('data-bk'));
+  });
+  var btn=document.getElementById('btnBkPick');
+  if(btn) btn.addEventListener('click',openBrokerPicker);
+  var clPick=document.getElementById('clPick');
+  if(clPick) clPick.addEventListener('click',openBrokerPicker);
+  var cl=document.getElementById('condLine');
+  if(cl) cl.addEventListener('click',function(){ renderCondList(); openModalTop('mCondList'); });
+  var tabs=document.getElementById('condTabs');
+  if(tabs) tabs.addEventListener('click',function(e){
+    var b=e.target.closest('[data-clv]'); if(!b) return;
+    CLV=b.getAttribute('data-clv');
+    tabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+    renderCondList();
+  });
+  var cb=document.getElementById('clBody');
+  if(cb) cb.addEventListener('click',function(e){
+    var b=e.target.closest('[data-cact]'); if(!b) return;
+    var id=b.getAttribute('data-cid'), act=b.getAttribute('data-cact');
+    var c=null;
+    (db.cond||[]).forEach(function(x){ if(x.id===id) c=x; });
+    if(!c) return;
+    if(act==='start'){
+      c.status='watching'; c.lastPx=SP[c.sym]?SP[c.sym].price:0;
+      condNotify('🏦 '+BROKER[c.broker].name+' 조건 감시를 시작했어요');
+    } else if(act==='cancel'){
+      c.status='canceled'; c.endedAt=Date.now();
+      toast('조건을 취소했어요'); save();
+    } else if(act==='market'){
+      c.orderType='market'; c.status='watching'; c.lastPx=SP[c.sym]?SP[c.sym].price:0;
+      condNotify('🏦 '+BROKER[c.broker].name+' 조건을 시장가로 바꿔 다시 감시해요');
+    } else if(act==='rights'){
+      c.status='expired'; c.endedAt=Date.now();
+      condNotify('🏦 '+BROKER[c.broker].name+' 권리락·배당락(모의)으로 감시가 자동 해제됐어요');
+    } else if(act==='del'){
+      db.cond=(db.cond||[]).filter(function(x){ return x.id!==id; });
+      toast('조건을 지웠어요'); save();
+    }
+    paintBrokerUI(); renderCondList();
+  });
+  var nb=document.getElementById('clNotices');
+  if(nb) nb.addEventListener('click',function(e){
+    if(e.target.closest('[data-nclear]')){ db.condNotices=[]; save(); renderCondList(); }
+  });
+  var types=document.getElementById('bcTypes');
+  if(types) types.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ctype]'); if(!b) return;
+    CF.type=b.getAttribute('data-ctype');
+    renderCondForm();
+  });
+  var fields=document.getElementById('bcFields');
+  if(fields) fields.addEventListener('input',function(){ hideCondErr(); paintCondCalc(); });
+  if(fields) fields.addEventListener('change',function(){ hideCondErr(); paintCondCalc(); });
+  var qty=document.getElementById('bcQty');
+  if(qty) qty.addEventListener('input',function(){ this.value=this.value.replace(/[^0-9.]/g,''); paintCondCalc(); });
+  var order=document.getElementById('bcOrder');
+  if(order) order.addEventListener('change',function(){ if(CF) CF.order=this.value; hideCondErr(); paintCondCalc(); });
+  var save=document.getElementById('bcSave');
+  if(save) save.addEventListener('click',saveCond);
+  var scond=document.getElementById('sCond');
+  if(scond) scond.addEventListener('click',function(){
+    var sym=SH.sym; if(!sym) return;
+    closeSheet(); openCond(sym);
+  });
+})();
+
+/* 테스트용 시세 흉내 — 주소에 #condtest 가 있을 때만 열린다. 화면·기록에는 영향이 없다. */
+if(location.hash.indexOf('condtest')>=0){
+  window.__condTest={
+    px:function(k,v){
+      var o=SP[k]; if(!o) return null;
+      var old=o.price; o.price=v; o.spark.push(v); if(o.spark.length>26) o.spark.shift();
+      paintPrices(); tickConds();
+      return old;
+    },
+    price:function(k){ return SP[k]?SP[k].price:null; },
+    vol:function(k,v){ VOLSIM[k]=v; },
+    expire:function(id){
+      var c=null; (db.cond||[]).forEach(function(x){ if(x.id===id) c=x; });
+      if(!c) return false;
+      c.expireAt=Date.now()-1000; tickConds(); return true;
+    },
+    tick:function(){ tickConds(); },
+    conds:function(){ return JSON.parse(JSON.stringify(db.cond||[])); }
+  };
+}
+
 /* ── 엄격 모드: 매수 전 3문항 ── */
 var strictCtx=null;
 function strictSync(){
@@ -2871,10 +3867,14 @@ mergeExtras();
 buildParrot(); bindParrot();
 renderAll();
 paintParrot();
+paintBrokerUI();
+renderCondList();
+renderAutoGroups();
+tickConds();
 coachBoot();
 pollUpbit();
 loadUpbitMarkets();
-setInterval(function(){ tickPrices(); paintPrices(); }, 1400);
+setInterval(function(){ tickPrices(); paintPrices(); tickConds(); if($('mCond') && $('mCond').classList.contains('on')) paintCondCalc(); }, 1400);
 setInterval(pollUpbit, 8000);
 setInterval(refreshLive, 60000);
 setInterval(function(){
@@ -2882,7 +3882,7 @@ setInterval(function(){
   ensurePeriod(m); paintHead(); paintAssets();
 }, 30000);
 document.addEventListener('visibilitychange',function(){
-  if(!document.hidden){ ensurePeriod(); renderAll(); pollUpbit(); }
+  if(!document.hidden){ ensurePeriod(); renderAll(); paintBrokerUI(); renderCondList(); tickConds(); pollUpbit(); }
 });
 window.addEventListener('pagehide',save);
 })();
