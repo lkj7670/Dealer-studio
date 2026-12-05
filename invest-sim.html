@@ -5199,12 +5199,14 @@ function paint(){
   var chips=[];
   if(cfg.mode==='fast'){
     chips=[[0.1,'0.1초'],[0.2,'0.2초'],[0.4,'0.4초']];
+    var spanChip=(cfg.span==='day' && n>0 && n<=210 && !run.running)
+      ? '<button type="button" data-span="week">주봉 4년</button>' : '';
     el('auChips').innerHTML=chips.map(function(c){
       return '<button type="button" data-speed="'+c[0]+'" class="'+(cfg.speed===c[0]?'on':'')+'">'+c[1]+'</button>';
-    }).join('');
+    }).join('')+spanChip;
     var spell=(cfg.span==='week'? ('주봉 '+ (n?nf(n):'') +'개(약 '+Math.round((n||0)/52*10)/10+'년)') : ('일봉 '+(n?nf(n):'')+'개'));
     el('auModeHint').innerHTML='지금 시세 아님 · 실제 '+spell+' 되감기 · 봉 고저에 닿은 가격으로 체결'
-      + (cfg.span==='day' && n>0 && n<=210 && !run.running ? ' <button type="button" class="au-qbtn">주봉(약 4년)으로</button>' : '');
+      + (cfg.span==='day' && n>0 && n<=210 ? ' · 200일뿐이라 짧아요' : '');
   } else {
     chips=[[10,'10초'],[20,'20초'],[30,'30초']];
     el('auChips').innerHTML=chips.map(function(c){
@@ -5468,6 +5470,7 @@ function bind(){
   });
   el('auChips').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-span')){ if(S.run.running){ toast('먼저 정지해 주세요'); return; } applyCfg('span','week'); return; }
     if(b.hasAttribute('data-speed')){ S.cfg.speed=Number(b.getAttribute('data-speed')); saveNow(); paint(); if(S.run.running) schedule(); return; }
     if(b.hasAttribute('data-iv')){
       if(S.run.running){ toast('먼저 정지해 주세요'); return; }
