@@ -4450,7 +4450,8 @@ var L = (function(){
     var jobIco = sp > 0 ? jobLabel.slice(0, sp) : '💰';
     var jobName = sp > 0 ? jobLabel.slice(sp + 1) : jobLabel;
     if($('#basisIco')) $('#basisIco').textContent = jobIco;
-    $('#basisLabel').textContent = jobName + ' · ' + L.t(dedLabel(data.settings));
+    var dedName = L.t(dedLabel(data.settings));
+    $('#basisLabel').textContent = (jobName.indexOf(dedName) >= 0) ? jobName : (jobName + ' · ' + dedName);
     $('#basisSub').textContent = b.sub;
     $('#topSub').textContent = basisShort();
     if($('#thBase')) $('#thBase').textContent = data.settings.baseMode === 'net' ? L.t('기본(실수령)') : L.t('기본급');
