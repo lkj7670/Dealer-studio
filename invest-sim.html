@@ -949,7 +949,7 @@ function refreshLiveOne(k){
   var ysym=s.ysym||(s.m==='kr'? s.k+'.KS' : s.k);
   proxyGet('/quote',{symbol:ysym}).then(function(d){
     var o=SP[k]; if(!o||!(d.price>0)) return;
-    o.price=d.price; o.prev=d.prev||d.price;
+    o.price=d.price; o.prev=d.prev||d.price; s.base=d.price;
     o.spark.push(o.price); if(o.spark.length>26) o.spark.shift();
     paintPrices(); if(SH.open && SH.sym===k) paintSheet();
   }).catch(function(){});
@@ -1021,7 +1021,7 @@ function upbitTicker(mk, viaProxy){
         for(var i=0;i<SYMS.length;i++){ if(SYMS[i].up===t.market){ s=SYMS[i]; break; } }
         if(!s) return;
         var o=SP[s.k]; if(!o) return;
-        if(t.trade_price>0){ o.price=t.trade_price; hit++; }
+        if(t.trade_price>0){ o.price=t.trade_price; s.base=t.trade_price; hit++; }   /* 기준도 실제 가격으로 옮겨 둔다(연습 시세가 튀지 않게) */
         if(t.prev_closing_price>0) o.prev=t.prev_closing_price;
         o.spark.push(o.price); if(o.spark.length>26) o.spark.shift();
       });
