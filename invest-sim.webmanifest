@@ -1,0 +1,35 @@
+{
+  "id": "./invest-sim.html",
+  "name": "딜러리 연습장",
+  "short_name": "딜러리연습장",
+  "description": "가상 자금으로 국내 주식·미국 주식·코인을 연습하는 딜러리 연습장. 실제 돈이 오가지 않는 모의투자 연습 게임입니다.",
+  "start_url": "./invest-sim.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f3d2e",
+  "theme_color": "#14533c",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["finance", "education", "games"],
+  "icons": [
+    {
+      "src": "invest-sim-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "invest-sim-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "invest-sim-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

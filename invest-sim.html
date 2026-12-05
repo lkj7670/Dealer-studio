@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#1f6f5c">
+<meta name="theme-color" content="#14533c">
 <meta name="description" content="딜러리 연습장 — 가상 자금으로 국내 주식·미국 주식·코인을 연습하는 나만의 모의투자 게임. 실제 돈이 오가지 않습니다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="딜러리 연습장">
+<link rel="manifest" href="invest-sim.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="invest-sim-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="invest-sim-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="invest-sim-icon-512.png">
 <title>딜러리 연습장 · 모의투자 연습</title>
 <style>
 :root{
@@ -436,7 +440,7 @@ input{font:inherit;color:inherit}
         <button id="pCopy">문구 복사</button>
       </div>
 
-      <p class="hint" id="pFoot">참고용 과거 월별 추이 데이터(연습·재미용, 실제 배당·수수료·환율 변동 제외) · 야후 파이낸스 월별 종가 기준 · 투자 권유가 아닙니다.</p>
+      <p class="hint" id="pFoot">참고용 과거 월별 추이 데이터(연습·재미용, 실제 배당·수수료·환율 변동 제외) · 투자 권유가 아닙니다.</p>
     </section>
   </main>
 
@@ -1735,6 +1739,12 @@ document.addEventListener('visibilitychange',function(){
 });
 window.addEventListener('pagehide',save);
 })();
+</script>
+<script>
+/* 홈 화면에 앱처럼 설치했을 때, 인터넷이 없어도 열리도록 오프라인 캐시를 등록한다. */
+if('serviceWorker' in navigator && (location.protocol==='https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+  navigator.serviceWorker.register('./sw.js').catch(function(){ /* 캐시는 없어도 앱은 그대로 동작 */ });
+}
 </script>
 </body>
 </html>

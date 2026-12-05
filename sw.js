@@ -1,4 +1,8 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v45)
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v46)
+ *
+ * v46에서 바뀐 것 (2026-12-05)
+ *  1) 딜러리 연습장(모의투자) invest-sim.html 과 앱 아이콘 4종·매니페스트를 사전 캐시에 넣었다.
+ *     홈 화면에 앱처럼 설치해도 오프라인에서 바로 열린다.
  *
  * v45에서 바뀐 것 (2026-12-05)
  *  1) 사전 캐시 목록에 실제 앱 진입 화면을 빠짐없이 넣었다.
@@ -14,7 +18,7 @@
  *     같은 출처(lkj7670.github.io)의 YL솔루션 쪽 캐시를 지워 버리면
  *     장사의 비서·한글 공부방이 오프라인에서 안 뜨기 때문이다.
  */
-var CACHE = 'dealer-studio-v45';
+var CACHE = 'dealer-studio-v46';
 var FILES = [
   /* 작업실 본체 */
   './',
@@ -40,6 +44,14 @@ var FILES = [
   'easy-excel.html',
   'study/park-jonghoon-money.html',
   'study/ai-webdesign-sidehustle.html',
+
+  /* 딜러리 연습장 (모의투자) */
+  'invest-sim.html',
+  'invest-sim.webmanifest',
+  'invest-sim-icon-180.png',
+  'invest-sim-icon-192.png',
+  'invest-sim-icon-512.png',
+  'invest-sim-icon-512-maskable.png',
 
   /* 쉬운비서 하루 */
   'haru/index.html',
@@ -111,6 +123,7 @@ var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
   + '<a href="' + BASE + 'dutch-pay.html">🧾 자동 더치페이</a>'
   + '<a href="' + BASE + 'haru/index.html">🌤 쉬운비서 하루</a>'
   + '<a href="' + BASE + 'tarot.html">🔮 신비의 타로·사주</a>'
+  + '<a href="' + BASE + 'invest-sim.html">📈 딜러리 연습장</a>'
   + '<a href="' + BASE + 'logistics.html">📦 물류 도우미</a>'
   + '</body></html>';
 
