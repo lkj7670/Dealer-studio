@@ -508,7 +508,7 @@ input{font:inherit;color:inherit}
 </style>
 <style>
 /* ══════════ 🎮 자동 반복 매매 (가상) — 4세트 동시 비교 ══════════ */
-.au-card{background:linear-gradient(160deg,#1b5a48,#123c31);color:#fff;border-radius:15px;padding:8px 12px 7px;margin-bottom:7px;box-shadow:0 5px 16px rgba(15,42,35,.16)}
+.au-card{background:linear-gradient(160deg,#1b5a48,#123c31);color:#fff;border-radius:14px;padding:7px 12px 6px;margin-bottom:6px;box-shadow:0 5px 16px rgba(15,42,35,.16)}
 .au-line1{display:flex;align-items:center;gap:7px;min-width:0}
 .au-dot{width:9px;height:9px;border-radius:50%;background:#7f938b;flex:0 0 auto}
 .au-dot.on{background:#5ee2a8;box-shadow:0 0 0 4px rgba(94,226,168,.18);animation:au-pulse 1.4s infinite}
@@ -522,30 +522,31 @@ input{font:inherit;color:inherit}
 .au-prog i{display:block;height:100%;width:0;background:#5ee2a8;border-radius:3px;transition:width .15s linear}
 
 .au-btns{display:flex;gap:7px;margin-bottom:6px}
-.au-btns button{flex:1;border-radius:13px;padding:11px 6px;font-size:16.5px;font-weight:900;letter-spacing:-.5px;color:#fff}
+.au-btns button{flex:1;border-radius:12px;padding:9px 6px;font-size:15.5px;font-weight:900;letter-spacing:-.5px;color:#fff}
 .au-start{background:var(--brand);box-shadow:0 3px 10px rgba(31,111,92,.22)}
 .au-start:active{background:var(--brand2)}
 .au-stop{background:#8d9a94}
 .au-stop:active{background:#727f79}
 .au-btns button:disabled{opacity:.45}
 .au-mini{display:flex;gap:6px;margin-bottom:7px}
-.au-mini button{flex:1;padding:7px 4px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:11.5px;font-weight:800;color:var(--brand2);letter-spacing:-.3px}
+.au-mini button{flex:1;padding:5px 4px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:11.5px;font-weight:800;color:var(--brand2);letter-spacing:-.3px}
 .au-mini button:active{background:#eef4f1}
-.au-sumline{font-size:10.5px;color:var(--mute);letter-spacing:-.2px;margin:0 2px 7px;font-variant-numeric:tabular-nums}
+.au-sumline{font-size:10.5px;color:var(--mute);letter-spacing:-.2px;margin:0 2px 6px;font-variant-numeric:tabular-nums}
 .au-sumline b{color:var(--brand2);font-weight:900}
 
 .au-modes{display:flex;gap:5px;padding:3px;background:#e7ede9;border-radius:11px;margin-bottom:6px}
-.au-modes button{flex:1;padding:7px 2px;border-radius:9px;font-size:12px;font-weight:900;color:var(--mute);letter-spacing:-.3px}
+.au-modes button{flex:1;padding:6px 2px;border-radius:9px;font-size:12px;font-weight:900;color:var(--mute);letter-spacing:-.3px}
 .au-modes button.on{background:#fff;color:var(--brand2);box-shadow:0 1px 3px rgba(20,40,32,.12)}
 .au-chips{display:flex;gap:5px;margin-bottom:5px}
-.au-chips button{flex:1;padding:5px 2px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:-.3px}
+.au-chips button{flex:1;padding:4px 2px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:-.3px}
 .au-chips button.on{border-color:var(--brand);background:#e6f1ea;color:var(--brand2)}
+.au-qbtn{display:inline-block;margin-top:3px;font-size:9.5px;font-weight:900;color:var(--brand2);background:#e6f1ea;border:1px solid #cfe3d8;border-radius:7px;padding:2px 6px;letter-spacing:-.2px}
 .au-modehint{font-size:9.5px;color:#8a9a92;letter-spacing:-.2px;line-height:1.4;margin:0 2px 6px}
 
 .au-table{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 2px 4px;margin-bottom:6px}
 .au-thead{display:grid;grid-template-columns:42px 1fr 1fr 1.3fr 0.95fr;gap:3px;padding:0 8px 4px;font-size:9.5px;font-weight:800;color:var(--mute);letter-spacing:-.2px;text-align:right;border-bottom:1px solid var(--line);margin-bottom:2px}
 .au-thead span:first-child{text-align:left}
-.au-row{display:grid;grid-template-columns:42px 1fr 1fr 1.3fr 0.95fr;gap:3px;align-items:center;padding:4px 8px 3px;border-bottom:1px solid #eef2f0}
+.au-row{display:grid;grid-template-columns:42px 1fr 1fr 1.3fr 0.95fr;gap:3px;align-items:center;padding:3px 8px 2px;border-bottom:1px solid #eef2f0}
 .au-row:last-of-type{border-bottom:0}
 .au-row.hit2{background:#fffaf0}
 .au-row.hit3{background:#fff3d6}
@@ -615,6 +616,36 @@ input{font:inherit;color:inherit}
   .au-thead,.au-row{grid-template-columns:38px 1fr 1fr 1.25fr 0.9fr}
   .au-meta{padding-left:44px;font-size:8.5px}
   .au-btns button{font-size:15px;padding:12px 4px}
+}
+
+/* ── 🌐 24시간 서버 현황 ── */
+.au-srv{background:linear-gradient(160deg,#17596b,#0e3742);color:#fff;border-radius:13px;padding:5px 10px;margin-bottom:6px;box-shadow:0 4px 14px rgba(10,40,50,.16)}
+.au-srvtop{display:flex;align-items:center;gap:6px;min-width:0}
+.au-srvdot{width:7px;height:7px;border-radius:50%;background:#7f938b;flex:0 0 auto}
+.au-srvdot.on{background:#5ee2a8;animation:au-pulse 1.4s infinite}
+.au-srvdot.err{background:#ffb45e}
+.au-srvtop b{font-size:11.5px;font-weight:900;letter-spacing:-.3px;flex:0 0 auto}
+.au-srvsub{font-size:9.5px;opacity:.86;letter-spacing:-.2px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.au-srvbtn{flex:0 0 auto;font-size:10px;font-weight:900;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:7px;padding:3px 7px;color:#fff;letter-spacing:-.2px}
+.au-srvbtn:active{background:rgba(255,255,255,.3)}
+.au-srvbody{margin-top:7px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px}
+.au-srow{display:grid;grid-template-columns:34px 1fr 1fr 1.25fr 0.9fr;gap:3px;align-items:center;padding:3px 0 2px;font-variant-numeric:tabular-nums}
+.au-srow i{width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:900}
+.au-srow .sv{text-align:right;min-width:0}
+.au-srow .sv b{display:block;font-size:13px;font-weight:900;letter-spacing:-.4px;line-height:1.15;white-space:nowrap}
+.au-srow .sv small{display:block;font-size:8.5px;opacity:.76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-srow .sv .up{color:#ff9d9d}
+.au-srow .sv .down{color:#9fc3ff}
+.au-smeta{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:3px;font-size:8.5px;opacity:.82;padding:0 0 4px 34px;border-bottom:1px solid rgba(255,255,255,.1);font-variant-numeric:tabular-nums}
+.au-smeta em{font-style:normal;text-align:right;font-weight:800}
+.au-smeta em.stop{color:#ffcf7a}
+.au-slog{font-size:9px;opacity:.85;margin-top:4px;line-height:1.45;font-variant-numeric:tabular-nums}
+.au-serr{font-size:9.5px;opacity:.9;margin-top:4px;line-height:1.4}
+
+@media (max-width:352px){
+  .au-srow{grid-template-columns:30px 1fr 1fr 1.2fr 0.85fr}
+  .au-srow .sv b{font-size:12px}
+  .au-smeta{padding-left:30px;font-size:8px}
 }
 </style>
 </head>
@@ -796,6 +827,15 @@ input{font:inherit;color:inherit}
       <p class="nhint">제목과 링크는 각 언론사 원문으로 연결됩니다. 본문은 이 앱에 저장하지 않아요. · 투자 권유가 아닙니다.</p>
     </section>
     <section class="view hide" id="v-auto">
+      <div class="au-srv" id="auSrv">
+        <div class="au-srvtop">
+          <span class="au-srvdot" id="auSrvDot"></span>
+          <b>🌐 24시간 서버</b>
+          <span class="au-srvsub" id="auSrvSub">불러오는 중…</span>
+          <button class="au-srvbtn" id="auSrvBtn" type="button">보기</button>
+        </div>
+        <div class="au-srvbody hide" id="auSrvBody"></div>
+      </div>
       <div class="au-card">
         <div class="au-line1">
           <span class="au-dot" id="auDot"></span>
@@ -849,8 +889,9 @@ input{font:inherit;color:inherit}
           <li><b>배수 ×1.07</b>은 시작 돈의 몇 배인지예요. ×2·×3에 닿으면 금색으로 바뀝니다.</li>
           <li><b>회전 60</b>을 채운 세트만 판정해요. 승률이 '본전 승률'보다 높고 수익률이 +, MDD가 작아야 이긴 거예요.</li>
         </ol>
+        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 4세트를 돌려 쌓아 둬요. 위 카드의 [보기]를 누르면 서버 기록이 보여요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
         <p><b>주의</b> — 다른 앱을 보고 있으면 폰이 탭을 재워서 느려지거나 멈춰요. 이 화면을 켜 둔 채로 두세요.</p>
-        <p>기록은 이 폰에만 저장돼요. 빠른 연습은 일봉 <b>종가만</b> 보므로 하루 안의 움직임(장중 고저)은 단순화돼요. 실시간은 지금 시세를 10~30초마다 확인해요.</p>
+        <p>기록은 이 폰에만 저장돼요. 빠른 연습은 실제 일봉의 <b>고가·저가</b>로 목표·손절 체결을 흉내 내고, 한 봉 안에서 둘 다 닿으면 <b>손절 먼저</b>(비관적)로 계산해요. 실시간은 지금 시세를 10~30초마다 확인해요.</p>
       </details>
 
       <div class="au-logbox">
@@ -4781,10 +4822,10 @@ function defaults(){
   return {
     v:1,
     cfg:{start:100000,size:100,maxTurns:0,stop:30,cost:0.10,symbol:'KRW-BTC',
-         mode:'fast',speed:0.2,interval:20},
+         mode:'fast',speed:0.2,interval:20,span:'day'},
     sets:{A:{on:true,tp:5,sl:3},B:{on:true,tp:3,sl:3},C:{on:true,tp:10,sl:5},D:{on:true,tp:1.5,sl:1}},
     acct:{},
-    run:{running:false,bars:null,barsAt:0,idx:0,loop:0,ticks:0,lastPrice:0,lastAt:0,lastLabel:'',err:0}
+    run:{running:false,bars:null,barsAt:0,idx:0,loop:0,ticks:0,lastPrice:0,lastAt:0,lastLabel:'',err:0,endNote:''}
   };
 }
 var S=defaults();
@@ -4823,6 +4864,7 @@ function load(){
   if(S.cfg.mode!=='live') S.cfg.mode='fast';
   if(!(S.cfg.speed>0)) S.cfg.speed=0.2;
   if(!(S.cfg.interval>=5)) S.cfg.interval=20;
+  if(S.cfg.span!=='week') S.cfg.span='day';
 }
 function saveNow(){
   try{
@@ -4844,13 +4886,14 @@ function fetchJson(u){
     return r.json();
   }).catch(function(e){ if(tm) clearTimeout(tm); throw e; });
 }
-var loadPromise=null;
+var loadPromise=null, barsGen=0;
 function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 function loadBars(force){
   var fresh=S.run.bars && S.run.bars.length && (Date.now()-S.run.barsAt)<3600000;
   if(!force && fresh) return Promise.resolve(true);
   if(loadPromise) return loadPromise;          /* 이미 받는 중이면 같은 약속을 돌려준다 */
   loading=true;
+  var myGen=barsGen;
   var sym=S.cfg.symbol, out=[], to=null, calls=0;
   function one(depth){
     var u='https://api.upbit.com/v1/candles/days?market='+encodeURIComponent(sym)+'&count=200'+(to?('&to='+encodeURIComponent(to)):'');
@@ -4862,7 +4905,9 @@ function loadBars(force){
     }).then(function(list){
       if(!Array.isArray(list)||!list.length) throw new Error('empty');
       var bars=list.map(function(c){
-        return {t:String(c.candle_date_time_utc||''), c:+c.trade_price};
+        var cl=+c.trade_price;
+        return {t:String(c.candle_date_time_utc||''), o:+c.opening_price||cl,
+                h:+c.high_price||cl, l:+c.low_price||cl, c:cl};
       }).filter(function(b){ return b.t && b.c>0; });
       if(!bars.length) throw new Error('empty');
       bars.sort(function(a,b){ return a.t<b.t?-1:1; });
@@ -4878,15 +4923,31 @@ function loadBars(force){
   function fallback(){
     return fetchJson(PROXY+'/chart?symbol='+encodeURIComponent(sym)+'&tf=1d').then(function(d){
       if(!d||!d.ok||!d.bars||!d.bars.length) throw new Error('no bars');
-      return d.bars.map(function(b){ return {t:String(b.time||''), c:+b.close}; })
-                   .filter(function(b){ return b.t && b.c>0; });
+      return d.bars.map(function(b){
+        var cl=+b.close;
+        return {t:String(b.time||''), o:+b.open||cl, h:+b.high||cl, l:+b.low||cl, c:cl};
+      }).filter(function(b){ return b.t && b.c>0; });
     });
   }
-  loadPromise=one().catch(function(){ return null; }).then(function(){
-    if(out.length>=150) return out;          /* 중간에 끊겨도 받은 만큼은 쓴다 */
-    return fallback();
-  }).then(function(bars){
+  var chain;
+  if(S.cfg.span==='week'){
+    /* 주봉 200개 = 약 4년. 하루 칸보다 굵지만, 일봉을 못 받을 때도 늘 볼 수 있다. */
+    chain=fetchJson(PROXY+'/chart?symbol='+encodeURIComponent(sym)+'&tf=1wk').then(function(d){
+      if(!d||!d.ok||!d.bars||!d.bars.length) throw new Error('no bars');
+      return d.bars.map(function(b){
+        var cl=+b.close;
+        return {t:String(b.time||''), o:+b.open||cl, h:+b.high||cl, l:+b.low||cl, c:cl};
+      }).filter(function(b){ return b.t && b.c>0; });
+    });
+  } else {
+    chain=one().catch(function(){ return null; }).then(function(){
+      if(out.length>=150) return out;          /* 중간에 끊겨도 받은 만큼은 쓴다 */
+      return fallback();
+    });
+  }
+  loadPromise=chain.then(function(bars){
     loading=false; loadPromise=null;
+    if(myGen!==barsGen) return false;          /* 받는 사이에 종목·구간을 바꿨으면 버린다 */
     if(Array.isArray(bars) && bars.length){
       S.run.bars=bars; S.run.barsAt=Date.now(); saveSoon();
       return true;
@@ -4936,33 +4997,53 @@ function sell(id,p,why,label){
   if(a.log.length>400) a.log=a.log.slice(-400);
   a.qty=0; a.avg=0; a.basis=0;
 }
-function step(id,p,label){
+function step(id,p,label,bar){
   var st=S.sets[id], a=S.acct[id];
   if(!st.on || a.halt) return;
   var eq=a.cash + (a.qty>0? a.qty*p : 0);
   if(eq>a.peak) a.peak=eq;
   var dd=a.peak>0? (a.peak-eq)/a.peak*100 : 0;
   if(dd>a.mdd) a.mdd=dd;
-  /* 누적 손실 중단 */
-  if(eq <= a.start*(1-S.cfg.stop/100)){
-    if(a.qty>0) sell(id,p,'중단 청산',label);
-    a.halt='중단'; a.why='누적 -'+S.cfg.stop+'%';
-    return;
-  }
+  var haltEq=a.start*(1-S.cfg.stop/100);
+  var stopWhy='누적 -'+S.cfg.stop+'%';
+
   if(a.qty>0){
     var tpP=a.avg*(1+st.tp/100), slP=a.avg*(1-st.sl/100);
-    if(p>=tpP) sell(id,p,'익절',label);
-    else if(p<=slP) sell(id,p,'손절',label);
-  } else {
+    if(bar){
+      /* 봉(하루·일주일) 안에서 목표·손절 가격에 닿았는지 본다.
+         둘 다 닿았으면 순서를 알 수 없으니 손절을 먼저 친 것으로 본다(비관적). */
+      if(bar.o<=slP) sell(id,bar.o,'손절',label);
+      else if(bar.l<=slP) sell(id,slP,'손절',label);
+      else if(bar.o>=tpP) sell(id,bar.o,'익절',label);
+      else if(bar.h>=tpP) sell(id,tpP,'익절',label);
+    } else {
+      if(p>=tpP) sell(id,p,'익절',label);
+      else if(p<=slP) sell(id,p,'손절',label);
+    }
+    if(a.qty===0){
+      if(a.cash<=haltEq){ a.halt='중단'; a.why=stopWhy; }
+      return;
+    }
+    /* 자동 중단: 자산이 -30% 아래로 가는 '가격'에서 판다(봉 안에서 닿으면 그 가격). */
+    var hp=(haltEq-a.cash)/a.qty;
+    if(hp>0){
+      if(bar && bar.o<=hp){ sell(id,bar.o,'중단 청산',label); a.halt='중단'; a.why=stopWhy; return; }
+      if(bar && bar.l<=hp){ sell(id,hp,'중단 청산',label); a.halt='중단'; a.why=stopWhy; return; }
+      if(!bar && p<=hp){ sell(id,p,'중단 청산',label); a.halt='중단'; a.why=stopWhy; return; }
+    }
+  }
+
+  if(a.qty===0){
+    if(a.cash<=haltEq){ a.halt='중단'; a.why=stopWhy; return; }
     if(S.cfg.maxTurns && a.turns>=S.cfg.maxTurns){ a.halt='상한'; a.why=S.cfg.maxTurns+'회 도달'; return; }
     buy(id,p,label);
   }
 }
-function tickPrice(p,label){
+function tickPrice(p,label,bar){
   if(!(p>0)) return;
   S.run.ticks++;
   S.run.lastPrice=p; S.run.lastAt=Date.now(); S.run.lastLabel=label||'';
-  IDS.forEach(function(id){ step(id,p,label); });
+  IDS.forEach(function(id){ step(id,p,label,bar); });
   if(IDS.every(function(id){ return !S.sets[id].on || S.acct[id].halt; })){
     S.run.running=false;
     if(timer){ clearTimeout(timer); timer=null; }
@@ -4987,18 +5068,10 @@ function loop(){
   if(!S.run.running) return;
   if(S.cfg.mode==='fast'){
     var bars=S.run.bars||[];
-    if(!bars.length || S.run.idx>=bars.length){
-      if(loading){ schedule(); return; }
-      var again=S.run.bars&&S.run.bars.length;
-      loadBars(!!again).then(function(ok){
-        if(!ok){ stop(); toast('시세를 못 받아 멈췄어요'); return; }
-        if(S.run.idx>=S.run.bars.length){ S.run.idx=0; S.run.loop++; }
-        if(S.run.running) schedule();
-      });
-      return;
-    }
+    if(!bars.length){ stop(); toast('시세가 없어요'); return; }
+    if(S.run.idx>=bars.length){ finishSpan(); return; }
     var b=bars[S.run.idx++];
-    tickPrice(b.c, dayOf(b.t));
+    tickPrice(b.c, dayOf(b.t), b);
     if(S.run.running) schedule();
   } else {
     fetchLive(function(ok,p,at){
@@ -5038,13 +5111,28 @@ function start(){
   }
   begin();
 }
+function finishSpan(){
+  /* 되감기 구간 끝 — 들고 있던 것은 마지막 가격에 정리하고 멈춘다.
+     (다음 구간 첫 봉으로 넘어가면 몇 년을 건너뛴 셈이라 가짜 손실이 생긴다) */
+  var p=S.run.lastPrice;
+  IDS.forEach(function(id){
+    var a=S.acct[id];
+    if(S.sets[id].on && !a.halt && a.qty>0 && p>0) sell(id,p,'구간 끝',S.run.lastLabel);
+  });
+  S.run.running=false;
+  if(timer){ clearTimeout(timer); timer=null; }
+  S.run.endNote='구간 끝('+(S.run.bars?nf(S.run.bars.length):'')+(S.cfg.span==='week'?'주':'일')+')';
+  saveNow(); paint();
+  var done=IDS.filter(function(id){ return S.acct[id].turns>=60; });
+  toast('구간 끝 · 60회전 채운 세트 '+(done.length?done.join('·'):'없음'));
+}
 function begin(){
-  S.run.running=true; S.run.err=0; saveNow(); paint(); loop();   /* 첫 시세는 바로 */
+  S.run.running=true; S.run.err=0; S.run.endNote=''; saveNow(); paint(); loop();   /* 첫 시세는 바로 */
 }
 function stop(){ S.run.running=false; if(timer){ clearTimeout(timer); timer=null; } saveNow(); paint(); }
 function resetAccts(ids){
   ids.forEach(function(id){ S.acct[id]=blankAcct(S.cfg.start); });
-  S.run.ticks=0; S.run.lastPrice=0; S.run.lastAt=0; S.run.lastLabel='';
+  S.run.ticks=0; S.run.lastPrice=0; S.run.lastAt=0; S.run.lastLabel=''; S.run.endNote='';
   if(ids.length===IDS.length){ S.run.idx=0; S.run.loop=0; }
   saveNow(); paint();
 }
@@ -5089,7 +5177,7 @@ function paint(){
 
   var n=(run.bars&&run.bars.length)||0;
   el('auWhere').textContent = cfg.mode==='fast'
-    ? ('빠른 연습 · '+(n? nf(n)+'일 '+Math.min(run.idx,n)+'/'+n : '시세 준비 전'))
+    ? ('빠른 연습 · '+(n? nf(n)+(cfg.span==='week'?'주 ':'일 ')+Math.min(run.idx,n)+'/'+n : '시세 준비 전'))
     : ('실시간 · '+cfg.interval+'초마다');
   el('auPx').textContent = price>0? pxFmt(price)+'원' : '—';
 
@@ -5114,13 +5202,15 @@ function paint(){
     el('auChips').innerHTML=chips.map(function(c){
       return '<button type="button" data-speed="'+c[0]+'" class="'+(cfg.speed===c[0]?'on':'')+'">'+c[1]+'</button>';
     }).join('');
-    el('auModeHint').textContent='최근 '+(n?nf(n):'')+'일 실제 일봉 종가를 빨리 되감아요. 지금 시세가 아니고, 하루 안 움직임(고저)은 뺀 연습이에요.';
+    var spell=(cfg.span==='week'? ('주봉 '+ (n?nf(n):'') +'개(약 '+Math.round((n||0)/52*10)/10+'년)') : ('일봉 '+(n?nf(n):'')+'개'));
+    el('auModeHint').innerHTML='지금 시세 아님 · 실제 '+spell+' 되감기 · 봉 고저에 닿은 가격으로 체결'
+      + (cfg.span==='day' && n>0 && n<=210 ? ' <button type="button" class="au-qbtn">주봉(약 4년)으로</button>' : '');
   } else {
     chips=[[10,'10초'],[20,'20초'],[30,'30초']];
     el('auChips').innerHTML=chips.map(function(c){
       return '<button type="button" data-iv="'+c[0]+'" class="'+(cfg.interval===c[0]?'on':'')+'">'+c[1]+'</button>';
     }).join('');
-    el('auModeHint').textContent='지금 업비트 '+COINNAME[cfg.symbol]+' 시세를 '+cfg.interval+'초마다 확인해요. 켜 둔 동안만 돌아가요.';
+    el('auModeHint').textContent='지금 업비트 '+COINNAME[cfg.symbol]+' 시세를 '+cfg.interval+'초마다 확인 · 켜 둔 동안만';
   }
 
   /* 비교 표 */
@@ -5149,7 +5239,10 @@ function paint(){
   }).join('');
 
   var fastest=reached.length? reached.slice().sort(function(x,y){ return statOf(y).mult-statOf(x).mult; })[0] : '';
-  if(!run.ticks){
+  if(!run.running && run.endNote){
+    el('auFoot').textContent=run.endNote+' — 60회전: '+(reached.length? reached.join('·')+' (1위 '+fastest+' ×'+statOf(fastest).mult.toFixed(2)+')' : '아직 없음')
+      +' · ⟲ 초기화하면 처음부터 다시 되감아요.';
+  } else if(!run.ticks){
     el('auFoot').textContent='▶ 시작을 누르면 4세트가 같은 시세로 동시에 사고팔아요. 60회전 전에는 결론 금지.';
   } else if(!run.running && allDone){
     el('auFoot').textContent=(reached.length? '60회전 도달: '+reached.join('·')+' (1위 '+fastest+' ×'+statOf(fastest).mult.toFixed(2)+') · ':'')
@@ -5161,6 +5254,101 @@ function paint(){
   }
 
   paintLog();
+}
+
+/* ── 🌐 24시간 서버 현황 (읽기 전용, 실패해도 로컬 자동은 그대로) ── */
+var SRV_KEY='dealeri.auto.srv.v1';
+var srv={data:null,at:0,err:'',loading:false,open:false};
+function srvRestore(){
+  try{
+    var o=JSON.parse(localStorage.getItem(SRV_KEY)||'null');
+    if(o && o.d && o.d.ok && o.d.sets){ srv.data=o.d; srv.at=o.at||0; }
+  }catch(e){}
+}
+function srvFetch(){
+  if(srv.loading) return;
+  srv.loading=true;
+  fetchJson(PROXY+'/sim/state').then(function(d){
+    if(!d || !d.ok || !d.sets) throw new Error('bad');
+    srv.data=d; srv.at=Date.now(); srv.err='';
+    try{ localStorage.setItem(SRV_KEY, JSON.stringify({at:srv.at,d:d})); }catch(e){}
+  }).catch(function(){
+    srv.err='서버에 못 붙었어요';
+  }).then(function(){ srv.loading=false; paintSrv(); });
+}
+function kst(iso){
+  if(!iso) return '';
+  var t=Date.parse(iso);
+  if(!(t>0)) return '';
+  return timeFmt(t);
+}
+function srvStatus(v){
+  if(!v) return '—';
+  if(v.stopped) return '정지'+(v.stopReason? '('+v.stopReason+')':'');
+  if(v.holding) return '보유 중';
+  return '대기';
+}
+function paintSrv(){
+  var sub=el('auSrvSub'), dot=el('auSrvDot'), body=el('auSrvBody'), btn=el('auSrvBtn');
+  if(!sub || !body) return;
+  var d=srv.data;
+  if(!d){
+    sub.textContent = srv.loading? '불러오는 중…' : (srv.err|| '아직 못 불러왔어요');
+    dot.className='au-srvdot'+(srv.err?' err':'');
+    body.innerHTML='<div class="au-serr">'+(srv.err? srv.err+' — 이 화면의 로컬 자동 반복은 그대로 쓸 수 있어요.':'')+'</div>';
+    btn.textContent='보기';
+    return;
+  }
+  var best=null;
+  IDS.forEach(function(id){
+    var v=(d.sets||{})[id]; if(!v) return;
+    if(!best || (v.returnPct||0)>(best.v.returnPct||0)) best={id:id,v:v};
+  });
+  var when=kst(d.updatedAt)||'—';
+  sub.textContent=(d.runs!=null? d.runs+'분 · ':'')+(best? '최고 '+best.id+' '+pct1(best.v.returnPct||0)+' · ':'')+(when? when.slice(0,5):'—');
+  dot.className='au-srvdot'+(srv.err?' err':(d.started?' on':''));
+  btn.textContent=srv.open? '접기':'보기';
+
+  var rows=IDS.map(function(id){
+    var v=(d.sets||{})[id]; if(!v) return '';
+    var mdd=Math.abs(v.mddPct||0);
+    var st=srvStatus(v);
+    var cls=(v.stopped? 'stop':'');
+    var mcls=(v.returnPct||0)>0?'up':((v.returnPct||0)<0?'down':'');
+    return '<div class="au-srow">'
+      +'<i>'+id+'</i>'
+      +'<div class="sv"><b>'+(v.trades||0)+'</b><small>체결</small></div>'
+      +'<div class="sv"><b>'+(v.trades? Math.round(v.winRatePct||0)+'%':'—')+'</b><small>승률</small></div>'
+      +'<div class="sv"><b class="'+mcls+'">×'+(v.multiple||1).toFixed(2)+'</b><small class="'+mcls+'">'+pct1(v.returnPct||0)+'</small></div>'
+      +'<div class="sv"><b>'+mdd.toFixed(1)+'%</b><small>최대낙폭</small></div>'
+      +'</div>'
+      +'<div class="au-smeta"><span>비용 '+won(v.totalFees||0)+'</span><span>본전 '+Math.round(v.breakevenWinRatePct||0)+'%</span>'
+      +'<span>'+(v.holding && v.position? '평단 '+pxFmt(v.position.entryPrice):'현금 '+pxFmt(v.equity||0))+'</span>'
+      +'<em class="'+cls+'">'+st+'</em></div>';
+  }).join('');
+
+  var recs=[];
+  IDS.forEach(function(id){
+    var v=(d.sets||{})[id]||{};
+    (v.recent||[]).slice(-2).forEach(function(e){ recs.push({id:id,e:e||{}}); });
+  });
+  var recHtml='';
+  if(recs.length){
+    recHtml='<div class="au-slog">최근 기록 · '+recs.slice(-4).reverse().map(function(r){
+      var e=r.e;
+      var what=e.why||e.reason||e.side||e.kind||'체결';
+      var when2=e.at||e.time||e.d||e.t||'';
+      var pc=(e.pct!=null? e.pct : (e.pnlPct!=null? e.pnlPct : (e.returnPct!=null? e.returnPct : null)));
+      return r.id+' '+what+(when2? ' '+String(when2).slice(-5):'')+(pc!=null? ' '+pct1(pc):'');
+    }).join(' · ')+'</div>';
+  } else {
+    recHtml='<div class="au-slog">아직 체결 0건 — 서버가 1분봉마다 보고 있어요. 목표(익절·손절)에 닿으면 기록이 쌓여요.</div>';
+  }
+  body.innerHTML=rows+recHtml
+    +'<div class="au-slog" style="opacity:.62">'+(d.priceSource||'코인 시세')+' · '
+    + (d.feeRoundTripPct!=null? '왕복 '+d.feeRoundTripPct+'% · ':'')+(d.startCash? nf(d.startCash/10000)+'만원 시작 · ':'')
+    + '실제 주문 없는 서버 모의'+(d.lastPrice? ' · 지금 '+pxFmt(d.lastPrice):'')+'</div>';
+  body.classList.toggle('hide', !srv.open);
 }
 
 /* ── 세트별 기록 ── */
@@ -5201,7 +5389,8 @@ function openCfg(){
     {k:'maxTurns',t:'회전 상한',o:[[0,'무한'],[50,'50회'],[100,'100회']]},
     {k:'stop',t:'누적 손실 자동 중단',o:[[10,'−10%'],[20,'−20%'],[30,'−30%']]},
     {k:'cost',t:'왕복 비용(사고+팔기)',o:[[0.03,'ETF 0.03%'],[0.10,'코인 0.10%'],[0.23,'국내주 0.23%'],[0.30,'미국 0.30%']]},
-    {k:'symbol',t:'코인 종목',o:[['KRW-BTC','비트코인'],['KRW-ETH','이더리움'],['KRW-XRP','리플']]}
+    {k:'symbol',t:'코인 종목',o:[['KRW-BTC','비트코인'],['KRW-ETH','이더리움'],['KRW-XRP','리플']]},
+    {k:'span',t:'빠른 연습 구간',o:[['day','일봉(하루 칸)'],['week','주봉(일주일 칸)']]}
   ];
   el('auCfgBody').innerHTML=G.map(function(g){
     return '<div class="au-cfgrow"><span>'+g.t+'</span></div><div class="au-opts">'
@@ -5218,12 +5407,12 @@ function openCfg(){
 }
 function applyCfg(k,v){
   if(S.run.running){ toast('먼저 정지해 주세요'); return; }
-  var num=(k!=='symbol');
+  var num=(k!=='symbol' && k!=='span');
   var val=num? Number(v) : String(v);
   if(num && !isFinite(val)) return;
   if(String(S.cfg[k])===String(val)) return;
   S.cfg[k]=val;
-  if(k==='symbol'){ S.run.bars=null; S.run.barsAt=0; S.run.idx=0; }
+  if(k==='symbol' || k==='span'){ barsGen++; loadPromise=null; loading=false; S.run.bars=null; S.run.barsAt=0; S.run.idx=0; }
   resetAccts(IDS);
   saveNow();
   openCfg();
@@ -5273,6 +5462,16 @@ function bind(){
       S.cfg.interval=Number(b.getAttribute('data-iv')); saveNow(); paint(); return;
     }
   });
+  el('auSrvBtn').addEventListener('click',function(){
+    srv.open=!srv.open;
+    if(srv.open && (!srv.data || Date.now()-srv.at>60000)) srvFetch();
+    else paintSrv();
+  });
+  el('auModeHint').addEventListener('click',function(e){
+    var b=e.target.closest('.au-qbtn'); if(!b) return;
+    if(S.run.running){ toast('먼저 정지해 주세요'); return; }
+    applyCfg('span','week');
+  });
   el('auLogTabs').addEventListener('click',function(e){
     var b=e.target.closest('button[data-log]'); if(!b) return;
     logSet=b.getAttribute('data-log'); paintLog();
@@ -5316,6 +5515,7 @@ function bind(){
     if(b && b.getAttribute('data-view')==='auto'){
       paint();
       if(S.cfg.mode==='fast' && (!S.run.bars || Date.now()-S.run.barsAt>3600000)) loadBars(false).then(function(){ paint(); });
+      if(!srv.data || Date.now()-srv.at>60000) srvFetch();   /* 서버는 열 때마다 새로 */
     }
   });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) paint(); });
@@ -5324,8 +5524,11 @@ function bind(){
 
 /* 시작 */
 load();
+srvRestore();
 bind();
 paint();
+paintSrv();
+srvFetch();     /* 앱을 열 때 서버 현황 한 번 조회 */
 window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBars:loadBars};
 })();
 </script>
