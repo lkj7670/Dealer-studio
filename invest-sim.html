@@ -507,7 +507,7 @@ input{font:inherit;color:inherit}
 
 </style>
 <style>
-/* ══════════ 🎮 자동 반복 매매 (가상) — 6세트 동시 비교 ══════════ */
+/* ══════════ 🎮 자동 반복 매매 (가상) — 7세트 동시 비교 ══════════ */
 .au-card{background:linear-gradient(160deg,#1b5a48,#123c31);color:#fff;border-radius:14px;padding:7px 12px 6px;margin-bottom:6px;box-shadow:0 5px 16px rgba(15,42,35,.16)}
 .au-line1{display:flex;align-items:center;gap:7px;min-width:0}
 .au-dot{width:9px;height:9px;border-radius:50%;background:#7f938b;flex:0 0 auto}
@@ -866,7 +866,7 @@ input{font:inherit;color:inherit}
           <span class="au-where" id="auWhere">시세 준비 전</span>
           <span class="au-px" id="auPx">—</span>
         </div>
-        <div class="au-line2" id="auSub">아직 시작 안 했어요 · 6개 세트가 같은 시세로 동시에 돌아요</div>
+        <div class="au-line2" id="auSub">아직 시작 안 했어요 · 7개 세트가 같은 시세로 동시에 돌아요</div>
         <div class="au-prog"><i id="auProg"></i></div>
       </div>
 
@@ -898,25 +898,27 @@ input{font:inherit;color:inherit}
       <p class="au-warn">⚠️ 코인은 빨리 늘고 빨리 줄어요. 그래서 <b>누적 손실 −30% 자동 중단</b>과 60회전 판정은 꺼 두지 마세요.</p>
 
       <div class="au-why">
-        <div class="au-whyh">왜 이 6개일까?</div>
+        <div class="au-whyh">왜 이 7개일까?</div>
         <div><b>A 5/3</b> 가장 많이 쓰는 기본값 — 이기는지 재는 기준선</div>
         <div><b>B 3/3</b> 조금만 움직여도 사고팔아 회전이 빨라요 — 비용을 많이 냅니다</div>
         <div><b>C 10/5</b> 크게 먹고 크게 잃기 — 회전은 적고 기다림이 깁니다</div>
         <div><b>D 1.5/1</b> 초단타 대조군 — 비용 0.10%에 가장 먼저 무너지는지 봅니다</div>
-        <div><b>E 5/3 조건</b> 20봉 평균이 60봉 평균 위이고 가격이 20봉 평균보다 높을 때만 — 오를 때만 타는 세트</div>
-        <div><b>F 4/2.5 조건</b> 최근 3봉 안 RSI 35 이하로 빠졌다가 다시 오를 때만 — 눌림 뒤 반등을 노리는 세트</div>
+        <div><b>E 5/3 조건·4시간봉</b> 4시간봉 20선이 60선 위이고 가격이 20선보다 높을 때만 — 오를 때만 타는 세트</div>
+        <div><b>F 4/2.5 조건·4시간봉</b> 최근 3개 4시간봉 안 RSI 35 이하로 빠졌다가 다시 오를 때만 — 눌림 뒤 반등을 노리는 세트</div>
+        <div><b>G 무제한/5 조건·4시간봉</b> 4시간봉 MA5가 MA20 위면 사고, 익절 상한 없이 −5% 손절·MA5&lt;MA20까지 들고 가는 세트(과거 2년 테스트 1위)</div>
       </div>
 
       <details class="au-help">
         <summary>🐇 레빗홀 사용법 3줄 · 무엇을 보고 판단하나</summary>
         <ol>
-          <li><b>레빗홀</b>(가상 자동매매) — ▶ 시작을 누르면 6세트가 <b>같은 시세</b>로 동시에 사고팔아요. 탭을 닫거나 폰 화면을 끄면 멈춰요.</li>
+          <li><b>레빗홀</b>(가상 자동매매) — ▶ 시작을 누르면 7세트가 <b>같은 시세</b>로 동시에 사고팔아요. 탭을 닫거나 폰 화면을 끄면 멈춰요.</li>
           <li><b>배수 ×1.07</b>은 시작 돈의 몇 배인지예요. ×2·×3에 닿으면 금색으로 바뀝니다.</li>
           <li><b>회전 60</b>을 채운 세트만 판정해요. 승률이 '본전 승률'보다 높고 수익률이 +, MDD가 작아야 이긴 거예요.</li>
         </ol>
-        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 6세트(A~F)를 돌려 쌓아 둬요. 위 카드의 종목 칩(<b>비트코인·이더리움·솔라나·스텔라</b>)을 누르면 그 종목의 6세트 현황·최근 체결·현재가로 바뀌고, [보기]를 누르면 서버 기록이 펼쳐져요. E·F에는 <b>조건 매수</b> 표시와 지금 대기 중인 이유가 함께 나와요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
+        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 7세트(A~G)를 돌려 쌓아 둬요. 위 카드의 종목 칩(<b>비트코인·이더리움·솔라나·스텔라</b>)을 누르면 그 종목의 7세트 현황·최근 체결·현재가로 바뀌고, [보기]를 누르면 서버 기록이 펼쳐져요. <b>E·F·G는 4시간봉이 마감될 때마다</b> 그 봉의 지표로 살지 말지 정하고, <b>4h 조건</b> 표시와 지금 대기 중인 이유가 함께 나와요. G는 익절 상한 없이 −5% 손절·MA5&lt;MA20까지 들고 가요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
         <p><b>주의</b> — 다른 앱을 보고 있으면 폰이 탭을 재워서 느려지거나 멈춰요. 이 화면을 켜 둔 채로 두세요.</p>
         <p>기록은 이 폰에만 저장돼요. 빠른 연습은 실제 일봉의 <b>고가·저가</b>로 목표·손절 체결을 흉내 내고, 한 봉 안에서 둘 다 닿으면 <b>손절 먼저</b>(비관적)로 계산해요. 실시간은 지금 시세를 10~30초마다 확인해요.</p>
+        <p><b>4시간봉이란?</b> 서버(E·F·G)는 하루를 6칸으로 나눈 4시간봉(00·04·08·12·16·20시)이 <b>마감될 때마다</b> 그 봉의 5·20·60선과 RSI로 살지 팔지 정해요. - 1분봉처럼 자주 사고팔지 않아 수수료를 아끼는 방식이에요. 빠른 연습은 되감는 봉(일봉·주봉)으로 같은 규칙을 연습합니다.</p>
       </details>
 
       <div class="au-logbox">
@@ -931,7 +933,7 @@ input{font:inherit;color:inherit}
     <div class="bd" data-auclose="1"></div>
     <div class="mbox">
       <h2>⚙ 공통 설정</h2>
-      <p class="sub">6개 세트가 똑같이 쓰는 값이에요. <b>바꾸면 6세트를 처음부터 다시 시작</b>해요(돌아가는 중에는 못 바꿔요).</p>
+      <p class="sub">7개 세트가 똑같이 쓰는 값이에요. <b>바꾸면 7세트를 처음부터 다시 시작</b>해요(돌아가는 중에는 못 바꿔요).</p>
       <div id="auCfgBody"></div>
       <p class="au-note2" id="auCfgNote"></p>
       <div class="mbtns"><button class="pri" data-auclose="1" type="button">닫기</button></div>
@@ -944,7 +946,7 @@ input{font:inherit;color:inherit}
       <h2>✏️ 세트 규칙</h2>
       <p class="sub">세트마다 익절·손절을 바꾸고 켜고 끌 수 있어요. 바꾼 값은 <b>다음 시세 확인부터</b> 적용돼요.</p>
       <div id="auRuleBody"></div>
-      <p class="au-note2">1회 매수 비율·회전 상한·중단 조건은 공통 설정에서 6세트에 똑같이 적용돼요. E·F의 매수 조건(추세·눌림반등)은 바꿀 수 없고 익절·손절만 고칠 수 있어요.</p>
+      <p class="au-note2">1회 매수 비율·회전 상한·중단 조건은 공통 설정에서 7세트에 똑같이 적용돼요. E·F·G의 매수 조건(4시간봉 추세·눌림반등·MA5/20)은 바꿀 수 없고 익절·손절만 고칠 수 있어요. G는 익절 상한이 없어 −5% 손절만 고칠 수 있어요.</p>
       <div class="mbtns"><button class="pri" data-auclose="1" type="button">닫기</button></div>
     </div>
   </div>
@@ -4797,31 +4799,35 @@ window.addEventListener('pagehide',save);
 })();
 </script>
 <script>
-/* ══════════ 🎮 자동 반복 매매 (가상 돈) — 6개 세트 동시 비교 ══════════
+/* ══════════ 🎮 자동 반복 매매 (가상 돈) — 7개 세트 동시 비교 ══════════
    · 실제 주문·계좌·API 키 없음. 브라우저 안에서만 도는 연습.
-   · 6세트(A~D 무조건, E·F 조건)가 같은 시세를 보고 각자 규칙대로 사고팔아 비교한다.
-   · 빠른 연습 = 최근 실제 일봉 종가를 되감기 / 실시간 = 업비트 현재가. */
+   · 7세트(A~D 무조건, E·F·G 조건)가 같은 시세를 보고 각자 규칙대로 사고팔아 비교한다.
+   · 빠른 연습 = 최근 실제 일봉 종가를 되감기 / 실시간 = 업비트 현재가.
+   · 24시간 서버는 E·F·G를 4시간봉으로 판단하고, 여기 연습은 되감는 봉(일봉/주봉) 기준이다. */
 (function(){
 'use strict';
 var KEY='dealeri.auto.sim.v1';
 var PROXY='https://dealer-quote-proxy.dealeri.workers.dev';
-var IDS=['A','B','C','D','E','F'];
+var IDS=['A','B','C','D','E','F','G'];
 var WHY={
   A:'가장 많이 쓰는 기본값 — 이기는지 재는 기준선',
   B:'조금만 움직여도 사고팔아 회전이 빨라요 — 비용을 많이 냅니다',
   C:'크게 먹고 크게 잃기 — 회전은 적고 기다림이 깁니다',
   D:'초단타 대조군 — 비용 0.10%에 가장 먼저 무너지는지 봅니다',
-  E:'조건 매수 · 20봉 평균이 60봉 평균 위이고 가격이 20봉 평균보다 높을 때만 삽니다',
-  F:'조건 매수 · 최근 3봉 안에 RSI 35 이하로 빠졌다가 다시 오를 때만 삽니다'
+  E:'조건 매수(4시간봉) · 20선이 60선 위이고 가격이 20선보다 높을 때만 삽니다',
+  F:'조건 매수(4시간봉) · 최근 3봉 안에 RSI 35 이하로 빠졌다가 다시 오를 때만 삽니다',
+  G:'조건 매수(4시간봉) · MA5가 MA20 위면 사고, 익절 상한 없이 −5% 손절·MA5<MA20까지 들고 갑니다'
 };
-/* 매수 조건(E·F) 이름 — 저장된 값이 없을 때 쓰는 기본 조건 */
-var COND_DEF={E:'trend',F:'rsi_bounce'};
+/* 매수 조건(E·F·G) 이름 — 저장된 값이 없을 때 쓰는 기본 조건 */
+var COND_DEF={E:'trend',F:'rsi_bounce',G:'ma5_20'};
 var COINNAME={'KRW-BTC':'비트코인','KRW-ETH':'이더리움','KRW-XRP':'리플','KRW-SOL':'솔라나','KRW-XLM':'스텔라'};
 
 function el(id){ return document.getElementById(id); }
 function nf(n,d){ return Number(n).toLocaleString('ko-KR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
 function won(n){ return nf(Math.round(n))+'원'; }
 function trimNum(v){ return (Math.round(v*100)/100).toString(); }
+/* 익절 상한이 없는 세트(G)는 '무제한'으로 보여 준다 */
+function tpLabel(st){ return (st && st.tp>0)? trimNum(st.tp) : '무제한'; }
 function pct1(v){ return (v>0?'+':(v<0?'-':''))+Math.abs(v).toFixed(1)+'%'; }
 function pxFmt(p){
   if(!(p>0)) return '—';
@@ -4853,7 +4859,8 @@ function defaults(){
     cfg:{start:100000,size:100,maxTurns:0,stop:30,cost:0.10,symbol:'KRW-BTC',
          mode:'fast',speed:0.2,interval:20,span:'day'},
     sets:{A:{on:true,tp:5,sl:3},B:{on:true,tp:3,sl:3},C:{on:true,tp:10,sl:5},D:{on:true,tp:1.5,sl:1},
-           E:{on:true,tp:5,sl:3,cond:'trend'},F:{on:true,tp:4,sl:2.5,cond:'rsi_bounce'}},
+           E:{on:true,tp:5,sl:3,cond:'trend'},F:{on:true,tp:4,sl:2.5,cond:'rsi_bounce'},
+           G:{on:true,tp:0,sl:5,cond:'ma5_20'}},
     acct:{},
     run:{running:false,bars:null,barsAt:0,idx:0,loop:0,ticks:0,lastPrice:0,lastAt:0,lastLabel:'',err:0,endNote:'',hist:[],wait:{}}
   };
@@ -5029,7 +5036,7 @@ function sell(id,p,why,label){
   if(a.log.length>400) a.log=a.log.slice(-400);
   a.qty=0; a.avg=0; a.basis=0;
 }
-/* ── 조건 매수(E·F) 지표 — 서버(worker.js)와 같은 규칙 ──
+/* ── 조건 매수(E·F·G) 지표 — 서버(worker.js)와 같은 규칙 ──
    hist = 지금까지 본 가격(빠른 연습은 봉 종가, 실시간은 확인할 때마다의 가격).
    봉이 모자라 계산이 안 되면 '대기'로 안전하게 넘긴다. */
 function maOf(n){
@@ -5055,8 +5062,14 @@ function gateOf(id){
   if(cond==='trend'){
     var m20=maOf(20), m60=maOf(60);
     if(m20==null||m60==null) return {met:false,reason:'봉이 60개가 안 되어 60봉 평균을 아직 못 그려요'};
-    if(!(m20>m60)) return {met:false,reason:'20봉 평균이 60봉 평균 아래라 대기 중'};
-    if(!(h[h.length-1]>m20)) return {met:false,reason:'지금 가격이 20봉 평균보다 낮아 대기 중'};
+    if(!(m20>m60)) return {met:false,reason:'20선이 60선 아래라 대기 중'};
+    if(!(h[h.length-1]>m20)) return {met:false,reason:'지금 가격이 20선보다 낮아 대기 중'};
+    return {met:true,reason:''};
+  }
+  if(cond==='ma5_20'){
+    var m5=maOf(5), n20=maOf(20);
+    if(m5==null||n20==null) return {met:false,reason:'봉이 20개가 안 되어 5·20선을 아직 못 그려요'};
+    if(!(m5>n20)) return {met:false,reason:'5선이 20선 아래라 대기 중'};
     return {met:true,reason:''};
   }
   if(cond==='rsi_bounce'){
@@ -5084,7 +5097,9 @@ function step(id,p,label,bar){
   var stopWhy='누적 -'+S.cfg.stop+'%';
 
   if(a.qty>0){
-    var tpP=a.avg*(1+st.tp/100), slP=a.avg*(1-st.sl/100);
+    /* G처럼 익절 상한이 없는 세트는 tpP 를 무한대로 둔다 */
+    var hasTp=st.tp>0;
+    var tpP=hasTp? a.avg*(1+st.tp/100) : Infinity, slP=a.avg*(1-st.sl/100);
     if(bar){
       /* 봉(하루·일주일) 안에서 목표·손절 가격에 닿았는지 본다.
          둘 다 닿았으면 순서를 알 수 없으니 손절을 먼저 친 것으로 본다(비관적). */
@@ -5095,6 +5110,11 @@ function step(id,p,label,bar){
     } else {
       if(p>=tpP) sell(id,p,'익절',label);
       else if(p<=slP) sell(id,p,'손절',label);
+    }
+    /* G: 5선이 20선 아래로 꺾이면(데드크로스) 그 가격에 판다 */
+    if(a.qty>0 && ((st.cond||COND_DEF[id])==='ma5_20')){
+      var gm=gateOf(id);
+      if(!gm.met) sell(id,p,'추세이탈',label);
     }
     if(a.qty===0){
       if(a.cash<=haltEq){ a.halt='중단'; a.why=stopWhy; }
@@ -5112,7 +5132,7 @@ function step(id,p,label,bar){
   if(a.qty===0){
     if(a.cash<=haltEq){ a.halt='중단'; a.why=stopWhy; return; }
     if(S.cfg.maxTurns && a.turns>=S.cfg.maxTurns){ a.halt='상한'; a.why=S.cfg.maxTurns+'회 도달'; return; }
-    if(gateSafe(id)==='stop') return;    /* E·F: 조건을 못 채우면 현금으로 기다린다 */
+    if(gateSafe(id)==='stop') return;    /* E·F·G: 조건을 못 채우면 현금으로 기다린다 */
     buy(id,p,label);
   }
 }
@@ -5129,7 +5149,7 @@ function gateSafe(id){
 function tickPrice(p,label,bar){
   if(!(p>0)) return;
   S.run.ticks++;
-  /* 조건 매수(E·F)가 볼 가격 흔적 — 최근 400개만 */
+  /* 조건 매수(E·F·G)가 볼 가격 흔적 — 최근 400개만 */
   if(!Array.isArray(S.run.hist)) S.run.hist=[];
   S.run.hist.push(p);
   if(S.run.hist.length>400) S.run.hist=S.run.hist.slice(-400);
@@ -5140,7 +5160,7 @@ function tickPrice(p,label,bar){
     if(timer){ clearTimeout(timer); timer=null; }
     saveNow(); paint();
     var done=IDS.filter(function(id){ return S.acct[id].turns>=60; });
-    toast(done.length? ('끝 · 60회전 채운 세트 '+done.join('·')) : '끝 · 6세트 모두 멈췄어요');
+    toast(done.length? ('끝 · 60회전 채운 세트 '+done.join('·')) : '끝 · 7세트 모두 멈췄어요');
     return;
   }
   saveSoon(); paintSoon();
@@ -5182,7 +5202,7 @@ function start(){
   if(S.run.running || starting) return;
   var on=IDS.filter(function(id){ return S.sets[id].on; });
   if(!on.length){ toast('세트를 하나 이상 켜 주세요'); return; }
-  if(!on.some(function(id){ return !S.acct[id].halt; })){ toast('6세트 모두 끝났어요 · 초기화 후 시작'); return; }
+  if(!on.some(function(id){ return !S.acct[id].halt; })){ toast('7세트 모두 끝났어요 · 초기화 후 시작'); return; }
   if(S.cfg.mode==='fast'){
     var have=S.run.bars && S.run.bars.length && (Date.now()-S.run.barsAt)<=3600000 && S.run.idx<S.run.bars.length;
     if(!have){
@@ -5235,13 +5255,13 @@ function statOf(id){
   var mult=a.start>0? eq/a.start : 1;
   var ret=(mult-1)*100;
   var wr=a.turns>0? a.wins/a.turns*100 : 0;
-  var be=(st.sl+S.cfg.cost)/(st.tp+st.sl)*100;
+  var be=(st.tp>0)? (st.sl+S.cfg.cost)/(st.tp+st.sl)*100 : null;   /* G처럼 익절 상한이 없으면 본전 승률이 의미 없다 */
   var to2=mult>=2? 0 : (2/mult-1)*100;
   var pass=0;
   if(a.turns>=60){
     if(ret>0) pass++;
     if(a.mdd<5) pass++;
-    if(wr>=be) pass++;
+    if(be!=null && wr>=be) pass++;
     if(a.gwa>0 && a.fee<0.5*a.gwa) pass++;
   }
   return {eq:eq,mult:mult,ret:ret,wr:wr,be:be,to2:to2,pass:pass};
@@ -5254,12 +5274,14 @@ function verdictOf(id,s){
   if(a.turns>=60) return {t:'60회✓',c:'ok'};
   return {t:a.turns+'/60',c:''};
 }
-/* E·F 줄에 보여 줄 지금 상태 — 대기 중이면 사유, 보유 중이면 기다리는 말, 멈쳤으면 그 이유 */
+/* E·F·G 줄에 보여 줄 지금 상태 — 대기 중이면 사유, 보유 중이면 기다리는 말, 멈쳤으면 그 이유 */
 function condLine(id){
   var st=S.sets[id], a=S.acct[id];
   if(!st) return '';
   if(a.halt) return '멈춤 — '+(a.why||'자동 중단');
-  if(a.qty>0) return '지금 보유 중 — 목표·손절을 기다려요';
+  if(a.qty>0) return ((st.cond||COND_DEF[id])==='ma5_20')
+    ? '보유 중 — 익절 없이 −5% 손절·5선<20선 이탈을 기다려요'
+    : '지금 보유 중 — 목표·손절을 기다려요';
   var w=(S.run.wait||{})[id];
   return w || '조건을 보는 중이에요';
 }
@@ -5328,9 +5350,9 @@ function paint(){
     var mcls=s.ret>0?'up':(s.ret<0?'down':'');
     var hit=s.mult>=3?'<em class="hitm">×3</em>':(s.mult>=2?'<em class="hitm">×2</em>':'');
     return '<div class="'+cls+'" data-set="'+id+'">'
-      +'<div class="au-name"><i class="'+bcls+'">'+id+'</i><small>'+trimNum(st.tp)+'/'+trimNum(st.sl)+'</small>'+(st.cond?'<em class="cb">조건</em>':'')+'</div>'
+      +'<div class="au-name"><i class="'+bcls+'">'+id+'</i><small>'+tpLabel(st)+'/'+trimNum(st.sl)+'</small>'+(st.cond?'<em class="cb">조건</em>':'')+'</div>'
       +'<div class="au-v"><b>'+a.turns+'</b><small>/60</small></div>'
-      +'<div class="au-v"><b>'+(a.turns? s.wr.toFixed(0)+'%':'—')+'</b><small>본전 '+s.be.toFixed(0)+'%</small></div>'
+      +'<div class="au-v"><b>'+(a.turns? s.wr.toFixed(0)+'%':'—')+'</b><small>본전 '+(s.be!=null? s.be.toFixed(0)+'%':'—')+'</small></div>'
       +'<div class="au-v"><b class="'+mcls+'">×'+s.mult.toFixed(2)+hit+'</b><small class="'+mcls+'">'+pct1(s.ret)+'</small></div>'
       +'<div class="au-v"><b>'+(run.ticks? a.mdd.toFixed(1)+'%':'—')+'</b><small>최대낙폭</small></div>'
       +'</div>'
@@ -5348,10 +5370,10 @@ function paint(){
     el('auFoot').textContent=run.endNote+' — 60회전: '+(reached.length? reached.join('·')+' (1위 '+fastest+' ×'+statOf(fastest).mult.toFixed(2)+')' : '아직 없음')
       +' · ⟲ 초기화하면 처음부터 다시 되감아요.';
   } else if(!run.ticks){
-    el('auFoot').textContent='▶ 시작을 누르면 6세트가 같은 시세로 동시에 사고팔아요. E·F는 조건을 채울 때만 삽니다. 60회전 전에는 결론 금지.';
+    el('auFoot').textContent='▶ 시작을 누르면 7세트가 같은 시세로 동시에 사고팔아요. E·F·G는 조건을 채울 때만 삽니다. 60회전 전에는 결론 금지.';
   } else if(!run.running && allDone){
     el('auFoot').textContent=(reached.length? '60회전 도달: '+reached.join('·')+' (1위 '+fastest+' ×'+statOf(fastest).mult.toFixed(2)+') · ':'')
-      +'6세트 모두 멈췄어요 — ⟲ 초기화하면 같은 시세를 처음부터 다시 되감아요.';
+      +'7세트 모두 멈췄어요 — ⟲ 초기화하면 같은 시세를 처음부터 다시 되감아요.';
   } else if(!reached.length){
     el('auFoot').textContent='아직 60회전을 채운 세트가 없어요 — 지금은 결론 금지. (가장 많이 돈 세트 '+best.id+' '+S.acct[best.id].turns+'회)';
   } else {
@@ -5363,7 +5385,7 @@ function paint(){
 
 /* ── 🌐 24시간 서버 현황 (읽기 전용, 실패해도 로컬 자동은 그대로) ── */
 var SRV_KEY='dealeri.auto.srv.v1';
-/* 서버가 24시간 돌리는 4종목 — 칩을 눌러 그 종목의 6세트·최근 체결·현재가를 본다 */
+/* 서버가 24시간 돌리는 4종목 — 칩을 눌러 그 종목의 7세트·최근 체결·현재가를 본다 */
 var SRV_COINS=[['KRW-BTC','비트코인'],['KRW-ETH','이더리움'],['KRW-SOL','솔라나'],['KRW-XLM','스텔라']];
 var SRV_COIN_KEY='dealeri.auto.srv.coin';
 var srv={data:null,at:0,err:'',loading:false,open:false,coin:'KRW-BTC'};
@@ -5398,11 +5420,11 @@ function srvStatus(v){
   if(v.holding) return '보유 중';
   return '대기';
 }
-/* E·F(조건 매수) 서버 세트의 지금 상태 한 줄 — 대기 중이면 서버가 준 쉬운 사유 그대로 */
+/* E·F·G(조건 매수) 서버 세트의 지금 상태 한 줄 — 대기 중이면 서버가 준 쉬운 사유 그대로 */
 function srvCondLine(v){
   if(!v) return '';
   if(v.stopped) return '멈췄어요'+(v.stopReason? ' — '+v.stopReason : '');
-  if(v.holding) return '지금 보유 중 — 목표·손절을 기다려요';
+  if(v.holding) return (v.exitDesc? ('보유 중 — '+v.exitDesc+'를 기다려요') : '지금 보유 중 — 목표·손절을 기다려요');
   return v.waitReason || (v.condMet? '조건을 채웠어요 — 다음 1분봉에 삽니다' : '조건을 보는 중이에요');
 }
 function srvCoinName(){
@@ -5467,21 +5489,23 @@ function paintSrv(){
     var v=(d.sets||{})[id]; if(!v) return '';
     var mdd=Math.abs(Number(v.mddPct)||0);
     var cnd=!!(v.condType && v.condType!=='none');
+    var four=(v.condTf==='4h');
     var st=srvStatus(v);
     if(cnd && st==='대기') st='조건 대기';
     var cls=(v.stopped? 'stop':'');
     var mcls=(v.returnPct||0)>0?'up':((v.returnPct||0)<0?'down':'');
+    var be=(v.breakevenWinRatePct!=null)? '본전 '+Math.round(Number(v.breakevenWinRatePct))+'%' : (v.noTp? ('익절 무제한/−'+(Number(v.slPct)||5)+'%') : '본전 —');
     return '<div class="au-srow">'
-      +'<i'+(cnd?' class="cn"':'')+'>'+id+'</i>'
+      +'<i'+(cnd?' class="cn"':'')+' title="'+String(v.name||'').replace(/"/g,'')+'">'+id+'</i>'
       +'<div class="sv"><b>'+(v.trades||0)+'</b><small>체결</small></div>'
       +'<div class="sv"><b>'+(v.trades? Math.round(Number(v.winRatePct)||0)+'%':'—')+'</b><small>승률</small></div>'
       +'<div class="sv"><b class="'+mcls+'">×'+(Number(v.multiple)||1).toFixed(2)+'</b><small class="'+mcls+'">'+pct1(Number(v.returnPct)||0)+'</small></div>'
       +'<div class="sv"><b>'+mdd.toFixed(1)+'%</b><small>최대낙폭</small></div>'
       +'</div>'
-      +'<div class="au-smeta"><span>비용 '+won(Number(v.totalFees)||0)+'</span><span>본전 '+Math.round(Number(v.breakevenWinRatePct)||0)+'%</span>'
+      +'<div class="au-smeta"><span>비용 '+won(Number(v.totalFees)||0)+'</span><span>'+be+'</span>'
       +'<span>'+(v.holding && v.position? '평단 '+pxFmt(v.position.entryPrice):'자산 '+((Number(v.equity)||0)/10000).toFixed(2)+'만')+'</span>'
       +'<em class="'+cls+'">'+st+'</em></div>'
-      +(cnd? '<div class="au-scond" title="'+String(v.condDesc||'').replace(/"/g,'')+'"><b>조건 매수</b><span>'+srvCondLine(v)+'</span></div>':'');
+      +(cnd? '<div class="au-scond" title="'+String(v.condDesc||'').replace(/"/g,'')+'"><b>'+(four?'4h 조건':'조건 매수')+'</b><span>'+srvCondLine(v)+'</span></div>':'');
     }).join('');
   }catch(e){
     rows='<div class="au-serr">서버 응답을 읽지 못했어요 — 로컬 자동은 그대로 써요.</div>';
@@ -5513,7 +5537,8 @@ function paintSrv(){
 
     +'<div class="au-slog" style="opacity:.62">'+(d.priceSource||'코인 시세')+' · '
     + (d.feeRoundTripPct!=null? '왕복 '+d.feeRoundTripPct+'% · ':'')+(d.startCash? nf(d.startCash/10000)+'만원 시작 · ':'')
-    + '실제 주문 없는 서버 모의'+(d.lastPrice? ' · 지금 '+pxFmt(d.lastPrice):'')+'</div>';
+    + '실제 주문 없는 서버 모의'+(d.lastPrice? ' · 지금 '+pxFmt(d.lastPrice):'')
+    + (d.fourh && d.fourh.lastBarAt? ' · 4시간봉 '+kst(d.fourh.lastBarAt).slice(0,5) : '')+'</div>';
   body.classList.toggle('hide', !srv.open);
 }
 
@@ -5526,7 +5551,7 @@ function paintLog(){
   }).join('');
   var s=statOf(logSet);
   var avgW=a.wins? a.gw/a.wins : 0, avgL=a.losses? -a.gl/a.losses : 0;
-  el('auLogStat').textContent=trimNum(st.tp)+'/'+trimNum(st.sl)+' · '+a.turns+'회(이김 '+a.wins+'/짐 '+a.losses+')'
+  el('auLogStat').textContent=tpLabel(st)+'/'+trimNum(st.sl)+' · '+a.turns+'회(이김 '+a.wins+'/짐 '+a.losses+')'
     +' · 평균 이익 '+(a.wins?pct1(avgW):'—')+' / 평균 손실 '+(a.losses?pct1(avgL):'—')
     +' · 총비용 '+won(a.fee)+' · 지금 자산 '+(s.eq/10000).toFixed(2)+'만';
   var logs=(a.log||[]).slice(-8).reverse();
@@ -5568,7 +5593,7 @@ function openCfg(){
   }).join('');
   el('auCfgNote').textContent = S.run.running
     ? '지금 돌아가는 중이라 값을 바꿀 수 없어요. ■ 정지 후 바꿔 주세요.'
-    : '값을 누르면 바로 저장되고 6세트가 처음부터 다시 시작해요.';
+    : '값을 누르면 바로 저장되고 7세트가 처음부터 다시 시작해요.';
   openModal('auCfgModal');
 }
 function applyCfg(k,v){
@@ -5582,16 +5607,18 @@ function applyCfg(k,v){
   resetAccts(IDS);
   saveNow();
   openCfg();
-  toast('설정 저장 · 6세트 처음부터');
+  toast('설정 저장 · 7세트 처음부터');
 }
 function openRule(){
   el('auRuleBody').innerHTML=IDS.map(function(id){
     var st=S.sets[id];
+    var noTp=!(st.tp>0);
     return '<div class="au-rule" data-id="'+id+'">'
       +'<input class="rsw" type="checkbox" data-r="on" '+(st.on?'checked':'')+' aria-label="'+id+' 세트 켜기">'
       +'<div class="rid">'+id+'</div>'
       +'<div class="rnm">'+WHY[id]+'</div>'
-      +'<label class="rin"><span>익절%</span><input inputmode="decimal" data-r="tp" value="'+trimNum(st.tp)+'"></label>'
+      +(noTp? '<div class="rin"><span>익절%</span><b style="font-size:11px">무제한</b></div>'
+             : '<label class="rin"><span>익절%</span><input inputmode="decimal" data-r="tp" value="'+trimNum(st.tp)+'"></label>')
       +'<label class="rin"><span>손절%</span><input inputmode="decimal" data-r="sl" value="'+trimNum(st.sl)+'"></label>'
       +'</div>';
   }).join('');
@@ -5601,7 +5628,7 @@ function openReset(){
   el('auResetBody').innerHTML='<div class="au-resetrow">'+IDS.map(function(id){
     return '<button type="button" data-rs="'+id+'">'+id+'만<small>'+S.acct[id].turns+'회</small></button>';
   }).join('')+'</div>'
-  +'<div class="au-resetrow"><button type="button" class="all" data-rs="all">6세트 전체<small>기록 모두 지움</small></button></div>';
+  +'<div class="au-resetrow"><button type="button" class="all" data-rs="all">7세트 전체<small>기록 모두 지움</small></button></div>';
   openModal('auResetModal');
 }
 
@@ -5677,7 +5704,7 @@ function bind(){
     resetAccts(ids);
     if(k==='all'){ if(wasRunning) stop(); }
     closeModal('auResetModal');
-    toast(ids.length===IDS.length? '6세트 초기화했어요' : (k+' 세트 초기화했어요'));
+    toast(ids.length===IDS.length? '7세트 초기화했어요' : (k+' 세트 초기화했어요'));
   });
   document.querySelectorAll('[data-auclose]').forEach(function(x){
     x.addEventListener('click',function(){
