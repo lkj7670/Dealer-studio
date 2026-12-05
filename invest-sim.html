@@ -1053,7 +1053,9 @@ function renderMarketList(){
   } else if(curMkt==='us'){
     h.innerHTML='미국 주식 <b>'+cnt.us+'종</b>이에요. 달러 가격에 <b>연습 환율('+nf(fx())+'원)</b>을 곱해 원으로 계산해요.';
   } else {
-    h.innerHTML='코인 <b>'+cnt.coin+'종</b>이에요. <b>업비트 실시간</b>이 기본으로 켜져 있어 실제 시세로 보여요(설정에서 끌 수 있어요).';
+    h.innerHTML='코인 <b>'+cnt.coin+'종</b>이에요. '+(db.settings.upbit
+      ? '<b>업비트 실시간</b>이 켜져 있어 실제 시세로 보여요(설정에서 끌 수 있어요).'
+      : '<b>업비트 실시간</b>이 꺼져 있어 연습 시세예요(설정에서 켤 수 있어요).');
   }
   paintPrices();
 }
