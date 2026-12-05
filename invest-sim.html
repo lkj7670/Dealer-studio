@@ -3072,14 +3072,17 @@ function paintBrokerUI(){
   }
   var line=$('condLine');
   if(line){
-    var act=(db.cond||[]).filter(isActiveCond).length;
-    var wcnt=(db.cond||[]).filter(function(c){ return c.status==='watching'; }).length;
-    var scnt=(db.cond||[]).filter(function(c){ return c.status==='saved'; }).length;
+    var actConds=(db.cond||[]).filter(isActiveCond);
+    var act=actConds.length;
+    var wcnt=actConds.filter(function(c){ return c.status==='watching'; }).length;
+    var scnt=actConds.filter(function(c){ return c.status==='saved'; }).length;
+    var bset={}; actConds.forEach(function(c){ bset[c.broker]=1; });
+    var nb=Object.keys(bset).length;
     var show=(b.id!=='basic')||act>0;
     line.classList.toggle('hide', !show);
     if(show){
-      if($('condLineBk')) $('condLineBk').textContent=(b.id==='basic'?'자동 조건주문':b.name+' 자동주문');
-      if($('condLineN')) $('condLineN').textContent=act?((wcnt?wcnt+'건 감시중':'')+(scnt?(wcnt?' · ':'')+scnt+'건 저장됨':'')):'걸린 조건 없음';
+      if($('condLineBk')) $('condLineBk').textContent='자동 조건주문';
+      if($('condLineN')) $('condLineN').textContent=act?((wcnt?wcnt+'건 감시중':'')+(scnt?(wcnt?' · ':'')+scnt+'건 저장됨':'')+(nb>1?' · '+nb+'곳':'')):'걸린 조건 없음';
     }
   }
   if($('setBkName')){
