@@ -1246,7 +1246,9 @@ document.getElementById('modes').addEventListener('click',function(e){
 /* ══════════════════ 뒤로가기 ← · 새로고침 ↻ ══════════════════ */
 /* 뒤로가기: 열린 창(확인창·설정·설명서) → 사고팔기 시트 → 이전 탭 → 브라우저 뒤로 순서로 되돌린다. */
 function goBack(){
-  var mo=document.querySelector('.modal.on');
+  /* 열린 창이 여러 개면(설정 → 전부 지우기 확인창) 화면 맨 위에 있는 것부터 닫는다. */
+  var mos=document.querySelectorAll('.modal.on');
+  var mo=mos.length?mos[mos.length-1]:null;
   if(mo){
     if(mo.id==='mConfirm') cfCb=null;
     closeModal(mo.id);
