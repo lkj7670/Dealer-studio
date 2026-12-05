@@ -437,6 +437,8 @@ input{font:inherit;color:inherit}
 .cerr.on{display:block}
 .exec.cond{background:var(--brand)}
 .exec.cond:active{background:var(--brand2)}
+.chkline{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--brand2);background:#f7faf8;border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin-bottom:7px;letter-spacing:-.2px}
+.chkline input{width:17px;height:17px;flex:0 0 auto;accent-color:var(--brand)}
 .condbtn{width:100%;margin-top:7px;border:1.5px dashed #cfe2d9;border-radius:10px;padding:8px;font-size:11.5px;font-weight:900;color:var(--brand2);background:#f7fbf9;letter-spacing:-.3px}
 .condbtn:active{background:#e9f3ee}
 .ctabs{display:flex;gap:5px;padding:2px;background:#e7ede9;border-radius:11px;margin-bottom:7px}
@@ -2995,14 +2997,14 @@ var BROKER={
     traps:['03:00~04:30에는 조건을 새로 접수할 수 없어요.','장전·장후 예상체결가는 감지하지 않아요.'],
     typesList:['price','pct','pnl'], orderTypes:['limit','market'], validOpts:[7,30,60], maxSym:0, maxAll:0, oneShot:true, blockTime:[180,270],
     recon:'03:00~04:30 접수 차단과 최대 60일을 재현합니다. 예상체결가 미감지는 화면에 표시만 합니다.'},
-  mirae:{name:'미래에셋증권',short:'미래에셋',markets:'국내·해외',types:'가격 · 비율 · 트레일링',valid:'최대 90일',limit:'조건별 1회',hours:'KRX 09:00~15:20 / NXT 08:00~20:00',
+  mirae:{name:'미래에셋증권',short:'미래에셋',markets:'국내·해외',types:'가격 · 비율 · 트레일링 (+N초 후 전량취소)',valid:'최대 90일',limit:'조건별 1회',hours:'KRX 09:00~15:20 / NXT 08:00~20:00',
     traps:['한 번 실행되면 감시가 자동으로 풀려요.','권리락·배당락이 있으면 감시가 자동 해제돼요(모의 표시).'],
     typesList:['price','pct','trail'], orderTypes:['limit','market'], validOpts:[7,30,90], maxSym:0, maxAll:0, oneShot:true, rights:true,
-    recon:'1회 실행 후 감시 해제와 권리락·배당락 자동 해제(흉내 버튼)를 재현합니다.'},
+    recon:'1회 실행 후 감시 해제, 권리락·배당락 자동 해제(흉내 버튼), 미체결 N초 후 전량취소(모의)를 재현합니다.'},
   kb:{name:'KB증권',short:'KB',markets:'국내·해외',types:'가격 · 비율 (+분할주문·자동정정)',valid:'국내 90일 / 해외 그 달 말일',limit:'조건별 1회',hours:'정규장',
     traps:['해외 조건은 그 달 말일에 한꺼번에 사라져요.','감시 실행을 켜야 작동해요.'],
     typesList:['price','pct','trail'], orderTypes:['limit','market'], validOpts:[7,30,90], maxSym:0, maxAll:0, oneShot:true, overseasMonthEnd:true,
-    recon:'해외 종목이면 유효기간이 이번 달 말일로 고정됩니다. 분할주문·자동정정은 문구로만 알려요.'},
+    recon:'해외 종목이면 유효기간이 이번 달 말일로 고정되고, 분할주문(3회)을 흉내 냅니다. 자동정정은 문구로만 알려요.'},
   samsung:{name:'삼성증권',short:'삼성',markets:'국내·해외(따로)',types:'가격 · 비율 · 트레일링',valid:'효력만기일 직접 선택',limit:'국내·해외 따로',hours:'정규장',
     traps:['해외는 국내와 별도로 걸어야 해요.'],
     typesList:['price','pct','trail'], orderTypes:['limit','market'], validOpts:'date', maxSym:0, maxAll:0, oneShot:true, dateValidity:true,
@@ -3186,7 +3188,7 @@ function condRowHtml(c){
   bits.push(c.orderType==='market'?'시장가':'지정가');
   var meta=[(c.mode==='daily'?'매일':'주간'), condRemain(c)];
   if(c.status==='watching' && !condMarketOpen(c)) meta.push('지금은 정규장 밖(대기)');
-  if(c.status==='missed') meta.push('시장가로 바꾸면 다시 감시해요');
+  if(c.status==='missed') meta.push(c.cancelAt?('취소 예정 '+condWhen(c.cancelAt)):'시장가로 바꾸면 다시 감시해요');
   meta.push('걸은 때 '+condWhen(c.createdAt));
   var btns='';
   if(c.status==='saved') btns+='<button type="button" data-cact="start" data-cid="'+c.id+'">감시 시작</button>';
@@ -3290,7 +3292,7 @@ function renderCondForm(){
     }).join('');
   }
   if($('bcDesc')) $('bcDesc').textContent=CTYPES[CF.type].desc;
-  if($('bcFields')) $('bcFields').innerHTML=cfFieldsHtml();
+  if($('bcFields')) $('bcFields').innerHTML=cfFieldsHtml()+cfExtraHtml(b);
   if($('bcOrder')){
     $('bcOrder').innerHTML=b.orderTypes.map(function(x){ return condOpt(x, x==='limit'?'지정가':'시장가'); }).join('');
     var forceLimit=(b.limitOnly && b.limitOnly.indexOf(CF.type)>=0);
@@ -3337,6 +3339,13 @@ function cfFieldsHtml(){
     return '<p class="cdesc">걸면 네 갈래가 함께 붙어요: <b>-1% 추가매수</b> 1갈래, <b>+3% / +5% / +10% 분할매도</b> 3갈래. 수량은 셋으로 나눠 걸어요.</p>';
   }
   return '';
+}
+function cfExtraHtml(b){
+  var h='';
+  if(b.id==='kb') h+='<label class="chkline"><input type="checkbox" id="cfSplit"'+((CF.split)?' checked':'')+'> 분할주문(3회)으로 걸기 — 체결되면 3번에 나눠 팔아요</label>';
+  if(b.id==='mirae') h+='<div class="cfield"><label>미체결이면<select id="cfCancel">'
+    +condOpt(0,'그대로 두기',true)+condOpt(10,'10초 후 전량취소')+condOpt(30,'30초 후 전량취소')+'</select></label></div>';
+  return h;
 }
 function cfValidityHtml(b){
   var opts=condValidityOpts(b,CF.sym);
@@ -3412,7 +3421,9 @@ function condFromForm(){
     qty:parseNum($('bcQty')?$('bcQty').value:0),
     createdAt:Date.now(), status:(b.requireStart?'saved':'watching'),
     high:null, low:null, phase:'watch', level:0, level2:0, pct:0, trail:0, volume:0, dir:'down',
-    lastPx:px, expireAt:null, legs:null, fillPx:0, fillQty:0};
+    lastPx:px, expireAt:null, legs:null, fillPx:0, fillQty:0, split:1, cancelSec:0};
+  if($('cfSplit') && $('cfSplit').checked) c.split=3;
+  if($('cfCancel')) c.cancelSec=Number($('cfCancel').value)||0;
   var f=t.field;
   if(f==='price'){
     c.level=toKRW(s,parseNum($('cfLevel')?$('cfLevel').value:0));
@@ -3541,6 +3552,25 @@ function autoTrade(c,side,qty,pxKRW,why){
 }
 function condFilled(c,side,qty,px,why){
   var b=BROKER[c.broker], s=SYM[c.sym];
+  if(c.split>1 && c.broker==='kb' && side==='sell' && qty>=c.split){
+    var parts=c.split, each=Math.floor(qty/parts), left=qty, doneQty=0, okAll=true;
+    for(var si=0;si<parts;si++){
+      var q=(si===parts-1?left:each);
+      if(q<=0) break;
+      var rr=autoTrade(c,side,q,px,why+' 분할');
+      if(!rr.ok){ okAll=false; break; }
+      left-=q; doneQty+=rr.qty;
+    }
+    if(!okAll || doneQty<=0){
+      c.status='failed'; c.endedAt=Date.now();
+      condNotify('⚠ '+b.name+' 분할 자동 주문이 실패했어요 — 수량을 확인해 주세요');
+      return false;
+    }
+    c.fillPx=px; c.fillQty=doneQty; c.filledAt=Date.now();
+    condNotify('🏦 '+b.name+' 자동매도 체결 — '+s.name+' '+qtyText(s,doneQty)+' · '+parts+'번 분할 · '+won(doneQty*px));
+    renderAll();
+    return true;
+  }
   var r=autoTrade(c,side,qty,px,why);
   if(!r.ok){
     c.status='failed'; c.endedAt=Date.now();
@@ -3554,7 +3584,12 @@ function condFilled(c,side,qty,px,why){
 }
 function condMissed(c){
   c.status='missed'; c.endedAt=Date.now();
-  condNotify('🏦 '+BROKER[c.broker].name+' 지정가라 못 팔았어요 · 시장가로 바꿀까요?');
+  if(c.cancelSec>0){
+    c.cancelAt=Date.now()+c.cancelSec*1000;
+    condNotify('🏦 '+BROKER[c.broker].name+' 지정가라 못 팔았어요 · '+c.cancelSec+'초 뒤 전량취소를 예약했어요');
+  } else {
+    condNotify('🏦 '+BROKER[c.broker].name+' 지정가라 못 팔았어요 · 시장가로 바꿀까요?');
+  }
 }
 function tickConds(){
   if(condBusy) return;
@@ -3564,6 +3599,11 @@ function tickConds(){
     var list=db.cond||[];
     for(var i=0;i<list.length;i++){
       var c=list[i];
+      if(c.status==='missed' && c.cancelAt && Date.now()>=c.cancelAt){
+        c.status='canceled'; c.endedAt=Date.now();
+        condNotify('🏦 '+BROKER[c.broker].name+' '+c.cancelSec+'초 뒤 전량취소(모의) — 조건이 사라졌어요');
+        changed=true; continue;
+      }
       if(c.status!=='watching') continue;
       var s=SYM[c.sym], o=SP[c.sym];
       if(!s||!o) continue;
