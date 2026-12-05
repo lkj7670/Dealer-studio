@@ -961,7 +961,10 @@ function refreshLive(){
 function loadUpbitMarkets(tries){
   tries=tries||0;
   if(!window.fetch) return;
-  fetch('https://api.upbit.com/v1/market/all?isDetails=false').then(function(r){
+  var direct='https://api.upbit.com/v1/market/all?isDetails=false';
+  var viaProxy=(PROXY?PROXY.replace(/\/+$/,'')+'/upbit/markets':'');
+  var url=(tries%2===1 && viaProxy) ? viaProxy : direct;
+  fetch(url).then(function(r){
     if(!r.ok) throw new Error('http '+r.status);
     return r.json();
   }).then(function(list){
@@ -971,8 +974,8 @@ function loadUpbitMarkets(tries){
     });
     renderMarketList();
   }).catch(function(){
-    /* 업비트가 잠시 막으면(429) 조금 있다 다시 받아 둔다. */
-    if(tries<3) setTimeout(function(){ loadUpbitMarkets(tries+1); }, 4000*(tries+1));
+    /* 업비트가 잠시 막으면(429) 중계 서버로 한 번, 다시 안 되면 조금 있다 또. */
+    if(tries<4) setTimeout(function(){ loadUpbitMarkets(tries+1); }, 3000);
   });
 }
 
@@ -988,11 +991,29 @@ function pollUpbit(){
   if(!window.fetch) return;
   var mk=[];
   SYMS.forEach(function(s){ if(s.m==='coin'&&s.up) mk.push(s.up); });
+  if(!mk.length) return;
+  upbitTicker(mk, false).catch(function(){
+    /* 폰·회사 와이파이에서 업비트가 막히면(429·차단) 중계 서버가 대신 받아 온다. */
+    if(!PROXY) throw new Error('no_proxy');
+    return upbitTicker(mk, true);
+  }).then(function(){
+    upbitOk = true;
+  }).catch(function(){
+    upbitOk = false;
+  }).then(function(){
+    setModeChip(); paintPrices(); paintAssets();
+  });
+}
+function upbitTicker(mk, viaProxy){
+  var url = (viaProxy && PROXY)
+    ? (PROXY.replace(/\/+$/,'')+'/upbit/ticker?markets='+encodeURIComponent(mk.join(',')))
+    : ('https://api.upbit.com/v1/ticker?markets='+mk.join(','));
   var ctl = window.AbortController ? new AbortController() : null;
-  var timer = ctl ? setTimeout(function(){ try{ctl.abort();}catch(e){} }, 4000) : null;
-  fetch('https://api.upbit.com/v1/ticker?markets='+mk.join(','), ctl?{signal:ctl.signal}:{})
+  var timer = ctl ? setTimeout(function(){ try{ctl.abort();}catch(e){} }, 5000) : null;
+  return fetch(url, ctl?{signal:ctl.signal}:{})
     .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
     .then(function(list){
+      if(timer) clearTimeout(timer);
       if(!Array.isArray(list)) throw new Error('bad');
       var hit=0;
       list.forEach(function(t){
@@ -1004,14 +1025,10 @@ function pollUpbit(){
         if(t.prev_closing_price>0) o.prev=t.prev_closing_price;
         o.spark.push(o.price); if(o.spark.length>26) o.spark.shift();
       });
-      upbitOk = hit>0;
-      if(!upbitOk) throw new Error('empty');
+      if(!hit) throw new Error('empty');
+      return hit;
     })
-    .catch(function(){ upbitOk=false; })
-    .then(function(){
-      if(timer) clearTimeout(timer);
-      setModeChip(); paintPrices(); paintAssets();
-    });
+    .catch(function(e){ if(timer) clearTimeout(timer); throw e; });
 }
 upbitTried=true;
 
@@ -1619,14 +1636,11 @@ function addCoinFromSearch(market, name, e, code){
   if(!s) return;
   toast(name+' 코인을 담았어요');
   renderMarketList();
-  fetch('https://api.upbit.com/v1/ticker?markets='+encodeURIComponent(market))
-    .then(function(r){ return r.json(); })
-    .then(function(list){
-      var t=list&&list[0]; if(!t) return;
-      var o=SP[code]; if(!o) return;
-      o.price=t.trade_price; if(t.prev_closing_price>0) o.prev=t.prev_closing_price;
-      paintPrices(); if(SH.open && SH.sym===code) paintSheet();
-    }).catch(function(){});
+  upbitTicker([market], false).catch(function(){
+    return PROXY ? upbitTicker([market], true) : Promise.reject(new Error('no_proxy'));
+  }).then(function(){
+    paintPrices(); if(SH.open && SH.sym===code) paintSheet();
+  }).catch(function(){});
   openSheet(code,'buy');
 }
 
