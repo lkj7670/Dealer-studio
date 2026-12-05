@@ -811,7 +811,9 @@ function toKRW(s,p){ return s.m==='us' ? p*fx() : p; }
 function localPrice(s,p){
   if(s.m==='us') return '$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   if(p>=1000) return nf(Math.round(p))+'원';
-  return nf(p,2)+'원';
+  if(p>=1) return nf(p,2)+'원';
+  if(p>=0.01) return nf(p,4)+'원';
+  return nf(p,6)+'원';
 }
 function qtyText(s,q){
   if(!q) return '0';
@@ -1480,7 +1482,7 @@ function paintSheet(){
   var c=chgOf(SH.sym);
   $('sChg').textContent=pct(c.r); $('sChg').className='chg '+cls(c.r);
   // 호가(연습)
-  var tick = s.m==='us'?0.01:(o.price>=100000?100:(o.price>=10000?50:(o.price>=1000?10:1)));
+  var tick = s.m==='us'?0.01:(s.m==='coin'?(o.price>=100?0.1:o.price*0.001):(o.price>=100000?100:(o.price>=10000?50:(o.price>=1000?10:1))));
   var ask=o.price+tick, bid=Math.max(tick,o.price-tick);
   $('sQuote').innerHTML='<div>매도호가(살 때)<b>'+localPrice(s,ask)+'</b></div><div>매수호가(팔 때)<b>'+localPrice(s,bid)+'</b></div>';
   $('sHold').innerHTML = h
