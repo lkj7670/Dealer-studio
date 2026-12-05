@@ -631,6 +631,14 @@ input{font:inherit;color:inherit}
 .au-srvsub{font-size:9.5px;opacity:.86;letter-spacing:-.2px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .au-srvbtn{flex:0 0 auto;font-size:10px;font-weight:900;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:7px;padding:3px 7px;color:#fff;letter-spacing:-.2px}
 .au-srvbtn:active{background:rgba(255,255,255,.3)}
+.au-srvcoins{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:5px}
+.au-srvcoins button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:800;letter-spacing:-.3px;line-height:1.15;color:#d7eef3;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:3px 2px;font-family:inherit}
+.au-srvcoins button.on{background:#fff;color:#0e3742;border-color:#fff}
+.au-srvcoins button small{font-size:8.5px;font-weight:800;opacity:.92;font-variant-numeric:tabular-nums}
+.au-srvcoins button small.up{color:#ff9d9d}
+.au-srvcoins button small.down{color:#9fc3ff}
+.au-srvcoins button.on small.up{color:#c0392b}
+.au-srvcoins button.on small.down{color:#2d6cdf}
 .au-srvbody{margin-top:7px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px}
 .au-srow{display:grid;grid-template-columns:34px 1fr 1fr 1.25fr 0.9fr;gap:3px;align-items:center;padding:3px 0 2px;font-variant-numeric:tabular-nums}
 .au-srow i{width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:900}
@@ -837,6 +845,7 @@ input{font:inherit;color:inherit}
           <span class="au-srvsub" id="auSrvSub">불러오는 중…</span>
           <button class="au-srvbtn" id="auSrvBtn" type="button">보기</button>
         </div>
+        <div class="au-srvcoins" id="auSrvCoins"></div>
         <div class="au-srvbody hide" id="auSrvBody"></div>
       </div>
       <div class="au-card">
@@ -893,7 +902,7 @@ input{font:inherit;color:inherit}
           <li><b>배수 ×1.07</b>은 시작 돈의 몇 배인지예요. ×2·×3에 닿으면 금색으로 바뀝니다.</li>
           <li><b>회전 60</b>을 채운 세트만 판정해요. 승률이 '본전 승률'보다 높고 수익률이 +, MDD가 작아야 이긴 거예요.</li>
         </ol>
-        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 4세트를 돌려 쌓아 둬요. 위 카드의 [보기]를 누르면 서버 기록이 보여요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
+        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 4세트를 돌려 쌓아 둬요. 위 카드의 종목 칩(<b>비트코인·이더리움·솔라나·스텔라</b>)을 누르면 그 종목의 4세트 현황·최근 체결·현재가로 바뀌고, [보기]를 누르면 서버 기록이 펼쳐져요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
         <p><b>주의</b> — 다른 앱을 보고 있으면 폰이 탭을 재워서 느려지거나 멈춰요. 이 화면을 켜 둔 채로 두세요.</p>
         <p>기록은 이 폰에만 저장돼요. 빠른 연습은 실제 일봉의 <b>고가·저가</b>로 목표·손절 체결을 흉내 내고, 한 봉 안에서 둘 다 닿으면 <b>손절 먼저</b>(비관적)로 계산해요. 실시간은 지금 시세를 10~30초마다 확인해요.</p>
       </details>
@@ -4791,7 +4800,7 @@ var WHY={
   C:'크게 먹고 크게 잃기 — 회전은 적고 기다림이 깁니다',
   D:'초단타 대조군 — 비용 0.10%에 가장 먼저 무너지는지 봅니다'
 };
-var COINNAME={'KRW-BTC':'비트코인','KRW-ETH':'이더리움','KRW-XRP':'리플'};
+var COINNAME={'KRW-BTC':'비트코인','KRW-ETH':'이더리움','KRW-XRP':'리플','KRW-SOL':'솔라나','KRW-XLM':'스텔라'};
 
 function el(id){ return document.getElementById(id); }
 function nf(n,d){ return Number(n).toLocaleString('ko-KR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
@@ -4801,8 +4810,8 @@ function pct1(v){ return (v>0?'+':(v<0?'-':''))+Math.abs(v).toFixed(1)+'%'; }
 function pxFmt(p){
   if(!(p>0)) return '—';
   if(p>=1e8) return (p/1e8).toFixed(2)+'억';
-  if(p>=1e4) return nf(Math.round(p/1e4))+'만';
-  if(p>=1000) return nf(Math.round(p));
+  if(p>=1e5) return nf(Math.round(p/1e4))+'만';
+  if(p>=1000) return nf(Math.round(p));   /* 솔라나처럼 1만~10만원대는 '만'으로 묶으면 8%씩 틀어져 그대로 보여 준다 */
   return p.toFixed(2);
 }
 function qtyFmt(q){
@@ -5266,11 +5275,16 @@ function paint(){
 
 /* ── 🌐 24시간 서버 현황 (읽기 전용, 실패해도 로컬 자동은 그대로) ── */
 var SRV_KEY='dealeri.auto.srv.v1';
-var srv={data:null,at:0,err:'',loading:false,open:false};
+/* 서버가 24시간 돌리는 4종목 — 칩을 눌러 그 종목의 4세트·최근 체결·현재가를 본다 */
+var SRV_COINS=[['KRW-BTC','비트코인'],['KRW-ETH','이더리움'],['KRW-SOL','솔라나'],['KRW-XLM','스텔라']];
+var SRV_COIN_KEY='dealeri.auto.srv.coin';
+var srv={data:null,at:0,err:'',loading:false,open:false,coin:'KRW-BTC'};
 function srvRestore(){
   try{
     var o=JSON.parse(localStorage.getItem(SRV_KEY)||'null');
     if(o && o.d && o.d.ok && o.d.sets){ srv.data=o.d; srv.at=o.at||0; }
+    var c=localStorage.getItem(SRV_COIN_KEY);
+    if(c && SRV_COINS.some(function(x){ return x[0]===c; })) srv.coin=c;
   }catch(e){}
 }
 function srvFetch(){
@@ -5296,26 +5310,58 @@ function srvStatus(v){
   if(v.holding) return '보유 중';
   return '대기';
 }
-function paintSrv(){
-  var sub=el('auSrvSub'), dot=el('auSrvDot'), body=el('auSrvBody'), btn=el('auSrvBtn');
-  if(!sub || !body) return;
-  var d=srv.data;
-  if(!d){
-    sub.textContent = srv.loading? '불러오는 중…' : (srv.err|| '아직 못 불러왔어요');
-    dot.className='au-srvdot'+(srv.err?' err':'');
-    body.innerHTML='<div class="au-serr">'+(srv.err? srv.err+' — 이 화면의 로컬 자동 반복은 그대로 쓸 수 있어요.':'')+'</div>';
-    btn.textContent='보기';
-    return;
-  }
+function srvCoinName(){
+  var n='';
+  SRV_COINS.forEach(function(c){ if(c[0]===srv.coin) n=c[1]; });
+  return n||'비트코인';
+}
+/* 고른 종목의 자료 — 새 응답은 coins[종목], 예전 응답(coins 없음)은 맨 위(비트코인)를 쓴다 */
+function srvCoinData(d){
+  if(!d) return null;
+  if(d.coins && d.coins[srv.coin]) return d.coins[srv.coin];
+  if(srv.coin==='KRW-BTC' && d.sets) return d;
+  return null;
+}
+function srvBest(cd){
   var best=null;
   IDS.forEach(function(id){
-    var v=(d.sets||{})[id]; if(!v) return;
+    var v=(cd.sets||{})[id]; if(!v) return;
     var r=Number(v.returnPct)||0;
     if(!best || r>best.r) best={id:id,v:v,r:r};
   });
+  return best;
+}
+function paintSrvCoins(){
+  var box=el('auSrvCoins'); if(!box) return;
+  var alld=srv.data;
+  box.innerHTML=SRV_COINS.map(function(c){
+    var cd=(alld && alld.coins && alld.coins[c[0]])||((c[0]==='KRW-BTC'&&alld)? alld : null);
+    var b=(cd && cd.started)? srvBest(cd) : null;
+    return '<button type="button" data-coin="'+c[0]+'" class="'+(c[0]===srv.coin?'on':'')+'">'+c[1]
+      +(b? '<small class="'+(b.r>0?'up':(b.r<0?'down':''))+'">'+pct1(b.r)+'</small>':'')+'</button>';
+  }).join('');
+}
+function paintSrv(){
+  var sub=el('auSrvSub'), dot=el('auSrvDot'), body=el('auSrvBody'), btn=el('auSrvBtn');
+  if(!sub || !body) return;
+  paintSrvCoins();
+  var alld=srv.data, d=srvCoinData(alld), nm=srvCoinName();
+  if(!d){
+    sub.textContent = srv.loading? (nm+' 불러오는 중…')
+      : (alld? (nm+' · 아직 서버 기록 없음') : (srv.err|| '아직 못 불러왔어요'));
+    dot.className='au-srvdot'+(srv.err?' err':'');
+    body.innerHTML='<div class="au-serr">'
+      +(alld? (nm+' 서버 기록이 아직 쌓이지 않았어요 — 1분마다 한 번씩 쌓여요. [보기]를 다시 누르면 새로 받아요.')
+        : (srv.err? srv.err+' — 이 화면의 로컬 자동 반복은 그대로 쓸 수 있어요.':''))
+      +'</div>';
+    btn.textContent='보기';
+    return;
+  }
+  var best=srvBest(d);
   var when=kst(d.updatedAt)||'—';
   var stale=(d.updatedAt && Date.now()-Date.parse(d.updatedAt)>10*60*1000);
-  sub.textContent=(d.runs!=null? d.runs+'분 · ':'')+(best? '최고 '+best.id+' '+pct1(Number(best.v.returnPct)||0)+' · ':'')+(when? when.slice(0,5):'—')+(stale? ' · 갱신 멈춤':'');
+  sub.textContent=nm+' · '+(d.runs!=null? d.runs+'분 · ':'')+(best? '최고 '+best.id+' '+pct1(Number(best.v.returnPct)||0)+' · ':'')
+    +(when? when.slice(0,5):'—')+(stale? ' · 갱신 멈춤':'');
   dot.className='au-srvdot'+(srv.err?' err':(d.started?' on':''));
   btn.textContent=srv.open? '접기':'보기';
 
@@ -5365,6 +5411,7 @@ function paintSrv(){
   }
   body.innerHTML=rows+recHtml
     +(d.error? '<div class="au-serr">서버 알림: '+String(d.error).slice(0,120)+'</div>':'')
+
     +'<div class="au-slog" style="opacity:.62">'+(d.priceSource||'코인 시세')+' · '
     + (d.feeRoundTripPct!=null? '왕복 '+d.feeRoundTripPct+'% · ':'')+(d.startCash? nf(d.startCash/10000)+'만원 시작 · ':'')
     + '실제 주문 없는 서버 모의'+(d.lastPrice? ' · 지금 '+pxFmt(d.lastPrice):'')+'</div>';
@@ -5409,7 +5456,7 @@ function openCfg(){
     {k:'maxTurns',t:'회전 상한',o:[[0,'무한'],[50,'50회'],[100,'100회']]},
     {k:'stop',t:'누적 손실 자동 중단',o:[[10,'−10%'],[20,'−20%'],[30,'−30%']]},
     {k:'cost',t:'왕복 비용(사고+팔기)',o:[[0.03,'ETF 0.03%'],[0.10,'코인 0.10%'],[0.23,'국내주 0.23%'],[0.30,'미국 0.30%']]},
-    {k:'symbol',t:'코인 종목',o:[['KRW-BTC','비트코인'],['KRW-ETH','이더리움'],['KRW-XRP','리플']]},
+    {k:'symbol',t:'코인 종목',o:[['KRW-BTC','비트코인'],['KRW-ETH','이더리움'],['KRW-XRP','리플'],['KRW-SOL','솔라나'],['KRW-XLM','스텔라']]},
     {k:'span',t:'빠른 연습 구간',o:[['day','일봉(하루 칸)'],['week','주봉(일주일 칸)']]}
   ];
   el('auCfgBody').innerHTML=G.map(function(g){
@@ -5482,6 +5529,15 @@ function bind(){
       if(S.run.running){ toast('먼저 정지해 주세요'); return; }
       S.cfg.interval=Number(b.getAttribute('data-iv')); saveNow(); paint(); return;
     }
+  });
+  el('auSrvCoins').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-coin]'); if(!b) return;
+    var c=b.getAttribute('data-coin');
+    if(srv.coin===c){ srv.open=!srv.open; paintSrv(); return; }
+    srv.coin=c; srv.open=true;
+    try{ localStorage.setItem(SRV_COIN_KEY, c); }catch(e){}
+    var cd=srvCoinData(srv.data);
+    if(!cd || !cd.started || Date.now()-srv.at>60000) srvFetch(); else paintSrv();
   });
   el('auSrvBtn').addEventListener('click',function(){
     srv.open=!srv.open;
