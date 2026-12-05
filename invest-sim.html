@@ -515,6 +515,9 @@ input{font:inherit;color:inherit}
 .au-dot.err{background:#ffb45e}
 @keyframes au-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .au-line1 b{font-size:14px;font-weight:900;letter-spacing:-.4px;flex:0 0 auto}
+.au-state{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:-.2px;background:rgba(255,255,255,.16);border-radius:6px;padding:1px 5px;flex:0 0 auto}
+.au-state.on{background:rgba(94,226,168,.22);color:#bff5da}
+.au-state.done{background:rgba(255,207,122,.22);color:#ffe3b0}
 .au-line1 .au-where{font-size:10px;opacity:.78;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
 .au-line1 .au-px{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.4px;flex:0 0 auto}
 .au-line2{font-size:10.5px;opacity:.82;margin-top:3px;letter-spacing:-.2px;line-height:1.4;font-variant-numeric:tabular-nums}
@@ -839,8 +842,9 @@ input{font:inherit;color:inherit}
       <div class="au-card">
         <div class="au-line1">
           <span class="au-dot" id="auDot"></span>
-          <b id="auState">멈춤</b>
-          <span class="au-where" id="auWhere">빠른 연습 · 시세 준비 전</span>
+          <b>🐇 레빗홀</b>
+          <em class="au-state" id="auState">멈춤</em>
+          <span class="au-where" id="auWhere">시세 준비 전</span>
           <span class="au-px" id="auPx">—</span>
         </div>
         <div class="au-line2" id="auSub">아직 시작 안 했어요 · 4개 세트가 같은 시세로 동시에 돌아요</div>
@@ -883,9 +887,9 @@ input{font:inherit;color:inherit}
       </div>
 
       <details class="au-help">
-        <summary>사용법 3줄 · 무엇을 보고 판단하나</summary>
+        <summary>🐇 레빗홀 사용법 3줄 · 무엇을 보고 판단하나</summary>
         <ol>
-          <li>▶ 시작을 누르면 4세트가 <b>같은 시세</b>로 동시에 사고팔아요. 탭을 닫거나 폰 화면을 끄면 멈춰요.</li>
+          <li><b>레빗홀</b>(가상 자동매매) — ▶ 시작을 누르면 4세트가 <b>같은 시세</b>로 동시에 사고팔아요. 탭을 닫거나 폰 화면을 끄면 멈춰요.</li>
           <li><b>배수 ×1.07</b>은 시작 돈의 몇 배인지예요. ×2·×3에 닿으면 금색으로 바뀝니다.</li>
           <li><b>회전 60</b>을 채운 세트만 판정해요. 승률이 '본전 승률'보다 높고 수익률이 +, MDD가 작아야 이긴 거예요.</li>
         </ol>
@@ -942,7 +946,7 @@ input{font:inherit;color:inherit}
     <button data-view="note"><i>✍️</i><span>복기</span></button>
     <button data-view="parrot"><i>🦜</i><span>껄무새</span></button>
     <button data-view="news"><i>📰</i><span>뉴스</span></button>
-    <button data-view="auto"><i>🤖</i><span>자동</span></button>
+    <button data-view="auto"><i>🐇</i><span>레빗홀</span></button>
   </nav>
   <div class="disc">가상 자금으로 연습하는 게임 · 실제 돈이 오가지 않고 투자 권유·리딩이 아닙니다</div>
 </div>
@@ -5168,17 +5172,19 @@ function paintSoon(){ if(paintT) return; paintT=setTimeout(function(){ paintT=nu
 function paint(){
   var cfg=S.cfg, run=S.run, price=run.lastPrice;
   var allDone=IDS.every(function(id){ return !S.sets[id].on || S.acct[id].halt; });
-  var dot=el('auDot');
+  var dot=el('auDot'), stEl=el('auState');
   el('auStart').disabled=!!run.running;
   el('auStop').disabled=!run.running;
-  if(run.running){ el('auState').textContent='돌아가는 중'; dot.className='au-dot on'; }
-  else if(allDone && run.ticks>0){ el('auState').textContent='전부 끝났어요'; dot.className='au-dot'; }
-  else { el('auState').textContent='멈춤'; dot.className=run.err? 'au-dot err':'au-dot'; }
+  stEl.className='au-state';
+  if(run.running){ stEl.textContent='돌아가는 중'; stEl.className='au-state on'; dot.className='au-dot on'; }
+  else if(allDone && run.ticks>0){ stEl.textContent='전부 끝났어요'; stEl.className='au-state done'; dot.className='au-dot'; }
+  else if(starting){ stEl.textContent='시세 불러오는 중'; stEl.className='au-state on'; dot.className='au-dot on'; }
+  else { stEl.textContent='멈춤'; dot.className=run.err? 'au-dot err':'au-dot'; }
 
   var n=(run.bars&&run.bars.length)||0;
   el('auWhere').textContent = cfg.mode==='fast'
-    ? ('빠른 연습 · '+(n? nf(n)+(cfg.span==='week'?'주 ':'일 ')+Math.min(run.idx,n)+'/'+n : '시세 준비 전'))
-    : ('실시간 · '+cfg.interval+'초마다');
+    ? (n? nf(n)+(cfg.span==='week'?'주 ':'일 ')+Math.min(run.idx,n)+'/'+n : '시세 준비 전')
+    : ('실시간 '+cfg.interval+'초');
   el('auPx').textContent = price>0? pxFmt(price)+'원' : '—';
 
   var bits=[];
