@@ -5302,30 +5302,37 @@ function paintSrv(){
   var best=null;
   IDS.forEach(function(id){
     var v=(d.sets||{})[id]; if(!v) return;
-    if(!best || (v.returnPct||0)>(best.v.returnPct||0)) best={id:id,v:v};
+    var r=Number(v.returnPct)||0;
+    if(!best || r>best.r) best={id:id,v:v,r:r};
   });
   var when=kst(d.updatedAt)||'—';
-  sub.textContent=(d.runs!=null? d.runs+'분 · ':'')+(best? '최고 '+best.id+' '+pct1(best.v.returnPct||0)+' · ':'')+(when? when.slice(0,5):'—');
+  var stale=(d.updatedAt && Date.now()-Date.parse(d.updatedAt)>10*60*1000);
+  sub.textContent=(d.runs!=null? d.runs+'분 · ':'')+(best? '최고 '+best.id+' '+pct1(Number(best.v.returnPct)||0)+' · ':'')+(when? when.slice(0,5):'—')+(stale? ' · 갱신 멈춤':'');
   dot.className='au-srvdot'+(srv.err?' err':(d.started?' on':''));
   btn.textContent=srv.open? '접기':'보기';
 
-  var rows=IDS.map(function(id){
+  var rows='';
+  try{
+    rows=IDS.map(function(id){
     var v=(d.sets||{})[id]; if(!v) return '';
-    var mdd=Math.abs(v.mddPct||0);
+    var mdd=Math.abs(Number(v.mddPct)||0);
     var st=srvStatus(v);
     var cls=(v.stopped? 'stop':'');
     var mcls=(v.returnPct||0)>0?'up':((v.returnPct||0)<0?'down':'');
     return '<div class="au-srow">'
       +'<i>'+id+'</i>'
       +'<div class="sv"><b>'+(v.trades||0)+'</b><small>체결</small></div>'
-      +'<div class="sv"><b>'+(v.trades? Math.round(v.winRatePct||0)+'%':'—')+'</b><small>승률</small></div>'
-      +'<div class="sv"><b class="'+mcls+'">×'+(v.multiple||1).toFixed(2)+'</b><small class="'+mcls+'">'+pct1(v.returnPct||0)+'</small></div>'
+      +'<div class="sv"><b>'+(v.trades? Math.round(Number(v.winRatePct)||0)+'%':'—')+'</b><small>승률</small></div>'
+      +'<div class="sv"><b class="'+mcls+'">×'+(Number(v.multiple)||1).toFixed(2)+'</b><small class="'+mcls+'">'+pct1(Number(v.returnPct)||0)+'</small></div>'
       +'<div class="sv"><b>'+mdd.toFixed(1)+'%</b><small>최대낙폭</small></div>'
       +'</div>'
-      +'<div class="au-smeta"><span>비용 '+won(v.totalFees||0)+'</span><span>본전 '+Math.round(v.breakevenWinRatePct||0)+'%</span>'
+      +'<div class="au-smeta"><span>비용 '+won(Number(v.totalFees)||0)+'</span><span>본전 '+Math.round(Number(v.breakevenWinRatePct)||0)+'%</span>'
       +'<span>'+(v.holding && v.position? '평단 '+pxFmt(v.position.entryPrice):'현금 '+pxFmt(v.equity||0))+'</span>'
       +'<em class="'+cls+'">'+st+'</em></div>';
-  }).join('');
+    }).join('');
+  }catch(e){
+    rows='<div class="au-serr">서버 응답을 읽지 못했어요 — 로컬 자동은 그대로 써요.</div>';
+  }
 
   var recs=[];
   IDS.forEach(function(id){
@@ -5345,6 +5352,7 @@ function paintSrv(){
     recHtml='<div class="au-slog">아직 체결 0건 — 서버가 1분봉마다 보고 있어요. 목표(익절·손절)에 닿으면 기록이 쌓여요.</div>';
   }
   body.innerHTML=rows+recHtml
+    +(d.error? '<div class="au-serr">서버 알림: '+String(d.error).slice(0,120)+'</div>':'')
     +'<div class="au-slog" style="opacity:.62">'+(d.priceSource||'코인 시세')+' · '
     + (d.feeRoundTripPct!=null? '왕복 '+d.feeRoundTripPct+'% · ':'')+(d.startCash? nf(d.startCash/10000)+'만원 시작 · ':'')
     + '실제 주문 없는 서버 모의'+(d.lastPrice? ' · 지금 '+pxFmt(d.lastPrice):'')+'</div>';
