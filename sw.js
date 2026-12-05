@@ -1,4 +1,11 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v48)
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v49)
+ *
+ * v49에서 바뀐 것 (2026-12-05)
+ *  1) 화면(HTML)은 언제나 네트워크 우선 + HTTP 캐시 무시(cache:'no-store')로 받는다.
+ *     배포하자마자, 폰에서 ↻만 눌러도 새 화면이 뜨고, 인터넷이 없을 때만 저장본을 쓴다.
+ *     (예전에는 브라우저 HTTP 캐시에 남은 옛 invest-sim.html이 최대 10분 보였다.)
+ *  2) 딜러리 연습장: 🦉 '연습장 선생님' 말풍선 43종·매수 전 3문항(엄격 모드)·
+ *     손절가·목표가·하루 손실 한도, 📰 뉴스 탭을 넣었다.
  *
  * v48에서 바뀐 것 (2026-12-05)
  *  1) 딜러리 연습장에서 국내·미국 전 종목과 업비트 코인 전체를 검색해 바로 담고
@@ -23,7 +30,7 @@
  *     같은 출처(lkj7670.github.io)의 YL솔루션 쪽 캐시를 지워 버리면
  *     장사의 비서·한글 공부방이 오프라인에서 안 뜨기 때문이다.
  */
-var CACHE = 'dealer-studio-v48';
+var CACHE = 'dealer-studio-v49';
 var FILES = [
   /* 작업실 본체 */
   './',
@@ -196,9 +203,9 @@ function offlineNavigate(req) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
-  var sameOrigin = false;
-  try { sameOrigin = new URL(req.url).origin === self.location.origin; } catch (err) { sameOrigin = false; }
-  if (!sameOrigin) return;
+  var url = null;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== self.location.origin) return;
 
   /* 주간 알림·버전 확인용 JSON 은 캐시를 끼우지 않는다(항상 새 값). */
   if (/company-notices\.json|company-version\.json/.test(req.url)) {
@@ -208,9 +215,14 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  if (req.mode === 'navigate') {
+  /* 화면(HTML)은 언제나 네트워크 우선 + HTTP 캐시 무시(cache:'no-store').
+     배포하자마자 새 화면이 뜨고, 인터넷이 없을 때만 폰에 저장된 화면을 준다. */
+  var isHtml = req.mode === 'navigate'
+    || /\.html?$/i.test(url.pathname)
+    || /\/$/.test(url.pathname);
+  if (isHtml) {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         if (res && res.ok && res.type === 'basic') {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); });

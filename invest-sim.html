@@ -307,6 +307,92 @@ input{font:inherit;color:inherit}
   .big{font-size:22px}
   .sum{padding:8px 11px 7px}
 }
+/* ── 🦉 연습장 선생님 말풍선 ── */
+.coach{position:fixed;left:10px;right:10px;bottom:calc(var(--nav-h) + var(--disc-h) + env(safe-area-inset-bottom,0px) + 8px);
+  z-index:62;max-width:500px;margin:0 auto;display:flex;gap:8px;align-items:flex-start;
+  background:linear-gradient(160deg,#fffdf4,#fdf7e6);border:1px solid #e8dcba;border-radius:14px;
+  box-shadow:0 8px 22px rgba(20,40,32,.16);padding:8px 9px 8px 8px;animation:cpop .18s ease-out}
+.coach.hide{display:none}
+@keyframes cpop{from{transform:translateY(8px);opacity:.5}to{transform:none;opacity:1}}
+.coach .av{flex:0 0 auto;width:29px;height:29px;border-radius:50%;background:#f4ecd2;
+  display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:inset 0 0 0 1px #e8dcba}
+.coach .cb{flex:1 1 auto;min-width:0}
+.coach .ct{font-size:10px;font-weight:900;color:#90701d;letter-spacing:-.1px;margin-bottom:1px}
+.coach .cx{font-size:12px;line-height:1.45;letter-spacing:-.25px;color:#3b3527;word-break:keep-all}
+.coach .cx b{color:#1f6f5c;font-weight:800}
+.coach .cbtns{display:flex;gap:5px;margin-top:5px}
+.coach .cbtns button{font-size:10px;font-weight:900;border-radius:7px;padding:4px 8px;background:#f0e8d1;color:#7a6120;letter-spacing:-.2px}
+.coach .cbtns button.ghost{background:transparent;color:#a2936c}
+.coach .x{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#f4eeda;color:#9b8a60;
+  font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.views.coachpad{padding-bottom:84px}
+
+/* 시트·설정·설명서 안에 들어가는 한 줄 말풍선 */
+.scoach{display:flex;gap:7px;align-items:flex-start;background:#fffdf4;border:1px solid #e8dcba;border-radius:11px;
+  padding:7px 8px;margin:7px 0 2px}
+.scoach.hide{display:none}
+.scoach .av{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#f4ecd2;display:flex;align-items:center;justify-content:center;font-size:13px}
+.scoach .cb{flex:1 1 auto;min-width:0}
+.scoach .ct{font-size:9.5px;font-weight:900;color:#90701d;letter-spacing:-.1px}
+.scoach .cx{font-size:11.5px;line-height:1.42;letter-spacing:-.25px;color:#3b3527;word-break:keep-all}
+.scoach .cx b{color:#1f6f5c;font-weight:800}
+.scoach .cbtns{display:flex;gap:4px;margin-top:4px}
+.scoach .cbtns button{font-size:9.5px;font-weight:900;border-radius:6px;padding:3px 7px;background:#f0e8d1;color:#7a6120;letter-spacing:-.2px}
+.scoach .cbtns button.ghost{background:transparent;color:#a2936c}
+.scoach .x{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#f4eeda;color:#9b8a60;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+
+/* 매수 시트: 손절가·목표가 */
+.slbox{display:flex;gap:6px;margin-top:7px}
+.slbox label{flex:1;min-width:0;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:#fbfdfc}
+.slbox label>span{font-size:10px;font-weight:800;color:var(--mute);flex:0 0 auto;letter-spacing:-.2px}
+.slbox label>span em{font-style:normal;font-size:9px;font-weight:800;color:#a2936c;margin-left:2px}
+.slbox input{flex:1 1 auto;min-width:0;border:0;background:none;outline:0;font-size:12.5px;font-weight:800;text-align:right;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.rrline{font-size:10.5px;color:var(--mute);margin:5px 2px 0;letter-spacing:-.2px;font-variant-numeric:tabular-nums;line-height:1.45}
+.rrline b{color:var(--ink);font-weight:900}
+.rrline em{font-style:normal;color:#90701d;font-weight:800}
+.rrline.hide{display:none}
+.slbox.hide{display:none}
+
+/* 하루 손실 한도 줄 */
+.capline{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:10px;color:var(--mute);letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.capline.hide{display:none}
+.capline b{font-weight:900}
+.capline i{flex:1;height:4px;border-radius:3px;background:#e9efec;overflow:hidden;font-style:normal}
+.capline u{display:block;height:100%;background:var(--down);text-decoration:none;border-radius:3px}
+
+/* 엄격 모드 3문항 */
+.chk{background:#f7faf8;border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin-bottom:7px}
+.chk label{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;letter-spacing:-.25px;color:#2c3b35}
+.chk input{width:18px;height:18px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--brand)}
+.chk label>span>b{display:block;font-size:10.5px;font-weight:800;color:var(--mute);letter-spacing:-.2px;margin-top:1px;word-break:keep-all}
+.chk.dis{opacity:.55}
+.risksum{font-size:11px;font-weight:800;color:#8a5b1f;background:#fdf6e7;border:1px solid #f1e2c4;border-radius:9px;padding:7px 9px;letter-spacing:-.2px;line-height:1.45}
+.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;background:#fbfdfc;outline:0;letter-spacing:-.2px;color:var(--ink);font-weight:700}
+.mbtns button.pri:disabled{background:#c3ccc7;color:#f4f7f5}
+
+/* ── 📰 뉴스 ── */
+.newshead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.ntabs{display:flex;gap:5px;flex:1;min-width:0;padding:2px;background:#e7ede9;border-radius:11px}
+.ntabs button{flex:1;font-size:12px;font-weight:800;color:var(--mute);border-radius:9px;padding:7px 2px;letter-spacing:-.3px}
+.ntabs button.on{background:#fff;color:var(--brand2);box-shadow:0 1px 3px rgba(20,40,32,.1)}
+.nrefresh{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--brand);font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.nrefresh.spin{animation:rs-spin .8s linear infinite}
+.nstatus{font-size:10.5px;color:var(--mute);margin:0 2px 6px;letter-spacing:-.2px;min-height:14px}
+.nlist{display:flex;flex-direction:column;gap:6px}
+.nrow{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 11px;text-decoration:none;color:inherit}
+.nrow:active{background:#f7faf8;border-color:#c9dbd2}
+.nrow .nt{display:block;font-size:13px;font-weight:800;letter-spacing:-.4px;line-height:1.42;color:var(--ink);word-break:keep-all}
+.nrow .nm{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:10.5px;color:var(--mute);letter-spacing:-.2px}
+.nrow .nm b{font-weight:800;color:#41544c}
+.ncat{font-style:normal;font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 6px;color:#fff;flex:0 0 auto}
+.ncat.kr{background:#1f6f5c}
+.ncat.us{background:#2f6fd0}
+.ncat.coin{background:#b07a1a}
+.nempty{background:var(--card);border:1px dashed var(--line);border-radius:13px;padding:20px 14px;text-align:center;color:var(--mute);font-size:12.5px;line-height:1.7}
+.nempty b{display:block;font-size:22px;margin-bottom:6px;opacity:.7}
+.nretry{margin-top:9px;background:var(--soft);border:1px solid #cfe2d9;color:var(--brand2);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:900}
+.nhint{font-size:10px;color:var(--mute);line-height:1.55;margin:9px 2px 0;letter-spacing:-.2px}
+
 </style>
 </head>
 <body>
@@ -350,6 +436,7 @@ input{font:inherit;color:inherit}
       <div><span class="lab2" id="sumPeriodLab">오늘</span><b id="sumPeriod">-</b></div>
       <button class="reset" id="btnReset">하루 리셋</button>
     </div>
+    <div class="capline hide" id="capLine"></div>
   </section>
 
   <main class="views" id="views">
@@ -462,6 +549,21 @@ input{font:inherit;color:inherit}
 
       <p class="hint" id="pFoot">참고용 과거 월별 추이 데이터(연습·재미용, 실제 배당·수수료·환율 변동 제외) · 투자 권유가 아닙니다.</p>
     </section>
+
+    <section class="view hide" id="v-news">
+      <div class="newshead">
+        <div class="ntabs" id="newsCats">
+          <button class="on" data-cat="all">전체</button>
+          <button data-cat="kr">국내</button>
+          <button data-cat="us">미국</button>
+          <button data-cat="coin">코인</button>
+        </div>
+        <button class="nrefresh" id="newsRefresh" type="button" aria-label="뉴스 새로고침" title="뉴스 새로고침">↻</button>
+      </div>
+      <div class="nstatus" id="newsStatus"></div>
+      <div class="nlist" id="newsList"></div>
+      <p class="nhint">제목과 링크는 각 언론사 원문으로 연결됩니다. 본문은 이 앱에 저장하지 않아요. · 투자 권유가 아닙니다.</p>
+    </section>
   </main>
 
   <nav class="nav" id="nav">
@@ -470,6 +572,7 @@ input{font:inherit;color:inherit}
     <button data-view="trade"><i>🧾</i><span>기록</span></button>
     <button data-view="note"><i>✍️</i><span>복기</span></button>
     <button data-view="parrot"><i>🦜</i><span>껄무새</span></button>
+    <button data-view="news"><i>📰</i><span>뉴스</span></button>
   </nav>
   <div class="disc">가상 자금으로 연습하는 게임 · 실제 돈이 오가지 않고 투자 권유·리딩이 아닙니다</div>
 </div>
@@ -486,6 +589,7 @@ input{font:inherit;color:inherit}
       </div>
       <button class="x" id="sClose" aria-label="닫기">✕</button>
     </div>
+    <div class="scoach hide" id="sCoach"></div>
     <div class="quote" id="sQuote"></div>
     <div class="holdline" id="sHold">보유 없음</div>
     <div class="side" id="sSide">
@@ -504,6 +608,12 @@ input{font:inherit;color:inherit}
       <em id="sAmtUsd"></em>
     </label>
     <div class="calcline"><span>수량</span><b id="sQty">—</b></div>
+    <div class="slbox" id="sRiskBox">
+      <label><span>손절가 <em>선택</em></span><input id="sSL" inputmode="decimal" placeholder="예: 12,300" autocomplete="off"></label>
+      <label><span>목표가 <em>선택</em></span><input id="sTP" inputmode="decimal" placeholder="예: 13,900" autocomplete="off"></label>
+    </div>
+    <div class="rrline hide" id="sRR"></div>
+
     <input class="memo" id="sMemo" maxlength="60" placeholder="왜 이렇게 했어요? 한 줄 메모 (선택)" autocomplete="off">
     <button class="exec" id="sExec">사기 (매수)</button>
     <p class="snote">가상 체결입니다 · 실제 주문이 나가지 않아요</p>
@@ -516,6 +626,7 @@ input{font:inherit;color:inherit}
   <div class="mbox">
     <h2>쉬운 사용 설명서</h2>
     <p class="sub">3분이면 끝나요. 어려운 말은 괄호로 풀어 뒀어요.</p>
+    <div class="scoach hide" id="helpCoachBox"></div>
 
     <h3>이 앱은 뭐예요?</h3>
     <p>진짜 돈 대신 <b>가상의 돈</b>으로 국내 주식·미국 주식·코인을 사고파는 <b>연습 게임</b>이에요. 실제 주문은 어디에도 나가지 않고, 계좌도 필요 없어요.</p>
@@ -553,7 +664,11 @@ input{font:inherit;color:inherit}
     <p>과거 어느 달에 샀다면 지금 얼마가 됐을지 보는 <b>재미용 계산기</b>예요. ① 언제 ② 어떤 회사·코인 ③ 얼마를 고르면, 그 달부터 지금까지 월별 가격 그래프와 결과가 나와요. 그래프를 손가락으로 짚으면 그 달 가격이 보여요.</p>
     <p>여기 숫자는 <b>실제 과거 월별 종가</b>로 계산하지만, 배당·수수료·환율 변동은 빼고 계산한 <b>참고용</b>이에요. 진짜 수익이 아니고, 앞으로의 가격을 알려 주는 것도 아니에요.</p>
 
-    <h3>8. 꼭 알아 두세요</h3>
+    <h3>8. 연습장 선생 (🦉)</h3>
+    <p>화면을 열 때·매수 직전·손실 구간에 <b>원칙 한 줄</b>을 띄우는 앱 속 캐릭터예요. <b>실제 투자자·전문가가 아닌 앱 캐릭터의 원칙·습관 안내이며 투자 권유가 아닙니다.</b> 종목을 추천하거나 수익을 보장하지 않고, 숫자는 예시이며 정답이 아니에요.</p>
+    <p>매수 시트에서 <b>손절가·목표가</b>를 적으면 손익비를 계산해 주고, 설정에서 <b>하루 손실 한도</b>를 정하면 넘었을 때 경고해요. <b>엄격 모드</b>는 매수 전 3문항을 확인해야 살 수 있어요.</p>
+
+    <h3>9. 꼭 알아 두세요</h3>
     <ul>
       <li>여기 숫자는 <b>게임 기록</b>이에요. 실제 수익이 아니고, 미래 수익을 보장하지 않아요.</li>
       <li>이 앱은 <b>종목 추천·매수 신호를 하지 않아요.</b> 판단과 책임은 나에게 있어요.</li>
@@ -570,6 +685,27 @@ input{font:inherit;color:inherit}
     <h2>설정</h2>
     <p class="sub">키는 이 기기 브라우저에만 저장되고 외부로 보내지 않아요. 비워 두면 연습 시세로 돌아가요.</p>
 
+    <h3>연습장 선생님 🦉</h3>
+    <div class="scoach hide" id="setCoachBox"></div>
+    <div class="switch">
+      <div><b>선생님 말풍선</b><small>화면을 열 때·매수 직전·손실 구간에 원칙 한 줄을 띄워요. 기본 켜짐.</small></div>
+      <input type="checkbox" id="setCoach">
+    </div>
+    <div class="field"><label for="setCoachMode">코칭 모드</label>
+      <select id="setCoachMode">
+        <option value="normal">보통 — 원칙 한 줄만</option>
+        <option value="strict">엄격 — 매수 전 3문항 체크</option>
+      </select>
+    </div>
+    <div class="field"><label for="setCap">하루 손실 한도</label>
+      <select id="setCap">
+        <option value="0">해제 (한도 없음)</option>
+        <option value="3">-3%</option>
+        <option value="5">-5% (기본)</option>
+        <option value="10">-10%</option>
+      </select>
+    </div>
+    <p class="sub">연습장 선생님은 실제 투자자·전문가가 아닌 <b>앱 속 캐릭터</b>예요. 종목을 추천하거나 수익을 보장하지 않고, <b>원칙과 리스크 관리만</b> 알려 줘요. 숫자는 예시이며 정답이 아니에요.</p>
     <div class="switch">
       <div><b>코인 실시간 (업비트)</b><small>기본 켜짐. 켜면 코인 10종 모두 실제 시세를 시도하고, 실패하면 연습 시세로 계속해요.</small></div>
       <input type="checkbox" id="setUpbit">
@@ -610,6 +746,26 @@ input{font:inherit;color:inherit}
     <div class="mbtns">
       <button class="sec" id="cfNo">취소</button>
       <button class="pri" id="cfYes">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🦉 연습장 선생님 말풍선 -->
+<div class="coach hide" id="coach" role="status" aria-live="polite"></div>
+
+<!-- 매수 전 3문항 (엄격 모드) -->
+<div class="modal" id="mStrict">
+  <div class="bd" data-close="1"></div>
+  <div class="mbox">
+    <h2>사기 전 3문항</h2>
+    <p class="sub">엄격 모드예요. 세 가지를 확인해야 살 수 있어요. (가상 매수)</p>
+    <div class="chk"><label><input type="checkbox" id="stA"><span>① 왜 사는지 정했어요<b id="stMemo">—</b></span></label></div>
+    <div class="chk"><label><input type="checkbox" id="stB"><span>② 어디서 틀렸다고 볼지 정했어요<b id="stSL">—</b></span></label></div>
+    <div class="chk"><label><input type="checkbox" id="stC"><span>③ 이만큼은 잃어도 괜찮아요<b id="stLoss">—</b></span></label></div>
+    <div class="risksum">세 문항은 정답이 아니라 <b>내 기준</b>을 적는 칸이에요. 숫자는 예시이며 정답이 아니에요.</div>
+    <div class="mbtns">
+      <button class="sec" data-close="1">취소</button>
+      <button class="pri" id="stGo" disabled>이대로 사기</button>
     </div>
   </div>
 </div>
@@ -769,7 +925,8 @@ function blankDB(){
   return {
     v:1, mode:'daily',
     streak:{days:[]},
-    settings:{upbit:true, upbitVer:1, krKey:'', krSec:'', usKey:'', usSec:'', finnhub:'', fx:1380},
+    settings:{upbit:true, upbitVer:1, krKey:'', krSec:'', usKey:'', usSec:'', finnhub:'', fx:1380,
+              coach:{on:true, mode:'normal', cap:5}},
     extras:[],
     daily:blankMode('daily'),
     weekly:blankMode('weekly')
@@ -1130,6 +1287,8 @@ function paintAssets(){
   var ple=$('sumPl');
   ple.textContent=signed(pl);
   ple.className=cls(pl);
+  paintCapLine();
+  coachCapCheck();
 }
 
 function paintPrices(){
@@ -1344,7 +1503,7 @@ function renderAll(){
 }
 
 /* ══════════════════ 화면 전환 ══════════════════ */
-var VIEWS=['market','hold','trade','note','parrot'];
+var VIEWS=['market','hold','trade','note','parrot','news'];
 var curView='market';      /* 지금 보고 있는 탭 */
 var tabHistory=[];         /* ← 로 돌아갈 탭 순서(최근 것이 맨 뒤) */
 function showView(v, keepHistory){
@@ -1358,13 +1517,16 @@ function showView(v, keepHistory){
   });
   // 껄무새 화면은 연습장 자산·모드와 상관없어서 가려서 자리 벌기
   var parrot=(v==='parrot');
-  $('sum').classList.toggle('hide', parrot);
-  document.getElementById('modes').classList.toggle('hide', parrot);
+  var lean=(v==='parrot'||v==='news');
+  $('sum').classList.toggle('hide', lean);
+  document.getElementById('modes').classList.toggle('hide', lean);
   document.querySelectorAll('#nav button').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-view')===v);
   });
   $('views').scrollTop=0;
   if(parrot){ drawParrotChart(); paintParrot(); }
+  if(v==='news') newsEnter();
+  coachForView(v);
 }
 document.getElementById('nav').addEventListener('click',function(e){
   var b=e.target.closest('button[data-view]');
@@ -1421,13 +1583,28 @@ function doReload(){
   if(b) b.classList.add('spin');
   toast('새로고침 중…');
   var fire=function(){ try{ location.reload(); }catch(e){} };
-  var safe=setTimeout(fire, 1400);   /* 서비스워커 응답이 없어도 반드시 새로고침 */
+  var safe=setTimeout(fire, 2600);   /* 서비스워커가 말을 안 해도 반드시 새로고침 */
   var done=function(){ clearTimeout(safe); fire(); };
+  /* 이 화면 주소만 캐시에서 지운다(다른 앱 캐시는 그대로).
+     서비스워커는 HTML을 네트워크 우선으로 받으므로, 두 겹으로 최신본을 보장한다. */
+  var purge=function(){
+    if(!(window.caches && caches.keys)) return Promise.resolve();
+    return caches.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){
+        return caches.open(k).then(function(c){
+          return Promise.all([
+            c.delete(location.pathname,{ignoreSearch:true})['catch'](function(){}),
+            c.delete(location.href,{ignoreSearch:true})['catch'](function(){})
+          ]);
+        })['catch'](function(){});
+      }));
+    })['catch'](function(){});
+  };
   if('serviceWorker' in navigator && navigator.serviceWorker.getRegistration){
     navigator.serviceWorker.getRegistration().then(function(reg){
       return (reg && reg.update) ? reg.update() : null;
-    }).then(done)['catch'](done);
-  } else { done(); }
+    })['catch'](function(){}).then(purge).then(done, done);
+  } else { purge().then(done, done); }
 }
 $('btnReload').addEventListener('click', doReload);
 
@@ -1452,6 +1629,7 @@ setTimeout(syncTopH, 400);
   var tmr=null;
   qi.addEventListener('input',function(){
     sync(); renderMarketList();
+    if(this.value.trim()) coachShow('B1');
     if(tmr) clearTimeout(tmr);
     var v=qi.value.trim();
     RQ.q=normQ(v); RQ.loading=!!v && !!PROXY;
@@ -1474,17 +1652,22 @@ function openSheet(k, side){
   $('sClose').focus&&0;
   $('sMemo').value='';
   $('sAmt').value='';
+  if($('sSL')) $('sSL').value='';
+  if($('sTP')) $('sTP').value='';
   paintSheet();
   applyRatio(0.25);   // 열면 25% 금액을 미리 채워 둔다
   if(s.live) refreshLiveOne(k);
   $('sheetWrap').classList.add('on');
   $('sheetWrap').setAttribute('aria-hidden','false');
   document.getElementById('app').style.overflow='hidden';
+  coachRender(); coachSheetOpen(SH.side);
 }
 function closeSheet(){
   SH.open=false; SH.sym=null;
   $('sheetWrap').classList.remove('on');
   $('sheetWrap').setAttribute('aria-hidden','true');
+  if(CO.cat==='C') CO.id=null;
+  coachRender();
 }
 function holdOf(k){ var h=cur().holdings[k]; return (h&&h.qty>0)?h:null; }
 function sheetBasis(){
@@ -1527,6 +1710,7 @@ function paintSheet(){
   var dis = q<=0 || (SH.side==='sell' && !h);
   ex.disabled=dis;
   if(SH.side==='sell' && !h){ ex.textContent='가진 게 없어요'; }
+  paintRR();
 }
 function applyRatio(r){
   SH.ratio=r;
@@ -1540,6 +1724,7 @@ function applyRatio(r){
     $('sAmt').value=amt?String(amt):'';
   }
   paintSheet();
+  coachRatioPick(r);
 }
 document.getElementById('sRatios').addEventListener('click',function(e){
   var b=e.target.closest('button[data-r]');
@@ -1563,8 +1748,9 @@ $('sAmt').addEventListener('input',function(){
 document.getElementById('sClose').addEventListener('click',closeSheet);
 document.getElementById('sheetBd').addEventListener('click',closeSheet);
 
-function executeTrade(){
+function doTrade(){
   var s=SYM[SH.sym], o=SP[SH.sym], st=cur();
+  var coachSide=SH.side;
   var amt=parseNum($('sAmt').value);
   if(amt<=0) return;
   var pxKRW=toKRW(s,o.price);
@@ -1600,6 +1786,15 @@ function executeTrade(){
   }
   closeSheet();
   renderAll();
+  coachAfterTrade(coachSide);
+}
+function executeTrade(){
+  if(!SH.open) return;
+  if(SH.side==='buy' && coachOn() && coachStrict()){
+    if(coachCapBlocked()) return;
+    openStrict(); return;
+  }
+  doTrade();
 }
 $('sExec').addEventListener('click',executeTrade);
 
@@ -1700,6 +1895,7 @@ $('btnNoteSave').addEventListener('click',function(){
   else { s.notes=s.notes||[]; s.notes.push({k:k, mode:db.mode, a:a, b:b, c:c, t:Date.now()}); }
   if(s.notes.length>200) s.notes=s.notes.slice(-200);
   markActive(); save(); renderNotes(); renderAll(); toast('복기 노트를 저장했어요');
+  coachShow('E2');
 });
 
 /* ══════════════════ 모달·설정 ══════════════════ */
@@ -1710,7 +1906,7 @@ document.querySelectorAll('.modal').forEach(function(mo){
     if(e.target.closest('[data-close]')) closeModal(mo.id);
   });
 });
-$('btnHelp').addEventListener('click',function(){ openModal('mHelp'); });
+$('btnHelp').addEventListener('click',function(){ openModal('mHelp'); coachShow('G2'); coachRender(); });
 $('btnSet').addEventListener('click',function(){
   var st=db.settings;
   $('setUpbit').checked=!!st.upbit;
@@ -1718,7 +1914,12 @@ $('btnSet').addEventListener('click',function(){
   $('setUsKey').value=st.usKey||''; $('setUsSec').value=st.usSec||'';
   $('setFin').value=st.finnhub||'';
   $('setFx').value=String(st.fx||1380);
+  var cc=coachCfg();
+  if($('setCoach')) $('setCoach').checked=cc.on!==false;
+  if($('setCoachMode')) $('setCoachMode').value=cc.mode==='strict'?'strict':'normal';
+  if($('setCap')) $('setCap').value=String(cc.cap||0);
   openModal('mSet');
+  coachShow('G1'); coachRender();
 });
 $('btnSetSave').addEventListener('click',function(){
   var st=db.settings;
@@ -1728,7 +1929,13 @@ $('btnSetSave').addEventListener('click',function(){
   st.finnhub=$('setFin').value.trim();
   var f=parseNum($('setFx').value);
   st.fx=f>0?f:1380;
-  save(); closeModal('mSet'); renderAll(); renderNotes();
+  var cc=coachCfg();
+  cc.on=$('setCoach').checked;
+  cc.mode=$('setCoachMode').value==='strict'?'strict':'normal';
+  cc.cap=Number($('setCap').value)||0;
+  if(cc.on && !CO.id) coachShow('G1', true);
+  if(!cc.on) CO.id=null;
+  save(); closeModal('mSet'); renderAll(); renderNotes(); coachRender(); paintCapLine();
   if(st.upbit) pollUpbit();
   toast('설정을 저장했어요');
 });
@@ -2033,6 +2240,7 @@ function bindParrot(){
   svg.addEventListener('pointerdown',showTip);
   svg.addEventListener('pointerleave',hideTip);
   $('pCopy').addEventListener('click',function(){
+    coachShow('F4');
     var t=$('pShareTxt').textContent;
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(t).then(function(){ toast('문구를 복사했어요'); }).catch(function(){ toast('복사가 안 돼요. 길게 눌러 복사해 주세요'); });
@@ -2040,14 +2248,596 @@ function bindParrot(){
   });
 }
 
+/* ══════════════════ 📰 뉴스 (중계 서버 /news) ══════════════════
+   제목·출처·시각·원문 링크만 보여 준다. 본문은 저장하지 않고, 누르면 새 창으로 원문에 간다.
+   중계 서버가 구글 뉴스를 잠깐 못 받아올 때가 있어서 ① 조용히 다시 시도 ② 카테고리별로 나눠 재시도
+   ③ 마지막으로 성공한 목록을 기기에 남겨 두는 세 겹으로 버틴다. */
+var NEWS={cat:'all', items:{}, at:{}, loading:false, busy:false};
+var NEWS_TTL=5*60*1000;
+var NEWS_KEY='dealeri-invest-news-v1';
+var NEWS_CAT={kr:'국내', us:'미국', coin:'코인'};
+
+function newsRestore(){
+  try{
+    var o=JSON.parse(localStorage.getItem(NEWS_KEY)||'null');
+    if(o && o.items && typeof o.items==='object'){ NEWS.items=o.items; NEWS.at=o.at||{}; }
+  }catch(e){}
+}
+function newsSave(){
+  try{ localStorage.setItem(NEWS_KEY, JSON.stringify({items:NEWS.items, at:NEWS.at})); }catch(e){}
+}
+function newsRel(pub){
+  var t=Date.parse(pub||'');
+  if(!isFinite(t)) return '';
+  var diff=Date.now()-t; if(diff<0) diff=0;
+  var mi=Math.floor(diff/60000);
+  if(mi<1) return '방금';
+  if(mi<60) return mi+'분 전';
+  var h=Math.floor(mi/60);
+  if(h<24) return h+'시간 전';
+  var d=Math.floor(h/24);
+  if(d<7) return d+'일 전';
+  var k=new Date(t+9*3600*1000);
+  return (k.getMonth()+1)+'/'+k.getDate()+' '+('0'+k.getHours()).slice(-2)+':'+('0'+k.getMinutes()).slice(-2);
+}
+function newsStatus(txt){ var el=$('newsStatus'); if(el) el.textContent=txt||''; }
+function newsRender(){
+  var box=$('newsList'); if(!box) return;
+  var items=NEWS.items[NEWS.cat]||[];
+  document.querySelectorAll('#newsCats button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-cat')===NEWS.cat);
+  });
+  if(!items.length){
+    box.innerHTML='<div class="nempty"><b>📰</b>지금은 뉴스를 받아오지 못했어요.<br>잠시 뒤 다시 시도해 주세요.'
+      +'<div><button class="nretry" id="newsRetry" type="button">다시 시도</button></div></div>';
+    return;
+  }
+  box.innerHTML=items.map(function(it){
+    var link=/^https?:\/\//i.test(it.link||'') ? it.link : '';
+    var cat=NEWS_CAT[it.cat]||'';
+    var tag=cat ? '<i class="ncat '+it.cat+'">'+cat+'</i>' : '';
+    return '<a class="nrow" href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">'
+      + '<span class="nt">'+escapeHtml(it.title||'')+'</span>'
+      + '<span class="nm">'+tag+'<b>'+escapeHtml(it.source||'')+'</b>'
+      + (it.pubDate?' · '+newsRel(it.pubDate):'')+'</span></a>';
+  }).join('');
+}
+function newsFinish(cat, items){
+  items=(items||[]).filter(function(x){ return x && x.title; });
+  if(items.length){
+    NEWS.items[cat]=items.slice(0,24); NEWS.at[cat]=Date.now();
+    NEWS.loading=false; newsSave();
+    newsStatus(NEWS.items[cat].length+'건 · 조금 전에 받아옴');
+    newsRender();
+    return true;
+  }
+  NEWS.loading=false; newsStatus(''); newsRender();
+  return false;
+}
+/* 전체가 비면 국내·미국·코인을 따로따로 한 번 더 시도해 합친다. */
+function newsSplit(done){
+  var cats=['kr','us','coin'];
+  Promise.all(cats.map(function(c){
+    return proxyGet('/news',{cat:c, limit:8}).then(function(d){ return d.items||[]; })['catch'](function(){ return []; });
+  })).then(function(lists){
+    var all=[]; lists.forEach(function(l){ all=all.concat(l); });
+    newsFinish('all', all);
+    if(done) done();
+  })['catch'](function(){ if(done) done(); });
+}
+function newsFetch(cat, tries){
+  tries=tries||0;
+  if(NEWS.busy) return;
+  if(!PROXY){ newsStatus('중계 서버가 연결되지 않아 뉴스를 볼 수 없어요.'); newsRender(); return; }
+  NEWS.busy=true; NEWS.loading=true;
+  newsStatus('뉴스를 받아오는 중이에요…');
+  var retry=function(){
+    if(tries<2){ setTimeout(function(){ NEWS.busy=false; newsFetch(cat, tries+1); }, 1800); return; }
+    if(cat==='all'){ newsSplit(function(){ NEWS.busy=false; }); return; }
+    NEWS.busy=false; newsFinish(cat, []);
+  };
+  proxyGet('/news',{cat:cat, limit:12}).then(function(d){
+    var items=(d.items||[]).filter(function(x){ return x && x.title; });
+    if(items.length){ NEWS.busy=false; newsFinish(cat, items); return; }
+    retry();
+  })['catch'](retry);
+}
+function newsLoad(cat, force){
+  if(cat) NEWS.cat=cat;
+  var have=NEWS.items[NEWS.cat];
+  if(!force && have && (Date.now()-(NEWS.at[NEWS.cat]||0))<NEWS_TTL){
+    newsStatus(have.length+'건'); newsRender(); return;
+  }
+  if(!force && have){ newsStatus(have.length+'건 · 예전에 받아둔 뉴스'); newsRender(); }
+  if(NEWS.busy){ if(force) toast('아직 뉴스를 받아오는 중이에요'); return; }
+  newsFetch(NEWS.cat, 0);
+}
+function newsEnter(){ newsLoad(NEWS.cat, false); }
+(function bindNews(){
+  newsRestore();
+  setTimeout(function(){ if(!NEWS.items.all) newsFetch('all', 0); }, 4000);
+  var cats=document.getElementById('newsCats');
+  if(cats) cats.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-cat]'); if(!b) return;
+    newsLoad(b.getAttribute('data-cat'), false);
+  });
+  var rf=document.getElementById('newsRefresh');
+  if(rf) rf.addEventListener('click', function(){
+    var b=this; b.classList.add('spin');
+    setTimeout(function(){ b.classList.remove('spin'); }, 800);
+    newsLoad(NEWS.cat, true);
+  });
+  var list=document.getElementById('newsList');
+  if(list) list.addEventListener('click', function(e){
+    if(e.target.closest('#newsRetry')) newsLoad(NEWS.cat, true);
+  });
+})();
+
+/* ══════════════════ 🦉 연습장 선생님 (말풍선 43종) ══════════════════
+   · 실제 전문가가 아닌 앱 속 캐릭터. 종목 추천·수익 보장 없이 원칙만 안내한다.
+   · 5개 순간(시간대 / 종목 보기 / 매수 직전 / 보유·매도 / 복기 + 껄무새·설정)에 맞춰 순환한다.
+   · 같은 문구는 24시간에 한 번만. '오늘 그만'을 누르면 그날은 조용히. */
+var COACH_TIPS=[
+  {id:'A1',cat:'A',once:1,t:'여기는 가상 돈으로 연습하는 곳이에요. 실수해도 돈은 안 나가요. 오늘은 규칙 하나만 익혀 봐요.'},
+  {id:'A2',cat:'A',t:'장 초반 30분은 변동성이 가장 큰 시간이에요. 따라가기보다 <b>거래대금이 어디로 몰리는지</b> 먼저 보세요.'},
+  {id:'A3',cat:'A',t:'방향이 잡히는 시간이에요. 지금 오르는 종목이 <b>왜 오르는지</b> 한 줄로 설명할 수 있나요?'},
+  {id:'A4',cat:'A',t:'오전장의 힘이 빠지는 구간이에요. 잘 모르겠으면 <b>오늘은 여기서 쉬어도</b> 됩니다. 쉬는 것도 매매예요.'},
+  {id:'A5',cat:'A',t:'점심시간은 거래가 비는 구간이에요. 억지로 한 건 더 하기보다 <b>오전 기록</b>을 보세요.'},
+  {id:'A6',cat:'A',t:'장 마감이 가까워요. 단타로 들어왔다면 <b>오늘 안에 정리</b>하는 게 원칙이에요.'},
+  {id:'A7',cat:'A',t:'오늘 매매는 끝. <b>복기 세 문장</b>만 쓰면 내일이 달라져요.'},
+
+  {id:'B1',cat:'B',t:'이 종목, <b>왜</b> 보고 있나요? \'남들이 올라서\' 말고 내 이유를 한 줄로 말할 수 있어야 해요.'},
+  {id:'B2',cat:'B',t:'거래가 적은 종목은 사고 싶어도 <b>못 팔 수</b> 있어요. 거래대금과 호가 간격을 먼저 보세요.'},
+  {id:'B3',cat:'B',t:'이미 많이 올랐어요. <b>추격매수는 손절 자리가 안 보여요.</b> 눌림이 오면 다시 봐요.'},
+  {id:'B4',cat:'B',t:'체결강도와 호가 숫자는 <b>정답이 아니에요.</b> 지금까지 어느 쪽 체결이 많았는지를 보여 줄 뿐이에요.'},
+  {id:'B5',cat:'B',t:'<b>왜 움직이는지 모르면 뇌동매매</b>예요. 이유를 모르면 오늘은 보내 주세요.'},
+
+  {id:'C1',cat:'C',t:'사기 전에 3가지만: ① <b>왜</b> 사나 ② <b>어디서 틀렸다</b>고 볼까 ③ <b>얼마까지</b> 잃어도 되나.'},
+  {id:'C2',cat:'C',t:'<b>손절 자리가 안 보이면, 그건 매수 자리가 아니에요.</b>'},
+  {id:'C3',cat:'C',t:'목표가 손절보다 <b>2배는 멀어야</b> 해요. 아니면 안 해도 돼요.'},
+  {id:'C4',cat:'C',t:'전액도 괜찮아요. 단, <b>손절선까지 맞았을 때 잃는 금액</b>이 감당 가능한가요?'},
+  {id:'C5',cat:'C',t:'지금 100%는 <b>몰빵</b>이에요. 한 번에 잃어도 되는 돈부터 정해요.'},
+  {id:'C6',cat:'C',t:'비중이 커졌어요. <b>맞았을 때보다 틀렸을 때</b>를 먼저 생각해 보세요.'},
+  {id:'C7',cat:'C',t:'오늘 벌써 세 번째예요. 매매가 많아질수록 실수도 늘어요. <b>이번이 마지막</b>으로 정할까요?'},
+  {id:'C8',cat:'C',t:'지금 <b>평단을 낮추려는</b> 거죠? 미리 계획한 분할이 아니면 그건 <b>물타기</b>예요.'},
+  {id:'C9',cat:'C',t:'오르는 종목에 더 얹는 건 괜찮아요. 단, <b>손절선을 본전 위로</b> 올려 두세요.'},
+  {id:'C10',cat:'C',t:'한 줄만 적어 두세요. <b>\'왜 샀는지\'가 남아야</b> 복기가 돼요.'},
+
+  {id:'D1',cat:'D',t:'계획한 손절선을 넘었어요. 더 기다리면 결정이 아니라 <b>희망</b>이 돼요.'},
+  {id:'D2',cat:'D',t:'아직 작은 손실이에요. <b>원래 정한 선</b>을 다시 확인해 보세요.'},
+  {id:'D3',cat:'D',t:'목표에 닿았어요. <b>전부 팔지, 절반만 팔지</b> 미리 정한 대로 해요.'},
+  {id:'D4',cat:'D',t:'손절은 <b>진 게 아니라, 다음 기회를 산 것</b>이에요.'},
+  {id:'D5',cat:'D',t:'수익 났을 때가 제일 위험해요. <b>\'한 번 더\'</b>가 오늘 수익을 다 먹어요.'},
+  {id:'D6',cat:'D',t:'<b>오버나잇(다음 날로 넘기기)은 단타의 규칙 밖</b>이에요. 오늘 안에 정리해요.'},
+  {id:'D7',cat:'D',t:'두 번 연속 틀렸어요. <b>30분 쉬어요.</b> 시장은 안 도망가요.'},
+  {id:'D8',cat:'D',t:'오늘 정한 <b>손실 한도</b>에 닿았어요. 여기서 멈추면 내일 다시 시작할 수 있어요.'},
+  {id:'D9',cat:'D',t:'잘하고 있어요. 다만 <b>연승 뒤에 비중을 키우는 건</b> 제일 흔한 함정이에요.'},
+
+  {id:'E1',cat:'E',t:'① 왜 샀나 ② 왜 팔았나 ③ 다음엔 어떻게 — <b>세 줄이면 충분</b>해요.'},
+  {id:'E2',cat:'E',t:'기록 완료. 오늘은 \'맞았다\'보다 <b>\'규칙을 지켰나\'</b>를 보세요.'},
+  {id:'E3',cat:'E',t:'승률이 낮아도 <b>손익비 2:1이면 3번 중 1번만 맞아도 본전</b>이에요.'},
+  {id:'E4',cat:'E',t:'맞는 것보다 중요한 건 <b>틀렸을 때 작게 잃는 것</b>이에요.'},
+  {id:'E5',cat:'E',t:'복기에 \'물타기\'가 자주 보여요. 다음엔 <b>그 전에 손절부터</b> 정해 봐요.'},
+  {id:'E6',cat:'E',t:'오늘 많이 줄었네요. 수익률보다 <b>남은 자금을 지키는 게</b> 먼저예요.'},
+
+  {id:'F1',cat:'F',t:'\'그때 살걸\'은 <b>결과만 보는 게임</b>이에요. 그때 정보로 판단했는지도 같이 보세요.'},
+  {id:'F2',cat:'F',t:'10년 뒤를 보고 산 건 <b>장기투자</b>예요. 단타 연습과 섞지 마세요.'},
+  {id:'F3',cat:'F',t:'그때 못 산 게 아니라, <b>살 이유가 없었던</b> 거예요. 그 이유를 적어 봐요.'},
+  {id:'F4',cat:'F',t:'공유는 좋아요. 단, <b>\'수익 보장\'처럼 보이는 문구</b>는 넣지 않아요.'},
+
+  {id:'G1',cat:'G',t:'잔소리가 많으면 끄셔도 돼요. 대신 <b>\'엄격\'은 손실 한도에서 진짜로 멈춰요.</b>'},
+  {id:'G2',cat:'G',t:'이 앱은 <b>종목을 추천하지 않아요.</b> 원칙만 알려 줘요.'}
+];
+var CO={id:null, cat:null};
+var DAY_MS=24*3600*1000;
+
+function coachCfg(){
+  var s=db.settings;
+  if(!s.coach || typeof s.coach!=='object') s.coach={on:true, mode:'normal', cap:5};
+  var c=s.coach;
+  if(c.on===undefined) c.on=true;
+  if(c.mode!=='strict') c.mode='normal';
+  if(c.cap===undefined || c.cap===null) c.cap=5;
+  c.cap=Number(c.cap)||0;
+  return c;
+}
+function coachOn(){
+  if(coachCfg().on===false) return false;
+  if(db.coachHiddenDay===todayKey()) return false;
+  return true;
+}
+function coachStrict(){ return coachCfg().mode==='strict'; }
+function coachCapPct(){ return coachCfg().cap||0; }
+function coachTip(id){
+  for(var i=0;i<COACH_TIPS.length;i++){ if(COACH_TIPS[i].id===id) return COACH_TIPS[i]; }
+  return null;
+}
+function coachPool(cat){
+  return COACH_TIPS.filter(function(t){ return t.cat===cat && !t.once; });
+}
+function coachSeenAt(id){ var s=db.coachSeen||{}; return s[id]||0; }
+function coachFresh(id){ var t=coachSeenAt(id); return !t || (Date.now()-t)>DAY_MS; }
+function coachMark(id){
+  if(!db.coachSeen) db.coachSeen={};
+  db.coachSeen[id]=Date.now();
+  save();
+}
+/* 같은 분류 안에서 아직 안 보여준 문구를 고른다. 24시간이 지난 것 중에서는 가장 오래된 것. */
+function coachPick(cat, prefer, skipId){
+  var p=prefer||[];
+  for(var i=0;i<p.length;i++){
+    if(p[i]!==skipId && coachTip(p[i]) && coachFresh(p[i])) return p[i];
+  }
+  var pool=coachPool(cat), best=null, bestT=0;
+  for(var j=0;j<pool.length;j++){
+    var id=pool[j].id; if(id===skipId) continue;
+    var t=coachSeenAt(id);
+    if(!t) return id;
+    if((Date.now()-t)>DAY_MS && t>bestT){ best=id; bestT=t; }
+  }
+  return best;
+}
+function coachShow(id, force){
+  if(!id || !coachOn()) return;
+  var tip=coachTip(id); if(!tip) return;
+  if(!force && !coachFresh(id)) return;
+  CO.id=id; CO.cat=tip.cat;
+  coachMark(id);
+  coachRender();
+}
+function coachAuto(cat, prefer){
+  if(!coachOn()) return;
+  var id=coachPick(cat, prefer);
+  if(id) coachShow(id, true);
+}
+function coachNext(){
+  var cat=CO.cat||'A', pool=coachPool(cat), start=0;
+  for(var i=0;i<pool.length;i++){ if(pool[i].id===CO.id){ start=i+1; break; } }
+  for(var j=0;j<pool.length;j++){
+    var t=pool[(start+j)%pool.length];
+    if(t.id!==CO.id && coachFresh(t.id)){ coachShow(t.id, true); return; }
+  }
+  toast('이 화면의 팁은 오늘 다 봤어요');
+}
+
+/* 말풍선 그리기 — 지금 열린 화면(시트·설정·설명서) 안에 맞는 자리 한 곳에만 그린다. */
+function coachRender(){
+  var show=!!(CO.id && coachOn());
+  var tip=show ? coachTip(CO.id) : null;
+  var target='coach';
+  var mSet=document.getElementById('mSet'), mHelp=document.getElementById('mHelp');
+  if(SH && SH.open) target='sCoach';
+  else if(mSet && mSet.classList.contains('on')) target='setCoachBox';
+  else if(mHelp && mHelp.classList.contains('on')) target='helpCoachBox';
+  ['coach','sCoach','setCoachBox','helpCoachBox'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    if(!show || !tip || id!==target){ el.classList.add('hide'); el.innerHTML=''; return; }
+    el.classList.remove('hide');
+    el.innerHTML='<div class="av">🦉</div>'
+      +'<div class="cb"><div class="ct">연습장 선생님</div><div class="cx">'+tip.t+'</div>'
+      +'<div class="cbtns"><button type="button" data-cnext="1">다음 팁</button>'
+      +'<button type="button" data-chide="1" class="ghost">오늘 그만</button></div></div>'
+      +'<button type="button" class="x" data-cclose="1" aria-label="말풍선 닫기">✕</button>';
+  });
+  var vs=document.getElementById('views');
+  if(vs) vs.classList.toggle('coachpad', !!(show && target==='coach'));
+}
+function coachHide(){
+  CO.id=null;
+  coachRender();
+}
+
+/* ── 지금 시각·시장 시간 ── */
+function coachClock(){
+  var d=new Date();
+  return {d:d, h:d.getHours()*60+d.getMinutes(), wd:d.getDay()};
+}
+function coachMarketHours(){
+  var n=coachClock();
+  return n.wd>=1 && n.wd<=5 && n.h>=540 && n.h<930;   // 국내 정규장 09:00~15:30
+}
+function coachSlotA(){
+  var n=coachClock();
+  if(n.wd<1 || n.wd>5) return 'A7';                   // 주말
+  if(n.h<540 || n.h>=930) return 'A7';                // 장 시작 전·마감 후
+  if(n.h<570) return 'A2';                            // 09:00~09:29
+  if(n.h<600) return 'A3';                            // 09:30~09:59
+  if(n.h<690) return 'A4';                            // 10:00~11:29
+  if(n.h<870) return 'A5';                            // 11:30~14:29
+  return 'A6';                                        // 14:30~15:29
+}
+
+/* ── 오늘 손실 한도 ── */
+function coachTodayPct(){
+  var st=cur();
+  if(!st || !(st.start>0)) return 0;
+  return (valuation()-st.start)/st.start*100;
+}
+function coachCapHit(){
+  var cap=coachCapPct();
+  if(!cap) return false;
+  return coachTodayPct() <= -cap;
+}
+function coachCapCheck(){
+  if(!coachOn() || !coachCapPct()) return;
+  if(coachCapHit() && coachFresh('D8')) coachShow('D8');
+}
+function coachCapBlocked(){
+  if(!coachCapHit()) return false;
+  coachShow('D8', true);
+  toast('오늘 손실 한도에 닿았어요 · 엄격 모드는 여기서 멈춰요');
+  return true;
+}
+function paintCapLine(){
+  var el=$('capLine'); if(!el) return;
+  var cap=coachCapPct();
+  if(!coachOn() || !cap){ el.classList.add('hide'); return; }
+  var ret=coachTodayPct();
+  var ratio=Math.max(0, Math.min(100, (-ret/cap)*100));
+  el.classList.remove('hide');
+  el.innerHTML='<span>하루 손실 한도 -'+cap+'%</span>'
+    +'<b class="'+(ret<0?'down':(ret>0?'up':'flat'))+'">'+(ret>0?'+':'')+ret.toFixed(2)+'%</b>'
+    +'<i><u style="width:'+ratio.toFixed(1)+'%'+(ratio>=100?';background:#d64545':'')+'"></u></i>';
+}
+
+/* ── 순간별 상황 판단 ── */
+function coachSellStreak(){
+  var st=cur();
+  var sells=(st.trades||[]).filter(function(t){ return t.side==='sell'; });
+  sells.sort(function(a,b){ return (b.t||0)-(a.t||0); });
+  var n=0;
+  for(var i=0;i<sells.length;i++){
+    var win=sells[i].pl>0;
+    if(i===0){ n=win?1:-1; continue; }
+    if(win && n>0) n++;
+    else if(!win && n<0) n--;
+    else break;
+    if(Math.abs(n)>9) break;
+  }
+  return n;
+}
+function coachDDyn(){
+  var st=cur(), out=[];
+  if(coachCapHit()) out.push('D8');
+  var worst=0, slHit=false, tpHit=false;
+  for(var k in st.holdings){
+    var h=st.holdings[k], o=SP[k]; if(!h||!o) continue;
+    var p=toKRW(SYM[k], o.price);
+    var r=(p-h.avg)/h.avg*100;
+    if(h.sl>0 && p<=h.sl) slHit=true;
+    if(h.tp>0 && p>=h.tp) tpHit=true;
+    if(r<worst) worst=r;
+  }
+  if(tpHit) out.push('D3');
+  if(slHit || worst<=-3) out.push('D1');
+  else if(worst<=-1) out.push('D2');
+  var streak=coachSellStreak();
+  if(streak>=3) out.push('D9');
+  else if(streak<=-2) out.push('D7');
+  var n=coachClock();
+  if(n.wd>=1 && n.wd<=5 && n.h>=920 && n.h<930 && Object.keys(st.holdings).length) out.push('D6');
+  return out;
+}
+function coachEDyn(){
+  var st=cur(), out=[];
+  var ret=coachTodayPct();
+  if(ret<=-5) out.push('E6');
+  var wins=0, tot=0;
+  (st.trades||[]).forEach(function(t){ if(t.side==='sell'){ tot++; if(t.pl>0) wins++; } });
+  if(tot>=5 && wins/tot<0.4) out.push('E3');
+  if(tot>=5 && wins/tot>=0.6 && ret<0) out.push('E4');
+  var stick=0;
+  ['daily','weekly'].forEach(function(m){
+    ((db[m]&&db[m].notes)||[]).forEach(function(nt){
+      var s=(nt.a||'')+(nt.b||'')+(nt.c||'');
+      if(s.indexOf('물타기')>=0) stick++;
+    });
+  });
+  if(stick>=2) out.push('E5');
+  out.push('E1');
+  return out;
+}
+function coachFDyn(){
+  var out=[];
+  if(db.coachParrot!==1) out.push('F1');
+  try{
+    var r=parrotData();
+    if(r && r.ratio>=1.5) out.push('F2');
+    if(r && r.ratio<=0.6) out.push('F3');
+  }catch(e){}
+  return out;
+}
+function coachForView(v){
+  if(!coachOn()){ coachRender(); return; }
+  if(coachCapHit()){
+    if(coachFresh('D8')) coachShow('D8');
+    return;
+  }
+  if(v==='market'){
+    if(db.coachFirst!==1){ db.coachFirst=1; save(); coachShow('A1'); return; }
+    var id=coachSlotA();
+    if(id && coachFresh(id)){ coachShow(id); return; }
+    coachAuto('A', []);
+  } else if(v==='hold' || v==='trade'){
+    coachAuto('D', coachDDyn());
+  } else if(v==='note'){
+    coachAuto('E', coachEDyn());
+  } else if(v==='parrot'){
+    coachAuto('F', coachFDyn());
+    if(db.coachParrot!==1){ db.coachParrot=1; save(); }
+  } else if(v==='news'){
+    coachHide();
+  }
+}
+
+/* ── 매수 시트: 손절가·목표가 · 손익비 ── */
+function paintRR(){
+  var box=$('sRR'), risk=$('sRiskBox');
+  if(!box || !risk) return;
+  var s=SYM[SH.sym], o=SP[SH.sym];
+  var isBuy=SH.side==='buy';
+  risk.classList.toggle('hide', !isBuy);
+  box.classList.toggle('hide', !isBuy);
+  if(!isBuy || !s || !o) return;
+  var p=toKRW(s, o.price);
+  var rawSL=parseNum($('sSL').value), rawTP=parseNum($('sTP').value);
+  var sl=rawSL>0?toKRW(s, rawSL):0, tp=rawTP>0?toKRW(s, rawTP):0;
+  if(!sl && !tp){ box.classList.add('hide'); return; }
+  var bits=[];
+  if(sl>0){
+    if(sl<p) bits.push('손절 <b class="down">-'+((p-sl)/p*100).toFixed(1)+'%</b>');
+    else bits.push('<b class="down">손절가가 지금 가격보다 높아요</b>');
+  }
+  if(tp>0){
+    if(tp>p) bits.push('목표 <b class="up">+'+((tp-p)/p*100).toFixed(1)+'%</b>');
+    else bits.push('<b>목표가가 지금 가격보다 낮아요</b>');
+  }
+  if(sl>0 && sl<p && tp>0 && tp>p){
+    var rr=(tp-p)/(p-sl);
+    bits.push('손익비 <b>1 : '+rr.toFixed(2)+'</b>'+(rr<2?' <em>2배 이상이 이상적</em>':''));
+  }
+  box.innerHTML=bits.join(' · ');
+  box.classList.remove('hide');
+  if(sl>0 && sl<p && tp>0 && tp>p && (tp-p)/(p-sl)<2) coachShow('C3');
+}
+function coachSheetOpen(side){
+  if(!coachOn()) return;
+  var s=SYM[SH.sym], o=SP[SH.sym]; if(!s||!o) return;
+  var st=cur(), h=st.holdings[SH.sym];
+  var chg=(o.prev>0)?(o.price-o.prev)/o.prev*100:0;
+  if(side==='buy'){
+    if(chg>=5){ coachAuto('B', ['B3']); return; }
+    var pk=(db.mode==='daily')?st.dayKey:st.weekKey;
+    var buys=(st.trades||[]).filter(function(t){ return t.pk===pk && t.side==='buy'; }).length;
+    var ids=[];
+    if(h && toKRW(s,o.price)<h.avg) ids.push('C8');
+    else if(h) ids.push('C9');
+    if(buys>=2) ids.push('C7');
+    ids.push('C1');
+    coachAuto('C', ids);
+  } else if(h){
+    var ids2=[];
+    var p=toKRW(s,o.price);
+    if(h.tp>0 && p>=h.tp) ids2.push('D3');
+    if(h.sl>0 && p<=h.sl) ids2.push('D1');
+    else if((p-h.avg)/h.avg*100<=-1) ids2.push('D2');
+    if(ids2.length) coachAuto('D', ids2);
+  }
+}
+function coachRatioPick(r){
+  if(!coachOn() || SH.side!=='buy') return;
+  var s=SYM[SH.sym], o=SP[SH.sym]; if(!s||!o) return;
+  var st=cur(), h=st.holdings[SH.sym];
+  var pk=(db.mode==='daily')?st.dayKey:st.weekKey;
+  var buys=(st.trades||[]).filter(function(t){ return t.pk===pk && t.side==='buy'; }).length;
+  var ids=[];
+  if(r>=1){
+    if(h && toKRW(s,o.price)<h.avg) ids.push('C5');
+    else if(!h) ids.push('C4');
+  }
+  if(r>=0.5 && buys>=1) ids.push('C6');
+  if(r>=0.5 && !parseNum($('sSL').value)) ids.push('C2');
+  if(!ids.length) return;
+  coachAuto('C', ids);
+}
+function coachAfterTrade(side){
+  if(!coachOn()) return;
+  if(side==='buy'){
+    var memo=($('sMemo').value||'').trim();
+    if(!memo){ coachShow('C10'); return; }
+    if(coachCapHit()){ coachShow('D8', true); return; }
+    coachRender();
+    return;
+  }
+  var st=cur(), last=null;
+  (st.trades||[]).forEach(function(t){ if(!last || (t.t||0)>=(last.t||0)) last=t; });
+  if(last && last.side==='sell'){
+    if(last.pl<0) coachShow('D4');
+    else if(last.pl>0) coachShow('D5');
+  }
+  coachRender();
+}
+
+/* ── 엄격 모드: 매수 전 3문항 ── */
+var strictCtx=null;
+function strictSync(){
+  var ok=$('stA').checked && $('stB').checked && $('stC').checked;
+  $('stGo').disabled=!ok;
+}
+function openStrict(){
+  var s=SYM[SH.sym], o=SP[SH.sym]; if(!s||!o) return;
+  var px=toKRW(s,o.price);
+  var amt=parseNum($('sAmt').value);
+  var q=trimQty(s, amt/px);
+  var memo=($('sMemo').value||'').trim();
+  var rawSL=parseNum($('sSL').value);
+  var sl=rawSL>0?toKRW(s,rawSL):0;
+  var loss=(sl>0 && sl<px) ? (px-sl)*q : 0;
+  strictCtx={px:px, q:q, sl:sl};
+  $('stMemo').textContent = memo ? ('“'+memo+'”') : '매수 시트 메모 칸에 이유를 먼저 적어 주세요';
+  $('stSL').textContent = (sl>0 && sl<px) ? ('손절가 '+localPrice(s, rawSL)+' · -'+((px-sl)/px*100).toFixed(1)+'%') : '아래 손절가 칸을 먼저 채워 주세요';
+  $('stLoss').textContent = loss>0 ? ('손절까지 맞으면 약 -'+won(loss)+' (가상)') : '손절가가 없으면 잃는 금액을 알 수 없어요';
+  ['stA','stB','stC'].forEach(function(id){
+    var b=$(id); b.checked=false; b.disabled=false;
+    b.parentNode.parentNode.classList.remove('dis');
+  });
+  if(!memo){ $('stA').disabled=true; $('stA').parentNode.parentNode.classList.add('dis'); }
+  if(!(sl>0 && sl<px)){ $('stB').disabled=true; $('stB').parentNode.parentNode.classList.add('dis'); }
+  if(!(loss>0)){ $('stC').disabled=true; $('stC').parentNode.parentNode.classList.add('dis'); }
+  strictSync();
+  openModal('mStrict');
+}
+['stA','stB','stC'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el) el.addEventListener('change', strictSync);
+});
+(function(){
+  var go=document.getElementById('stGo');
+  if(go) go.addEventListener('click', function(){
+    closeModal('mStrict');
+    doTrade();
+  });
+})();
+
+/* ── 초기화·이벤트 ── */
+function coachInit(){
+  coachCfg();
+  var s=db.coachSeen||{}, now=Date.now(), keep={};
+  Object.keys(s).forEach(function(k){ if(now-s[k] < 7*DAY_MS) keep[k]=s[k]; });
+  db.coachSeen=keep;
+  save();
+  coachRender();
+}
+function coachBoot(){ coachRender(); coachForView(curView||'market'); }
+['sSL','sTP'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(!el) return;
+  el.addEventListener('input', function(){
+    this.value=this.value.replace(/[^0-9.]/g,'');
+    paintRR();
+  });
+});
+document.addEventListener('click', function(e){
+  var b=e.target.closest('[data-cnext],[data-cclose],[data-chide]');
+  if(!b) return;
+  if(b.hasAttribute('data-cnext')){ coachNext(); return; }
+  if(b.hasAttribute('data-cclose')){ coachHide(); return; }
+  if(b.hasAttribute('data-chide')){
+    db.coachHiddenDay=todayKey(); save(); CO.id=null; coachRender();
+    toast('오늘은 말풍선을 쉴게요');
+  }
+});
+
 /* ══════════════════ 시작 ══════════════════ */
 load();
+coachInit();
 ensurePeriod('daily'); ensurePeriod('weekly');
 initPrices();
 mergeExtras();
 buildParrot(); bindParrot();
 renderAll();
 paintParrot();
+coachBoot();
 pollUpbit();
 loadUpbitMarkets();
 setInterval(function(){ tickPrices(); paintPrices(); }, 1400);
