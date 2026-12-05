@@ -46,6 +46,23 @@ input{font:inherit;color:inherit}
 .topbtns{display:flex;gap:6px;flex:0 0 auto}
 .topbtns button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 9px;font-size:12px;font-weight:700;color:#fff}
 .topbtns button:active{background:rgba(255,255,255,.26)}
+/* 뒤로가기 ← · 새로고침 ↻ : 손가락이 닿는 36×36 아이콘 버튼 */
+.brand{flex:1 1 auto}
+.brand>div{min-width:0}
+.brand b,.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:36px;height:36px;min-width:36px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:0}
+.iconbtn:active{background:rgba(255,255,255,.26)}
+.topbtns button.iconbtn{padding:0;width:36px;height:36px;min-width:36px;font-size:18px;border-radius:10px}
+.iconbtn.spin{animation:rs-spin .8s linear infinite}
+@keyframes rs-spin{to{transform:rotate(360deg)}}
+@media (max-width:380px){
+  .top{padding-left:10px;padding-right:10px}
+  .brand{gap:7px}
+  .brand .logo{width:30px;height:30px;font-size:16px}
+  .brand b{font-size:16px}
+  .topbtns{gap:5px}
+  .topbtns button{padding:6px 7px;font-size:11px}
+}
 .chips{display:flex;gap:5px;margin-top:8px;flex-wrap:nowrap;overflow:hidden}
 .chip{font-size:10.5px;font-weight:700;border-radius:20px;padding:3px 9px;background:rgba(255,255,255,.15);white-space:nowrap;letter-spacing:-.1px}
 .chip.dim{opacity:.7;font-weight:600}
@@ -162,7 +179,7 @@ input{font:inherit;color:inherit}
   padding:0 10px calc(env(safe-area-inset-bottom,0px));z-index:31;letter-spacing:-.2px;border-top:1px solid var(--line)}
 
 /* ── 사고팔기 시트 ── */
-.sheetwrap{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheetwrap{position:fixed;left:0;right:0;top:var(--top-h,0px);bottom:0;z-index:60;display:none;align-items:flex-end;justify-content:center}
 .sheetwrap.on{display:flex}
 .sheetwrap .bd{position:absolute;inset:0;background:rgba(10,25,20,.42)}
 .sheet{position:relative;width:100%;max-width:520px;background:#fff;border-radius:18px 18px 0 0;padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px));
@@ -202,9 +219,10 @@ input{font:inherit;color:inherit}
 .snote{font-size:10px;color:var(--mute);text-align:center;margin:7px 0 0;letter-spacing:-.2px}
 
 /* ── 모달 ── */
-.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;pointer-events:none}
 .modal.on{display:flex}
-.modal .bd{position:absolute;inset:0;background:rgba(10,25,20,.45)}
+.modal .bd{position:absolute;left:0;right:0;top:var(--top-h,0px);bottom:0;background:rgba(10,25,20,.45);pointer-events:auto}
+.modal .mbox{pointer-events:auto}
 .mbox{position:relative;width:100%;max-width:430px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:16px;padding:16px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:pop .16s ease-out}
 @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:none;opacity:1}}
 .mbox h2{margin:0 0 4px;font-size:17px;font-weight:900;letter-spacing:-.5px}
@@ -295,13 +313,15 @@ input{font:inherit;color:inherit}
 <div class="app" id="app">
   <header class="top">
     <div class="toprow">
+      <button class="iconbtn" id="btnBack" type="button" aria-label="뒤로가기" title="뒤로가기">←</button>
       <div class="brand">
         <span class="logo">📈</span>
-        <div><b>딜러리 연습장</b><small>가상 자금 연습 게임 · 실제 돈 아님</small></div>
+        <div><b>딜러리 연습장</b><small>가상 자금 · 실제 돈 아님</small></div>
       </div>
       <div class="topbtns">
-        <button id="btnHelp">설명서</button>
-        <button id="btnSet">설정</button>
+        <button class="iconbtn" id="btnReload" type="button" aria-label="새로고침" title="새로고침">↻</button>
+        <button id="btnHelp" type="button">설명서</button>
+        <button id="btnSet" type="button">설정</button>
       </div>
     </div>
     <div class="chips">
@@ -1179,7 +1199,14 @@ function renderAll(){
 
 /* ══════════════════ 화면 전환 ══════════════════ */
 var VIEWS=['market','hold','trade','note','parrot'];
-function showView(v){
+var curView='market';      /* 지금 보고 있는 탭 */
+var tabHistory=[];         /* ← 로 돌아갈 탭 순서(최근 것이 맨 뒤) */
+function showView(v, keepHistory){
+  if(v!==curView && !keepHistory){
+    tabHistory.push(curView);
+    if(tabHistory.length>20) tabHistory.shift();
+  }
+  curView=v;
   VIEWS.forEach(function(x){
     $('v-'+x).classList.toggle('hide', x!==v);
   });
@@ -1215,6 +1242,59 @@ document.getElementById('modes').addEventListener('click',function(e){
   db.mode=m; ensurePeriod(m); save(); renderAll();
   toast(MODE_LABEL[m]+' 연습장으로 바꿨어요');
 });
+
+/* ══════════════════ 뒤로가기 ← · 새로고침 ↻ ══════════════════ */
+/* 뒤로가기: 열린 창(확인창·설정·설명서) → 사고팔기 시트 → 이전 탭 → 브라우저 뒤로 순서로 되돌린다. */
+function goBack(){
+  var mo=document.querySelector('.modal.on');
+  if(mo){
+    if(mo.id==='mConfirm') cfCb=null;
+    closeModal(mo.id);
+    return;
+  }
+  if(SH.open){ closeSheet(); return; }
+  if(curView!=='market'){
+    var prev=tabHistory.pop();
+    if(!prev || prev===curView) prev='market';
+    showView(prev, true);
+    return;
+  }
+  if(window.history.length>1){ window.history.back(); return; }
+  toast('첫 화면이에요');
+}
+$('btnBack').addEventListener('click', goBack);
+
+/* 새로고침: 서비스워커에게 새 버전을 확인시킨 뒤 화면을 다시 불러온다. */
+var reloading=false;
+function doReload(){
+  if(reloading) return;
+  reloading=true;
+  var b=$('btnReload');
+  if(b) b.classList.add('spin');
+  toast('새로고침 중…');
+  var fire=function(){ try{ location.reload(); }catch(e){} };
+  var safe=setTimeout(fire, 1400);   /* 서비스워커 응답이 없어도 반드시 새로고침 */
+  var done=function(){ clearTimeout(safe); fire(); };
+  if('serviceWorker' in navigator && navigator.serviceWorker.getRegistration){
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      return (reg && reg.update) ? reg.update() : null;
+    }).then(done)['catch'](done);
+  } else { done(); }
+}
+$('btnReload').addEventListener('click', doReload);
+
+/* 상단 바 높이를 재어 --top-h 에 넣는다.
+   사고팔기 시트·설정 창이 상단 뒤로가기/새로고침 버튼을 가리지 않게 그 아래에서 열리도록. */
+function syncTopH(){
+  var t=document.querySelector('header.top');
+  if(!t) return;
+  var h=Math.round(t.getBoundingClientRect().height);
+  if(h>0) document.documentElement.style.setProperty('--top-h', h+'px');
+}
+syncTopH();
+window.addEventListener('resize', syncTopH);
+window.addEventListener('orientationchange', function(){ setTimeout(syncTopH, 250); });
+setTimeout(syncTopH, 400);
 
 /* ══════════════════ 종목 검색 ══════════════════ */
 (function bindSearch(){
