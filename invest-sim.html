@@ -4852,9 +4852,14 @@ function loadBars(force){
   if(loadPromise) return loadPromise;          /* 이미 받는 중이면 같은 약속을 돌려준다 */
   loading=true;
   var sym=S.cfg.symbol, out=[], to=null, calls=0;
-  function one(){
+  function one(depth){
     var u='https://api.upbit.com/v1/candles/days?market='+encodeURIComponent(sym)+'&count=200'+(to?('&to='+encodeURIComponent(to)):'');
-    return fetchJson(u).then(function(list){
+    depth=depth||0;
+    return fetchJson(u).catch(function(e){
+      /* 업비트가 붐빌 때(429)는 잠깐 쉬었다 다시 — 그래도 안 되면 받은 만큼만 쓴다 */
+      if(depth<2) return wait(1500).then(function(){ return one(depth+1); });
+      throw e;
+    }).then(function(list){
       if(!Array.isArray(list)||!list.length) throw new Error('empty');
       var bars=list.map(function(c){
         return {t:String(c.candle_date_time_utc||''), c:+c.trade_price};
@@ -4866,7 +4871,7 @@ function loadBars(force){
       bars.forEach(function(b){ if(!seen[b.t]){ seen[b.t]=1; out.push(b); } });
       out.sort(function(a,b){ return a.t<b.t?-1:1; });
       to=bars[0].t; calls++;
-      if(calls<5 && bars.length>=150) return wait(200).then(one);
+      if(calls<5 && bars.length>=150) return wait(450).then(function(){ return one(0); });
       return null;
     });
   }
@@ -5143,12 +5148,15 @@ function paint(){
       +'</div>';
   }).join('');
 
+  var fastest=reached.length? reached.slice().sort(function(x,y){ return statOf(y).mult-statOf(x).mult; })[0] : '';
   if(!run.ticks){
     el('auFoot').textContent='▶ 시작을 누르면 4세트가 같은 시세로 동시에 사고팔아요. 60회전 전에는 결론 금지.';
+  } else if(!run.running && allDone){
+    el('auFoot').textContent=(reached.length? '60회전 도달: '+reached.join('·')+' (1위 '+fastest+' ×'+statOf(fastest).mult.toFixed(2)+') · ':'')
+      +'4세트 모두 멈췄어요 — ⟲ 초기화하면 같은 시세를 처음부터 다시 되감아요.';
   } else if(!reached.length){
     el('auFoot').textContent='아직 60회전을 채운 세트가 없어요 — 지금은 결론 금지. (가장 많이 돈 세트 '+best.id+' '+S.acct[best.id].turns+'회)';
   } else {
-    var fastest=reached.slice().sort(function(x,y){ return statOf(y).mult-statOf(x).mult; })[0];
     el('auFoot').textContent='60회전 도달: '+reached.join('·')+' · 기준 '+statOf(fastest).pass+'/4 통과 · 1위 '+fastest+' ×'+statOf(fastest).mult.toFixed(2)+' (참고만)';
   }
 
