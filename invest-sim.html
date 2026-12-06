@@ -898,7 +898,7 @@ input{font:inherit;color:inherit}
       <p class="au-warn">⚠️ 코인은 빨리 늘고 빨리 줄어요. 그래서 <b>누적 손실 −30% 자동 중단</b>과 60회전 판정은 꺼 두지 마세요.</p>
 
       <div class="au-why">
-        <div class="au-whyh">왜 이 7개일까?</div>
+        <div class="au-whyh">왜 이 세트들일까?</div>
         <div><b>A 5/3</b> 가장 많이 쓰는 기본값 — 이기는지 재는 기준선</div>
         <div><b>B 3/3</b> 조금만 움직여도 사고팔아 회전이 빨라요 — 비용을 많이 냅니다</div>
         <div><b>C 10/5</b> 크게 먹고 크게 잃기 — 회전은 적고 기다림이 깁니다</div>
@@ -906,6 +906,8 @@ input{font:inherit;color:inherit}
         <div><b>E 5/3 조건·4시간봉</b> 4시간봉 20선이 60선 위이고 가격이 20선보다 높을 때만 — 오를 때만 타는 세트</div>
         <div><b>F 4/2.5 조건·4시간봉</b> 최근 3개 4시간봉 안 RSI 35 이하로 빠졌다가 다시 오를 때만 — 눌림 뒤 반등을 노리는 세트</div>
         <div><b>G 무제한/5 조건·4시간봉</b> 4시간봉 MA5가 MA20 위면 사고, 익절 상한 없이 −5% 손절·MA5&lt;MA20까지 들고 가는 세트(과거 2년 테스트 1위)</div>
+        <div><b>H 무제한/2×ATR 조건·4시간봉</b> <b>24시간 서버 전용</b> — MACD(12,26,9)가 0선 위에서 골든크로스할 때만 사고, 데드크로스나 2×ATR 안전 손절까지 들고 가는 세트(10전략 테스트 1등)</div>
+        <div><b>I 무제한/−4% 조건·4시간봉</b> <b>24시간 서버 전용</b> — 4시간봉 종가가 60선을 돌파하면 사고, 익절 없이 고점 대비 −4% 내려오면 파는 추적 세트(2등 · SOL 같은 추세 종목에 강함)</div>
       </div>
 
       <details class="au-help">
@@ -915,10 +917,10 @@ input{font:inherit;color:inherit}
           <li><b>배수 ×1.07</b>은 시작 돈의 몇 배인지예요. ×2·×3에 닿으면 금색으로 바뀝니다.</li>
           <li><b>회전 60</b>을 채운 세트만 판정해요. 승률이 '본전 승률'보다 높고 수익률이 +, MDD가 작아야 이긴 거예요.</li>
         </ol>
-        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 7세트(A~G)를 돌려 쌓아 둬요. 위 카드의 종목 칩(<b>비트코인·이더리움·솔라나·스텔라</b>)을 누르면 그 종목의 7세트 현황·최근 체결·현재가로 바뀌고, [보기]를 누르면 서버 기록이 펼쳐져요. <b>E·F·G는 4시간봉이 마감될 때마다</b> 그 봉의 지표로 살지 말지 정하고, <b>4h 조건</b> 표시와 지금 대기 중인 이유가 함께 나와요. G는 익절 상한 없이 −5% 손절·MA5&lt;MA20까지 들고 가요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
+        <p><b>🌐 24시간 서버</b> — 폰을 꺼 둬도 서버가 1분봉마다 9세트(A~I)를 돌려 쌓아 둬요. 위 카드의 종목 칩(<b>비트코인·이더리움·솔라나·스텔라</b>)을 누르면 그 종목의 9세트 현황·최근 체결·현재가로 바뀌고, [보기]를 누르면 서버 기록이 펼쳐져요. <b>E·F·G·H·I는 4시간봉이 마감될 때마다</b> 그 봉의 지표로 살지 말지 정하고, <b>4h 조건</b> 표시와 지금 대기 중인 이유가 함께 나와요. G는 익절 상한 없이 −5% 손절·MA5&lt;MA20까지, H는 MACD가 0선 위에서 골든크로스할 때만(데드크로스·2×ATR 손절까지), I는 60선 돌파 뒤 고점 대비 −4% 추적 손절로 사고팔아요. 서버에 못 붙어도 아래 로컬 자동 반복은 그대로 돌아가요.</p>
         <p><b>주의</b> — 다른 앱을 보고 있으면 폰이 탭을 재워서 느려지거나 멈춰요. 이 화면을 켜 둔 채로 두세요.</p>
         <p>기록은 이 폰에만 저장돼요. 빠른 연습은 실제 일봉의 <b>고가·저가</b>로 목표·손절 체결을 흉내 내고, 한 봉 안에서 둘 다 닿으면 <b>손절 먼저</b>(비관적)로 계산해요. 실시간은 지금 시세를 10~30초마다 확인해요.</p>
-        <p><b>4시간봉이란?</b> 서버(E·F·G)는 하루를 6칸으로 나눈 4시간봉(00·04·08·12·16·20시)이 <b>마감될 때마다</b> 그 봉의 5·20·60선과 RSI로 살지 팔지 정해요. - 1분봉처럼 자주 사고팔지 않아 수수료를 아끼는 방식이에요. 빠른 연습은 되감는 봉(일봉·주봉)으로 같은 규칙을 연습합니다.</p>
+        <p><b>4시간봉이란?</b> 서버(E·F·G·H·I)는 하루를 6칸으로 나눈 4시간봉(00·04·08·12·16·20시)이 <b>마감될 때마다</b> 그 봉의 5·20·60선과 RSI·MACD로 살지 팔지 정해요. - 1분봉처럼 자주 사고팔지 않아 수수료를 아끼는 방식이에요. 빠른 연습은 되감는 봉(일봉·주봉)으로 같은 규칙을 연습합니다.</p>
       </details>
 
       <div class="au-logbox">
@@ -4809,6 +4811,9 @@ window.addEventListener('pagehide',save);
 var KEY='dealeri.auto.sim.v1';
 var PROXY='https://dealer-quote-proxy.dealeri.workers.dev';
 var IDS=['A','B','C','D','E','F','G'];
+/* 24시간 서버가 돌리는 세트 — H(MACD 0선 골든크로스)·I(MA60 돌파+−4% 추적)까지 9개.
+   이 화면의 로컬 연습은 A~G 7개이고, 서버 현황만 A~I 9개를 보여 준다. */
+var SRV_IDS=['A','B','C','D','E','F','G','H','I'];
 var WHY={
   A:'가장 많이 쓰는 기본값 — 이기는지 재는 기준선',
   B:'조금만 움직여도 사고팔아 회전이 빨라요 — 비용을 많이 냅니다',
@@ -5442,7 +5447,7 @@ function srvCoinData(d){
 function srvBest(cd){
   /* 체결이 한 번이라도 있는 세트 중 최고 — 아직 아무도 안 샀으면 '최고'를 말하지 않는다 */
   var best=null;
-  IDS.forEach(function(id){
+  SRV_IDS.forEach(function(id){
     var v=(cd.sets||{})[id]; if(!v || !(Number(v.trades)||0)) return;
     var r=Number(v.returnPct)||0;
     if(!best || r>best.r) best={id:id,v:v,r:r};
@@ -5485,7 +5490,7 @@ function paintSrv(){
 
   var rows='';
   try{
-    rows=IDS.map(function(id){
+    rows=SRV_IDS.map(function(id){
     var v=(d.sets||{})[id]; if(!v) return '';
     var mdd=Math.abs(Number(v.mddPct)||0);
     var cnd=!!(v.condType && v.condType!=='none');
@@ -5494,7 +5499,8 @@ function paintSrv(){
     if(cnd && st==='대기') st='조건 대기';
     var cls=(v.stopped? 'stop':'');
     var mcls=(v.returnPct||0)>0?'up':((v.returnPct||0)<0?'down':'');
-    var be=(v.breakevenWinRatePct!=null)? '본전 '+Math.round(Number(v.breakevenWinRatePct))+'%' : (v.noTp? ('익절 무제한/−'+(Number(v.slPct)||5)+'%') : '본전 —');
+    var be=(v.breakevenWinRatePct!=null)? '본전 '+Math.round(Number(v.breakevenWinRatePct))+'%'
+      : (v.noTp? ('익절 무제한 · '+(v.stopDesc? String(v.stopDesc) : '−'+(Number(v.slPct)||5)+'%')) : '본전 —');
     return '<div class="au-srow">'
       +'<i'+(cnd?' class="cn"':'')+' title="'+String(v.name||'').replace(/"/g,'')+'">'+id+'</i>'
       +'<div class="sv"><b>'+(v.trades||0)+'</b><small>체결</small></div>'
@@ -5512,7 +5518,7 @@ function paintSrv(){
   }
 
   var recs=[];
-  IDS.forEach(function(id){
+  SRV_IDS.forEach(function(id){
     var v=(d.sets||{})[id]||{};
     (v.recent||[]).slice(-2).forEach(function(e){ recs.push({id:id,e:e||{}}); });
   });
