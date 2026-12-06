@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>390x844 layout probe</title>
+<style>body{margin:0;background:#ddd;font:12px/1.4 monospace}pre{position:fixed;left:400px;top:0;width:600px;white-space:pre-wrap;background:#fff;padding:6px;margin:0}</style>
+</head>
+<body>
+<iframe id="probe390" src="./index.html" style="width:390px;height:844px;border:0;background:#fff"></iframe>
+<pre id="out">measuring…</pre>
+<script>
+function measure(){
+  var f=document.getElementById('probe390'), out=document.getElementById('out');
+  try{
+    var d=f.contentDocument, w=f.contentWindow;
+    if(!d||!d.documentElement||!d.querySelector('#hxTrendBody')) return;
+    var cw=d.documentElement.clientWidth;
+    var r={vw:w.innerWidth, vh:w.innerHeight, cw:cw, sw:d.documentElement.scrollWidth};
+    r.overflow=[].slice.call(d.querySelectorAll('body *')).filter(function(el){
+      var b=el.getBoundingClientRect();
+      return b.width>0 && (b.right>cw+1 || b.left<-1);
+    }).slice(0,8).map(function(el){
+      var b=el.getBoundingClientRect();
+      return el.tagName+'.'+String(el.className).slice(0,24)+' '+Math.round(b.left)+'~'+Math.round(b.right);
+    });
+    var ti=[].slice.call(d.querySelectorAll('#hxTrendBody .ti')).filter(function(e){return !e.hidden;})[0];
+    if(ti){
+      var b=ti.querySelector('b'), s=ti.querySelector('span');
+      var bb=b.getBoundingClientRect();
+      r.card={i:ti.getAttribute('data-trend'), tag:d.querySelector('#hxTrendTag').textContent, n:d.querySelector('#hxTrendN').textContent,
+        title:b.textContent, sub:s.textContent,
+        innerW:Math.round(ti.clientWidth), titleW:Math.round(bb.width), titleH:Math.round(bb.height),
+        titleClip:b.scrollHeight>b.clientHeight+2, subClip:s.scrollHeight>s.clientHeight+2,
+        titleSW:b.scrollWidth, titleCW:b.clientWidth, subSW:s.scrollWidth, subCW:s.clientWidth};
+    }
+    var st=d.querySelector('#sty-words');
+    if(st){
+      var words=[].slice.call(st.querySelectorAll('.sty-word')).slice(0,2).map(function(x){
+        return {b:x.querySelector('b').textContent.trim(), clip:x.scrollWidth>x.clientWidth+1};
+      });
+      r.style={date:st.querySelector('.hx-sec span').textContent, words:words, cw:d.documentElement.clientWidth, sw:d.documentElement.scrollWidth};
+    }
+    out.textContent=JSON.stringify(r);
+  }catch(e){ out.textContent='ERR '+e.message; }
+}
+setInterval(measure,400);
+document.getElementById('probe390').addEventListener('load',function(){setTimeout(measure,300);});
+</script>
+</body>
+</html>
