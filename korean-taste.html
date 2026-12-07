@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="설탕·화학조미료 없이 이어온 전국 어머님 손맛과 전통 레시피 보관함. 레시피마다 확인된 1차 출처와 공식 링크를 붙였다. 딜러리 작업실 개인 아카이브.">
+<title>🍲 전국의 맛 · 전통 레시피 보관함 · 딜러리 작업실</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== 전국의 맛 — styles.css 토큰만 쓰는 페이지 전용 스타일 ===== */
+.app.kt{padding:0 12px}
+.kt-top{padding:12px 2px 6px}
+.kt-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--brand);text-decoration:none;min-height:32px}
+.kt-top h1{margin:4px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.6px}
+.kt-top .sub{margin:7px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.kt-top .sub b{color:#17594a}
+
+.kt-note{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;background:var(--brand-soft);border:1px solid #cfe6de;border-left:5px solid var(--brand);border-radius:12px;font-size:11.9px;line-height:1.6;color:#20584a;word-break:keep-all}
+.kt-note b{font-weight:800}
+
+/* 필터 */
+.kt-filters{position:sticky;top:0;z-index:26;margin:10px -2px 0;padding:9px 2px 9px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 14px rgba(40,34,24,.05)}
+.kt-search{display:flex;gap:6px}
+.kt-search input{flex:1 1 auto;min-width:0;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:14px;box-shadow:var(--shadow-sm)}
+.kt-search input:focus{outline:2px solid #bfe0d6;outline-offset:1px}
+.kt-search .btn{flex:0 0 auto}
+.kt-row{display:flex;gap:5px;overflow-x:auto;margin-top:7px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kt-row::-webkit-scrollbar{display:none}
+.kt-row .lbl{flex:0 0 auto;align-self:center;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.3px;padding-right:2px}
+.kt-chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;line-height:1.2;min-height:34px;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
+.kt-chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 9px rgba(31,111,92,.25)}
+.kt-chip small{font-weight:700;opacity:.62;margin-left:3px;font-size:10.5px}
+
+.kt-count{display:flex;align-items:center;gap:7px;margin:8px 2px 2px;font-size:12px;color:var(--muted)}
+.kt-count b{color:#17332c;font-size:13.5px;font-weight:900}
+.kt-count .line{flex:1 1 auto;height:1px;background:var(--line)}
+
+/* 카드 */
+.kt-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:9px 0 0;min-width:0}
+@media (min-width:720px){.kt-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1080px){.kt-grid{grid-template-columns:1fr 1fr 1fr}}
+.kt-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 13px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;min-height:0;min-width:0;width:100%;overflow:hidden;scroll-margin-top:224px}
+.kt-card:active{transform:scale(.985)}
+.kt-card:hover{border-color:#d6cec0;box-shadow:var(--shadow)}
+.kt-card .tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.kt-tag{font-style:normal;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;letter-spacing:.2px}
+.kt-tag.rg{background:var(--brand-soft);color:#17594a}
+.kt-tag.cat{background:var(--gold-soft);color:#7a5a12}
+.kt-tag.src{background:var(--blue-soft);color:#215582;margin-left:auto}
+.kt-tag.src.old{background:var(--violet-soft);color:#463a91}
+.kt-tag.src.media{background:var(--coral-soft);color:#a8392a}
+.kt-card h3{margin:1px 0 0;font-size:15.5px;line-height:1.35;letter-spacing:-.35px;color:#17332c;word-break:keep-all}
+.kt-card .where{font-size:11px;color:var(--muted);font-weight:700;margin:-2px 0 0}
+.kt-card .echo{font-size:12.2px;line-height:1.6;color:var(--ink-2);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kt-card .foot{margin-top:auto;padding-top:6px;border-top:1px dashed #eee7db;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;min-width:0}
+.kt-card .foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kt-card .foot .go{margin-left:auto;color:#17594a;font-weight:800;flex:0 0 auto}
+
+.kt-empty{margin:18px 2px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;background:#faf7f1}
+
+/* 상세 시트 */
+.kt-sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.kt-sheet[hidden]{display:none}
+.kt-sheet .bd{position:absolute;inset:0;background:rgba(26,22,17,.44)}
+.kt-sheet .pn{position:relative;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.24);-webkit-overflow-scrolling:touch}
+@media (min-width:760px){.kt-sheet{align-items:center}.kt-sheet .pn{border-radius:20px;max-height:88vh}}
+.kt-sheet .hd{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:8px;padding:13px 14px 10px;background:var(--paper);border-bottom:1px solid var(--line)}
+.kt-sheet .hd .tt{flex:1 1 auto;min-width:0}
+.kt-sheet .hd h2{margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.45px;color:#17332c;word-break:keep-all}
+.kt-sheet .hd .wm{margin:3px 0 0;font-size:11.5px;color:var(--muted);font-weight:700}
+.kt-sheet .x{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1}
+.kt-sheet .body{padding:12px 14px 26px}
+.kt-blk{margin:0 0 11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.kt-blk h4{margin:0 0 6px;font-size:12.5px;font-weight:900;letter-spacing:-.2px;color:#17594a;display:flex;align-items:center;gap:5px}
+.kt-blk p{margin:0;font-size:12.8px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.kt-blk ul,.kt-blk ol{margin:0;padding-left:18px;font-size:12.8px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+.kt-blk li{margin:2px 0}
+.kt-blk.heart{background:#f4f9f6;border-color:#d8ebe3}
+.kt-blk.heart p{color:#20584a}
+.kt-src{display:block;margin:0 0 8px;padding:10px 11px;background:#faf7f1;border:1px solid #efe8dc;border-radius:12px;text-decoration:none;color:inherit}
+.kt-src:last-child{margin-bottom:0}
+.kt-src .st{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.3px;border-radius:6px;padding:1px 6px;margin-bottom:4px;background:var(--blue-soft);color:#215582}
+.kt-src .st.old{background:var(--violet-soft);color:#463a91}
+.kt-src .st.media{background:var(--coral-soft);color:#a8392a}
+.kt-src b{display:block;font-size:12.5px;line-height:1.5;color:#17332c;word-break:keep-all}
+.kt-src span.d{display:block;margin-top:2px;font-size:11.3px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.kt-src span.u{display:block;margin-top:3px;font-size:10.8px;line-height:1.45;color:#17594a;word-break:break-all;text-decoration:underline}
+.kt-memo{font-size:12.3px;line-height:1.7;color:#5f584c;word-break:keep-all}
+.kt-memo code{font-size:11px}
+
+/* 하단 안내 */
+.kt-foot{margin:18px 0 8px;padding:14px 15px;background:#f1ece2;border:1px solid var(--line);border-radius:15px;font-size:11.8px;line-height:1.8;color:#5f584c;word-break:keep-all}
+.kt-foot b{display:block;margin-bottom:5px;font-size:12.6px;color:#3d382f;letter-spacing:-.2px}
+.kt-foot + .kt-foot{margin-top:8px}
+.kt-foot ul{margin:5px 0 0;padding-left:17px}
+.kt-foot li{margin:2px 0}
+.kt-foot code{font-size:10.8px}
+@media (max-width:360px){
+  .app.kt{padding:0 10px}
+  .kt-top h1{font-size:19px}
+  .kt-card h3{font-size:14.6px}
+  .kt-sheet .hd h2{font-size:16.4px}
+}
+</style>
+</head>
+<body>
+<div class="app kt">
+
+  <header class="kt-top">
+    <a class="kt-back" href="index.html">← 작업실로</a>
+    <h1>🍲 전국의 맛 · 전통 레시피 보관함</h1>
+    <p class="sub">설탕과 화학조미료를 넣지 않고, 세월이 지나며 사라져 가는 <b>전국 어머님들의 손맛</b>을 모아 둔 개인 아카이브입니다. 레시피마다 확인한 <b>1차 출처와 공식 링크</b>를 붙였으니, 나중에 출처대로 직접 찾아가 보실 수 있습니다. <b>2026-12-07 정리.</b></p>
+  </header>
+
+  <div class="kt-note" role="note">
+    <span aria-hidden="true">📌</span>
+    <span><b>출처 원칙</b> — 지어낸 링크·방영일·서지정보는 한 건도 넣지 않았습니다. 모든 카드의 링크는 실제로 열리는 것을 확인했고, 조리법은 해당 출처에 적힌 범위 안에서만 옮겼습니다.</span>
+  </div>
+
+  <div class="kt-filters">
+    <div class="kt-search">
+      <input id="ktQ" type="search" placeholder="음식·지역·재료·출처로 찾기 (예: 국밥, 제주, 메주)" aria-label="레시피 검색" autocomplete="off">
+      <button class="btn ghost small" type="button" id="ktReset">초기화</button>
+    </div>
+    <div class="kt-row" id="ktRegions" role="group" aria-label="지역 필터"><span class="lbl">지역</span></div>
+    <div class="kt-row" id="ktCats" role="group" aria-label="분류 필터"><span class="lbl">분류</span></div>
+    <div class="kt-row" id="ktSrcs" role="group" aria-label="출처 유형 필터"><span class="lbl">출처</span></div>
+  </div>
+
+  <div class="kt-count"><b id="ktCount">0</b><span>가지 손맛</span><span class="line"></span><span id="ktNow">전체</span></div>
+
+  <main class="kt-grid" id="ktGrid" aria-live="polite"></main>
+  <p class="kt-empty" id="ktEmpty" hidden>조건에 맞는 레시피가 없습니다. 검색어를 줄이거나 <b>초기화</b>를 눌러 주세요.</p>
+
+  <section class="kt-foot">
+    <b>🍚 이 보관함은 설탕·화학조미료를 배제한 전통 조리 기록 아카이브입니다</b>
+    원자료에 설탕·꿀이 ‘취향껏’으로 적힌 경우(예: 안동식혜, 동치미)는 <b>넣지 않는 방식</b>을 기준으로 적었습니다. 단맛은 엿기름의 당화, 늙은 호박·배·대추 같은 재료, 오래 끓이며 우러난 아미노산에서 냅니다. 옛 조리서가 재료를 되·홉·근으로 적은 대목은 <b>원문 표기를 그대로</b> 두었으니, 처음 만드실 때는 양을 줄여 맛을 보며 맞춰 보세요.
+  </section>
+
+  <section class="kt-foot">
+    <b>➕ 앞으로 레시피를 더 넣는 법</b>
+    <ul>
+      <li>이 파일(<code>korean-taste.html</code>) 안의 <code>RECIPES</code> 목록 끝에 한 건을 추가하면 카드·필터·검색이 자동으로 따라옵니다.</li>
+      <li>새로 넣을 때도 <b>실제로 열리는 출처 링크</b>와 <b>출처에 적힌 조리법</b>만 적어 주세요. 확인이 안 되면 카드에 넣지 않고 메모로 남깁니다.</li>
+      <li>지역은 <code>경기·인천 / 충북 / 충남 / 전북 / 전남·광주 / 경북 / 부산·경남 / 대구 / 강원 / 제주 / 전국</code> 중에서 고르면 필터에 그대로 붙습니다.</li>
+      <li>원본 자료를 더 찾아보실 때는 각 카드 맨 아래 <b>찾아볼 검색어</b>를 그대로 복사해 쓰시면 됩니다.</li>
+    </ul>
+  </section>
+
+  <p style="margin:0 2px 18px;font-size:10.8px;line-height:1.7;color:#8a8377">※ 개인 학습·기록용 아카이브입니다. 조리법과 사진의 권리는 각 출처(농촌진흥청·한국학중앙연구원·국립민속박물관·지자체·언론사)에 있으며, 원문을 그대로 옮기지 않고 요점만 정리했습니다.</p>
+</div>
+
+<!-- 상세 시트 -->
+<div class="kt-sheet" id="ktSheet" hidden>
+  <div class="bd" data-close></div>
+  <div class="pn" role="dialog" aria-modal="true" aria-labelledby="ktTitle">
+    <div class="hd">
+      <div class="tt">
+        <h2 id="ktTitle">레시피</h2>
+        <p class="wm" id="ktWhere"></p>
+      </div>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="body" id="ktBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   전국의 맛 — 데이터
+   src.t : old(서적·고조리서) | db(공공DB·백과) | media(방송·언론·잡지)
+   모든 src.url 은 2026-12-07 HTTP 200 확인 완료.
+   ============================================================ */
+var RECIPES = [
+  /* ───────── 서울 ───────── */
+  {
+    id: "seolleongtang", name: "설렁탕", region: "서울", where: "서울 · 중구·종로 일대 곰국", cat: "국·탕·찌개",
+    echo: "쇠머리·쇠족·뼈·내장을 한 솥에 넣고 장시간 백숙으로 푹 고아, 국물 자체가 뽀얗고 진하다. 설탕이나 조미료가 들어갈 자리가 없는 음식이다.",
+    ing: ["쇠머리", "쇠족", "사골·뼈", "양지·사태", "내장", "국수 사리", "밥", "파", "소금", "고춧가루·후춧가루"],
+    steps: [
+      "쇠머리·쇠족·쇠고기·뼈·내장을 모두 함께 넣고 장시간 백숙으로 푹 곤다.",
+      "국물이 뽀얗고 맛이 농후해지면(그래서 ‘설농탕’이라 했다) 부위별 고기를 건져 편육으로 썬다.",
+      "뚝배기에 밥을 담고 뜨거운 국물로 토렴해 데운 뒤 국수 한 사리를 얹는다.",
+      "채반의 편육을 손님 요구대로 골라 얹고 뜨끈한 국물을 듬뿍 부어 낸다.",
+      "곱게 썬 파와 소금·고춧가루·후춧가루를 식성에 따라 넣어 먹는다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「설렁탕」",
+      detail: "집필 윤서석(중앙대 식품사), 1995년 집필·2023-02-07 최종수정. 참고문헌 『한국요리문화사』(이성우, 향문사, 1984).",
+      url: "https://encykorea.aks.ac.kr/Article/E0029016"
+    }],
+    memo: "찾아볼 검색어 — 설렁탕 선농단 유래 / 『조선요리학』 설렁탕 / 곰탕·설렁탕 차이"
+  },
+
+  /* ───────── 서울 ───────── */
+  {
+    id: "janggukbap", name: "장국밥", region: "서울", where: "서울 · 수표다리·백목다리 국밥집", cat: "국밥·탕반",
+    echo: "양지머리와 사골로 맑은 장국을 내어 기름을 걷고 간장으로만 간한다. 나물과 산적을 얹어 국물·재료의 맛으로 승부한다.",
+    ing: ["쇠고기 양지머리 600g", "사골", "물 12홉", "무", "콩나물·고사리·시금치 나물", "산적용 고기", "청장(맑은 간장)", "후추", "밥"],
+    steps: [
+      "양지머리와 사골을 같이 끓여 뼈는 건지고 고기는 얇게 썬다.",
+      "국물은 차게 식히면 쇠기름이 하얗게 엉겨 뜨므로 걷어 낸다. 급하면 큰 얼음덩어리를 넣어 기름을 굳힌다.",
+      "고기 600g에 물 12홉을 넣고 10홉으로 졸이면 12그릇이 나온다. 물에 대한 고기가 적으면 맛이 없다.",
+      "무와 고기를 같이 넣어 장국을 끓이고, 콩나물·무나물·고사리나물·시금치나물을 무쳐 두고 고기를 두드려 양념한 산적을 굽는다.",
+      "반병두리나 조반기에 뜨겁게 끓인 국을 담고 밥을 한 덩어리 만 뒤 썰어 놓은 고기를 얹는다. 나물과 산적을 위에 얹기도 한다.",
+      "먹을 때 고춧가루·후춧가루를 식성에 따라 넣는다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「국밥」",
+      detail: "집필 황혜성(전 성균관대 조리학), 1995년·2023-05-05 최종수정. 조리법은 조선 말 『규곤요람』에 처음 보인다. 참고 『조선시대조리서의 분석적 연구』(이성우, 한국정신문화연구원, 1982).",
+      url: "https://encykorea.aks.ac.kr/Article/E0006331"
+    }],
+    memo: "찾아볼 검색어 — 장국밥 온반·탕반 / 규곤요람 국밥 / 수표다리 국밥집"
+  },
+  {
+    id: "jangkimchi", name: "장김치", region: "서울", where: "서울 · 궁중과 반가 (장침채)", cat: "김치·절임·젓갈",
+    echo: "배추·무를 간장에 절이고 밤·배·석이·표고를 채 썰어 간장 국물에 담근다. 젓갈·소금·고춧가루를 쓰지 않는 궁중 김치다.",
+    ing: ["배추", "무", "미나리", "갓", "석이버섯", "표고버섯", "밤", "배", "마늘", "생강", "파", "간장"],
+    steps: [
+      "배추와 무를 썰어 간장에 절인다.",
+      "파·미나리·갓·석이·표고·마늘·생강은 채 치고, 밤은 얇게 저미고 배는 무와 같은 크기로 썬다.",
+      "간장에 절인 배추와 무를 건져 준비한 재료와 섞어 항아리에 담고 간장 국물을 붓는다.",
+      "원자료(현대 정리본)는 국물에 설탕을 넣지만, 이 보관함은 『동국세시기』·『시의전서』의 간장 방식대로 설탕 없이 담는다.",
+      "거무스름한 빛에 밤·대추·석이·실백이 어우러져 겨울에 제맛이 나고, 교자상·떡국상·주안상에 어울린다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「장김치」",
+      detail: "집필 서혜경(전주대 조리학), 1995년·2023-02-07 최종수정. 『시의전서』·『진찬의궤』(장침채)·『동국세시기』 기록. 참고 『한국조리』(윤서석, 수학사, 1981), 『한국세시풍속』(임동권, 서문당, 1977).",
+      url: "https://encykorea.aks.ac.kr/Article/E0048343"
+    }],
+    memo: "찾아볼 검색어 — 장침채 / 시의전서 장김치 / 궁중 김치"
+  },
+  /* ───────── 경기·인천 ───────── */
+  {
+    id: "gonjiam-smeori", name: "곤지암 소머리국밥", region: "경기·인천", where: "경기 광주시 곤지암읍", cat: "국밥·탕반",
+    echo: "소머리와 뼈를 몇 시간 푹 고아낸 국물에 수육을 넣고, 누린내는 향신채로 잡는다. 깍두기와 함께 말아 먹어 단맛 없이도 깊다.",
+    ing: ["소머리", "사골·소뼈", "양지머리", "대파", "마늘", "생강", "깍두기", "소금"],
+    steps: [
+      "소머리를 두서너 시간 푹 고아 국물을 낸다(기록에는 3~4시간으로 전한다).",
+      "누린내가 심해 그대로는 먹기 어려우므로 향신료·향신채를 더해 풍미를 잡는다.",
+      "뚝배기에 소머리 수육과 국물을 담아 낸다.",
+      "밥을 말고 깍두기를 곁들여 먹는다. 광주 곤지암 일대에 1980년대 초부터 국밥집이 늘어 ‘소머리국밥 거리’가 되었다."
+    ],
+    src: [{
+      t: "media", name: "중앙일보 「아내의 사랑으로 탄생한 '광주 소머리국밥'」",
+      detail: "2017-07-24 게재. 경기관광공사 설명을 인용해 1970년대 중반 포장마차에서 시작된 내력과 조리 방식을 전한다.",
+      url: "https://www.joongang.co.kr/article/21785468"
+    }, {
+      t: "media", name: "문화일보 「소머리국밥 하면 곤지암」",
+      detail: "2023-10-18 게재. 곤지암 소머리국밥 거리와 1980년대 초 최미자씨 식당에서 본격화된 내력.",
+      url: "https://www.munhwa.com/article/11390053"
+    }],
+    memo: "찾아볼 검색어 — 곤지암 소머리국밥 원조 / 광주시 소머리국밥 축제 / 효종갱"
+  },
+  {
+    id: "baegam-sundae", name: "백암순대 · 순대국밥", region: "경기·인천", where: "경기 용인시 처인구 백암면 (백암장)", cat: "국밥·탕반",
+    echo: "호박·부추·숙주·두부·콩나물 같은 채소를 풍성하게 다져 넣어 잡맛이 없고 담백하다. 돼지 사골을 우려낸 국물에 순대를 넣어 끓인다.",
+    ing: ["돼지 소창(창자)", "선지", "돼지고기", "배추·양배추·무청·당근·양파", "부추", "찹쌀가루·쌀가루", "당면", "마늘·생강", "소금·참기름·후추"],
+    steps: [
+      "돼지창자를 뒤집어 왕소금과 밀가루로 주물러 씻고 다시 뒤집는다.",
+      "채소는 굵게 다지고, 당면은 불려 2~3cm로 썰고, 두부는 으깬다.",
+      "채소·고기·쌀가루·당면에 선지를 섞고 소금·후추로 양념해 소를 만든다.",
+      "창자 한쪽을 실로 묶고 깔때기로 소를 채운 뒤 끝을 묶는다. 너무 꽉 채우면 삶는 동안 터지므로 낙낙하게 넣는다.",
+      "끓는 물에 넣어 삶거나 찜통에 30분쯤 찐다. 꼬챙이로 찔러 맑은 물이 나오면 다 익은 것.",
+      "썰어 새우젓 양념장에 찍어 먹고, 국밥은 돼지 사골 국물에 순대와 머릿고기·내장을 넣어 끓여 낸다."
+    ],
+    src: [{
+      t: "db", name: "디지털용인문화대전 「백암장의 명물, 백암순대」",
+      detail: "집필 정현미. 참고문헌 『한국의 음식용어』(윤서석, 민음사, 1995), 『전통지식모음집』 생활문화편(농촌진흥청, 1997).",
+      url: "https://yongin.grandculture.net/yongin/toc/GC00902612"
+    }],
+    memo: "찾아볼 검색어 — 백암장 오일장 1·6일 / 용인 백암순대 1940년대 중앙옥 / 함경도 순대"
+  },
+  {
+    id: "gaeseong-bossam", name: "개성 보쌈김치(쌈김치)", region: "경기·인천", where: "경기 개성(옛 황해도) · 서울·경기 반가", cat: "김치·절임·젓갈",
+    echo: "절인 배추잎에 소를 넣어 보자기처럼 싸고 조기젓국으로 간한다. 배·밤·대추·잣·낙지·전복이 단맛과 감칠맛을 대신한다.",
+    ing: ["개성배추(또는 서울배추)", "무", "미나리·갓·쪽파", "배", "밤·대추·잣", "석이·표고", "낙지·전복", "고춧가루", "젓갈", "마늘·생강", "조기젓국"],
+    steps: [
+      "배추는 연한 잎을 잘라 절이고, 줄거리는 3cm로 썰어 절인다.",
+      "무·사과·배는 납작하게, 밤·대추는 채 썰고 잣·미나리·파·마늘·생강·실고추·새우젓을 넣어 소를 만든다.",
+      "그릇 밑에 절인 배추잎을 깔고 배추 줄기를 세워 꽃봉오리 모양 틀을 만든 뒤 사이사이에 소와 밤·대추·무·과일을 넣는다.",
+      "배춧잎을 오므려 보자기 싸듯 싸서 항아리에 하나씩 담고 조기젓국을 부어 익힌다.",
+      "개성에서는 ‘보쌈’이라는 말을 피해 ‘쌈김치’라고 부른다."
+    ],
+    src: [{
+      t: "db", name: "한국민속대백과사전 「보쌈김치」",
+      detail: "집필 박채린, 2020-07-17 수정. 참고 조선요리제법(방신영, 한성도서, 1934), 지역토속김치종합조사보고서(세계김치연구소, 2016), 보쌈김치는 어떤 것(조선일보, 1924-11-09).",
+      url: "https://folkency.nfm.go.kr/topic/detail/7676"
+    }, {
+      t: "db", name: "한국민족문화대백과사전 「보쌈김치」",
+      detail: "집필 이효지(한양대 조리학), 1995년·2023-02-07 최종수정. 참고문헌 『한국식품문화사』(이성우, 교문사, 1985).",
+      url: "https://encykorea.aks.ac.kr/Article/E0023454"
+    }],
+    memo: "찾아볼 검색어 — 개성배추 / 쌈김치 / 조기젓국 김치 / 박세당 서계 종가 보쌈김치"
+  },
+  {
+    id: "dongchimi", name: "동치미", region: "경기·인천", where: "서울·경기 · 북쪽은 평양식", cat: "김치·절임·젓갈",
+    echo: "소금물만으로 담가 삭히는 가장 오래된 김치의 기본형. 배·유자·청각·생강·고추가 향을 내고, 단맛은 무와 배에서 온다.",
+    ing: ["무", "소금", "고추", "파", "마늘", "생강", "청각", "(평양식) 고추·생강·청각만"],
+    steps: [
+      "작고 연한 무를 깨끗이 씻어 소금에 절여 항아리에 담는다.",
+      "담을 때 무 한 켜마다 고추·파·마늘을 숭숭 썰어 고명으로 뿌려 켜켜이 넣는다.",
+      "무 절인 소금물은 찌꺼기를 가라앉혀 윗물만 체에 밭쳐 붓고, 냉수를 무가 잠기게 부어 간을 조금 심심하게 맞춘다.",
+      "무거운 돌을 눌러 뚜껑을 꼭 덮어 익힌다. 국물이 맑아야 좋고, 얼리지 않는다.",
+      "평양식은 파·마늘을 넣지 않고 고추·생강·청각만 넣어 국물을 맑게 한다."
+    ],
+    src: [{
+      t: "old", name: "한국전통지식포탈 전통식품 「동치미」 — 출전 『조선무쌍신식요리제법』",
+      detail: "이용기(李用基) 저, 1936년, 디지털한글박물관 소장본. 원문 ‘동침이(冬葅 冬沈)’와 번역, 평양 지역 특징 수록.",
+      url: "https://koreantk.com/ktkp2014/kfood/kfood-view.view?foodCd=105087&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 동치미 시의전서 / 동침(冬沈) / 평양 동치미 / 겨울 동치미 국수"
+  },
+  {
+    id: "cheongeo-jeot", name: "청어젓(비웃젓)", region: "경기·인천", where: "서울·경기 해안·어물전", cat: "김치·절임·젓갈",
+    echo: "청어를 소금만으로 절여 겨울을 나게 한 저장 식품. 젓갈의 짠 감칠맛이 김치와 나물의 간을 대신한다.",
+    ing: ["청어", "소금(왕소금)"],
+    steps: [
+      "청어의 비늘을 긁고 아가미 밑으로 내장을 꺼내 씻는다.",
+      "체에 건져 물기를 뺀 뒤 아가미 속에 소금을 가득히 넣는다.",
+      "항아리에 청어를 깔고 소금을 하얗게 덮는 것을 여러 켜 반복하고, 맨 위에 소금을 넉넉히 뿌려 돌로 누른다.",
+      "잘 싸매어 꼭 덮고 서늘한 곳에 둔다.",
+      "2~3일 뒤 소금물을 끓여 식혀 붓고 꼭 봉한다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「청어젓(비웃젓)」",
+      detail: "『한국의 전통향토음식 2 — 서울·경기도』(교문사, 2008) 수록 레시피. 한국전통지식포탈 제공.",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10001302&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 비웃젓 / 청어젓 담그기 / 경기 서해안 젓갈"
+  },
+  {
+    id: "jeyuk-jeonya", name: "제육저냐", region: "경기·인천", where: "서울·경기 반가·큰상", cat: "전·적·반찬",
+    echo: "기름기 없는 돼지고기를 삶아 눌러 얇게 저민 뒤 묽은 밀가루 반죽에 부쳐 낸다. 고기 자체의 육즙과 기름이 맛을 낸다.",
+    ing: ["돼지고기(기름기 없는 부위)", "밀가루", "물", "소금", "식용유"],
+    steps: [
+      "기름기 없는 돼지고기를 삶아 눌러 얇게 저민다.",
+      "밀가루에 물과 소금을 넣고 잘 풀어 반죽물을 만든다.",
+      "달군 팬에 기름을 두르고 반죽물을 한 국자 떠 놓고 편 다음 고기 몇 조각을 얹고 다시 반죽을 발라 뒤집어 지진다.",
+      "노릇하게 익으면 먹기 좋게 썰어 낸다. 큰 상에는 네 모서리만 도려내고 여러 장 괴어 쓴다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「제육저냐」",
+      detail: "『한국의 전통향토음식 2 — 서울·경기도』(교문사, 2008) 수록. 부식류 > 전류 > 누름적(산적) > 육류.",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10001220&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 저냐 뜻 / 제육저냐 / 조선 반가 전 요리"
+  },
+  {
+    id: "ganghwa-sunmu", name: "강화 순무김치(순무섞박지)", region: "경기·인천", where: "인천 강화군 · 강화도", cat: "김치·절임·젓갈",
+    echo: "수분이 적은 순무는 황태·다시마·멸치 육수와 새우젓으로 익힌다. 순무의 겨자향과 여린 잎, 갓의 알싸함이 양념을 대신한다.",
+    ing: ["강화 순무(여린 잎 포함)", "고춧가루", "마늘", "생강", "새우젓", "양파", "쪽파", "갓", "생새우", "황태·다시마·멸치 육수", "밴댕이젓(철따라)"],
+    steps: [
+      "순무는 알맞게 썰어 소금에 절인다. 여린 이파리는 함께 넣기도 한다.",
+      "황태·다시마·멸치로 육수를 낸다. 순무는 수분이 거의 없어 육수가 있어야 제대로 익고 시원한 맛이 난다.",
+      "새우젓·고춧가루·마늘·생강으로 양념을 만들고 쪽파·갓·양파를 준비한다.",
+      "절인 순무에 양념과 채소를 버무리고 육수를 부어 익힌다.",
+      "갓 담그면 순무 맛이 강하고, 익으면 제맛이 난다. 5월 밴댕이 철에는 밴댕이젓을 넣어 담그기도 한다."
+    ],
+    src: [{
+      t: "db", name: "한국관광공사 대한민국 구석구석 「강화에서만 맛볼 수 있는 알싸한 가을의 맛, 강화순무」",
+      detail: "2020년 10월 갱신 여행 기사. 강화순무의 유래와 순무김치 재료·육수 쓰는 이유, 순무전·순무묵·강화삼합 소개.",
+      url: "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=93ea2299-92e0-4da7-b015-4890735abe7a"
+    }],
+    memo: "찾아볼 검색어 — 순무섞박지 / 강화 순무 콜웰 / 순무 동치미"
+  },
+
+  /* ───────── 충북 ───────── */
+  {
+    id: "olgaengi", name: "올갱이국(다슬기국)", region: "충북", where: "충북 영동 · 청주·옥천·단양 금강권", cat: "국·탕·찌개",
+    echo: "다슬기를 된장 푼 물에 삶아 그 물로 국을 낸다. 부추와 어린 배춧잎, 다슬기살이 국물의 감칠맛을 만들고 된장이 간을 맡는다.",
+    ing: ["다슬기(올갱이) 100g", "부추 100g", "어린 배춧잎 100g", "된장 2큰술", "물 1.2L", "고춧가루 1/2작은술", "다진 파 1큰술", "다진 마늘 1/2큰술", "소금 약간"],
+    steps: [
+      "다슬기는 깨끗이 씻어 물에 된장을 풀어 삶는다.",
+      "다슬기를 건져 바늘로 다슬기살을 빼 놓는다.",
+      "부추는 3~5cm로 썰어 다슬기 삶은 물에 넣고 끓인다.",
+      "국이 끓으면 어린 배춧잎을 손으로 찢어 넣고 양념과 다슬기살을 넣어 한소끔 더 끓인다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「다슬기국(올갱이국, 고딩이국)」",
+      detail: "원출처: 영동군농업기술센터·영동군생활개선회 향토음식연구회, 『감고을 영동의 우리 맛 발자취』(2003). 『한국의 전통향토음식 4 — 충청북도』(교문사, 2008) 104쪽 수록.",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10000055&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 올갱이국 영동 / 다슬기 해감 / 충북 향토음식 올갱이국밥"
+  },
+  {
+    id: "insam-megi", name: "인삼메기탕", region: "충북", where: "충북 · 인삼 산지", cat: "국·탕·찌개",
+    echo: "메기를 된장 푼 물에 인삼·대추·황기·밤과 함께 끓인 보양탕. 약재의 단맛이 설탕을 대신하고 된장이 비린내를 잡는다.",
+    ing: ["메기", "인삼", "대추", "황기", "마른 고추", "밤", "대파", "된장", "통깨", "소금·후춧가루"],
+    steps: [
+      "메기는 내장을 제거하고 깨끗이 손질해 두 토막 낸다.",
+      "밤은 껍질을 벗겨 2등분하고 대파는 어슷하게 썬다.",
+      "물에 된장을 풀어 체에 곱게 걸러 준비한다.",
+      "냄비에 인삼·대추·황기·마른 고추·밤을 담고 된장 국물을 부은 다음 메기를 넣어 끓인다.",
+      "메기가 어느 정도 익으면 어슷 썬 파와 통깨를 넣고 소금·후춧가루로 간한다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「인삼메기탕」",
+      detail: "『한국의 전통향토음식 4 — 충청북도』(교문사, 2008). 레시피 해설에 『산림경제』·『규합총서』의 메기 조리 기록을 함께 인용.",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10000058&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 규합총서 메기 고추장 / 인삼메기탕 / 충북 보양식"
+  },
+
+  /* ───────── 충남 ───────── */
+  {
+    id: "byeongcheon-sundae", name: "병천순대 · 아우내장국밥", region: "충남", where: "충남 천안시 동남구 병천면 (아우내장)", cat: "국밥·탕반",
+    echo: "가늘고 부드러운 소창에 선지·찹쌀·들깨·채소를 채우고, 기름을 걷어낸 돼지 사골 국물에 끓인다. 새우젓·들깨가루가 간을 맡는다.",
+    ing: ["돼지 소창", "선지", "찹쌀·들깨", "양파·양배추·대파", "당면", "마늘·부추·생강", "돼지 사골", "새우젓", "들깨가루", "소금"],
+    steps: [
+      "돼지 소창을 소금과 밀가루로 안팎을 깨끗이 씻는다.",
+      "당면은 불려 2~3cm로 썰고 양파·양배추·파는 잘게 다진다.",
+      "선지에 당면·채소·다진 마늘·파·생강·소금을 넣고 버무려 소를 만든다.",
+      "창자 한쪽을 실로 묶고 깔때기로 소를 채운 뒤 끝을 묶어 약한 불에서 삶는다.",
+      "돼지 뼈는 핏물을 빼고 파·양파·생강을 넣어 푹 고아 육수를 내고 뜬 기름을 걷는다.",
+      "뚝배기에 육수를 넣고 순대·삶은 돼지머리·내장을 넣어 팔팔 끓여 새우젓·다진 양념·깍두기·들깨가루와 함께 낸다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「병천순대」",
+      detail: "집필 정혜경(호서대 교수), 2022년·2023-08-26 최종수정. 참고 농촌진흥청 『한국의 전통 향토 음식 5 — 충청남도』(교문사, 2008), 한복진 『우리 음식의 맛을 만나다』(서울대출판문화원, 2009).",
+      url: "https://encykorea.aks.ac.kr/Article/E0080007"
+    }, {
+      t: "db", name: "디지털천안문화대전 「아우내장 국밥」",
+      detail: "집필 이성옥. 만드는 법과 아우내장의 내력, 1968년 청화집 간판 등 기록.",
+      url: "https://cheonan.grandculture.net/cheonan/toc/GC04501950"
+    }],
+    memo: "찾아볼 검색어 — 아우내장 / 병천순대 소창 / 순대의 기원 음식디미방 개쟝 / 시의전서 도야지순대"
+  },
+  {
+    id: "hobak-beombeok", name: "호박범벅", region: "충남", where: "충남 · 경기·충청 (대전 등)", cat: "밥·죽·떡",
+    echo: "늙은 호박을 삶아 으깨고 팥·강낭콩·차조·찹쌀가루를 넣어 되직하게 끓인다. 호박의 자연 단맛과 소금만으로 간을 한다.",
+    ing: ["늙은 호박 2kg(1/2개)", "찹쌀가루 400g(4컵)", "팥 210g(1컵)", "차조가루 1컵", "강낭콩 200g(1컵)", "밀가루 50g(1/3컵)", "물 2L(10컵)", "소금 4작은술"],
+    steps: [
+      "호박은 껍질을 벗기고 씨를 긁어 내어 적당한 크기로 썬다.",
+      "강낭콩은 물에 불리고 팥은 깨끗이 씻어 삶는다.",
+      "냄비에 호박을 넣고 물을 부어 끓인다.",
+      "호박이 익으면 으깬 뒤 불린 강낭콩과 삶은 팥을 넣어 같이 끓인다.",
+      "차조가루를 넣어 끓이고 소금을 약간 넣는다.",
+      "찹쌀가루를 조금씩 넣어 가며 저어 주고, 농도를 진하게 하려면 밀가루를 넣는다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「호박범벅」",
+      detail: "『한국의 전통향토음식 5 — 충청남도』(교문사, 2008) 70쪽. 조리시연 김찬화(대전 서구 월평동).",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10000237&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 범벅 뜻 / 호박범벅 / 구황음식 범벅"
+  },
+  {
+    id: "gaegukji", name: "게국지", region: "충남", where: "충남 태안·서산 해안", cat: "김치·절임·젓갈",
+    echo: "먹고 남은 게장 국물(게국)에 절인 배추·무청·늙은 호박을 버무려 담근 김치. 게와 새우의 단맛이 설탕 없이 깊은 맛을 낸다.",
+    ing: ["배추·무청·무", "늙은 호박", "게장 국물(또는 젓갈 국물)", "게·새우", "고춧가루·생고추", "마늘·파·양파", "소금"],
+    steps: [
+      "배추와 무를 가볍게 절여 큼직하게 썰고 무청과 늙은 호박을 준비한다.",
+      "게장 국물이나 젓갈에 버무리면서 다진 해산물·마늘·고춧가루를 집안 방식대로 더한다.",
+      "용기에 담아 맛을 들인 뒤 먹을 만큼 덜어 뚝배기에 끓인다.",
+      "끓일 때 물이나 쌀뜨물을 붓고, 배추·무청이 부드러워지고 호박이 무르면 완성.",
+      "예전에는 밥을 짓는 가마솥에 뚝배기를 넣어 밥 뜸과 함께 익혔다."
+    ],
+    src: [{
+      t: "media", name: "쿡앤셰프 「꽃게탕인 줄 알았던 게국지, 본래는 태안의 김치였다」",
+      detail: "2026-11-03 게재. 게국지의 명칭 유래·지역 조리 방식·태안 음식점 사례까지 정리한 업계지 기사.",
+      url: "https://cooknchefnews.com/news/view/1065593455704625"
+    }],
+    memo: "찾아볼 검색어 — 게국지 어원 / 태안 게장국물 김치 / 안면도 게국지"
+  },
+  {
+    id: "cheonggukjang", name: "청국장(전국장)", region: "전국", where: "전국 · 특히 충청·경기", cat: "장류·발효",
+    echo: "푹 삶은 콩을 짚에 싸 따뜻한 방에 2~3일 띄워 실(絲)이 생기게 한다. 마늘·생강·고춧가루·소금만 섞어 찧는다.",
+    ing: ["콩", "볏짚", "소금", "마늘", "생강", "굵은 고춧가루", "(찌개) 두부·고기·고추"],
+    steps: [
+      "콩을 푹 삶아 질그릇에 담고 짚으로 싸서 따뜻한 방에 둔다.",
+      "납두균이 번식해 진(실)이 생기면 잘 뜬 것이다. 볏짚의 균 활성에 따라 맛이 달라진다.",
+      "잘 뜬 콩이 식기 전에 소금·마늘·고춧가루·파를 넣고 절구에 잠깐 찧어 단지에 담는다.",
+      "주로 고기·두부·고추를 넣고 끓여 찌개로 먹는다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「청국장」",
+      detail: "집필 윤덕인(관동대 식품학), 1995년·2023-02-07 최종수정. 『증보산림경제』(1760 보강)의 제법과 『조선요리법』(조자호, 1939)을 함께 인용.",
+      url: "https://encykorea.aks.ac.kr/Article/E0056286"
+    }, {
+      t: "old", name: "한국전통지식포탈 전통식품 「청국장, 청국장가루, 청국장국」 — 출전 『농정회요』",
+      detail: "최한기(崔漢綺) 편찬, 1830년경, 국립중앙도서관 소장본. ‘수시장법(水豉醬法)’ 원문과 번역.",
+      url: "https://koreantk.com/ktkp2014/kfood/kfood-view.view?foodCd=121932&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 증보산림경제 전국장 / 청국장 띄우기 / 청국장찌개"
+  },
+
+  /* ───────── 전북 ───────── */
+  {
+    id: "jeonju-kongnamul", name: "전주 콩나물국밥", region: "전북", where: "전북 전주시 (남부시장·팔달로)", cat: "국밥·탕반",
+    echo: "콩나물 삶은 물에 멸치·다시마·무 육수를 합하고 새우젓국으로 간한다. 설탕 없이 콩나물의 시원함과 묵은지의 깊은 맛으로 승부한다.",
+    ing: ["콩나물(전주 쥐눈이콩)", "밥", "멸치·다시마·무", "새우젓국", "대파", "신김치(묵은지)", "고춧가루", "깨소금", "달걀", "오징어(데친 것)"],
+    steps: [
+      "콩나물을 손질해 끓는 물에 소금을 약간 넣고 삶아 건지고 국물은 따로 둔다.",
+      "삶은 콩나물에 갖은 양념으로 밑간한다.",
+      "멸치·다시마·무를 끓인 육수와 콩나물 삶은 물을 합해 뚝배기에 붓고 밥·콩나물 무침·새우젓국을 넣어 끓인다.",
+      "끓어오르면 대파와 신김치, 깨소금, 고춧가루, 데친 오징어를 넣는다.",
+      "달걀은 넣어 끓이거나 수란으로 내기도 한다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「전주콩나물국밥」",
+      detail: "집필 송영애(전주대 연구교수), 2022년·2024-07-05 최종수정. 참고 농촌진흥청 『한국의 전통향토음식 — 전라북도』(교문사, 2008), 『전주음식 먹거리 식담록』(2022). 1929년 『별건곤』 제24호 ‘탁백이국’ 기록 인용.",
+      url: "https://encykorea.aks.ac.kr/Article/E0080033"
+    }],
+    memo: "찾아볼 검색어 — 탁백이국 / 별건곤 전주명물 / 전주 콩나물국밥 끓이는 방식·마는 방식"
+  },
+  {
+    id: "jipjang", name: "집장(즙장)", region: "전북", where: "전북 고창·전주 일대", cat: "장류·발효",
+    echo: "메주가루에 보리·엿기름·찹쌀죽과 절인 채소를 섞어 아랫목에서 하루~닷새 삭힌 속성장. 엿기름의 당화가 단맛을 낸다.",
+    ing: ["메주(콩 1말)", "겨 5되", "소금", "밀가루·누룩 각 5홉", "나물 1동이", "(고창식) 보릿가루·엿기름·찹쌀·고춧잎·무·마늘·고춧가루"],
+    steps: [
+      "나물 1동이에 메주 1말, 소금 2되, 밀가루와 누룩 각 5홉을 섞는다.",
+      "알맞은 그릇에 단단히 싸 두엄에 넣었다가 7일 뒤에 쓴다.",
+      "메주를 만드는 법은 콩을 쑬 때 겨를 위에 얹어 쪄서 찧어 단단히 쥐어 띄우고, 말려 어레미로 쳐서 툼툼한 죽처럼 만든 뒤 소금을 알맞게 넣고 나물을 간해 켜켜이 넣는다.",
+      "(고창식) 찹쌀죽이 한 김 나가면 보리떡가루·고춧가루·엿기름가루·절인 무·고춧잎을 넣고 버무려 소금으로 간해 항아리에 2/3만 담고 서늘한 곳에서 5일가량 익힌다."
+    ],
+    src: [{
+      t: "old", name: "한국전통지식포탈 전통식품 「집장」 — 출전 『주방문』",
+      detail: "저자 미상, 17세기 말, 서울대학교 규장각한국학연구원 소장본. 원문 ‘즙디히(汁醬)’와 번역.",
+      url: "https://koreantk.com/ktkp2014/kfood/kfood-view.view?foodCd=103219&tempLang=ko"
+    }, {
+      t: "db", name: "디지털고창문화대전 「집장」",
+      detail: "집필 우자원. 고창식 집장의 재료와 담그는 법, 인터뷰(고창읍 주민 김옥희 외, 2010-03-27).",
+      url: "https://gochang.grandculture.net/gochang/toc/GC02801467"
+    }],
+    memo: "찾아볼 검색어 — 즙장 / 즙디히 / 전주집장 흑장·채장 / 집장 12시간"
+  },
+  {
+    id: "jeonju-bibimbap", name: "전주비빔밥", region: "전북", where: "전북 전주시 · 시도무형유산(2008-10-06)", cat: "밥·죽·떡",
+    echo: "사골육수로 밥을 짓고 콩나물·황포묵·육회·찹쌀고추장·참기름으로 비빈다. 단맛은 배즙과 찹쌀고추장에서 오고 설탕은 쓰지 않는다.",
+    ing: ["쌀", "사골육수", "콩나물(쥐눈이콩)", "황포묵", "쇠고기 우둔살", "찹쌀고추장", "참기름", "달걀", "시금치·고사리·표고·도라지·애호박·무·오이·당근", "잣·밤·은행·호두·다시마튀각"],
+    steps: [
+      "사골을 우려낸 물에 밥을 고슬고슬하게 짓는다.",
+      "쇠고기는 우둔살을 가늘게 채 썰어 배즙·꿀·참기름·깨소금·마늘·파·생강즙·잣가루·후추로 찹쌀고추장에 무친다.",
+      "콩나물은 5cm로 기른 것을 소금 넣은 끓는 물에 삶아 찬물에 헹구고 소금·참기름·마늘·파·깨소금에 무친다.",
+      "표고는 채 썰어 재래간장·깨소금·참기름에 무쳐 볶고, 고사리·도라지·애호박·무·오이·당근도 각각 양념해 볶거나 무친다.",
+      "황포묵은 얇게 썰고 달걀은 황백지단을 부쳐 곱게 채 썬다.",
+      "유기그릇에 밥을 담고 채소를 색 맞춰 올린 뒤 가운데에 육회를 얹고 잣·밤·은행·호두·다시마튀각을 고명으로 올린다.",
+      "콩나물맑은국과 나박김치를 곁들인다. 먹는 사람이 고추장을 넣어 비벼 먹는다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「전주비빔밥」",
+      detail: "집필 서혜경(전주대 조리학), 1995년·2023-02-07 최종수정. 재료 30여 가지와 콩나물국·황포묵 이야기.",
+      url: "https://encykorea.aks.ac.kr/Article/E0049662"
+    }, {
+      t: "db", name: "한국민족문화대백과사전 「전통음식(전주비빔밥)」",
+      detail: "집필 송영애(전주대 연구교수), 2022년·2025-04-21 최종수정. 2008-10-06 전라북도 시도무형유산 지정, 보유자 김년임의 조리법.",
+      url: "https://encykorea.aks.ac.kr/Article/E0080030"
+    }],
+    memo: "찾아볼 검색어 — 전주콩나물비빔밥 / 찹쌀고추장 / 황포묵 / 김년임 보유자"
+  },
+
+  /* ───────── 전남·광주 ───────── */
+  {
+    id: "naju-gomtang", name: "나주곰탕", region: "전남·광주", where: "전남 나주시 금성관 앞 곰탕 거리", cat: "국밥·탕반",
+    echo: "뼈 없이 고기만 오래 고아 맑은 국물을 낸다. 양지·사태·목살의 감칠맛이 진하고, 토렴으로 밥알에 국물을 배게 한다.",
+    ing: ["소뼈", "쇠고기(사태·양지머리) 150g", "무 200g", "양파 50g", "대파 35g", "마늘 15g", "달걀 1개", "다진 마늘·고춧가루·소금·참기름·통깨"],
+    steps: [
+      "소뼈를 물에 넣고 오랫동안 끓인 다음 물을 따라 놓는다.",
+      "소뼈에 다시 물을 붓고 하얀 국물이 나올 때까지 2~3회 푹 곤다. 두 물을 합해 국물로 쓴다.",
+      "국물에 쇠고기·무·양파·대파·마늘을 넣고 끓인다.",
+      "고기가 익으면 건져 얇게 썰고 남은 대파는 송송 썬다.",
+      "국물이 충분히 우러나면 면포에 걸러 맑은 국물을 만든다.",
+      "달걀은 황백지단을 부쳐 가늘게 채 썬다.",
+      "그릇에 국물을 담고 고기·대파·지단·다진 마늘·고춧가루·참기름·통깨를 고명으로 얹고 소금을 곁들인다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 농식품 올바로 「나주곰탕」",
+      detail: "원출처: 농촌진흥청 농촌영양개선연수원(현 농촌자원개발연구소) 『한국의 향토음식』(1994), 나주시 『나주 향토음식의 발자취』(2005). 조리시연 김지현(광주 북구 오치2동).",
+      url: "https://www.nics.go.kr/food/kfi/tfSrch08/view?menuId=PS03520&tfcode=92099"
+    }],
+    memo: "찾아볼 검색어 — 나주곰탕 토렴 / 나주 3대 별미 / 곰탕 ‘고다’ 어원"
+  },
+  {
+    id: "kkombak-muchim", name: "꼬막무침", region: "전남·광주", where: "전남 벌교·순천만 일대", cat: "전·적·반찬",
+    echo: "꼬막을 껍데기가 벌어지기 전에 데쳐 양념장만 얹는다. 조개 자체의 단맛과 바다 향이 그대로 살아 설탕이 필요 없다.",
+    ing: ["꼬막", "소금물(해감용)", "양념장(간장·고춧가루·마늘·파·깨소금·참기름 등)"],
+    steps: [
+      "꼬막은 문지르며 씻은 후 소금물에 2시간 담가 해감을 뺀다.",
+      "분량의 재료를 섞어 양념장을 만든다.",
+      "끓는 물에 꼬막을 넣고 불을 줄이고 저어 가며 껍데기가 벌어지기 전에 건져 체에 밭친다.",
+      "껍데기는 한쪽만 제거해 접시에 꼬막살이 위로 향하게 담는다.",
+      "양념장을 조금씩 얹어 낸다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「꼬막무침」",
+      detail: "『한국의 전통향토음식 7 — 전라남도』(교문사, 2008). 부식류 > 회류 > 무침 > 어패류.",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10001636&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 벌교 꼬막 / 꼬막 데치는 시간 / 꼬막무침 양념"
+  },
+  {
+    id: "dolsan-gatkimchi", name: "여수 돌산갓김치", region: "전남·광주", where: "전남 여수시 돌산읍", cat: "김치·절임·젓갈",
+    echo: "돌산갓을 4~5시간 절이고 찹쌀죽·멸치액젓·생새우·마늘·생강으로 버무린다. 갓의 알싸한 향과 젓갈의 감칠맛이 간을 세운다.",
+    ing: ["돌산갓", "파", "당근", "물고추", "마늘", "생강", "멸치액젓", "생새우", "소금", "찹쌀가루"],
+    steps: [
+      "갓을 깨끗이 씻어 4~5시간 소금에 절인다.",
+      "갓을 절이는 동안 찹쌀로 죽을 쑤고 고춧가루·마늘·멸치액젓·생새우·생강을 약간의 물과 함께 간다.",
+      "파와 당근은 채 썬다.",
+      "절인 갓에 파·당근·찹쌀죽·물고추·갖은 양념을 넣고 버무린다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「여수돌산갓김치」",
+      detail: "집필 서해숙, 2022년·2026-08-27 최종수정. 지리적 표시 등록(여수 돌산 갓 제67호·갓김치 제68호) 경위 포함.",
+      url: "https://encykorea.aks.ac.kr/Article/E0080025"
+    }, {
+      t: "db", name: "디지털여수문화대전 「돌산갓김치」",
+      detail: "집필 옥승현. 돌산갓의 품종·재배 조건과 만드는 법.",
+      url: "https://yeosu.grandculture.net/yeosu/toc/GC01301725"
+    }],
+    memo: "찾아볼 검색어 — 돌산갓 만생평경대엽 / 여수 갓김치 지리적표시 / 갓김치 숙성"
+  },
+  {
+    id: "hongeo-ae", name: "홍어애국(홍어애탕)", region: "전남·광주", where: "전남 목포·신안 흑산도 · 광주", cat: "국·탕·찌개",
+    echo: "홍어 내장(애)을 미역·된장과 함께 끓여 암모니아를 날리고 깊은 감칠맛만 남긴다. 삭힌 홍어 특유의 향이 국물의 맛이 된다.",
+    ing: ["홍어 내장(애)", "홍어 껍질", "미역", "된장", "연한 보리싹(또는 부추)", "소금"],
+    steps: [
+      "미역을 불려 소금물에 씻는다.",
+      "홍어 애를 된장에 버무려 준비한다.",
+      "냄비에 물을 붓고 홍어 애·껍질·미역을 넣어 끓인다.",
+      "끓이는 동안 암모니아가 공기 중으로 날아가 냄새가 심하지 않고, 연한 보리싹이나 부추를 넣어 마무리한다."
+    ],
+    src: [{
+      t: "db", name: "디지털광주문화대전 「홍어요리」",
+      detail: "집필 김정옥. 홍어회·홍어찜·홍어삼합과 함께 홍어애탕(홍어애국)의 재료와 조리법 수록. 참고 『광주의 전통음식』(광주광역시립민속박물관, 1998).",
+      url: "https://gwangju.grandculture.net/gwangju/seogu/toc/GC60004248"
+    }],
+    memo: "찾아볼 검색어 — 홍어애 / 홍어삼합 / 목포 홍어애국"
+  },
+
+  /* ───────── 경북 ───────── */
+  {
+    id: "andong-ganmyeolchi", name: "안동 간고등어", region: "경북", where: "경북 안동시 (어물전·임동 채거리장)", cat: "전·적·반찬",
+    echo: "내륙이라 생선이 귀해 고등어를 왕소금에 절여 오래 두고 먹었다. 소금 절임이 감칠맛을 만들고, 굽기·찜·찌개로 간을 맞춘다.",
+    ing: ["고등어", "왕소금"],
+    steps: [
+      "고등어 배를 갈라 내장을 제거하고 물로 씻는다.",
+      "왕소금을 뱃속에 듬뿍 쳐서 2마리를 ‘한 손’씩 끼워 숙성시킨다.",
+      "전통 조리법은 굽기·찜·찌개다. 굽기는 적쇠에 올려 숯불에 굽는다.",
+      "찜은 토막 내 그릇에 담아 가마솥 밥솥 안에 넣어 익히고, 찌개는 무 같은 채소를 넣고 양념해 익힌다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「안동간고등어」",
+      detail: "집필 배영동(안동대 교수), 2022년·2023-10-08 최종수정. 참고 배영동, 「안동지역 간고등어의 소비전통과 문화상품화 과정」(《비교민속학》 31, 2006).",
+      url: "https://encykorea.aks.ac.kr/Article/E0080004"
+    }],
+    memo: "찾아볼 검색어 — 간잽이 고등어 / 영덕-안동 보부상 / 안동 제례 간고등어"
+  },
+  {
+    id: "andong-sikhye", name: "안동식혜", region: "경북", where: "경북 안동 · 예천 맛질", cat: "음청",
+    echo: "밥에 무·생강즙·고춧가루물을 넣고 엿기름물로 삭힌다. 단맛은 엿기름의 당화에서만 나오고, 무와 생강이 칼칼함을 더한다.",
+    ing: ["찹쌀(또는 멥쌀·차조·조·수수)", "엿기름", "무", "생강", "고춧가루", "잣·밤·고구마(고명)"],
+    steps: [
+      "찹쌀이나 멥쌀을 씻어 불리고 엿기름가루에 물을 부어 주물러 체에 밭쳐 둔다.",
+      "찹쌀을 쪄서 더울 때 맑은 엿기름물에 버무린다.",
+      "채 썰거나 깍둑썰기한 무와 생강즙을 섞고, 고춧가루를 우린 물을 섞어 항아리에 담는다.",
+      "담요로 싸 급히 삭히거나 온돌방 윗목에서 21시간, 또는 차가운 곳에 2~3일 둔다.",
+      "차게 두고 먹을 때 밤이나 고구마를 무처럼 썬 것과 잣을 띄운다. 설탕은 원래 넣지 않는다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「안동식혜」",
+      detail: "집필 한복진, 2010년·2023-02-07 최종수정. 참고 『경남도의 식생활문화』(윤숙경, 신광출판사, 2000).",
+      url: "https://encykorea.aks.ac.kr/Article/E0068243"
+    }, {
+      t: "db", name: "디지털안동문화대전 「안동식혜」",
+      detail: "집필 박동철. 어식혜·소식혜에서 파생된 내력과 집집의 만드는 법, 백식혜 기록.",
+      url: "https://andong.grandculture.net/andong/toc/GC02402220"
+    }],
+    memo: "찾아볼 검색어 — 안동식혜 무식혜 / 어식혜 / 점주·감주와의 차이"
+  },
+
+  /* ───────── 부산·경남 ───────── */
+  {
+    id: "busan-dwaeji", name: "부산 돼지국밥", region: "부산·경남", where: "부산 서구 토성동·부산진구 서면 ‘돼지국밥 골목’", cat: "국밥·탕반",
+    echo: "돼지 사골을 우려낸 육수에 편육을 넣고 고춧가루 양념·새우젓·부추로 간한다. 부산식은 곰탕처럼 맑은 국물이다.",
+    ing: ["돼지 사골(갈비뼈·등뼈)", "돼지고기(앞다릿살 등)", "무", "밥", "고춧가루 양념", "새우젓", "부추", "깍두기·양파·풋고추"],
+    steps: [
+      "돼지고기와 무를 밑간해 중불에 볶는다.",
+      "돼지 사골(다리뼈)을 고아 낸 육수를 부어 삶는다.",
+      "뚝배기에 밥과 삶은 돼지고기를 한입 크기로 썰어 넣고 육수로 토렴한다.",
+      "고춧가루 등으로 만든 다진 양념을 넣고, 기호에 따라 새우젓·부추 겉절이를 더한다.",
+      "양파·풋고추·마늘·깍두기를 곁들이고 소량의 소면을 넣기도 한다."
+    ],
+    src: [{
+      t: "db", name: "부산역사문화대전 「돼지국밥」",
+      detail: "집필 박종호. 6·25 전쟁과 피란, 미군부대 부산물에서 비롯된 내력과 대구식·밀양식·부산식 구분, 만드는 법. 참고 『부산의 향토음식』(부산광역시, 2009).",
+      url: "https://busan.grandculture.net/busan/toc/GC04210122"
+    }],
+    memo: "찾아볼 검색어 — 부산 돼지국밥 하동집 / 밀양식 대구식 부산식 / 돼지국밥 골목"
+  },
+  {
+    id: "hadong-jaecheop", name: "하동 재첩국", region: "부산·경남", where: "경남 하동군 섬진강 하구", cat: "국·탕·찌개",
+    echo: "재첩을 맹물에 삶아 뽀얀 국물을 면보로 거르고 부추·소금만 넣는다. 조개 국물 자체가 간이 되어 설탕이 들어갈 틈이 없다.",
+    ing: ["재첩", "부추", "소금"],
+    steps: [
+      "재첩을 맹물에 3시간쯤 해감한 뒤 깨끗이 씻는다.",
+      "냄비에 찬물을 붓고 재첩을 넣어 팔팔 끓인다.",
+      "재첩 알맹이를 건져 찬물에 헹군다.",
+      "재첩을 끓인 뽀얀 국물을 면보로 거른다.",
+      "냄비에 국물과 알맹이를 적당히 넣고 중불에서 끓이다가 부추를 넣고 소금으로 간한다."
+    ],
+    src: [{
+      t: "db", name: "디지털하동문화대전 「재첩국」",
+      detail: "집필 한상덕. 섬진강 재첩의 채취·해감과 만드는 법. 참고 하동군청 자료 및 하동재첩 관련 자료.",
+      url: "https://hadong.grandculture.net/hadong/toc/GC03400839"
+    }],
+    memo: "찾아볼 검색어 — 하동 재첩 / 갱조개국 / 재첩국 부추"
+  },
+  {
+    id: "sigeumjang", name: "시금장(등겨장)", region: "부산·경남", where: "경북 영천·경상도 전역", cat: "장류·발효",
+    echo: "보리 등겨(당가리) 덩이를 모깃불에 구워 ‘깨지매기’ 가루를 만들고, 메주 삶은 물·보리밥·풋고추·무와 3일 삭힌다. 재료를 버리지 않는 지혜의 장이다.",
+    ing: ["보리등겨(당가리)", "메주 삶은 물", "보리밥", "풋고추", "무", "소금"],
+    steps: [
+      "보리를 찧고 마지막에 나오는 ‘당가리’에 물을 버무려 주먹 크기 덩이를 만든다.",
+      "여름밤 모깃불에 그 덩이를 넣어 은근하게 구워 ‘깨지매기’를 만든다.",
+      "깨지매기를 찧어 체로 쳐 보드라운 가루로 만든다.",
+      "메주콩을 삶았던 물에 보리밥과 깨지매기 가루를 넣어 버무린다.",
+      "풋고추와 무를 썰어 넣고 하룻밤 지난 뒤 소금을 뿌려 두고, 3일쯤 삭히면 완성."
+    ],
+    src: [{
+      t: "db", name: "디지털영천문화대전 「시금장」",
+      detail: "집필 이은정. 이광순(영천 성내동, 2011년 85세) 인터뷰로 고경면 고도리 새태마을 제법 기록. 참고 『영천의 맛집』(영천시, 2011).",
+      url: "https://yeongcheon.grandculture.net/yeongcheon/toc/GC05102026"
+    }],
+    memo: "찾아볼 검색어 — 시금장 등겨장 / 깨지매기 / 개떡장"
+  },
+
+  /* ───────── 대구 ───────── */
+  {
+    id: "daegu-ttaro", name: "대구 따로국밥(대구육개장)", region: "대구", where: "대구 중구 포정동·전동 일대 노포", cat: "국밥·탕반",
+    echo: "소뼈를 13~14시간 고아낸 국물에 고춧가루·파·부추·마늘을 듬뿍 넣는다. 오래 삶은 파·부추·마늘의 유황화합물이 감미로 변해 매운맛 속에 단맛이 돈다.",
+    ing: ["소 양지머리·사태", "소뼈(사골)", "무", "토란대", "대파", "고춧가루", "참기름(고추기름)", "국간장", "마늘·후춧가루", "숙주·고사리", "밥"],
+    steps: [
+      "소 양지머리와 굵게 썬 무에 물을 붓고 푹 익힌 뒤 고기와 무를 나박썰기한다.",
+      "토란대는 삶아 아린 맛을 빼고 대파도 데쳐 입 크기로 자른다.",
+      "냄비에 참기름과 고춧가루를 넣어 고추기름을 만든다.",
+      "고추기름에 국간장·고춧가루·마늘·후춧가루로 양념한 고기와 토란을 넣고 고기 삶은 육수를 부어 끓인다.",
+      "무·대파를 넣고 소금으로 간한다. 숙주·고사리를 넣기도 한다.",
+      "국과 밥을 따로 내는 것이 ‘따로국밥’이다."
+    ],
+    src: [{
+      t: "db", name: "대구역사문화대전 「대구육개장」",
+      detail: "집필 최태선. 2006년 따로국밥 대구10미 선정, 2012년 대구육개장으로 개칭, 1946년 국일따로국밥 등 노포 기록.",
+      url: "https://daegu.grandculture.net/daegu/toc/GC40005897"
+    }, {
+      t: "db", name: "한국민족문화대백과사전 「따로국밥」",
+      detail: "집필 홍경희(세종대), 1995년·2023-02-07 최종수정. 참고 『대구의 향기』(대구직할시, 1982), 『한국요리문화사』(이성우, 교문사, 1984).",
+      url: "https://encykorea.aks.ac.kr/Article/E0017168"
+    }],
+    memo: "찾아볼 검색어 — 대구탕(代拘湯) / 따로국밥 대구10미 / 고추기름 쇠기름"
+  },
+
+  /* ───────── 강원 ───────── */
+  {
+    id: "gamja-ongsimi", name: "감자옹심이", region: "강원", where: "강원 정선·영월·강릉", cat: "면·수제비",
+    echo: "간 감자의 앙금과 건더기로 반죽해 쫄깃하게 빚고, 멸치·다시마 육수에 채소를 넣는다. 감자 전분의 탄력이 면의 맛을 낸다.",
+    ing: ["감자", "멸치·다시마", "호박·표고버섯·냉이", "김가루·깨소금", "황백지단", "양념장(간장·고춧가루·대파·마늘·풋고추·깨소금·참기름)"],
+    steps: [
+      "감자는 껍질을 벗겨 강판에 갈아 건더기와 앙금을 만든다.",
+      "곱게 간 감자는 자루에 넣어 물을 알맞게 빼고 1시간쯤 가라앉힌 뒤 웃물을 따라 버린다.",
+      "건더기와 앙금을 섞어 반죽해 새알처럼 작고 둥글게 빚는다.",
+      "멸치와 다시마를 1시간 이상 끓여 육수를 낸다.",
+      "육수가 끓으면 옹심이를 넣고, 익어 떠오를 때 채 썬 호박·표고·냉이를 넣어 함께 끓인다.",
+      "그릇에 담고 김가루·깨소금·황백지단을 얹어 낸다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「감자옹심이」",
+      detail: "집필 정혜경, 1995년·2024-05-30 최종수정. 참고 『전통향토음식 용어사전』(농촌진흥청 국립농업과학원, 교문사, 2010), 『강릉시사』(강릉문화원, 1996).",
+      url: "https://encykorea.aks.ac.kr/Article/E0076609"
+    }],
+    memo: "찾아볼 검색어 — 옹심이 새알심 / 감자 앙금 / 강원 감자 구황음식"
+  },
+  {
+    id: "gondre-bap", name: "곤드레밥", region: "강원", where: "강원 정선아리랑시장·강릉", cat: "밥·죽·떡",
+    echo: "말린 곤드레를 불려 삶아 참기름·소금에 무쳐 쌀 위에 얹어 짓는다. 나물 향과 들기름이 밥 자체를 맛있게 만든다.",
+    ing: ["쌀", "곤드레(고려엉겅퀴)", "참기름(들기름)", "소금", "양념장(막장·간장)"],
+    steps: [
+      "봄철 곤드레를 살짝 데쳐 충분히 말린다.",
+      "말린 곤드레는 환풍이 잘되는 곳에 보관하고, 쓸 때 하루 물에 담갔다가 2시간쯤 삶는다.",
+      "솥에 쌀을 안치고 참기름과 소금으로 간한 곤드레나물을 올려 밥을 짓는다.",
+      "곤드레는 향이 강하고 떫으므로 반드시 우려서 쓴다.",
+      "그릇에 담아 간장이나 강원도식 막장 양념장에 비벼 먹는다."
+    ],
+    src: [{
+      t: "db", name: "디지털강릉문화대전 「곤드레밥」",
+      detail: "집필 황재희. 곤드레의 생육과 손질, 만드는 법. 참고 장준근 『산나물 100선』(넥서스 Books, 2003).",
+      url: "https://gangneung.grandculture.net/gangneung/toc/GC00300622"
+    }],
+    memo: "찾아볼 검색어 — 곤드레 고려엉겅퀴 / 정선 곤드레나물밥 / 막장 양념장"
+  },
+  {
+    id: "jeongseon-gatkimchi", name: "정선갓김치", region: "강원", where: "강원 정선 (산간 고랭지)", cat: "김치·절임·젓갈",
+    echo: "갓을 소금에 절여 쪽파·부추·고추·참기름에 무친다. 돌로 눌러 서늘한 곳에 두고 이듬해까지 먹는 산간 저장 김치다.",
+    ing: ["갓", "무청", "쪽파", "부추", "양파", "대파", "붉은 고추·풋고추", "참기름", "소금"],
+    steps: [
+      "물에 굵은 소금을 풀고 갓을 비벼 치대 갓물을 뺀 뒤 항아리에 꼭꼭 눌러 담고 무청을 덮어 절인다.",
+      "쪽파와 부추는 다듬어 씻고, 양파와 대파는 채 썰고, 고추는 곱게 간다.",
+      "절인 갓을 꺼내 물에 여러 번 헹궈 꼭 짜고 먹기 좋은 길이로 썬다.",
+      "양념 재료를 한데 섞어 쪽파·부추와 갓을 넣어 버무리고 마지막에 참기름을 넣는다.",
+      "무거운 돌로 눌러 서늘한 곳에 두고 이듬해까지 먹는다. 썰지 않고 그대로 무쳐 먹는 것이 더 맛있다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「정선갓김치」",
+      detail: "『한국의 전통향토음식 3 — 강원도』(교문사, 2008). 부식류 > 김치류.",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10002695&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 정선 갓 / 강원 겨울 김치 / 갓김치 참기름 무침"
+  },
+  {
+    id: "makguksu", name: "막국수(춘천)", region: "강원", where: "강원 춘천 (소양로 일대)", cat: "면·수제비",
+    echo: "메밀을 막 갈아 즉석에서 틀에 눌러 뽑아 동치미 국물에 말아 먹는다. 김칫국물의 산미와 메밀의 거친 향이 간을 대신한다.",
+    ing: ["메밀가루", "전분", "동치미 국물(또는 김칫국물)", "김치", "오이", "깨소금", "고춧가루"],
+    steps: [
+      "메밀가루에 전분을 섞어 반죽하고 국수틀에 눌러 면발을 뽑아 끓는 물에 삶는다.",
+      "찬물에 헹궈 사리를 만든다.",
+      "김치는 대강 썰고 오이는 어슷썰어 소금에 절였다가 꼭 짠다.",
+      "대접에 사리를 담고 김칫국물을 붓고 김치·오이를 얹어 깨소금·고춧가루를 뿌린다.",
+      "동치미·나박김치처럼 맑은 김치 국물이 좋고, 차게 식힌 육수를 반쯤 섞으면 더 좋다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「막국수」",
+      detail: "집필 윤덕인, 1995년·2023-02-07 최종수정. 참고 『한국민속대관』 2(고려대 민족문화연구소, 1980), 『한국민속종합조사보고서』 향토음식편(문화재관리국, 1984).",
+      url: "https://encykorea.aks.ac.kr/Article/E0017500"
+    }, {
+      t: "db", name: "한국민속대백과사전 「춘천막국수」",
+      detail: "1934년 『매일신보』 막국수[黑麵] 기사, 1967년 『동아일보』 순메밀막국수 기사 등 근거 기록 정리. 2019-04-12 수정.",
+      url: "https://folkency.nfm.go.kr/topic/detail/8098"
+    }],
+    memo: "찾아볼 검색어 — 순메밀막국수 / 막국수 ‘막’ 접두어 / 춘천 막국수 겨울밤 야식"
+  },
+
+  /* ───────── 제주 ───────── */
+  {
+    id: "momguk", name: "몸국", region: "제주", where: "제주 전역 (혼례·상례 집안 행사)", cat: "국·탕·찌개",
+    echo: "돼지고기·뼈·내장·순대를 삶은 육수를 버리지 않고, 불린 모자반을 넣어 끓인다. 신김치와 메밀가루가 간과 걸쭉함을 맡는다.",
+    ing: ["돼지고기·뼈·내장·수애(순대)", "모자반(몸)", "신김치", "메밀가루", "쪽파", "소금"],
+    steps: [
+      "돼지고기와 뼈는 물론 내장과 수애까지 삶아낸 국물을 육수로 쓴다.",
+      "겨울에 채취해 말려 둔 모자반을 찬물에 불려 염분을 빼고 잘 빤다. 염분이 남으면 국물이 쓰다.",
+      "염분을 뺀 모자반을 촘촘히 칼질해 육수에 넣고 끓인다.",
+      "내장 일부와 미역귀(장간막)를 잘게 썰어 넣어야 제맛이 난다.",
+      "신김치를 잘게 썰어 넣어 간을 맞추고, 국물이 너무 맑으면 메밀가루를 풀어 약간 걸쭉하게 만든다."
+    ],
+    src: [{
+      t: "db", name: "디지털제주문화대전 「몸국」",
+      detail: "집필 김지순. 제주 향토음식 연구자의 기록. 참고 『제주도의 식생활』(제주도민속자연사박물관, 1995), 『제주전통음식』(제주도 농촌진흥원, 1995), 김지순 『제주도음식』(대원사, 1998).",
+      url: "https://jeju.grandculture.net/jeju/toc/GC00700729"
+    }],
+    memo: "찾아볼 검색어 — 모자반 몸 / 제주 몸국 혼례상 / 수애(순대)"
+  },
+  {
+    id: "jeju-gogi-guksu", name: "고기국수", region: "제주", where: "제주시 삼성혈 주변 국수 거리·서귀포", cat: "면·수제비",
+    echo: "돼지 사골과 고기 국물에 수육을 얹는다. 제주 돼지는 잡내가 적어 향신료 없이도 국물이 담백하고, 된장을 풀어 삶아 잡내를 잡는다.",
+    ing: ["밀가루 건면(중면)", "돼지고기·돼지뼈", "무", "파·마늘·생강", "표고", "국간장", "당근", "고춧가루·참깨"],
+    steps: [
+      "솥에 된장을 물에 풀어 끓으면 돼지고기를 덩어리째 익혀 꺼내 편육으로 썬다.",
+      "돼지 뼈는 핏물을 충분히 빼고 무와 향신료(파·마늘·생강)를 넣어 약한 불에서 진한 육수가 나올 때까지 오래 끓인다.",
+      "육수를 걸러 솥에 넣고 파·마늘·표고를 더 넣어 살짝 끓이며 간장으로 간을 맞춘다.",
+      "건면을 삶아 찬물에 씻어 1인분씩 돌려말아 그릇에 담는다.",
+      "육수를 채우고 돼지고기를 얹은 뒤 참깨와 고춧가루를 뿌린다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「고기국수」",
+      detail: "집필 오영주(한라대 교수), 2022년·2023-08-18 최종수정. 참고 오영주 『제주음식생활문화사』(제주특별자치도, 2017).",
+      url: "https://encykorea.aks.ac.kr/Article/E0080060"
+    }, {
+      t: "db", name: "디지털제주문화대전 「돼지고기국수」",
+      detail: "집필 오영주. 된장을 풀어 고기를 삶는 법과 상례·혼례 음식으로서의 내력.",
+      url: "https://jeju.grandculture.net/jeju/toc/GC00701083"
+    }],
+    memo: "찾아볼 검색어 — 제주 고기국수 가정의례준칙 / 돗괴기국수 / 고깃반"
+  },
+  {
+    id: "okdom-miyeok", name: "옥돔미역국", region: "제주", where: "제주 전역 (제례상 ‘갱’)", cat: "국·탕·찌개",
+    echo: "쌀뜨물에 옥돔을 넣고 끓이다 미역을 넣어 국간장·소금만으로 간한다. 제주에서 ‘생선국’이라면 곧 옥돔국일 만큼 귀한 생선의 담백함.",
+    ing: ["옥돔 600g(1마리)", "생미역 500g", "쌀뜨물 1.2L", "국간장 2큰술", "소금 약간"],
+    steps: [
+      "옥돔은 비늘을 긁어 내고 내장을 뺀 후 씻어 3~4토막으로 썬다.",
+      "생미역은 소금을 약간 넣어 주물러 씻어 적당한 크기로 썬다.",
+      "쌀뜨물을 냄비에 붓고 끓으면 옥돔을 넣어 끓인다.",
+      "미역을 넣고 한소끔 끓인 뒤 국간장·소금으로 간한다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 향토음식 DB 「옥돔미역국」",
+      detail: "원출처: 농촌진흥청 『한국의 향토음식』(1994), 제주도 농촌진흥원 『오랫동안 전하여온 맛과 멋 — 제주 전통음식』(1995), 제주음식연구회 『제주의 먹거리 모음』(2001). 조리시연 나임순(서귀포 동홍동).",
+      url: "https://koreantk.com/ktkp2014/food/food-view.view?foodCd=TF10000533&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 옥돔 솔라니 / 제주 제례 갱국 / 옥돔국 무"
+  },
+  {
+    id: "bingtteok", name: "빙떡(멍석떡)", region: "제주", where: "제주 전역 · 제례 부조 음식", cat: "밥·죽·떡",
+    echo: "메밀 반죽을 돼지기름에 얇게 지져 무채 소를 말아낸다. 메밀의 담백함과 무숙채의 삼삼함이 어우러져 단맛이 필요 없다.",
+    ing: ["메밀가루 5컵", "반죽물 1.6L", "무 800g", "쪽파 100g", "소금 1작은술", "깨소금 1작은술", "참기름 2작은술", "식용유(또는 돼지기름)"],
+    steps: [
+      "메밀가루를 미지근한 물로 아주 묽게 소금 간해 반죽한다.",
+      "무는 굵게 채 썰어 푹 삶아 물을 꼭 짜고 쪽파는 송송 썬다.",
+      "무채에 참기름·소금·깨소금을 넣어 살짝 무쳐 소를 만든다.",
+      "팬에 기름을 둘러 약한 불에서 메밀 반죽을 지름 20cm로 얇게 지져 낸다.",
+      "전을 펴고 소를 한쪽에 가지런히 놓고 김밥 마는 것처럼 돌돌 말아 양 끝을 눌러 준다.",
+      "먹을 때 간장에 찍어도 좋고, 제례상에서는 옥돔구이와 함께 먹으면 좋다."
+    ],
+    src: [{
+      t: "db", name: "농촌진흥청 농식품 올바로 「빙떡(멍석떡, 쟁기떡, 전기떡)」",
+      detail: "원출처: 문화공보부 문화재관리국 『한국민속종합조사보고서』 향토음식편(1984), 제주특별자치도 농촌진흥원 『제주 전통음식』(1995) 등. 조리시연 나임순(서귀포 동홍동).",
+      url: "https://www.nics.go.kr/food/kfi/tfSrch08/view?menuId=PS03520&tfcode=90101"
+    }, {
+      t: "db", name: "디지털제주문화대전 「빙떡」",
+      detail: "집필 오영주. 지역별 다른 이름(멍석떡·전기떡·홀아방떡)과 부조 풍속. 참고 『제주도의 식생활』(1995).",
+      url: "https://jeju.grandculture.net/jeju/toc/GC00700970"
+    }],
+    memo: "찾아볼 검색어 — 빙떡 부조 / 멍석떡 / 제주 메밀만두떡"
+  },
+  {
+    id: "jeju-pureunkong", name: "제주 푸른콩장", region: "제주", where: "제주 서귀포 (푸른콩방주)", cat: "장류·발효",
+    echo: "제주 토종 푸른콩으로 메주를 띄우고, 장을 가른 뒤 삶은 콩과 보리·밀 누룩을 더해 간장으로 빠진 맛을 채운다. 화산암반수와 천일염만 쓴다.",
+    ing: ["제주 토종 푸른콩(푸른독새기콩)", "누룩(보리·밀)", "화산암반수", "천일염"],
+    steps: [
+      "음력 설 이전에 콩을 삶아 메주를 만들어 장을 담근다.",
+      "제주는 기후가 따뜻해 메주에 흰 곰팡이가 가득 피고 속까지 바싹 마르면 화산암반수를 더해 옹기에 옮겨 숙성한다.",
+      "메주와 간장 분리 단계에서 삶은 콩과 보리·밀로 만든 누룩을 넣어 간장으로 빠진 맛과 영양을 보강한다.",
+      "남은 장에도 누룩을 첨가해 숙성시키다가 누룩을 빼고 더 숙성시켜 푸른콩 간장을 만든다.",
+      "메주 없이 삶은 콩에 누룩만 넣어 담그는 제법도 제주에 남아 있다."
+    ],
+    src: [{
+      t: "db", name: "슬로푸드 대한민국 맛의 방주 등재 목록 「제주 푸른콩장」",
+      detail: "2026년 3월 기준 131개 등재 목록 중 1번. 푸른콩장의 제법과 ‘장콩’이라는 제주 명칭 설명.",
+      url: "https://www.slowfood.or.kr/%EB%B3%B5%EC%A0%9C-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%A7%9B%EC%9D%98%EB%B0%A9%EC%A3%BC-%EB%93%B1%EC%9E%AC-%EB%AA%A9%EB%A1%9D-131%EA%B0%9C"
+    }, {
+      t: "db", name: "비짓제주 「푸른콩방주 영농조합법인」",
+      detail: "제주관광공사 공식 관광 정보. 푸른콩장 제조 과정과 장 만들기 체험 안내.",
+      url: "https://visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007659"
+    }],
+    memo: "찾아볼 검색어 — 푸른독새기콩 / 장콩 / 맛의 방주 제주 푸른콩장"
+  },
+
+  /* ───────── 전국 · 장 ───────── */
+  {
+    id: "jangdamgeugi", name: "장 담그기(메주 된장·간장)", region: "전국", where: "전국 각 가정 (국가무형유산)", cat: "장류·발효",
+    echo: "콩만으로 메주를 띄우고 소금물에 침장해 된장과 간장을 함께 얻는다. 전년도 씨간장을 이어 겹장으로 수년간 묵히는 것이 한국 장의 독자성이다.",
+    ing: ["콩", "천일염", "물(감천·정화수)", "짚(메주 띄우기)"],
+    steps: [
+      "콩을 무르게 삶아 절구에 찧어 반달 모양 메주를 빚고, 짚과 함께 띄워 황의가 입도록 뒤집어 가며 말린다.",
+      "장독을 엎어 연기로 작은 구멍을 확인하고, 간수를 뺀 소금과 끓여 식힌 물로 소금물을 만든다.",
+      "메주 1말에 소금 6~7되, 물 1통을 기준으로 침장한다. 겨울·가을은 소금을 적게, 봄·여름은 많게 한다.",
+      "40~50일 숙성시킨 뒤 장독 속을 우물처럼 파서 고인 청장을 날마다 떠내 간장으로 삼는다.",
+      "남은 건더기가 된장이 된다. 숯이나 고추를 띄우고 금줄을 쳐 장맛을 지키는 풍속이 있다."
+    ],
+    src: [{
+      t: "db", name: "한국민족문화대백과사전 「장 담그기」",
+      detail: "집필 유애령(전 한국학중앙연구원 전문위원), 2020년·2024-07-08 최종수정. 2018-12-27 국가무형유산 지정 기록. 『산가요록』·『증보산림경제』 동국장법 인용.",
+      url: "https://encykorea.aks.ac.kr/Article/E0076963"
+    }],
+    memo: "찾아볼 검색어 — 증보산림경제 동국장법 / 씨간장 겹장 / 장 담그기 국가무형유산"
+  },
+  {
+    id: "eoyukjang", name: "어육장", region: "전국", where: "궁중·사대부가 (경기 용인 백암 전승)", cat: "장류·발효",
+    echo: "메주에 쇠고기·닭·꿩·생선·해물·두부·다시마를 켜켜이 담고 소금물을 부어 1년 땅속, 1년 지상에서 묵힌다. 동물성 재료의 감칠맛이 짠맛을 부드럽게 만든다.",
+    ing: ["메주", "쇠고기", "닭고기·꿩고기", "대구·도미·조기·병어 등 흰살 생선", "문어·낙지·전복·홍합", "두부·다시마·미역", "천일염", "숯·건고추·건대추"],
+    steps: [
+      "생선은 머리·내장·비늘을 제거해 씻고 햇볕에 말려 물기를 없앤다. 쇠고기는 비계·힘줄을 제거해 두툼하게 포 떠 말린다.",
+      "항아리 밑에 육류를 깔고 어류를 놓은 뒤 꿩·닭을 메주 사이사이에 넣는다. 두부는 메주가 떠오르지 않게 누르는 역할을 한다.",
+      "메주 1말에 소금 7되를 기준으로 소금물을 부어 붓고, 다시마·미역·두부를 얹는다.",
+      "볏짚으로 독을 감싸고 기름종이로 주둥이를 밀봉한 뒤 흙으로 덮어 빗물이 들어가지 않게 한다.",
+      "1년 뒤 열어 메주·고기·생선을 건져 어육된장과 어육청장으로 가르고, 다시 1년 이상 숙성시킨다."
+    ],
+    src: [{
+      t: "old", name: "매일신문 「[자연음식 이야기] 장류(6) 별미장Ⅱ」 — 『증보산림경제』 조장법 인용",
+      detail: "2013-01-31 게재. 1766년 『증보산림경제』의 어육장(육장) 조장법을 원문에 가깝게 옮겨 소개.",
+      url: "https://www.imaeil.com/page/view/2013013114315535128"
+    }, {
+      t: "media", name: "중앙일보 「魚肉醬 어육장」",
+      detail: "2012-04-03 게재. 대한민국 식품명인 제37호 권기옥 명인의 전승 계보와 3년 숙성 과정, 궁중 장고 재현 기록.",
+      url: "https://www.joongang.co.kr/article/7787528"
+    }],
+    memo: "찾아볼 검색어 — 증보산림경제 어육장 / 규합총서 어육장 / 권기옥 식품명인 37호"
+  },
+  {
+    id: "bori-doenjang", name: "보리된장(대맥장)", region: "전국", where: "전국 · 보리 산지", cat: "장류·발효",
+    echo: "검은콩을 삶아 보리가루와 섞어 황자를 만들고 도꼬마리 잎을 덮어 띄운다. 소금과 정화수만으로 담가 보리의 구수함이 살아 있다.",
+    ing: ["검은 콩 5되", "보리가루 100근", "도꼬마리 잎", "소금 2되", "정화수 8되"],
+    steps: [
+      "검은 콩 5되를 볶아 익으면 물에 반나절 담근다.",
+      "담근 물과 함께 가마솥에 넣어 푹 익도록 끓인 뒤 콩을 꺼내 식힌다.",
+      "식은 콩을 보리가루와 골고루 섞어 체로 치고, 콩 삶은 물로 반죽해 큰 편으로 썰어 시루에 찐다.",
+      "다 익으면 꺼내 펴 말리고, 도꼬마리 잎을 덮어 노랗게 뜨면 더 말려 찧는다.",
+      "정일·화일(길일)을 골라 황자 1말에 소금 2되, 정화수 8되를 섞어 장독에 넣고 햇볕에 쬔다."
+    ],
+    src: [{
+      t: "old", name: "한국전통지식포탈 전통식품 「보리된장 만드는 법」 — 출전 『박해통고』",
+      detail: "저자 미상, 18세기 이후, 국립중앙도서관 소장본. 원문 ‘대맥장법(大麥醬法)’과 번역.",
+      url: "https://koreantk.com/ktkp2014/kfood/kfood-view.view?foodCd=104415&tempLang=ko"
+    }],
+    memo: "찾아볼 검색어 — 대맥장법 / 박해통고 침장 / 보리메주"
+  }
+];
+
+/* ============================================================
+   화면
+   ============================================================ */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  var SRC_LABEL = { old: "서적·고조리서", db: "공공DB·백과", media: "방송·언론·잡지" };
+  var state = { q: "", region: "전체", cat: "전체", src: "전체" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function regions() {
+    var seen = {}, out = [];
+    RECIPES.forEach(function (r) { if (!seen[r.region]) { seen[r.region] = 1; out.push(r.region); } });
+    return out;
+  }
+  function cats() {
+    var seen = {}, out = [];
+    RECIPES.forEach(function (r) { if (!seen[r.cat]) { seen[r.cat] = 1; out.push(r.cat); } });
+    return out;
+  }
+  function srcKinds() {
+    var seen = {}, out = [];
+    RECIPES.forEach(function (r) { r.src.forEach(function (s) { if (!seen[s.t]) { seen[s.t] = 1; out.push(s.t); } }); });
+    return out;
+  }
+  function countBy(fn) {
+    return RECIPES.filter(fn).length;
+  }
+
+  /* 필터 칩 */
+  function chipRow(el, label, items, key, counts) {
+    items.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kt-chip" + (state[key] === v ? " on" : "");
+      b.setAttribute("data-v", v);
+      b.setAttribute("data-key", key);
+      b.innerHTML = esc(v === "전체" ? "전체" : (key === "src" ? SRC_LABEL[v] : v)) +
+        '<small>' + counts(v) + "</small>";
+      b.addEventListener("click", function () {
+        state[key] = v;
+        paint();
+      });
+      el.appendChild(b);
+    });
+  }
+
+  function buildFilters() {
+    var rEl = $("#ktRegions"), cEl = $("#ktCats"), sEl = $("#ktSrcs");
+    rEl.innerHTML = '<span class="lbl">지역</span>';
+    cEl.innerHTML = '<span class="lbl">분류</span>';
+    sEl.innerHTML = '<span class="lbl">출처</span>';
+    chipRow(rEl, "지역", ["전체"].concat(regions()), "region", function (v) {
+      return v === "전체" ? RECIPES.length : countBy(function (r) { return r.region === v; });
+    });
+    chipRow(cEl, "분류", ["전체"].concat(cats()), "cat", function (v) {
+      return v === "전체" ? RECIPES.length : countBy(function (r) { return r.cat === v; });
+    });
+    chipRow(sEl, "출처", ["전체"].concat(srcKinds()), "src", function (v) {
+      return v === "전체" ? RECIPES.length : countBy(function (r) {
+        return r.src.some(function (s) { return s.t === v; });
+      });
+    });
+  }
+
+  function matches(r) {
+    if (state.region !== "전체" && r.region !== state.region) return false;
+    if (state.cat !== "전체" && r.cat !== state.cat) return false;
+    if (state.src !== "전체" && !r.src.some(function (s) { return s.t === state.src; })) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [r.name, r.region, r.where, r.cat, r.echo]
+      .concat(r.ing || [])
+      .concat((r.src || []).map(function (s) { return s.name + " " + s.detail; }))
+      .join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+
+  function cardHTML(r) {
+    var mainSrc = r.src[0];
+    var t = mainSrc.t;
+    return '<button class="kt-card" type="button" data-id="' + esc(r.id) + '">' +
+      '<span class="tags">' +
+        '<i class="kt-tag rg">' + esc(r.region) + "</i>" +
+        '<i class="kt-tag cat">' + esc(r.cat) + "</i>" +
+        '<i class="kt-tag src ' + t + '">' + esc(SRC_LABEL[t]) + (r.src.length > 1 ? " +" + (r.src.length - 1) : "") + "</i>" +
+      "</span>" +
+      "<h3>" + esc(r.name) + "</h3>" +
+      '<span class="where">' + esc(r.where) + "</span>" +
+      '<span class="echo">' + esc(r.echo) + "</span>" +
+      '<span class="foot"><span>📚 ' + esc(mainSrc.name) + '</span><span class="go">자세히 →</span></span>' +
+      "</button>";
+  }
+
+  function paint() {
+    $$(".kt-chip").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-v") === state[b.getAttribute("data-key")]);
+    });
+    var list = RECIPES.filter(matches);
+    $("#ktGrid").innerHTML = list.map(cardHTML).join("");
+    $("#ktCount").textContent = list.length;
+    $("#ktEmpty").hidden = list.length > 0;
+    var bits = [];
+    if (state.region !== "전체") bits.push(state.region);
+    if (state.cat !== "전체") bits.push(state.cat);
+    if (state.src !== "전체") bits.push(SRC_LABEL[state.src]);
+    if (state.q.trim()) bits.push("‘" + state.q.trim() + "’");
+    $("#ktNow").textContent = bits.length ? bits.join(" · ") : "전체 " + RECIPES.length + "가지";
+    bindCards();
+  }
+
+  function bindCards() {
+    $$(".kt-card").forEach(function (b) {
+      b.addEventListener("click", function () { openDetail(b.getAttribute("data-id")); });
+    });
+  }
+
+  function openDetail(id) {
+    var r = RECIPES.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    $("#ktTitle").textContent = r.name;
+    $("#ktWhere").textContent = r.where + " · " + r.cat;
+
+    var srcHTML = r.src.map(function (s) {
+      return '<a class="kt-src" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+        '<span class="st ' + s.t + '">' + esc(SRC_LABEL[s.t]) + "</span>" +
+        "<b>" + esc(s.name) + "</b>" +
+        '<span class="d">' + esc(s.detail) + "</span>" +
+        '<span class="u">' + esc(s.url) + "</span></a>";
+    }).join("");
+
+    var ingHTML = (r.ing || []).length
+      ? '<ul>' + r.ing.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      : "<p>원자료에 재료 분량이 따로 적히지 않았습니다.</p>";
+    var stepHTML = (r.steps || []).length
+      ? "<ol>" + r.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>"
+      : "<p>원자료에 조리 순서가 따로 적히지 않았습니다.</p>";
+
+    $("#ktBody").innerHTML =
+      '<div class="kt-blk heart"><h4>🌿 전통 손맛의 핵심 — 왜 설탕·조미료 없이 맛이 나는가</h4><p>' + esc(r.echo) + "</p></div>" +
+      '<div class="kt-blk"><h4>🧺 재료</h4>' + ingHTML + "</div>" +
+      '<div class="kt-blk"><h4>🥄 전통 조리 순서</h4>' + stepHTML + "</div>" +
+      '<div class="kt-blk"><h4>📚 원출처 (클릭하면 원문으로)</h4>' + srcHTML + "</div>" +
+      '<div class="kt-blk"><h4>🔎 더 찾아볼 메모</h4><p class="kt-memo">' + esc(r.memo) + "</p></div>" +
+      '<p style="margin:14px 2px 0;font-size:11px;line-height:1.7;color:#8a8377">※ 원자료에 없는 분량·시간은 지어 넣지 않았습니다. 옛 조리서의 되·홉·근 표기는 원문 그대로입니다.</p>';
+
+    $("#ktSheet").hidden = false;
+    document.body.style.overflow = "hidden";
+    $(".pn", $("#ktSheet")).scrollTop = 0;
+    if (history.replaceState) history.replaceState(null, "", "#" + r.id);
+  }
+
+  function closeDetail() {
+    $("#ktSheet").hidden = true;
+    document.body.style.overflow = "";
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  /* 이벤트 */
+  $("#ktQ").addEventListener("input", function (e) { state.q = e.target.value; paint(); });
+  $("#ktReset").addEventListener("click", function () {
+    state = { q: "", region: "전체", cat: "전체", src: "전체" };
+    $("#ktQ").value = "";
+    buildFilters();
+    paint();
+  });
+  $$("#ktSheet [data-close]").forEach(function (el) { el.addEventListener("click", closeDetail); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("#ktSheet").hidden) closeDetail();
+  });
+
+  buildFilters();
+  paint();
+
+  function openFromHash() {
+    var id = (location.hash || "").slice(1);
+    if (id && RECIPES.some(function (r) { return r.id === id; })) openDetail(id);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>

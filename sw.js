@@ -1,4 +1,9 @@
-/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v62)
+/* 딜러리세상 작업실 — 오프라인 캐시 (v2 화면부터 v63)
+ *
+ * v63에서 바뀐 것 (2026-12-07)
+ *  개인 아카이브 「🍲 전국의 맛 · 전통 레시피 보관함」 korean-taste.html 을 넣었다.
+ *  전국 41가지 손맛을 지역·분류·출처로 걸러 보고, 카드를 눌러 재료·조리 순서·
+ *  1차 출처 링크까지 본다. 작업실 바로가기(빠른 메뉴)에 🍲 버튼을 붙였다.
  *
  * v62에서 바뀐 것 (2026-12-07)
  *  현황판·보관실 데이터만 갱신했다(앱 화면·코드 변경 없음).
@@ -90,7 +95,7 @@
  *     같은 출처(lkj7670.github.io)의 YL솔루션 쪽 캐시를 지워 버리면
  *     장사의 비서·한글 공부방이 오프라인에서 안 뜨기 때문이다.
  */
-var CACHE = 'dealer-studio-v62';
+var CACHE = 'dealer-studio-v63';
 var FILES = [
   /* 작업실 본체 */
   './',
@@ -109,6 +114,8 @@ var FILES = [
   'company.html',
   'logistics.html',
   'progress.html',
+  'korean-taste.html',
+  'pi-hope.html',
   'daily-pay.html',
   'daily-pay-admin.html',
   'dutch-pay.html',
