@@ -1044,7 +1044,9 @@ var RECIPES = [
         '<small>' + counts(v) + "</small>";
       b.addEventListener("click", function () {
         state[key] = v;
+        b.blur();
         paint();
+        $$(".kt-row").forEach(function (row) { row.scrollLeft = 0; });
       });
       el.appendChild(b);
     });
