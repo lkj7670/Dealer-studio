@@ -95,7 +95,7 @@
  *     같은 출처(lkj7670.github.io)의 YL솔루션 쪽 캐시를 지워 버리면
  *     장사의 비서·한글 공부방이 오프라인에서 안 뜨기 때문이다.
  */
-var CACHE = 'dealer-studio-v63';
+var CACHE = 'dealer-studio-v64';
 var FILES = [
   /* 작업실 본체 */
   './',
