@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6b5cc4">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="유튜브 「스탠바이」(@NABITZ-st5bk) 한 채널의 파이 관련 발언을 사실과 분리해 모아 둔 개인 의견 보관함. 투자 권유 아님.">
+<title>파이 희망 메시지 보관함 · 딜러리 작업실</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== 파이 희망 메시지 보관함 — styles.css 토큰만 사용한 페이지 전용 스타일 ===== */
+.app.ph{padding:0 12px}
+.ph-top{padding:12px 2px 8px}
+.ph-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--brand);text-decoration:none;min-height:32px}
+.ph-top h1{margin:2px 0 0;font-size:20px;line-height:1.32;letter-spacing:-.5px}
+.ph-top p{margin:6px 0 0;font-size:12.4px;line-height:1.6;color:var(--muted);word-break:keep-all}
+
+/* 고정 경고 배너 */
+.ph-warn{position:sticky;top:0;z-index:25;background:var(--violet-soft);border:1px solid #d8d1f0;border-left:5px solid var(--violet);border-radius:12px;padding:9px 11px;margin:2px 0 0;box-shadow:0 5px 14px rgba(40,34,24,.09)}
+.ph-warn b{display:block;font-size:12.8px;line-height:1.4;letter-spacing:-.2px;color:#463a91}
+.ph-warn span{display:block;margin-top:3px;font-size:11.4px;line-height:1.5;color:#5b5478;word-break:keep-all}
+
+/* 패널 제목이 좁은 화면에서 겹치지 않게 */
+.app.ph .panel-head{flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.app.ph .panel-head h2{font-size:16px;line-height:1.35;letter-spacing:-.35px;word-break:keep-all}
+.app.ph .panel{margin-top:12px}
+.ph-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 8px;font-size:13.2px;font-weight:800;letter-spacing:-.25px;color:#17332c}
+.ph-sub:first-child{margin-top:2px}
+.ph-sub .line{flex:1 1 30px;height:1px;background:var(--line)}
+
+/* 근거 등급 */
+.g{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;letter-spacing:.2px}
+.g.a{background:var(--brand-soft);color:#17594a}
+.g.b{background:var(--blue-soft);color:#215582}
+.g.c{background:var(--gold-soft);color:#7a5a12}
+.g.d{background:var(--coral-soft);color:#a8392a}
+.g.x{background:#f1ece2;color:#8a7f6d}
+
+/* 채널 기본 정보 */
+.ph-chan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:0;font-size:12.7px;line-height:1.55}
+.ph-chan dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.ph-chan dd{margin:0;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ph-chan dd b{font-weight:800;color:#17332c}
+
+/* 확인된 팩트 목록 */
+.ph-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ph-facts li{padding:8px 10px;background:#faf7f1;border:1px solid #efe8dc;border-radius:11px;font-size:12.4px;line-height:1.6;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ph-facts li b{color:#17332c;font-weight:800}
+.ph-facts li em{font-style:normal;color:var(--muted);font-size:11.5px}
+
+/* 주장 vs 팩트 카드 */
+.ph-claim{background:#fff;border:1px solid #f0ded8;border-radius:13px;padding:10px 11px;margin:0 0 8px}
+.ph-claim-top{display:flex;align-items:flex-start;gap:6px;margin:0 0 6px}
+.ph-claim-top h3{flex:1 1 auto;min-width:0;margin:0;font-size:13px;line-height:1.45;letter-spacing:-.2px;color:#17332c;word-break:keep-all}
+.ph-claim-top .g{flex:0 0 auto}
+.ph-say{margin:0 0 6px;padding:7px 9px;background:#fdf3f0;border-radius:9px;font-size:12.1px;line-height:1.6;color:#7a4a3c;word-break:keep-all}
+.ph-say b{font-weight:800;color:#8a4b3c}
+.ph-real{margin:0;font-size:12.1px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.ph-real b{color:#17332c;font-weight:800}
+
+/* 숫자 격차 */
+.ph-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ph-stat{background:#faf7f1;border:1px solid #efe8dc;border-radius:11px;padding:8px 10px;min-width:0}
+.ph-stat span{display:block;font-size:10.8px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+.ph-stat b{display:block;margin-top:2px;font-size:15.5px;font-weight:900;letter-spacing:-.5px;color:#17332c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ph-stat em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+
+/* 영상별 카드 */
+.ph-vid{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 9px;box-shadow:var(--shadow-sm)}
+.ph-vid-id{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+.ph-vid-id .id{font-size:11px;font-weight:900;color:#fff;background:var(--brand);border-radius:6px;padding:1px 6px;letter-spacing:.4px}
+.ph-vid-id .g{margin-left:auto}
+.ph-vid h3{margin:0 0 4px;font-size:13.8px;line-height:1.45;letter-spacing:-.3px;color:#17332c;word-break:keep-all;overflow-wrap:anywhere}
+.ph-vid .meta{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums;word-break:keep-all}
+.ph-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.ph-tags i{font-style:normal;font-size:10.5px;font-weight:700;color:#2a6151;background:#f4f9f6;border:1px solid #e2efe9;border-radius:999px;padding:2px 7px;line-height:1.4;white-space:nowrap}
+.ph-quote{margin:0 0 7px;padding:8px 10px;background:#f7f4ee;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;font-size:12.3px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.ph-quote .ts{display:block;margin-bottom:2px;font-size:10.3px;font-weight:800;color:#8a6a12;letter-spacing:.3px}
+.ph-quote .why{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed #e3dccd;font-size:11.2px;line-height:1.55;color:#6b6355}
+.ph-flag{margin:0 0 7px;padding:6px 9px;background:#fdf3f0;border:1px solid #f4ded7;border-radius:9px;font-size:11.2px;line-height:1.55;color:#8a4b3c;word-break:keep-all}
+.ph-flag b{color:#8a4b3c;font-weight:800}
+.ph-go{display:inline-flex;align-items:center;gap:4px;font-size:11.8px;font-weight:800;color:#17594a;text-decoration:none;min-height:32px}
+.ph-shorts{display:flex;flex-direction:column;gap:7px}
+.ph-short{background:#faf7f1;border:1px solid #efe8dc;border-radius:11px;padding:9px 10px;font-size:12.1px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.ph-short b{display:block;font-size:12.3px;color:#17332c;line-height:1.45;letter-spacing:-.2px;margin-bottom:3px}
+.ph-short .smeta{display:block;font-size:10.8px;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ph-short a{color:#17594a;font-weight:700;text-decoration:none}
+
+/* 원문·보관 위치 */
+.ph-note{padding:9px 11px;background:#faf7f1;border:1px solid #efe8dc;border-radius:12px;font-size:12.1px;line-height:1.7;color:#4c544e;word-break:keep-all}
+.ph-note + .ph-note{margin-top:7px}
+.ph-note b{color:#17332c}
+.ph-note ul{margin:4px 0 0;padding-left:16px}
+.ph-note li{margin:2px 0}
+.ph-note code{font-size:11px}
+.ph-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:r}
+.ph-rules li{position:relative;padding:8px 10px 8px 26px;background:#faf7f1;border:1px solid #efe8dc;border-radius:11px;font-size:12.1px;line-height:1.6;color:#4c544e;word-break:keep-all}
+.ph-rules li::before{counter-increment:r;content:counter(r);position:absolute;left:8px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--brand-soft);color:#17594a;font-size:10px;font-weight:900;line-height:15px;text-align:center}
+
+/* 면책 */
+.ph-foot{margin:18px 0 10px;padding:13px 14px;background:#f1ece2;border:1px solid var(--line);border-radius:14px;font-size:11.6px;line-height:1.75;color:#5f584c;word-break:keep-all}
+.ph-foot b{display:block;margin-bottom:4px;font-size:12.2px;color:#3d382f;letter-spacing:-.2px}
+.ph-foot a{color:#17594a;font-weight:700;text-decoration:none}
+
+@media (max-width:360px){
+  .app.ph{padding:0 10px}
+  .ph-top h1{font-size:18px}
+  .ph-chan{font-size:12px;gap:5px 8px;grid-template-columns:auto minmax(0,1fr)}
+  .ph-stat b{font-size:14px}
+  .ph-vid h3{font-size:13.2px}
+  .ph-quote{font-size:11.8px}
+  .ph-claim-top h3{font-size:12.6px}
+}
+</style>
+</head>
+<body>
+<div class="app ph">
+
+  <header class="ph-top">
+    <a class="ph-back" href="index.html">← 작업실로</a>
+    <h1>🟣 파이 희망 메시지 보관함</h1>
+    <p>유튜브 「스탠바이」 한 채널의 파이 관련 발언을 모아, 확인된 사실과 나란히 둔 곳. 2026-12-07 정리.</p>
+  </header>
+
+  <div class="ph-warn" role="note" aria-label="경고">
+    <b>⚠️ 개인 의견 전용 · 팩트 자료와 분리 보관</b>
+    <span>여기 인용문은 유튜버 1명의 주장·해석입니다. 투자 판단 자료가 아니며, 보관실·교육자료·기존 파이 자료와 섞지 않습니다.</span>
+  </div>
+
+  <!-- ① 채널 기본 정보 -->
+  <section class="panel" aria-labelledby="chH">
+    <div class="panel-head">
+      <h2 id="chH">📺 채널 기본 정보</h2>
+      <span class="chip violet">2026-12-07 확인</span>
+    </div>
+    <dl class="ph-chan">
+      <dt>채널명</dt><dd><b>스탠바이</b> (영상 내 자기 호칭 “스탠바이가 드리는 심층 브리핑”)</dd>
+      <dt>핸들</dt><dd>@NABITZ-st5bk · 채널 ID UCVqVG4O2x4H3-YqqmZT1qCQ</dd>
+      <dt>국가·가입</dt><dd>대한민국 · 2024-03-17 가입</dd>
+      <dt>구독자</dt><dd><b>약 706명</b> (확인 중 704 → 705 → 706으로 증가)</dd>
+      <dt>공개 영상</dt><dd><b>7개</b> (롱폼 4 · 숏폼 3) · 총 조회 6,976회</dd>
+      <dt>업로드</dt><dd>2026-12-01 ~ 12-06 (6일간 7개) · 현재 공개된 영상은 모두 이 기간 · 과거 영상 존재 여부는 확인 불가</dd>
+      <dt>채널 설명</dt><dd>없음(빈칸) · 외부 채널은 네이버 블로그 blog.naver.com/nabitz</dd>
+      <dt>주제</dt><dd>7개 중 6개가 파이 네트워크(규제·기관자본·AI 컴퓨트·GCV), 1개는 파이 해커톤 데모 앱(VeriLens) 소개</dd>
+      <dt>제작 방식</dt><dd>AI 낭독(TTS) 추정 + 도표, 얼굴·목소리 출연 없음, 배경음악 Kevin MacLeod(CC BY 4.0)</dd>
+    </dl>
+  </section>
+
+  <!-- ② 주장 vs 확인된 팩트 -->
+  <section class="panel" aria-labelledby="cmpH">
+    <div class="panel-head">
+      <h2 id="cmpH">⚖️ 주장 vs 확인된 팩트</h2>
+      <span class="chip gold">등급 A~D</span>
+    </div>
+    <p class="lead">등급 <span class="g a">A</span> 공식 문서·규제기관 확인 · <span class="g b">B</span> 언론·시장 데이터 · <span class="g c">C</span> 일부만 사실 · <span class="g d">D</span> 공식 근거 없는 해석</p>
+
+    <div class="ph-sub"><span class="g a">A</span> 사실로 확인된 부분<span class="line"></span></div>
+    <ul class="ph-facts">
+      <li><b>국내 과세 유예</b> — 2026-12-02 국회 본회의 통과(찬성 142·반대 97·기권 14). 시행 2027-01-01 → <b>2029-01-01</b>, 2020년 이후 4번째 유예. 연 결손금 3년 이월공제 신설.</li>
+      <li><b>외국환거래법 시행</b> — 2026-12-03. 사전 등록 26개 사업자가 국경 간 이전 내역을 한국은행에 보고, 국세청·관세청·금감원·FIU가 공유. DAXA가 중계.</li>
+      <li><b>홍콩</b> — 2026-12-02 딜링·자문·운용·수탁 전면 라이선스제 법안 1차 독회. 시행일은 추후 관보 고시.</li>
+      <li><b>미국 GENIUS법</b> — 2027-01-18 발효(OCC 최종규칙·법률 모두).</li>
+      <li><b>EU MiCA</b> — 유예 기간 2026-07-01 종료, 이후 미인가 사업자 영업 금지.</li>
+      <li><b>국내 ICO 제정안</b> — 2026-11-24 금융위 공개(백서 신고·공시). <em>국회 통과 전</em>.</li>
+      <li><b>파이 DEX·AMM·런치패드</b> — 2027년 1분기 메인넷, 2026-11-17 생태계 서밋 공식 발표. 정확한 날짜는 미정.</li>
+      <li><b>KYC</b> — 1,810만 명 이상 실명 인증(2026-04 공식. 12월 현재 값은 미확인).</li>
+      <li><b>노드 42만 개</b> — Pi가 보고한 수치. 다만 “외부 작업을 받을 수 있는 컴퓨팅 자원 42만 대”는 아님(노드 수 ≠ 유휴 연산력).</li>
+      <li><b>PiRC2 정기구독</b> — 2026-04-17 테스트넷 공개(Pi 최초 스마트 컨트랙트), 메인넷은 외부 감사 후.</li>
+      <li><b>PiVerify·Pi DataLab</b> — PiVerify는 2026 Pi2Day 공개(기업이 Pi로 수수료 지불), DataLab은 2026-11-18 서밋 데모.</li>
+      <li><b>x402 결제</b> — 파이 테스트넷에서 지원 발표(2026-11-17). 메인넷은 추후.</li>
+      <li><b>OUSD</b> — 2026-09-30 출시(발행 Bridge, 준비금 블랙록·BNY·리드뱅크). 파이는 2026-10-08 공식 블로그에서 파트너십·리워드 실험을 <em>‘검토’ 단계</em>로 언급. 메인넷 OUSD 네이티브 발행·정산 경로·일정은 미공개.</li>
+      <li><b>Pi Next 해커톤</b> — 상금 200,000 USDT + 앱 성장 인센티브 최대 2,000만 Pi, 마감 2027-01-05 23:59 PST.</li>
+    </ul>
+
+    <div class="ph-sub"><span class="g c">C</span><span class="g d">D</span> 근거를 넘어선 부분<span class="line"></span></div>
+
+    <article class="ph-claim">
+      <div class="ph-claim-top">
+        <h3>① GCV는 ‘공학적 방어선’이라는 주장</h3>
+        <span class="g d">D</span>
+      </div>
+      <p class="ph-say">“GCV와 프로토콜 내장 규격은 누군가가 일방적으로 가격을 선포하는 개념이 아니라 … 시스템 기저에 요구되는 필수 연산 규격이자 공학적 방어선”</p>
+      <p class="ph-real"><b>확인된 내용:</b> GCV(통상 $314,159)는 커뮤니티가 만든 개념으로, 코어팀이 “GCV를 확인한 적도, 시작일을 정한 적도 없다”고 공식 부인(2025-11). 백서·공식 문서에 없고, ‘프로토콜 내장 규격으로 GCV 전환’을 뒷받침하는 규격·로드맵도 확인되지 않음.</p>
+    </article>
+
+    <article class="ph-claim">
+      <div class="ph-claim-top">
+        <h3>② 프로토콜 30·CAP-84/87/88을 ‘파이의 준비 작업’으로 서술</h3>
+        <span class="g d">D</span>
+      </div>
+      <p class="ph-say">“지금 테스트넷에 프로토콜 30(Bell 업그레이드)이 올라온 진짜 이유 … 파이가 2027 Q1 금융 엔진 전에 배관 공사를 끝내고 있다”</p>
+      <p class="ph-real"><b>확인된 내용:</b> 해당 업그레이드는 <b>스텔라(Stellar) 재단</b>의 것. 테스트넷 투표 2026-11-03, 메인넷 투표 2026-11-23 완료. 파이가 스텔라 포크인 것은 맞지만, 파이가 이를 채택·구현했다는 공식 발표는 확인되지 않음.</p>
+    </article>
+
+    <article class="ph-claim">
+      <div class="ph-claim-top">
+        <h3>③ “SEP-0057까지 내장하고 있다”</h3>
+        <span class="g d">D</span>
+      </div>
+      <p class="ph-say">“파이는 … 실물자산 규격 SEP-0057까지 내장하고 있다”</p>
+      <p class="ph-real"><b>확인된 내용:</b> SEP-0057은 스텔라 생태계 표준 제안(초안, T-REX)으로 현재 Draft 상태. 파이의 구현·내장 여부는 공식 문서에서 확인되지 않음.</p>
+    </article>
+
+    <article class="ph-claim">
+      <div class="ph-claim-top">
+        <h3>④ “이번 주 블랙록이 미 재무부를 압박”</h3>
+        <span class="g c">C</span>
+      </div>
+      <p class="ph-say">“이번 주 미국 워싱턴에서 … 블랙록이 미 재무부를 향해 직접 빗장을 열라고 압박 … 토큰화 국채 비율 상한을 없애 달라”</p>
+      <p class="ph-real"><b>확인된 내용:</b> 블랙록 의견서는 <b>2026-05-01, OCC(통화감독청) 의견수렴(OCC-2025-0372)</b>에 제출된 것. 요구 내용(추가 정량 상한 반대)은 사실과 일치하나 <b>시점(12월 첫째 주)과 대상 기관(재무부)</b>이 틀림.</p>
+    </article>
+
+    <article class="ph-claim">
+      <div class="ph-claim-top">
+        <h3>⑤ 해커톤 “상금의 3분의 1을 참여도에 배정”</h3>
+        <span class="g c">C</span>
+      </div>
+      <p class="ph-say">“실제 유저 유지율·참여도에 전체 상금의 3분의 1을 배정”</p>
+      <p class="ph-real"><b>확인된 내용:</b> 상금 200,000 USDT 중 Community Engagement Awards <b>150,000 USDT(75%)</b>, Judges’ Pick 50,000 USDT. 2,000만 Pi는 상금이 아니라 마케팅 인센티브.</p>
+    </article>
+
+    <article class="ph-claim">
+      <div class="ph-claim-top">
+        <h3>⑥ “법과 자본이 파이로 수렴한다”</h3>
+        <span class="g d">D</span>
+      </div>
+      <p class="ph-say">세제 유예·외환 감시·블랙록 유동성·42만 노드가 “2027년 1분기에 하나로 만나면 파이 가치는 과거 틀에 갇힐 수 없다”</p>
+      <p class="ph-real"><b>확인된 내용:</b> 각 재료는 개별 사실이지만 <b>파이로 수렴한다는 인과는 어디에도 확인되지 않음</b>. 파이는 국내 원화마켓 미상장이고, 주요국 규제에서 특별히 ‘허용 대상’으로 지정된 사례도 없음.</p>
+    </article>
+
+    <p class="ph-flag"><b>미확인으로 남긴 것:</b> 일일 언락 400만~650만 개(공식 출처 미확인) · ‘파이 자체 AI 엔진’(상용 계획 미확인, 현재는 SoloHost·DataLab 분산 컴퓨팅 시험 단계) · EBA/ESMA 디파이 규제 촉구 문서 · 숏폼 3번 게시일.</p>
+
+    <div class="ph-sub">📉 숫자로 보는 격차<span class="line"></span></div>
+    <div class="ph-stats">
+      <div class="ph-stat"><span>현재 파이 가격</span><b>$0.0493</b><em>2026-12-07 · CoinGecko·CMC</em></div>
+      <div class="ph-stat"><span>사상최고 대비</span><b>-98.4%</b><em>고점 $2.99 (2025-02-26)</em></div>
+      <div class="ph-stat"><span>커뮤니티 GCV</span><b>$314,159</b><em>코어팀 미승인</em></div>
+      <div class="ph-stat"><span>GCV ÷ 현재가</span><b>약 637만 배</b><em>단순 계산</em></div>
+    </div>
+    <p class="ph-flag" style="margin-top:8px"><b>참고:</b> GCV를 유통량(11.41B PI)에 그대로 곱하면 시가총액 약 3,585조 달러 — 세계 GDP(약 110조 달러)의 30배가 넘습니다. 시총 5.63억·FDV 8.67억 달러(현재)와 함께 봐야 판단이 흔들리지 않습니다.</p>
+  </section>
+
+  <!-- ③ 영상별 희망 메시지 -->
+  <section class="panel" aria-labelledby="vidH">
+    <div class="panel-head">
+      <h2 id="vidH">🎬 영상별 희망 메시지</h2>
+      <span class="chip dim">롱폼 4 · 숏폼 3</span>
+    </div>
+    <p class="lead">원문은 자동 생성 자막(ASR)이라 고유명사 오류가 있어, 뜻이 통하는 부분만 문맥으로 복원했습니다. 문장은 유튜버의 발언 그대로입니다.</p>
+
+    <article class="ph-vid">
+      <div class="ph-vid-id"><span class="id">V1</span><span class="chip soft">규제·수렴</span><span class="g c">C~D</span></div>
+      <h3>왜 파이만 살아남나? 세금 유예 뒤 숨은 3가지 신호</h3>
+      <p class="meta">2026-12-06 · 8:58 · 조회 4,566 · 좋아요 296 · 댓글 13</p>
+      <div class="ph-tags"><i>#GCV</i><i>#규제</i><i>#DEX</i><i>#파트너십</i><i>#마이그레이션</i></div>
+      <blockquote class="ph-quote"><span class="ts">2:27</span>“이번 2년 유예 덕분에 파이 생태계가 본격 가동되고 가치가 성숙해 가는 2027년과 2028년 꼬박 2년이 세금 마찰 없는 골든타임으로 열린 셈입니다.”<span class="why">과세 유예는 사실. ‘파이 생태계 가치 성숙’은 검증되지 않은 전제.</span></blockquote>
+      <blockquote class="ph-quote"><span class="ts">8:08</span>“향후 프로토콜 내장 규격과 오라클을 통해 높은 기준 가치, GCV로 단번에 전환되든, 혹은 실물 경제 수요와 제도권 유동성이 맞물리며 굵직한 단계적 도약을 거치든, 지금 세계의 법과 자본은 분명히 파이 네트워크가 준비해 온 그 자리로 모이고 있습니다.”<span class="why">GCV는 코어팀이 공식 부인한 커뮤니티 개념.</span></blockquote>
+      <p class="ph-flag"><b>개인 의견 주의:</b> 핵심 메시지 “법과 자본이 파이로 수렴한다”는 인과 주장이며 확인된 사실이 아닙니다.</p>
+      <a class="ph-go" href="https://www.youtube.com/watch?v=HmzZfldmij4" target="_blank" rel="noopener">영상 보기 ↗</a>
+    </article>
+
+    <article class="ph-vid">
+      <div class="ph-vid-id"><span class="id">V2</span><span class="chip soft">GCV 정점</span><span class="g c">C~D</span></div>
+      <h3>파이코인 GCV가 헐값이면 시스템이 멈추는 이유 | 블랙록 기계 경제·PiRC2·SEP-0057</h3>
+      <p class="meta">2026-12-05 · 9:39 · 조회 5,874 · 좋아요 295 · 댓글 19</p>
+      <div class="ph-tags"><i>#GCV</i><i>#AI컴퓨트</i><i>#파트너십</i><i>#DEX</i><i>#앱생태계</i></div>
+      <blockquote class="ph-quote"><span class="ts">6:02</span>“오늘 결제하면 250파이를 내야 하지만 매일 가치가 오르면 1파이만 내도 된다는 구조에서는 먼저 결제하는 사람이 막대한 손해를 보게 되므로 수천만 명의 파이오니어 전원이 지갑을 닫아버리는 상거래 및 소비 마비가 일어납니다.”<span class="why">경제 논리로는 일리 있으나 ‘파이 가치가 매일 오른다’는 전제가 성립해야 함. 실제 가격은 고점 대비 -98%대.</span></blockquote>
+      <blockquote class="ph-quote"><span class="ts">7:41</span>“커뮤니티에서 논의되는 높은 합의 가치, GCV와 프로토콜 내장 규격은 누군가가 일방적으로 가격을 선포하는 개념이 아니라, PiRC2 정기 구독과 조건부 상거래 계약이 파기되지 않고 돌아가기 위해 시스템 기저에 요구되는 필수 연산 규격이자 공학적 방어선으로 이해해야 그 아키텍처의 진면목이 보입니다.”<span class="why">GCV는 정확히 ‘커뮤니티가 정한 가격’이며 코어팀이 부인. 출처 없는 재정의.</span></blockquote>
+      <p class="ph-flag"><b>개인 의견 주의:</b> “GCV는 공학적 필연”은 유튜버의 독자 해석이며, 코어팀 입장(GCV 미승인)과 정면으로 다릅니다.</p>
+      <a class="ph-go" href="https://www.youtube.com/watch?v=m9hZyZeki6M" target="_blank" rel="noopener">영상 보기 ↗</a>
+    </article>
+
+    <article class="ph-vid">
+      <div class="ph-vid-id"><span class="id">V3</span><span class="chip soft">2027 DEX</span><span class="g c">C~D</span></div>
+      <h3>파이코인 2027년 진짜 판 | 매일 600만 개 언락 너머, 자체 DEX·AI 엔진</h3>
+      <p class="meta">2026-12-03 · 8:08 · 조회 1,198 · 좋아요 114 · 댓글 5</p>
+      <div class="ph-tags"><i>#DEX</i><i>#AI컴퓨트</i><i>#마이그레이션</i><i>#GCV</i></div>
+      <blockquote class="ph-quote"><span class="ts">4:34</span>“2027년 1분기 자체 금융 엔진을 메인넷에 올리기 전에 대규모 기관 유동성과 초단위 자동 결제가 돌아가도 절대 터지지 않는 배관 공사를 지금 테스트넷에서 먼저 끝내고 있는 셈입니다.”<span class="why">프로토콜 30·CAP-84는 스텔라 메인넷에서 이미 완료(2026-11-23)된 업그레이드. 파이 적용은 확인되지 않음.</span></blockquote>
+      <blockquote class="ph-quote"><span class="ts">7:09</span>“그 가치가 화면 속 숫자를 넘어 현실의 구매력으로 작동하려면 첫째 프로토콜 30 기반의 정산 그릇, 둘째 2027년 1분기 덱스와 AMM 런치패드의 자체 유동성 엔진, 그리고 셋째 1,650만 마이그레이션 유저와 AI 에이전트가 실제로 지갑을 여는 앱 생태계라는 세 톱니바퀴가 먼저 맞물려 돌아가야 한다는 점입니다.”<span class="why">1,650만은 2026-04 공식 16.72M과 근사. 조건 제시형이라 상대적으로 신중한 문장.</span></blockquote>
+      <p class="ph-flag"><b>개인 의견 주의:</b> ‘언락 물량 400만~650만 개’는 공식 출처 미확인. 시점을 2027 Q1로 고정해 기대의 만료일을 미래로 미루는 구조입니다.</p>
+      <a class="ph-go" href="https://www.youtube.com/watch?v=vHwa8ogUYmA" target="_blank" rel="noopener">영상 보기 ↗</a>
+    </article>
+
+    <article class="ph-vid">
+      <div class="ph-vid-id"><span class="id">V4</span><span class="chip soft">앱 데모</span><span class="g a">A</span><span class="g b">B</span></div>
+      <h3>VeriLens — Human-in-the-Loop AI Verification &amp; Scam Check on Pi Network</h3>
+      <p class="meta">2026-12-01 · 1:05 · 조회 260 · 좋아요 34 · 고정 댓글 1</p>
+      <div class="ph-tags"><i>#앱생태계</i><i>#AI컴퓨트</i></div>
+      <blockquote class="ph-quote"><span class="ts">0:32</span>“Every verifier passes Pi Verify session checks, reaction timing, and hidden gold standard traps, filtering out bots so only genuine human judgment shapes the consensus. Every vote helps resolve a real user’s check and earns Pi rewards.”<span class="why">PiVerify는 실제 제품(A). 보상 규모·지속성은 미확인.</span></blockquote>
+      <p class="ph-flag"><b>개인 의견 주의:</b> 이 영상은 투자 담론이 아니라 파이 해커톤 출품 앱 데모입니다. 채널 운영자가 개발·홍보에 관여했을 가능성을 감안해 읽어야 합니다.</p>
+      <a class="ph-go" href="https://www.youtube.com/watch?v=P4bmSljWsns" target="_blank" rel="noopener">영상 보기 ↗</a>
+    </article>
+
+    <div class="ph-sub">숏폼 3편 — 롱폼 재편집<span class="line"></span></div>
+    <div class="ph-shorts">
+      <div class="ph-short">
+        <b>S1 · 파이코인, 헐값으로 시작하면 상거래가 마비되는 이유 (GCV의 진짜 의미)</b>
+        <span class="smeta">2026-12-05 · 0:56 · 864회 · 좋아요 61 · <span class="g d">D</span></span>
+        V2 5:23~6:25 구간 그대로. “만약 … 파이가 개당 몇 센트 수준의 낮은 단가에서 상용 결제를 시작한다고 가정해 봅시다. … 다음 달 결제일에 사용자의 지갑에서 수만 달러, 수십만 달러 가치에 달하는 파이가 한꺼번에 자동 인출되는 치명적인 정산 사고가 발생합니다.” — 현재 가격($0.049)을 ‘가정’으로만 언급하며 희망의 근거로 쓰지 않습니다.<br>
+        <a href="https://youtube.com/shorts/9ujUJOiT0q8" target="_blank" rel="noopener">영상 보기 ↗</a>
+      </div>
+      <div class="ph-short">
+        <b>S2 · 파이코인 매일 650만 개 언락 속, 코어팀이 숨긴 2027년 진짜 판</b>
+        <span class="smeta">2026-12-04(상대표기) · 0:46 · 713회 · 좋아요 34 · <span class="g c">C~D</span></span>
+        V3 요약. 설명란의 “4가지 기술 조각(x402 AI 결제 · 42만 솔로호스트 노드 · 프로토콜 30 CAP-84 · 2027 Q1 자체 DEX)” 가운데 프로토콜 30·CAP-84가 스텔라 업그레이드라는 점은 표기하지 않습니다.<br>
+        <a href="https://youtube.com/shorts/sNgYnqoZgPc" target="_blank" rel="noopener">영상 보기 ↗</a>
+      </div>
+      <div class="ph-short">
+        <b>S3 · VeriLens (Pi Hackathon Demo)</b>
+        <span class="smeta">게시일 미확인 · 126회</span>
+        V4 요약.<br>
+        <a href="https://youtube.com/shorts/s1eEiJbIqI0" target="_blank" rel="noopener">영상 보기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 원문·보관 위치·읽는 규칙 -->
+  <section class="panel" aria-labelledby="srcH">
+    <div class="panel-head">
+      <h2 id="srcH">📂 원문 전체가 필요할 때</h2>
+      <span class="chip dim">요약 카드만 싣습니다</span>
+    </div>
+    <div class="ph-note">
+      <b>전문은 이 페이지에 붓지 않고 보관 폴더에 그대로 둡니다.</b>
+      <ul>
+        <li>채널 분석 보고서 — <code>work/pi-hope-archive/nabitz-채널-분석보고서-2026-12-07.md</code> (약 250줄)</li>
+        <li>영상별 희망 메시지 원문 발췌 — <code>work/pi-hope-archive/hope-messages-2026-12-07.md</code> (약 155줄)</li>
+        <li>자막·설명·댓글 원문 — <code>work/pi-hope-archive/_raw/</code></li>
+      </ul>
+      전문·자막 원문이 필요하면 피클에게 “파이 희망 보관함 원문 보여줘”라고 하면 파일로 꺼내 드립니다.
+    </div>
+    <div class="ph-note">
+      <b>읽는 규칙</b>
+      <ul>
+        <li>사실과 해석이 한 문장 안에 섞여 있습니다. 인용할 때는 “유튜버 스탠바이의 주장”으로 화자를 밝힙니다.</li>
+        <li>GCV·가격 관련 문장은 코어팀이 공인한 사실이 아닙니다.</li>
+        <li>쓰지 않는 문형: “파이 측 발표에 따르면”, “공식적으로 GCV가”, “코어팀이 확정한”.</li>
+        <li>숫자는 확인일을 붙입니다(예: 2026-12-07 확인).</li>
+        <li>재검토 예약: 2027 Q1 DEX 일정 · GCV 관련 새 공식 입장 · 파이의 프로토콜 30 채택 여부 → <b>2027-03-31</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="ph-foot">
+    <b>면책</b>
+    본 문서는 특정 유튜버의 개인 의견 모음이며 객관적 투자·사실 자료와 분리 보관됨. 투자 권유 아님.
+    인용한 발언의 원저작자는 유튜브 채널 「스탠바이」(@NABITZ-st5bk)이며, 인용은 비평·검증 목적에 한합니다.
+    확인된 사실의 출처는 <a href="https://www.coingecko.com/en/coins/pi-network" target="_blank" rel="noopener">CoinGecko</a>·각 규제기관 발표·파이 공식 블로그이며, 확인하지 못한 항목은 ‘미확인’으로 남겼습니다.
+  </footer>
+
+</div>
+</body>
+</html>
