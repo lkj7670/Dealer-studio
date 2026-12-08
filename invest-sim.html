@@ -2143,6 +2143,9 @@ function showView(v, keepHistory){
   var lean=(v==='parrot'||v==='news'||v==='seed'||v==='auto');
   $('sum').classList.toggle('hide', lean);
   document.getElementById('modes').classList.toggle('hide', lean);
+  /* 씨앗 탭은 자기 환율을 보여 주므로, 연습장 환율 칩은 가린다(증권사 모드와 같은 규칙) */
+  var fxc=document.getElementById('chipFx');
+  if(fxc){ var bkBasic=true; try{ bkBasic=(bk().id==='basic'); }catch(e){} fxc.classList.toggle('hide', v==='seed' || !bkBasic); }
   document.querySelectorAll('#nav button').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-view')===v);
   });
@@ -5902,6 +5905,10 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     var hh=d.getHours(), mm=d.getMinutes();
     return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
   }
+  function mdhm(ms){
+    var d=new Date(ms); if(isNaN(d.getTime())) return '';
+    return (d.getMonth()+1)+'/'+d.getDate()+' '+hm(ms);
+  }
   /* 야후가 주는 옛 통화(휴장·상장폐지 잔여 데이터)를 거르는 기준: 8일 */
   function fresh(d){
     if(!d || !(d.price>0)) return false;
@@ -5931,7 +5938,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
 
   function calc(){
     var fx=(FXQ && FXQ.price>0) ? FXQ.price : BASE_FX;
-    var kr=0, us=0, pl=0, princ=0, live=0, atMax=0;
+    var kr=0, us=0, pl=0, princ=0, live=0, atKr=0, atUs=0;
     var rows=HOLD.map(function(h){
       var q=Q[h.k], ok=!!(q && q.price>0);
       if(ok) live++;
@@ -5940,10 +5947,13 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       var p=val-h.cost;
       princ+=h.cost; pl+=p;
       if(h.m==='us') us+=val; else kr+=val;
-      if(ok && q.at){ var t=Date.parse(q.at); if(isFinite(t) && t>atMax) atMax=t; }
+      if(ok && q.at){
+        var t=Date.parse(q.at);
+        if(isFinite(t)){ if(h.m==='us'){ if(t>atUs) atUs=t; } else { if(t>atKr) atKr=t; } }
+      }
       return {h:h,px:px,val:val,pl:p,pct:h.cost?(p/h.cost*100):0,live:ok,day:ok?q.chg:null};
     });
-    return {fx:fx,rows:rows,kr:kr,us:us,pl:pl,princ:princ,total:kr+us,live:live,at:atMax};
+    return {fx:fx,rows:rows,kr:kr,us:us,pl:pl,princ:princ,total:kr+us,live:live,atKr:atKr,atUs:atUs};
   }
 
   function status(kind,c){
@@ -5954,13 +5964,16 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       e.textContent='시세를 못 받아 기준가로 계산했어요. ↻ 시세를 눌러 다시 받아 보세요.';
       return;
     }
-    var t=c.at?hm(c.at):'';
+    var t='';
+    if(c.atKr) t+=' · 국내 '+hm(c.atKr);
+    if(c.atUs) t+=' · 미국 '+mdhm(c.atUs);
+    if(FXQ && FXQ.price>0 && FXQ.at) t+=' · 환율 '+hm(Date.parse(FXQ.at));
     if(c.live>=HOLD.length){
       e.className='sd-stat ok';
-      e.textContent='🟢 실시간 시세 · 11/11'+(t?' · '+t+' 기준':'')+(FXQ&&FXQ.price>0?'':' · 환율은 기준값');
+      e.textContent='🟢 실시간 11/11'+t+(FXQ&&FXQ.price>0?'':' · 환율은 기준값');
     } else {
       e.className='sd-stat warn';
-      e.textContent='🟡 '+c.live+'/11 실시간 · 나머지는 기준가(갱신 대기)'+(t?' · '+t+' 기준':'');
+      e.textContent='🟡 '+c.live+'/11 실시간 · 나머지는 기준가(갱신 대기)'+t;
     }
   }
 
