@@ -5936,9 +5936,8 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     if(!isFinite(t)) return true;
     return (Date.now()-t) < 8*86400000;
   }
-  function pull(h,tries){
+  function pull(h){
     var i=0;
-    tries=(tries==null)?3:tries;
     function next(){
       if(i>=h.ys.length) return Promise.resolve(false);
       var sym=h.ys[i++];
@@ -5948,11 +5947,18 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
         return true;
       })['catch'](function(){ return next(); });
     }
-    return next().then(function(ok){
-      if(ok || tries<=1) return ok;
-      /* 야후·중계 서버가 잠시 막힐 때(429)가 있어, 한 종목을 세 번까지 다시 시도한다 */
-      return new Promise(function(r){ setTimeout(r, 700); }).then(function(){ return pull(h,tries-1); });
-    });
+    return next();
+  }
+  /* 한 번에 다 못 받은 종목만 골라 두 번 더 시도한다(전체를 다시 때리지 않아 서버가 막히지 않는다) */
+  function fillRest(rounds){
+    var miss=HOLD.filter(function(h){ return !(Q[h.k] && Q[h.k].price>0); });
+    if(!miss.length || rounds<=0) return Promise.resolve();
+    return Promise.all(miss.map(function(h,i){
+      if(!i) return pull(h);
+      return new Promise(function(r){ setTimeout(r, i*200); }).then(function(){ return pull(h); });
+    })).then(function(){
+      return new Promise(function(r){ setTimeout(r, 1200); });
+    }).then(function(){ return fillRest(rounds-1); });
   }
   function pullFx(tries){
     tries=(tries==null)?3:tries;
@@ -5961,7 +5967,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       return false;
     })['catch'](function(){ return false; }).then(function(ok){
       if(ok || tries<=1) return ok;
-      return new Promise(function(r){ setTimeout(r, 700); }).then(function(){ return pullFx(tries-1); });
+      return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return pullFx(tries-1); });
     });
   }
 
@@ -6070,9 +6076,15 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     busy=true;
     var btn=el('sdRefresh'); if(btn) btn.classList.add('spin');
     status('busy');
-    var jobs=HOLD.map(function(h){ return pull(h); }); jobs.push(pullFx());
-    Promise.all(jobs).then(function(res){
-      var ok=res.slice(0,HOLD.length).filter(Boolean).length;
+    var jobs=HOLD.map(function(h,i){
+      if(!i) return pull(h);
+      return new Promise(function(r){ setTimeout(r, i*100); }).then(function(){ return pull(h); });
+    }); jobs.push(pullFx());
+    Promise.all(jobs).then(function(){
+      paint();                 /* 먼저 받은 것부터 바로 보여 준다 */
+      return fillRest(3);
+    }).then(function(){
+      var ok=HOLD.filter(function(h){ return Q[h.k] && Q[h.k].price>0; }).length;
       busy=false;
       if(btn) btn.classList.remove('spin');
       if(ok) lastOk=Date.now();
