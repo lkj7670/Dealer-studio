@@ -6082,7 +6082,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     }); jobs.push(pullFx());
     Promise.all(jobs).then(function(){
       paint();                 /* 먼저 받은 것부터 바로 보여 준다 */
-      return fillRest(3);
+      return fillRest(2);
     }).then(function(){
       var ok=HOLD.filter(function(h){ return Q[h.k] && Q[h.k].price>0; }).length;
       busy=false;
