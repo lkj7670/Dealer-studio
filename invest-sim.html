@@ -669,7 +669,7 @@ input{font:inherit;color:inherit}
   .au-scond{padding-left:30px;font-size:8px}
 }
 
-/* ── 🌱 한미 씨앗 (각 10만 원 · 실시간 11종목) ── */
+/* ── 🌱 한미 씨앗 (각 10만 원 · 실시간 20종목) ── */
 .sd-card{background:linear-gradient(160deg,#1d5c46,#123a2e);color:#fff;border-radius:14px;padding:11px 12px 10px;box-shadow:0 4px 14px rgba(12,45,35,.18)}
 .sd-top{display:flex;align-items:center;gap:6px}
 .sd-lab{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;letter-spacing:-.2px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -691,6 +691,7 @@ input{font:inherit;color:inherit}
 .sd-stat.warn{color:#ffe0a8;opacity:.95}
 .sd-sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 2px 5px}
 .sd-sec h2{font-size:12.5px;font-weight:900;letter-spacing:-.3px;margin:0}
+.sd-sec h2 small{font-size:9.5px;font-weight:800;color:var(--mute);margin-left:4px;letter-spacing:-.1px}
 .sd-sec span{font-size:11px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
 .sd-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(78px,auto);gap:2px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px 7px;margin-bottom:5px}
 .sd-nm{display:flex;align-items:center;gap:4px;min-width:0}
@@ -902,30 +903,30 @@ input{font:inherit;color:inherit}
     <section class="view hide" id="v-seed">
       <div class="sd-card">
         <div class="sd-top">
-          <span class="sd-lab">🌱 한미 씨앗 · 11종목 각 10만 원 · 2026-12-08 시작</span>
+          <span class="sd-lab">🌱 한미 씨앗 · 20종목 각 10만 원 · 2026-12-08 시작</span>
           <button class="sd-ref" id="sdRefresh" type="button" aria-label="시세 새로고침" title="시세 새로고침">↻ 시세</button>
         </div>
         <div class="sd-bigrow">
-          <div class="sd-big" id="sdTotal">1,100,000원</div>
+          <div class="sd-big" id="sdTotal">2,000,000원</div>
           <span class="sd-badge" id="sdRate">0.00%</span>
         </div>
         <div class="sd-line">
-          <div><span>총 원금</span><b id="sdPrincipal">1,100,000원</b></div>
+          <div><span>총 원금</span><b id="sdPrincipal">2,000,000원</b></div>
           <div><span>평가손익</span><b id="sdPl">0원</b></div>
           <div><span>환율</span><b id="sdFx">1,320.08원</b></div>
         </div>
         <div class="sd-stat" id="sdStatus">실시간 시세 불러오는 중…</div>
       </div>
 
-      <div class="sd-sec"><h2>🇰🇷 국내 6종목</h2><span id="sdKrSum">-</span></div>
+      <div class="sd-sec"><h2>🇰🇷 국내 11종목 <small>기존 6 · 병목 5</small></h2><span id="sdKrSum">-</span></div>
       <div id="sdKr"></div>
 
-      <div class="sd-sec"><h2>🇺🇸 미국 5종목</h2><span id="sdUsSum">-</span></div>
+      <div class="sd-sec"><h2>🇺🇸 미국 9종목 <small>기존 5 · 병목 4</small></h2><span id="sdUsSum">-</span></div>
       <div id="sdUs"></div>
 
       <div class="sd-sec"><h2>📅 지난 기록</h2><span id="sdHistN"></span></div>
       <div class="sd-hist" id="sdHist"></div>
-      <p class="hint">종목·기준가·수량은 <b>12-08 종가에 10만 원씩</b> 담은 그대로예요. 현재가는 열 때마다 실제 시세로 새로 받고, 미국 종목 평가액은 <b>지금 환율</b>로 원화 환산해요. 시세를 못 받은 종목은 기준가로 계산하고 <b>갱신 대기</b>라고 표시해요.</p>
+      <p class="hint">종목·기준가·수량은 <b>12-08 종가에 10만 원씩</b> 담은 그대로예요(1차 11종목 + 2차 병목 9종목 = 20종목 · 총 200만 원). 현재가는 열 때마다 실제 시세로 새로 받고, 미국 종목 평가액은 <b>지금 환율</b>로 원화 환산해요. 시세를 못 받은 종목은 기준가로 계산하고 <b>갱신 대기</b>라고 표시해요.</p>
       <p class="hint">가상 바스켓 기록일 뿐 실제 보유·주문이 아니고, <b>투자 권유가 아니에요.</b></p>
     </section>
     <section class="view hide" id="v-auto">
@@ -1199,9 +1200,10 @@ input{font:inherit;color:inherit}
     <p><b>키움증권</b>은 실제처럼 <b>"저장"과 "감시 시작"이 따로</b>예요. 저장만 하면 감시가 돌지 않아요. <b>토스증권</b>은 OCO·OTO가 지정가만 되고 종목당 1건, <b>NH</b>는 30일까지만, <b>신한</b>은 종목당 5건까지예요.</p>
     <p>앱을 닫아 두면 감시가 돌지 않아요. 증권사 서버 감시와 달라요. 실제 계좌·API와 연결하지 않고, 실제 주문·실제 돈이 나가지 않아요.</p>
 
-    <h3>11. 🌱 한미 씨앗 (실시간 11종목)</h3>
-    <p><b>씨앗</b> 탭은 2026-12-08 종가에 <b>국내 6곳·미국 5곳에 각 10만 원씩(총 110만 원)</b> 담았다고 치고, 그 뒤 얼마가 됐는지 보는 <b>가상 바스켓</b>이에요. 사고팔기 버튼은 없고, 담아 둔 그대로만 봅니다.</p>
+    <h3>11. 🌱 한미 씨앗 (실시간 20종목)</h3>
+    <p><b>씨앗</b> 탭은 2026-12-08 종가에 <b>국내 11곳·미국 9곳에 각 10만 원씩(총 200만 원)</b> 담았다고 치고, 그 뒤 얼마가 됐는지 보는 <b>가상 바스켓</b>이에요. 사고팔기 버튼은 없고, 담아 둔 그대로만 봅니다.</p>
     <ul>
+      <li>구성은 <b>1차(기존) 11종목 110만 원 + 2차(병목) 9종목 90만 원</b>이에요. 2차는 12-08에 DART 분기보고서·SEC 원문으로 확인한 차세대 병목 소형주(티에스이·LS마린솔루션·나노신소재·후성·삼익THK / KLIC·CAMT·PLPC·AEHR)입니다.</li>
       <li>탭을 열 때마다 <b>실제 시세</b>를 새로 받아요(국내·미국은 야후, 환율은 달러/원). 화면을 보고 있는 동안에는 <b>1분마다</b> 다시 받아요.</li>
       <li>각 줄은 <b>기준가(담은 날 가격) → 현재가</b>, 수량, <b>평가액</b>, 기준가 대비 등락률, 오늘 시장 등락률을 보여 줘요.</li>
       <li>미국 종목 평가액은 <b>지금 환율</b>로 원화 환산해요. 그래서 주가가 그대로여도 환율이 오르면 평가액이 올라가요.</li>
@@ -5839,27 +5841,44 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
 </script>
 
 <script>
-/* ══════════════════ 🌱 한미 씨앗 — 11종목 실시간 평가 ══════════════════
-   2026-12-08 종가에 각 10만 원씩 담은 가상 바스켓(국내 6 · 미국 5 · 총 110만 원).
+/* ══════════════════ 🌱 한미 씨앗 — 20종목 실시간 평가 ══════════════════
+   2026-12-08 종가에 각 10만 원씩 담은 가상 바스켓
+   (1차 기존 11 = 국내 6·미국 5 / 2차 병목 9 = 국내 5·미국 4 · 총 20종목 · 200만 원).
    실제 보유·주문 없음. 시세는 무료 중계(dealer-quote-proxy)에서 받아 온다.
    국내는 야후 코스닥(.KQ)·코스피(.KS), 미국은 야후 티커, 환율은 KRW=X.
    야후가 옛 통화(오래된 종가)를 주면 거절하고 다른 접미사를 시도하고,
-   그래도 안 되면 기준가 + '대기'로 안전하게 계산한다. */
+   그래도 안 되면 기준가 + '대기'로 안전하게 계산한다.
+   ※ 국내 종목의 접미사 순서는 2026-12-08에 실제 호출로 확인한 결과를 따랐다.
+     중계 서버는 야후를 먼저 부르고 실패해야 네이버 실시간으로 넘어가는데,
+     네이버가 15:30 공식 종가·전일대비까지 정확하다. 그래서 실제 상장시장과
+     반대 접미사를 먼저 넣어 네이버로 가게 한 종목이 있다(예: 코스닥 나노신소재 → .KS).
+     둘째 접미사는 야후가 응답할 때를 위한 안전망이다. */
 (function(){
   var HIST_KEY='dealeri-seed-hist-v1';
   var BASE_FX=1320.08;          /* 기준 환율(2026-12-08) */
   var HOLD=[
-    {m:'kr',k:'237690',ys:['237690.KQ','237690.KS'],name:'에스티팜',      tier:1,grade:'1군',entry:83400,qty:1.199040767},
-    {m:'kr',k:'126720',ys:['126720.KS','126720.KQ'],name:'수산인더스트리',tier:1,grade:'1군',entry:19560,qty:5.112474438},
-    {m:'kr',k:'056190',ys:['056190.KQ','056190.KS'],name:'SFA',          tier:1,grade:'1군',entry:28800,qty:3.472222222},
-    {m:'kr',k:'059120',ys:['059120.KQ','059120.KS'],name:'아진엑스텍',    tier:2,grade:'2군',entry:7500, qty:13.333333333},
-    {m:'kr',k:'098070',ys:['098070.KQ','098070.KS'],name:'한텍',          tier:2,grade:'2군',entry:15160,qty:6.596306069},
-    {m:'kr',k:'094360',ys:['094360.KQ','094360.KS'],name:'칩스앤미디어',  tier:2,grade:'2군',entry:11430,qty:8.748906387},
-    {m:'us',k:'FORM',  ys:['FORM'],                  name:'폼팩터',        tier:1,grade:'1군',entry:76.47,qty:0.990623557},
-    {m:'us',k:'PATH',  ys:['PATH'],                  name:'유아이패스',    tier:2,grade:'2군',entry:10.32,qty:7.340405371},
-    {m:'us',k:'SDGR',  ys:['SDGR'],                  name:'슈뢰딩거',      tier:3,grade:'3군',entry:24.51,qty:3.090696999},
-    {m:'us',k:'SYM',   ys:['SYM'],                   name:'심보틱',        tier:3,grade:'3군',entry:36.95,qty:2.050148399},
-    {m:'us',k:'NOVT',  ys:['NOVT'],                  name:'노반타',        tier:3,grade:'3군',entry:122.48,qty:0.618492688}
+    /* ── 1차(기존) 11종목 ── */
+    {m:'kr',k:'237690',ys:['237690.KQ','237690.KS'],name:'에스티팜',      tier:1,grade:'1군',entry:83400,qty:1.199040767,batch:1},
+    {m:'kr',k:'126720',ys:['126720.KS','126720.KQ'],name:'수산인더스트리',tier:1,grade:'1군',entry:19560,qty:5.112474438,batch:1},
+    {m:'kr',k:'056190',ys:['056190.KQ','056190.KS'],name:'SFA',          tier:1,grade:'1군',entry:28800,qty:3.472222222,batch:1},
+    {m:'kr',k:'059120',ys:['059120.KQ','059120.KS'],name:'아진엑스텍',    tier:2,grade:'2군',entry:7500, qty:13.333333333,batch:1},
+    {m:'kr',k:'098070',ys:['098070.KQ','098070.KS'],name:'한텍',          tier:2,grade:'2군',entry:15160,qty:6.596306069,batch:1},
+    {m:'kr',k:'094360',ys:['094360.KQ','094360.KS'],name:'칩스앤미디어',  tier:2,grade:'2군',entry:11430,qty:8.748906387,batch:1},
+    {m:'us',k:'FORM',  ys:['FORM'],                  name:'폼팩터',        tier:1,grade:'1군',entry:76.47,qty:0.990623557,batch:1},
+    {m:'us',k:'PATH',  ys:['PATH'],                  name:'유아이패스',    tier:2,grade:'2군',entry:10.32,qty:7.340405371,batch:1},
+    {m:'us',k:'SDGR',  ys:['SDGR'],                  name:'슈뢰딩거',      tier:3,grade:'3군',entry:24.51,qty:3.090696999,batch:1},
+    {m:'us',k:'SYM',   ys:['SYM'],                   name:'심보틱',        tier:3,grade:'3군',entry:36.95,qty:2.050148399,batch:1},
+    {m:'us',k:'NOVT',  ys:['NOVT'],                  name:'노반타',        tier:3,grade:'3군',entry:122.48,qty:0.618492688,batch:1},
+    /* ── 2차(병목) 9종목 — 2026-12-08 차세대 병목 소형주 발굴(DART 3Q·SEC 원문) ── */
+    {m:'kr',k:'131290',ys:['131290.KS','131290.KQ'],name:'티에스이',      tier:1,grade:'1군',entry:163500,qty:0.611620795,batch:2},
+    {m:'kr',k:'060370',ys:['060370.KS','060370.KQ'],name:'LS마린솔루션',  tier:2,grade:'2군',entry:25150,qty:3.976143141,batch:2},
+    {m:'kr',k:'121600',ys:['121600.KS','121600.KQ'],name:'나노신소재',    tier:2,grade:'2군',entry:73700,qty:1.356852103,batch:2},
+    {m:'kr',k:'093370',ys:['093370.KQ','093370.KS'],name:'후성',          tier:2,grade:'2군',entry:9480,qty:10.548523207,batch:2},
+    {m:'kr',k:'004380',ys:['004380.KQ','004380.KS'],name:'삼익THK',       tier:3,grade:'3군',entry:8280,qty:12.077294686,batch:2},
+    {m:'us',k:'KLIC',  ys:['KLIC'],                  name:'쿨리케앤소파',  tier:1,grade:'1군',entry:58.76,qty:1.289193068,batch:2},
+    {m:'us',k:'CAMT',  ys:['CAMT'],                  name:'캠텍',          tier:1,grade:'1군',entry:95.76,qty:0.791071268,batch:2},
+    {m:'us',k:'PLPC',  ys:['PLPC'],                  name:'프리폼드 라인', tier:2,grade:'2군',entry:266.98,qty:0.283740298,batch:2},
+    {m:'us',k:'AEHR',  ys:['AEHR'],                  name:'에어 테스트',   tier:3,grade:'3군',entry:45.89,qty:1.650751464,batch:2}
   ];
   HOLD.forEach(function(h){ h.cost = h.m==='us' ? h.entry*h.qty*BASE_FX : h.entry*h.qty; });
 
@@ -5917,8 +5936,9 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     if(!isFinite(t)) return true;
     return (Date.now()-t) < 8*86400000;
   }
-  function pull(h){
+  function pull(h,tries){
     var i=0;
+    tries=(tries==null)?3:tries;
     function next(){
       if(i>=h.ys.length) return Promise.resolve(false);
       var sym=h.ys[i++];
@@ -5928,12 +5948,21 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
         return true;
       })['catch'](function(){ return next(); });
     }
-    return next();
+    return next().then(function(ok){
+      if(ok || tries<=1) return ok;
+      /* 야후·중계 서버가 잠시 막힐 때(429)가 있어, 한 종목을 세 번까지 다시 시도한다 */
+      return new Promise(function(r){ setTimeout(r, 700); }).then(function(){ return pull(h,tries-1); });
+    });
   }
-  function pullFx(){
+  function pullFx(tries){
+    tries=(tries==null)?3:tries;
     return quote('KRW=X').then(function(d){
-      if(fresh(d)) FXQ={price:d.price,at:d.at||null};
-    })['catch'](function(){});
+      if(fresh(d)){ FXQ={price:d.price,at:d.at||null}; return true; }
+      return false;
+    })['catch'](function(){ return false; }).then(function(ok){
+      if(ok || tries<=1) return ok;
+      return new Promise(function(r){ setTimeout(r, 700); }).then(function(){ return pullFx(tries-1); });
+    });
   }
 
   function calc(){
@@ -5970,10 +5999,10 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     if(FXQ && FXQ.price>0 && FXQ.at) t+=' · 환율 '+hm(Date.parse(FXQ.at));
     if(c.live>=HOLD.length){
       e.className='sd-stat ok';
-      e.textContent='🟢 실시간 11/11'+t+(FXQ&&FXQ.price>0?'':' · 환율은 기준값');
+      e.textContent='🟢 실시간 '+c.live+'/'+HOLD.length+t+(FXQ&&FXQ.price>0?'':' · 환율은 기준값');
     } else {
       e.className='sd-stat warn';
-      e.textContent='🟡 '+c.live+'/11 실시간 · 나머지는 기준가(갱신 대기)'+t;
+      e.textContent='🟡 '+c.live+'/'+HOLD.length+' 실시간 · 나머지는 기준가(갱신 대기)'+t;
     }
   }
 
@@ -5985,7 +6014,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       + '<div class="sd-px"><b>'+pxTxt(h,r.px)+(r.live?'':' <span class="sd-wait">대기</span>')+'</b>'
       +   '<small class="'+clsOf(r.day===null?0:r.day)+'">'+(day||'&nbsp;')+'</small></div>'
       + '<div class="sd-vl"><b>'+nm(Math.round(r.val))+'원</b><small class="'+clsOf(r.pct)+'">'+pctTxt(r.pct)+'</small></div>'
-      + '<div class="sd-meta">기준 '+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · 손익 '+sgn(r.pl)+'</div>'
+      + '<div class="sd-meta">'+(h.batch===2?'2차 · ':'1차 · ')+'기준 '+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · 손익 '+sgn(r.pl)+'</div>'
       + '</div>';
   }
 
@@ -6041,7 +6070,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     busy=true;
     var btn=el('sdRefresh'); if(btn) btn.classList.add('spin');
     status('busy');
-    var jobs=HOLD.map(pull); jobs.push(pullFx());
+    var jobs=HOLD.map(function(h){ return pull(h); }); jobs.push(pullFx());
     Promise.all(jobs).then(function(res){
       var ok=res.slice(0,HOLD.length).filter(Boolean).length;
       busy=false;
