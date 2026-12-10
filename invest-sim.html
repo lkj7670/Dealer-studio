@@ -721,6 +721,77 @@ input{font:inherit;color:inherit}
   .sd-px b{font-size:11.5px}
   .sd-vl b{font-size:12px}
 }
+
+/* ── 💯 100배주 씨앗 (각 5만 원 · 생존 필터 통과 9종목) ── */
+.s100-btns{display:flex;gap:6px;margin:9px 0 2px}
+.s100-btns button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 6px;font-size:11.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+.s100-btns button:active{background:#f2f7f4}
+.s100-how{background:#f7f9f8;border:1px solid var(--line);border-radius:11px;padding:8px 11px;margin:6px 0 2px}
+.s100-how p{margin:0 0 4px;font-size:10.5px;line-height:1.5;color:#3d4b45;letter-spacing:-.2px}
+.s100-how p:last-child{margin-bottom:0}
+.s100-how b{color:var(--brand);font-weight:900}
+.s100-row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px 7px;margin-bottom:5px}
+.s100-row:active{background:#fbfdfc}
+.s100-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:start}
+.s100-l{min-width:0}
+.s100-nm{display:flex;align-items:center;gap:4px;min-width:0}
+.s100-nm b{font-size:13.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s100-t{font-style:normal;font-size:8.5px;font-weight:900;border-radius:5px;padding:1px 4px;flex:0 0 auto;line-height:1.35}
+.s100-t.pass{background:#e6f1ea;color:#1f6f5c}
+.s100-t.edge{background:#fdf1d6;color:#8a5b06}
+.s100-t.watch{background:#fde8e8;color:#9b2c2c}
+.s100-memo{font-size:10px;color:#42544c;line-height:1.35;margin-top:2px;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s100-m{font-size:9.5px;color:var(--mute);margin-top:3px;letter-spacing:-.15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s100-r{text-align:right;font-variant-numeric:tabular-nums;min-width:72px}
+.s100-mult{font-size:14px;font-weight:900;letter-spacing:-.5px;color:var(--brand)}
+.s100-mult.hot{color:#d9480f}
+.s100-val{font-size:12px;font-weight:800;letter-spacing:-.3px;margin-top:1px;white-space:nowrap}
+.s100-pct{font-size:9.5px;font-weight:800;margin-top:1px;white-space:nowrap}
+.s100-pct.up{color:var(--up)}.s100-pct.down{color:var(--down)}.s100-pct.flat{color:var(--mute)}
+.s100-more{display:none;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.s100-row.on .s100-more{display:block}
+.s100-more div{font-size:10px;color:var(--mute);line-height:1.55;letter-spacing:-.15px}
+.s100-more b{color:var(--ink);font-weight:800}
+.s100-more b.up{color:var(--up)}.s100-more b.down{color:var(--down)}
+.s100-w{color:#8a5b06;font-weight:800}
+.s100-del{margin-top:6px;font-size:10px;font-weight:900;color:#9b2c2c;background:#fde8e8;border:1px solid #f6d2d2;border-radius:8px;padding:4px 9px;letter-spacing:-.2px}
+.s100-add{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center}
+.s100-add.on{display:flex}
+.s100-add .bd{position:absolute;inset:0;background:rgba(10,25,20,.42)}
+.s100-sh{position:relative;width:100%;max-width:520px;background:#fff;border-radius:18px 18px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow-y:auto;box-shadow:0 -6px 28px rgba(0,0,0,.18);animation:up .2s ease-out}
+.s100-shhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 4px}
+.s100-shhead b{font-size:14px;font-weight:900;letter-spacing:-.4px}
+.s100-lab{display:block;font-size:10.5px;font-weight:800;color:var(--mute);margin:9px 0 3px;letter-spacing:-.2px}
+.s100-in{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;font-weight:700;background:#fff;color:var(--ink);letter-spacing:-.3px;font-family:inherit}
+.s100-in:focus{outline:none;border-color:var(--brand)}
+.s100-row2{display:flex;gap:6px}
+.s100-row2 .s100-in{flex:1;min-width:0}
+.s100-btn{flex:0 0 auto;border:none;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:900;background:var(--brand);color:#fff;letter-spacing:-.2px}
+.s100-btn.sec{background:#f2f5f3;color:#3d4b45}
+.s100-res{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:190px;overflow-y:auto}
+.s100-res button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;text-align:left;color:var(--ink);letter-spacing:-.2px}
+.s100-res button span{color:var(--mute);font-weight:700;font-size:10px;flex:0 0 auto}
+.s100-res .s100-none{font-size:10.5px;color:var(--mute);font-weight:700;padding:4px 2px}
+.s100-picked{font-size:12px;font-weight:900;background:var(--soft);border-radius:9px;padding:7px 10px;letter-spacing:-.3px}
+.s100-picked small{font-size:10px;font-weight:700;color:var(--mute);margin-left:4px}
+.s100-acts{display:flex;gap:6px;margin-top:11px}
+.s100-acts .s100-btn{flex:1;padding:10px}
+.s100-mg{margin-top:14px;border-top:1px solid var(--line);padding-top:9px}
+.s100-mgh{font-size:11px;font-weight:900;color:var(--mute);letter-spacing:-.2px;margin-bottom:5px}
+.s100-mgrow{display:flex;align-items:center;gap:8px;font-size:11px;padding:5px 0;letter-spacing:-.2px}
+.s100-mgrow span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.s100-mgrow button{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:7px;padding:3px 8px;background:#f2f5f3;color:#3d4b45}
+.s100-mgrow button.rm{background:#fde8e8;color:#9b2c2c}
+.s100-empty{font-size:10.5px;color:var(--mute);font-weight:700;padding:2px 0}
+.s100-msg{font-size:10.5px;font-weight:800;color:#9b2c2c;margin-top:6px;letter-spacing:-.2px}
+.s100-msg:empty{display:none}
+@media (max-width:352px){
+  .s100-nm b{font-size:12.5px}
+  .s100-memo{font-size:9.5px}
+  .s100-mult{font-size:13px}
+  .s100-val{font-size:11.5px}
+  .s100-r{min-width:66px}
+}
 </style>
 </head>
 <body>
@@ -929,6 +1000,48 @@ input{font:inherit;color:inherit}
       <p class="hint">종목·기준가·수량은 <b>12-08 종가에 10만 원씩</b> 담은 그대로예요(1차 11종목 + 2차 병목 9종목 = 20종목 · 총 200만 원). 현재가는 열 때마다 실제 시세로 새로 받고, 미국 종목 평가액은 <b>지금 환율</b>로 원화 환산해요. 시세를 못 받은 종목은 기준가로 계산하고 <b>갱신 대기</b>라고 표시해요.</p>
       <p class="hint">가상 바스켓 기록일 뿐 실제 보유·주문이 아니고, <b>투자 권유가 아니에요.</b></p>
     </section>
+    <section class="view hide" id="v-seed100">
+      <div class="sd-card">
+        <div class="sd-top">
+          <span class="sd-lab">💯 100배주 씨앗 · 각 5만 원 · 2026-12-09 종가 기준</span>
+          <button class="sd-ref" id="s100Refresh" type="button" aria-label="시세 새로고침" title="시세 새로고침">↻ 시세</button>
+        </div>
+        <div class="sd-bigrow">
+          <div class="sd-big" id="s100Total">450,000원</div>
+          <span class="sd-badge" id="s100Rate">0.00%</span>
+        </div>
+        <div class="sd-line">
+          <div><span>씨앗 원금</span><b id="s100Princ">450,000원</b></div>
+          <div><span>평가손익</span><b id="s100Pl">0원</b></div>
+          <div><span>전체 배수</span><b id="s100Mult">×1.00</b></div>
+        </div>
+        <div class="sd-stat" id="s100Status">실시간 시세 불러오는 중…</div>
+      </div>
+
+      <div class="s100-btns">
+        <button id="s100AddBtn" type="button">＋ 종목 추가</button>
+        <button id="s100HelpBtn" type="button">이 탭은?</button>
+      </div>
+      <div class="s100-how hide" id="s100How">
+        <p><b>무엇</b> 생존 필터(관리종목·감사의견·현금·희석)를 통과한 국내 씨앗 9종목에 <b>각 5만 원</b>씩 심은 가상 바스켓이에요(합계 45만 원).</p>
+        <p><b>어떻게</b> 종목을 누르면 재무·주의 메모가 펼쳐지고, <b>＋ 종목 추가</b>로 2·3차 발굴 종목을 직접 심을 수 있어요.</p>
+        <p><b>배수</b> 지금가 ÷ 기준가. 100배가 되면 <b>×100</b>으로 보여요. 시세를 못 받으면 기준가로 계산하고 ‘대기’라고 표시해요.</p>
+        <p><b>분리</b> 🌱 한미 씨앗(20종목)·연습장 자산·C10 실험과 자금·종목·수익률을 섞지 않아요.</p>
+      </div>
+
+      <div class="sd-sec"><h2>✅ 생존 필터 통과 <small id="s100PassN">7</small></h2><span id="s100PassSum">-</span></div>
+      <div id="s100Pass"></div>
+
+      <div class="sd-sec"><h2>⚠️ 경계 통과 <small id="s100EdgeN">2</small></h2><span id="s100EdgeSum">-</span></div>
+      <div id="s100Edge"></div>
+
+      <div class="sd-sec"><h2>📅 지난 기록</h2><span id="s100HistN">기록 전</span></div>
+      <div class="sd-hist" id="s100Hist"></div>
+
+      <p class="hint">기준가는 <b>2026-12-09 종가</b>이고, 종목마다 <b>정확히 5만 원</b>이 되게 소수점 주수로 담았어요. 지금가는 탭을 열 때마다 실제 시세로 새로 받고, 생존 필터 값은 DART 3분기 공시로 확인한 것이에요(근거: <b>칸B-국내씨앗-생존필터-2026-12-10</b> 보고서).</p>
+      <p class="hint">가상 기록일 뿐 실제 보유·주문이 아니고, <b>투자 권유가 아니에요.</b> 이 탭만의 저장소(seed100)를 따로 써요.</p>
+    </section>
+
     <section class="view hide" id="v-auto">
       <div class="au-srv" id="auSrv">
         <div class="au-srvtop">
@@ -1046,6 +1159,47 @@ input{font:inherit;color:inherit}
   </div>
 
 
+<!-- 💯 100배주 씨앗 — 종목 추가 시트 -->
+<div class="s100-add" id="s100Add" aria-hidden="true">
+  <div class="bd" data-s100close="1"></div>
+  <div class="s100-sh" role="dialog" aria-modal="true" aria-label="100배주 씨앗 종목 추가">
+    <div class="sgrab"></div>
+    <div class="s100-shhead"><b>＋ 100배주 씨앗 — 종목 추가</b><button class="x" id="s100AddX" type="button" aria-label="닫기">✕</button></div>
+    <label class="s100-lab" for="s100Q">종목 찾기 (이름 · 6자리 코드 · 미국 티커)</label>
+    <input class="s100-in" id="s100Q" type="search" autocomplete="off" spellcheck="false" placeholder="예: 053300, 수산, PLUG">
+    <div class="s100-res" id="s100Res"></div>
+    <div id="s100Form" class="hide">
+      <div class="s100-picked" id="s100Picked">—</div>
+      <label class="s100-lab" for="s100Entry">기준가 (심는 날 가격)</label>
+      <div class="s100-row2">
+        <input class="s100-in" id="s100Entry" type="number" inputmode="decimal" step="any" placeholder="0">
+        <button class="s100-btn sec" id="s100Now" type="button">지금가</button>
+      </div>
+      <label class="s100-lab" for="s100Qty">주수 (5만 원 ÷ 기준가)</label>
+      <input class="s100-in" id="s100Qty" type="number" inputmode="decimal" step="any" placeholder="0">
+      <label class="s100-lab" for="s100Filter">생존 필터 상태</label>
+      <select class="s100-in" id="s100Filter">
+        <option value="pass">통과</option>
+        <option value="edge">경계</option>
+        <option value="watch">주의</option>
+      </select>
+      <label class="s100-lab" for="s100Memo">왜 심는가 (병목·이유 한 줄)</label>
+      <input class="s100-in" id="s100Memo" type="text" placeholder="예: 위성 자이로·IMU 병목">
+      <label class="s100-lab" for="s100Fin">재무 메모 (선택)</label>
+      <input class="s100-in" id="s100Fin" type="text" placeholder="예: 순현금 +200억 · OCF +69억">
+      <div class="s100-acts">
+        <button class="s100-btn sec" id="s100Cancel" type="button">취소</button>
+        <button class="s100-btn" id="s100Save" type="button">씨앗 심기</button>
+      </div>
+      <div class="s100-msg" id="s100Msg"></div>
+    </div>
+    <div class="s100-mg">
+      <div class="s100-mgh">종목 관리 (내가 넣은 종목 · 뺀 기본 종목)</div>
+      <div id="s100MgList"></div>
+    </div>
+  </div>
+</div>
+
   <nav class="nav" id="nav">
     <button class="on" data-view="market"><i>📊</i><span>시세</span></button>
     <button data-view="hold"><i>💼</i><span>보유</span></button>
@@ -1054,6 +1208,7 @@ input{font:inherit;color:inherit}
     <button data-view="parrot"><i>🦜</i><span>껄무새</span></button>
     <button data-view="news"><i>📰</i><span>뉴스</span></button>
     <button data-view="seed"><i>🌱</i><span>씨앗</span></button>
+    <button data-view="seed100"><i>💯</i><span>100배</span></button>
     <button data-view="auto"><i>🐇</i><span>레빗홀</span></button>
   </nav>
   <div class="disc">가상 자금으로 연습하는 게임 · 실제 돈이 오가지 않고 투자 권유·리딩이 아닙니다</div>
@@ -2128,7 +2283,7 @@ function renderAll(){
 }
 
 /* ══════════════════ 화면 전환 ══════════════════ */
-var VIEWS=['market','hold','trade','note','parrot','news','seed','auto'];
+var VIEWS=['market','hold','trade','note','parrot','news','seed','seed100','auto'];
 var curView='market';      /* 지금 보고 있는 탭 */
 var tabHistory=[];         /* ← 로 돌아갈 탭 순서(최근 것이 맨 뒤) */
 function showView(v, keepHistory){
@@ -2142,12 +2297,12 @@ function showView(v, keepHistory){
   });
   // 껄무새 화면은 연습장 자산·모드와 상관없어서 가려서 자리 벌기
   var parrot=(v==='parrot');
-  var lean=(v==='parrot'||v==='news'||v==='seed'||v==='auto');
+  var lean=(v==='parrot'||v==='news'||v==='seed'||v==='seed100'||v==='auto');
   $('sum').classList.toggle('hide', lean);
   document.getElementById('modes').classList.toggle('hide', lean);
   /* 씨앗 탭은 자기 환율을 보여 주므로, 연습장 환율 칩은 가린다(증권사 모드와 같은 규칙) */
   var fxc=document.getElementById('chipFx');
-  if(fxc){ var bkBasic=true; try{ bkBasic=(bk().id==='basic'); }catch(e){} fxc.classList.toggle('hide', v==='seed' || !bkBasic); }
+  if(fxc){ var bkBasic=true; try{ bkBasic=(bk().id==='basic'); }catch(e){} fxc.classList.toggle('hide', v==='seed' || v==='seed100' || !bkBasic); }
   document.querySelectorAll('#nav button').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-view')===v);
   });
@@ -2155,6 +2310,7 @@ function showView(v, keepHistory){
   if(parrot){ drawParrotChart(); paintParrot(); }
   if(v==='news') newsEnter();
   if(v==='seed' && window.seedEnter) seedEnter();
+  if(v==='seed100' && window.seed100Enter) seed100Enter();
   coachForView(v);
 }
 document.getElementById('nav').addEventListener('click',function(e){
@@ -3847,7 +4003,7 @@ function coachForView(v){
   } else if(v==='parrot'){
     coachAuto('F', coachFDyn());
     if(db.coachParrot!==1){ db.coachParrot=1; save(); }
-  } else if(v==='news' || v==='auto' || v==='seed'){
+  } else if(v==='news' || v==='auto' || v==='seed' || v==='seed100'){
     coachHide();
   }
 }
@@ -6130,6 +6286,522 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
   window.__seed={calc:calc, refresh:refresh, holdings:HOLD, quotes:function(){ return {q:Q,fx:FXQ}; }};
 })();
 </script>
+<script>
+/* ══════════════════ 💯 100배주 씨앗 — 생존 필터 통과 9종목 · 각 5만 원 ══════════════════
+   기준: 2026-12-09 종가 · 근거 work/investment-research/칸B-국내씨앗-생존필터-2026-12-10.md
+   C10(10만 원 자동 실험)·🌱 한미 씨앗(20종목 200만 원)·연습장 자산과
+   자금·종목·수익률·저장소(키 seed100)를 모두 따로 쓴다. 실제 주문 없음.
+
+   국내 종목은 중계 서버(dealer-quote-proxy)가 야후를 먼저 부르고 실패하면 네이버로 넘어간다.
+   네이버가 15:30 공식 종가·전일대비까지 정확해서, 코스닥 종목은 일부러 .KS를 먼저 넣어
+   야후가 실패하게 만들고 네이버 값을 받는다(2026-12-10 실제 호출로 확인).
+   야후가 응답한 종목은 20분 지연이라 '오늘 %'를 표시하지 않고 '야후 지연'으로 적는다. */
+(function(){
+  var BUD=50000;                 /* 종목당 씨앗 예산 */
+  var BASE_FX=1320;              /* 미국 종목이 없을 때 쓰는 기준 환율 */
+  var PROXY='https://dealer-quote-proxy.dealeri.workers.dev';
+  var K_CUSTOM='dealeri-seed100-custom-v1';
+  var K_HIDDEN='dealeri-seed100-hidden-v1';
+  var K_HIST='dealeri-seed100-hist-v1';
+
+  /* ── 기본 9종목 (생존 필터 통과 7 + 경계 2, 12-09 종가) ── */
+  var BASE=[
+    {code:'126720',name:'수산인더스트리',m:'kr',entry:19650,filter:'pass',rank:1,
+     memo:'원전 계획예방정비망 + i-SMR FPGA 제어기기(2028 표준설계)',
+     fin:'순현금 +1,467억 · 부채 18% · OCF +163억 · 2년 무희석',
+     warn:'FCF -57억(CAPEX) · 성장 4%대'},
+    {code:'036190',name:'금화피에스시',m:'kr',entry:33050,filter:'pass',rank:2,
+     memo:'원전·화력 경상정비 실적 — 정비 인력이 줄수록 대체가 어려운 반복매출',
+     fin:'순현금 +402억 · OCF +318억(흑자전환) · 2년 무희석',
+     warn:'차입 243억(순현금은 +) · 성장 낮음'},
+    {code:'098070',name:'한텍',m:'kr',entry:15080,filter:'pass',rank:3,
+     memo:'SMR 열교환기·사용후핵연료 CASK — HALEU·SMR 2029~31 기자재 병목',
+     fin:'순현금 +634억 · 무차입 · OCF +150억',
+     warn:'3Q 영업이익 -56.9% · 수주 둔화'},
+    {code:'059120',name:'아진엑스텍',m:'kr',entry:7940,filter:'pass',rank:4,
+     memo:'모션제어 ASIC·로봇제어기(ASMK·세메스·원익IPS) — 액추에이터 제어 병목',
+     fin:'순현금 +201억 · 부채 11.6% · OCF +69억(흑자전환)',
+     warn:'시총 1,454억 소형 · 2026.01 무상증자 1:1'},
+    {code:'094360',name:'칩스앤미디어',m:'kr',entry:11380,filter:'pass',rank:5,
+     memo:'영상코덱·NPU IP(구글·텔레칩스·리벨리온) — 온디바이스 AI 라이선스 자리',
+     fin:'현금 185억+예치 270억 · OCF +61억 · 교환사채는 자기주식 교환(희석 X)',
+     warn:'3Q 순손실 -6.05억 · 라이선스 사이클'},
+    {code:'060370',name:'LS마린솔루션',m:'kr',entry:24950,filter:'pass',rank:6,
+     memo:'해저케이블 시공선·시공 실적 — HVDC·해상풍력 연계의 물리적 통과 지점',
+     fin:'현금 1,394억 · 부채 16% · OCF +112억',
+     warn:'2025.08 유증으로 주식수 +60% · FCF -751억(선박 건조)'},
+    {code:'053300',name:'한국정보인증',m:'kr',entry:10000,filter:'pass',rank:7,
+     memo:'PQC 공동인증서 6종 — 국가기밀·기반시설 2031 전환, KEM 2029-01 의무',
+     fin:'현금 500억 · OCF +298억 · 영업 +269억 · CB 오히려 상환',
+     warn:'투자경고·위험 단기과열 예고(1개월 +89.4%) — 재무가 아니라 가격이 문제'},
+    {code:'300080',name:'플리토',m:'kr',entry:7750,filter:'edge',rank:8,
+     memo:'AI 학습데이터·번역 — 희소언어 말뭉치 병목(데이터 수출 87.8%)',
+     fin:'현금 152억 · 부채 25% · 영업 +103억',
+     warn:'OCF +6.5억(전년 47억) — 현금창출이 얇음'},
+    {code:'042510',name:'라온시큐어',m:'kr',entry:24950,filter:'edge',rank:9,
+     memo:'PQC·인증 보안 — 양자내성암호 전환 수혜 자리',
+     fin:'OCF +28억 · 부채 33%',
+     warn:'현금 47억으로 작음 · 영업 -18.6억 적자'}
+  ];
+  BASE.forEach(function(h){ h.qty=Math.round(BUD/h.entry*1e4)/1e4; h.cost=BUD; });
+
+  var Q={}, FXQ=null, busy=false, lastOk=0, timer=null, sel=null, found=[];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+  function nm(x,d){ return Number(x).toLocaleString('ko-KR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+  function pctTxt(p){ p=(typeof p==='number'&&isFinite(p))?p:0; return (p>0?'+':(p<0?'-':''))+Math.abs(p).toFixed(2)+'%'; }
+  function sgn(x){ var v=Math.round(x||0); return (v>0?'+':(v<0?'-':''))+nm(Math.abs(v))+'원'; }
+  function clsOf(v){ return v>0?'up':(v<0?'down':'flat'); }
+  function dkey(d){
+    d=d||new Date();
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function hm(ms){
+    var d=new Date(ms); if(isNaN(d.getTime())) return '';
+    var hh=d.getHours(), mm=d.getMinutes();
+    return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+  }
+  function pxTxt(h,p){
+    if(h.m==='us') return '$'+Number(p).toFixed(2);
+    return nm(Math.round(p))+'원';
+  }
+  function qtyTxt(h){
+    var n=Number(h.qty)||0;
+    return n.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+  }
+  function viewOn(){ var e=$('v-seed100'); return !!(e && !e.classList.contains('hide')); }
+  function msg(t){ var e=$('s100Msg'); if(e) e.textContent=t||''; }
+
+  /* ── 저장소 ── */
+  function readArr(k){
+    try{ var a=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function writeArr(k,a){ try{ localStorage.setItem(k,JSON.stringify(a)); }catch(e){} }
+  function custom(){ return readArr(K_CUSTOM); }
+  function hidden(){ return readArr(K_HIDDEN); }
+  function curList(){
+    var hid=hidden(), out=[];
+    BASE.forEach(function(h){
+      if(hid.indexOf(h.code)>=0) return;
+      var o={}; for(var k in h) o[k]=h[k]; out.push(o);
+    });
+    custom().forEach(function(c){
+      var o={}; for(var k in c) o[k]=c[k];
+      o.custom=true;
+      if(!(o.qty>0)) o.qty=Math.round(BUD/(o.entry||1)*1e4)/1e4;
+      o.cost = (o.m==='us') ? o.entry*o.qty*(o.fx0||BASE_FX) : BUD;
+      out.push(o);
+    });
+    out.sort(function(a,b){ return (a.rank||99)-(b.rank||99); });
+    return out;
+  }
+
+  /* ── 시세 ── */
+  function quote(symbol){
+    var u=PROXY+'/quote?symbol='+encodeURIComponent(symbol);
+    var ctl=(window.AbortController?new AbortController():null);
+    var tm=ctl?setTimeout(function(){ try{ ctl.abort(); }catch(e){} },8000):null;
+    return fetch(u, ctl?{signal:ctl.signal}:{}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(d){
+      if(tm) clearTimeout(tm);
+      if(!d || !d.ok) throw new Error('bad');
+      return d;
+    })['catch'](function(e){ if(tm) clearTimeout(tm); throw e; });
+  }
+  function search(q){
+    return fetch(PROXY+'/search?q='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(d){
+      return (d && d.ok && d.items) ? d.items : [];
+    });
+  }
+  function fresh(d){
+    if(!d || !(d.price>0)) return false;
+    if(!d.at) return true;
+    var t=Date.parse(d.at);
+    if(!isFinite(t)) return true;
+    return (Date.now()-t) < 8*86400000;
+  }
+  function syms(h){ return h.m==='us' ? [h.code] : [h.code+'.KS', h.code+'.KQ']; }
+  function pull(h){
+    var ys=syms(h), i=0;
+    function next(){
+      if(i>=ys.length) return Promise.resolve(false);
+      var sym=ys[i++];
+      return quote(sym).then(function(d){
+        if(!fresh(d)) return next();
+        Q[h.code]={price:d.price,chg:(d.source==='naver'&&typeof d.changePct==='number')?d.changePct:null,
+                   at:d.at||null,src:d.source||'',sym:sym};
+        return true;
+      })['catch'](function(){ return next(); });
+    }
+    return next();
+  }
+  function fillRest(rounds){
+    var miss=curList().filter(function(h){ return !(Q[h.code] && Q[h.code].price>0); });
+    if(!miss.length || rounds<=0) return Promise.resolve();
+    return Promise.all(miss.map(function(h,i){
+      if(!i) return pull(h);
+      return new Promise(function(r){ setTimeout(r,i*180); }).then(function(){ return pull(h); });
+    })).then(function(){
+      return new Promise(function(r){ setTimeout(r,1200); });
+    }).then(function(){ return fillRest(rounds-1); });
+  }
+  function pullFx(tries){
+    tries=(tries==null)?2:tries;
+    return quote('KRW=X').then(function(d){
+      if(fresh(d)){ FXQ={price:d.price,at:d.at||null}; return true; }
+      return false;
+    })['catch'](function(){ return false; }).then(function(ok){
+      if(ok || tries<=1) return ok;
+      return new Promise(function(r){ setTimeout(r,1200); }).then(function(){ return pullFx(tries-1); });
+    });
+  }
+
+  /* ── 계산 ── */
+  function calc(){
+    var H=curList();
+    var fx=(FXQ && FXQ.price>0) ? FXQ.price : BASE_FX;
+    var total=0, princ=0, live=0, atKr=0, delayed=0;
+    var rows=H.map(function(h){
+      var q=Q[h.code], ok=!!(q && q.price>0);
+      if(ok) live++;
+      var px=ok?q.price:h.entry;
+      var val=(h.m==='us') ? px*h.qty*fx : px*h.qty;
+      var cost=h.cost||BUD;
+      if(ok && q.src==='naver' && q.at){
+        var t=Date.parse(q.at);
+        if(isFinite(t) && t>atKr) atKr=t;
+      }
+      if(ok && q.src==='yahoo') delayed++;
+      total+=val; princ+=cost;
+      return {h:h,px:px,val:val,cost:cost,pl:val-cost,pct:cost?(val-cost)/cost*100:0,
+              mult:h.entry?px/h.entry:1,live:ok,day:ok?q.chg:null,src:ok?q.src:''};
+    });
+    var pass=rows.filter(function(r){ return r.h.filter==='pass'; });
+    var edge=rows.filter(function(r){ return r.h.filter!=='pass'; });
+    var sum=function(a){ return a.reduce(function(s,r){ return s+r.val; },0); };
+    return {rows:rows,pass:pass,edge:edge,passSum:sum(pass),edgeSum:sum(edge),
+            total:total,princ:princ,pl:total-princ,live:live,n:rows.length,fx:fx,atKr:atKr,delayed:delayed};
+  }
+
+  /* ── 화면 ── */
+  function status(kind,c){
+    var e=$('s100Status'); if(!e) return;
+    if(kind==='busy'){ e.className='sd-stat'; e.textContent='실시간 시세 불러오는 중…'; return; }
+    if(!c || c.live===0){
+      e.className='sd-stat warn';
+      e.textContent='시세를 못 받아 기준가로 계산했어요. ↻ 시세를 눌러 다시 받아 보세요.';
+      return;
+    }
+    var t=c.atKr?' · 국내 '+hm(c.atKr):'';
+    if(c.live>=c.n){
+      e.className='sd-stat ok';
+      e.textContent='🟢 실시간 '+c.live+'/'+c.n+t+(c.delayed?' · 야후 지연 '+c.delayed:'');
+    } else {
+      e.className='sd-stat warn';
+      e.textContent='🟡 '+c.live+'/'+c.n+' 실시간 · 나머지는 기준가(대기)'+t;
+    }
+  }
+
+  function tagOf(f){
+    if(f==='pass') return '<i class="s100-t pass">통과</i>';
+    if(f==='edge') return '<i class="s100-t edge">경계</i>';
+    return '<i class="s100-t watch">주의</i>';
+  }
+  function dayTxt(r){
+    if(!r.live) return '대기';
+    if(r.day===null) return '야후 지연';
+    return '오늘 '+pctTxt(r.day);
+  }
+  function rowHtml(r){
+    var h=r.h;
+    var mult=r.mult>=10?r.mult.toFixed(1):r.mult.toFixed(2);
+    return '<div class="s100-row" data-code="'+esc(h.code)+'">'
+      + '<div class="s100-top">'
+      +   '<div class="s100-l">'
+      +     '<div class="s100-nm"><b>'+esc(h.name)+'</b>'+tagOf(h.filter)+(r.live?'':'<i class="s100-t watch">대기</i>')+'</div>'
+      +     '<div class="s100-memo">'+esc(h.memo||'—')+'</div>'
+      +     '<div class="s100-m">'+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · '+dayTxt(r)+'</div>'
+      +   '</div>'
+      +   '<div class="s100-r">'
+      +     '<div class="s100-mult'+(r.mult>=2?' hot':'')+'">×'+mult+'</div>'
+      +     '<div class="s100-val">'+nm(Math.round(r.val))+'원</div>'
+      +     '<div class="s100-pct '+clsOf(r.pct)+'">'+pctTxt(r.pct)+'</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="s100-more">'
+      +   '<div>지금가 <b>'+pxTxt(h,r.px)+'</b>'+(r.live?'':' <span class="s100-w">시세 대기(기준가로 계산)</span>')+(r.src?' · '+(r.src==='naver'?'네이버 실시간':'야후 지연'):'')+'</div>'
+      +   '<div>매수 <b>'+pxTxt(h,h.entry)+'</b> · '+qtyTxt(h)+'주 · 투입 '+nm(Math.round(r.cost))+'원 · 손익 <b class="'+clsOf(r.pl)+'">'+sgn(r.pl)+'</b></div>'
+      +   (h.fin?'<div>재무 <b>'+esc(h.fin)+'</b></div>':'')
+      +   (h.warn?'<div><span class="s100-w">주의</span> '+esc(h.warn)+'</div>':'')
+      +   '<button class="s100-del" data-del="'+esc(h.code)+'" type="button">이 종목 빼기</button>'
+      + '</div>'
+      + '</div>';
+  }
+
+  function histLoad(){ return readArr(K_HIST); }
+  function saveHist(){
+    var c=calc(); if(!c.live) return;
+    var list=histLoad(), k=dkey();
+    var rec={d:k,v:Math.round(c.total),p:Math.round((c.princ?(c.total-c.princ)/c.princ*100:0)*100)/100};
+    var i=-1;
+    for(var j=0;j<list.length;j++){ if(list[j] && list[j].d===k){ i=j; break; } }
+    if(i>=0) list[i]=rec; else list.push(rec);
+    list.sort(function(a,b){ return a.d<b.d?-1:(a.d>b.d?1:0); });
+    writeArr(K_HIST, list.slice(-60));
+  }
+  function renderHist(){
+    var e=$('s100Hist'); if(!e) return;
+    var list=histLoad().slice(-8).reverse();
+    var n1=$('s100HistN'); if(n1) n1.textContent=list.length?list.length+'일':'기록 전';
+    if(!list.length){
+      e.innerHTML='<div class="sd-hrow"><i>아직 없음</i><b>오늘 시세를 받으면 여기부터 쌓여요</b></div>';
+      return;
+    }
+    var today=dkey();
+    e.innerHTML=list.map(function(x){
+      return '<div class="sd-hrow"><i>'+String(x.d).slice(5).replace('-','/')+(x.d===today?' (오늘)':'')+'</i>'
+        + '<b>'+nm(x.v)+'원</b><em class="'+clsOf(x.p)+'">'+pctTxt(x.p)+'</em></div>';
+    }).join('');
+  }
+
+  function paint(kind){
+    var c=calc();
+    var rate=c.princ?((c.total-c.princ)/c.princ*100):0;
+    var mult=c.princ?c.total/c.princ:1;
+    var t=$('s100Total'); if(t) t.textContent=nm(Math.round(c.total))+'원';
+    var rb=$('s100Rate'); if(rb){ rb.textContent=pctTxt(rate); rb.className='sd-badge '+clsOf(rate); }
+    var pr=$('s100Princ'); if(pr) pr.textContent=nm(Math.round(c.princ))+'원';
+    var pl=$('s100Pl'); if(pl){ pl.textContent=sgn(c.pl); pl.className=clsOf(c.pl); }
+    var mu=$('s100Mult'); if(mu){ mu.textContent='×'+mult.toFixed(2); mu.className=clsOf(mult-1); }
+    var pn=$('s100PassN'); if(pn) pn.textContent=c.pass.length+'종목';
+    var en=$('s100EdgeN'); if(en) en.textContent=c.edge.length+'종목';
+    var ps=$('s100PassSum'); if(ps) ps.textContent=nm(Math.round(c.passSum))+'원';
+    var es=$('s100EdgeSum'); if(es) es.textContent=nm(Math.round(c.edgeSum))+'원';
+    var ek=$('s100Pass'); if(ek) ek.innerHTML=c.pass.map(rowHtml).join('');
+    var eu=$('s100Edge'); if(eu) eu.innerHTML=c.edge.map(rowHtml).join('');
+    status(kind,c);
+    renderHist();
+  }
+
+  function refresh(){
+    if(busy) return;
+    busy=true;
+    var btn=$('s100Refresh'); if(btn) btn.classList.add('spin');
+    status('busy');
+    var H=curList();
+    var jobs=H.map(function(h,i){
+      if(!i) return pull(h);
+      return new Promise(function(r){ setTimeout(r,i*100); }).then(function(){ return pull(h); });
+    });
+    if(H.some(function(h){ return h.m==='us'; })) jobs.push(pullFx());
+    Promise.all(jobs).then(function(){
+      paint();                    /* 먼저 받은 것부터 보여 준다 */
+      return fillRest(2);
+    }).then(function(){
+      busy=false;
+      if(btn) btn.classList.remove('spin');
+      var ok=H.filter(function(h){ return Q[h.code] && Q[h.code].price>0; }).length;
+      if(ok){ lastOk=Date.now(); saveHist(); }
+      paint(ok?'':'fail');
+    })['catch'](function(){
+      busy=false;
+      if(btn) btn.classList.remove('spin');
+      paint('fail');
+    });
+  }
+
+  function schedule(){
+    if(timer) return;
+    timer=setInterval(function(){
+      if(document.hidden) return;
+      if(!viewOn()){ clearInterval(timer); timer=null; return; }
+      refresh();
+    }, 60000);
+  }
+
+  /* ── 종목 빼기 / 되살리기 ── */
+  function drop(code){
+    var isBase=BASE.some(function(h){ return h.code===code; });
+    if(isBase){
+      var h=hidden();
+      if(h.indexOf(code)<0){ h.push(code); writeArr(K_HIDDEN,h); }
+    } else {
+      writeArr(K_CUSTOM, custom().filter(function(c){ return c.code!==code; }));
+    }
+    delete Q[code];
+    paint(); paintMg();
+  }
+  function restore(code){
+    writeArr(K_HIDDEN, hidden().filter(function(c){ return c!==code; }));
+    paint(); paintMg();
+  }
+
+  /* ── 종목 추가 시트 ── */
+  function paintMg(){
+    var e=$('s100MgList'); if(!e) return;
+    var c=custom(), h=hidden(), html='';
+    c.forEach(function(x){
+      html+='<div class="s100-mgrow"><span>＋ '+esc(x.name)+' <small>'+esc(x.code)+'</small></span>'
+        + '<button class="rm" data-drop="'+esc(x.code)+'" type="button">빼기</button></div>';
+    });
+    h.forEach(function(code){
+      var b=null;
+      for(var i=0;i<BASE.length;i++){ if(BASE[i].code===code){ b=BASE[i]; break; } }
+      html+='<div class="s100-mgrow"><span>↩ '+esc(b?b.name:code)+' <small>뺀 기본 종목</small></span>'
+        + '<button data-restore="'+esc(code)+'" type="button">되살리기</button></div>';
+    });
+    e.innerHTML=html || '<div class="s100-empty">내가 넣은 종목 없음 · 뺀 기본 종목 없음</div>';
+  }
+
+  function openAdd(){
+    var w=$('s100Add'); if(!w) return;
+    w.classList.add('on'); w.setAttribute('aria-hidden','false');
+    msg(''); paintMg();
+    var q=$('s100Q'); if(q){ q.value=''; setTimeout(function(){ try{ q.focus(); }catch(e){} },60); }
+    $('s100Res').innerHTML=''; $('s100Form').classList.add('hide'); sel=null;
+  }
+  function closeAdd(){
+    var w=$('s100Add'); if(!w) return;
+    w.classList.remove('on'); w.setAttribute('aria-hidden','true');
+  }
+  function renderRes(items){
+    var e=$('s100Res'); if(!e) return;
+    if(!items || !items.length){ e.innerHTML='<div class="s100-none">찾는 종목이 없어요. 6자리 코드나 미국 티커로 다시 넣어 보세요.</div>'; return; }
+    var best=items.filter(function(x){ return x.market==='KR' || String(x.symbol||'').indexOf('.')<0; });
+    if(best.length) items=best;
+    found=items.slice(0,10);
+    e.innerHTML=found.map(function(it,i){
+      return '<button type="button" data-pick="'+i+'"><b>'+esc(it.name)+'</b><span>'+esc(it.code||it.symbol)+' · '+esc(it.exchange||it.market||'')+'</span></button>';
+    }).join('');
+  }
+  function doSearch(){
+    var q=$('s100Q'); if(!q) return;
+    var v=(q.value||'').trim();
+    if(!v){ $('s100Res').innerHTML=''; return; }
+    $('s100Res').innerHTML='<div class="s100-none">찾는 중…</div>';
+    search(v).then(function(items){
+      /* 국내(6자리 코드)를 앞에, 미국은 $35 이하 위주로 보기 좋게 정렬 */
+      /* 국내 먼저, 그다음 미국 본토 티커(점 없는 심볼). XETRA·프랑크푸르트·도쿄 같은
+         해외 중복 상장은 점이 붙어 오므로 뒤로 보낸다. */
+      var rank=function(x){
+        if(x.market==='KR') return 0;
+        return (String(x.symbol||'').indexOf('.')<0) ? 1 : 2;
+      };
+      items.sort(function(a,b){ return rank(a)-rank(b); });
+      renderRes(items);
+    })['catch'](function(){ renderRes([]); });
+  }
+  function pick(it){
+    sel={code:it.code||it.symbol, name:it.name, m:(it.market==='KR'?'kr':'us'), sym:it.symbol};
+    $('s100Picked').innerHTML=esc(sel.name)+' <small>'+esc(sel.code)+(sel.m==='us'?' · 미국':'')+'</small>';
+    $('s100Form').classList.remove('hide');
+    $('s100Filter').value='pass';
+    $('s100Memo').value=''; $('s100Fin').value='';
+    $('s100Entry').value=''; $('s100Qty').value='';
+    var rl=$('s100Res'); if(rl) rl.innerHTML='';    /* 고른 뒤엔 검색 목록을 접어 폼만 남긴다 */
+    msg('');
+    fetchNow();
+  }
+  function fillQty(){
+    var e=+($('s100Entry')||{}).value;
+    if(!(e>0)) return;
+    var fx=(sel && sel.m==='us') ? ((FXQ&&FXQ.price>0)?FXQ.price:BASE_FX) : 1;
+    $('s100Qty').value=Math.round(BUD/(e*fx)*1e4)/1e4;
+  }
+  function fetchNow(){
+    if(!sel) return;
+    var b=$('s100Now');
+    if(b){ b.disabled=true; b.textContent='…'; }
+    var restore=function(){ if(b){ b.disabled=false; b.textContent='지금가'; } };
+    var done=function(){
+      quote(sel.sym).then(function(d){
+        if(d && d.price>0){
+          var px=(sel.m==='us')?Math.round(d.price*100)/100:Math.round(d.price);
+          $('s100Entry').value=px;
+          fillQty();
+          Q[sel.code]={price:d.price,chg:(d.source==='naver'&&typeof d.changePct==='number')?d.changePct:null,
+                       at:d.at||null,src:d.source||'',sym:sel.sym};
+        }
+        restore();
+      })['catch'](function(){ restore(); });
+    };
+    if(sel.m==='us' && !(FXQ && FXQ.price>0)) pullFx(1).then(done, done);
+    else done();
+  }
+  function saveOne(){
+    if(!sel){ msg('먼저 종목을 골라 주세요'); return; }
+    var entry=+$('s100Entry').value, qty=+$('s100Qty').value;
+    if(!(entry>0)){ msg('기준가를 넣어 주세요'); return; }
+    if(!(qty>0)) qty=Math.round(BUD/entry*1e4)/1e4;
+    if(hidden().indexOf(sel.code)>=0){ restore(sel.code); closeAdd(); return; }
+    var exists=false;
+    curList().forEach(function(h){ if(h.code===sel.code) exists=true; });
+    if(exists){ msg('이미 들어 있는 종목이에요'); return; }
+    var rec={code:sel.code,name:sel.name,m:sel.m,entry:entry,qty:qty,filter:$('s100Filter').value,
+             memo:($('s100Memo').value||'').trim(),fin:($('s100Fin').value||'').trim(),warn:'',
+             rank:99,custom:true,added:dkey()};
+    if(sel.m==='us') rec.fx0=(FXQ&&FXQ.price>0)?FXQ.price:BASE_FX;
+    var a=custom(); a.push(rec); writeArr(K_CUSTOM,a);
+    sel=null; closeAdd();
+    paint(); paintMg();
+  }
+
+  /* ── 연결 ── */
+  var btnR=$('s100Refresh'); if(btnR) btnR.addEventListener('click',function(){ refresh(); });
+  var btnA=$('s100AddBtn'); if(btnA) btnA.addEventListener('click',openAdd);
+  var btnH=$('s100HelpBtn'); if(btnH) btnH.addEventListener('click',function(){
+    var h=$('s100How'); if(h) h.classList.toggle('hide');
+  });
+  var w=$('s100Add');
+  if(w){
+    w.addEventListener('click',function(ev){
+      if(ev.target.closest('[data-s100close]') || ev.target.closest('#s100AddX')){ closeAdd(); return; }
+      var p=ev.target.closest('[data-pick]');
+      if(p){ var i=+p.getAttribute('data-pick'); if(found[i]) pick(found[i]); return; }
+      var dr=ev.target.closest('[data-drop]');
+      if(dr){ drop(dr.getAttribute('data-drop')); return; }
+      var rs=ev.target.closest('[data-restore]');
+      if(rs){ restore(rs.getAttribute('data-restore')); return; }
+    });
+  }
+  ['s100Pass','s100Edge'].forEach(function(id){
+    var e=$(id); if(!e) return;
+    e.addEventListener('click',function(ev){
+      var d=ev.target.closest('[data-del]');
+      if(d){ drop(d.getAttribute('data-del')); return; }
+      var row=ev.target.closest('.s100-row');
+      if(row) row.classList.toggle('on');
+    });
+  });
+  var q=$('s100Q'), qT=null;
+  if(q){
+    q.addEventListener('input',function(){ if(qT) clearTimeout(qT); qT=setTimeout(doSearch,350); });
+    q.addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); if(qT) clearTimeout(qT); doSearch(); } });
+  }
+  var bNow=$('s100Now'); if(bNow) bNow.addEventListener('click',fetchNow);
+  var bSave=$('s100Save'); if(bSave) bSave.addEventListener('click',saveOne);
+  var bCan=$('s100Cancel'); if(bCan) bCan.addEventListener('click',closeAdd);
+  var bEnt=$('s100Entry'); if(bEnt) bEnt.addEventListener('input',fillQty);
+
+  window.seed100Enter=function(){
+    paint();
+    if(!lastOk || Date.now()-lastOk>30000) refresh();
+    schedule();
+  };
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden && viewOn() && Date.now()-lastOk>30000) refresh();
+  });
+
+  window.__seed100={calc:calc, refresh:refresh, list:curList, quotes:function(){ return {q:Q,fx:FXQ}; }};
+  paint();
+})();
+</script>
+
 
 <script>
 /* 홈 화면에 앱처럼 설치했을 때, 인터넷이 없어도 열리도록 오프라인 캐시를 등록한다. */
