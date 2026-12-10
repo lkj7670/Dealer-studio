@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#14533c">
-<meta name="description" content="딜러리 연습장 — 가상 자금으로 국내 주식·미국 주식·코인을 연습하는 나만의 모의투자 게임. 실제 돈이 오가지 않습니다.">
+<meta name="description" content="딜러리 모의투자앱 — 가상 자금으로 국내 주식·미국 주식·코인을 연습하는 나만의 모의투자 게임. 실제 돈이 오가지 않습니다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="딜러리 연습장">
+<meta name="apple-mobile-web-app-title" content="딜러리 모의투자앱">
 <link rel="manifest" href="invest-sim.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="invest-sim-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="invest-sim-icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="invest-sim-icon-512.png">
-<title>딜러리 연습장 · 모의투자 연습</title>
+<title>딜러리 모의투자앱 · 가상 자금 연습</title>
 <style>
 :root{
   --bg:#f2f5f3; --card:#ffffff; --ink:#12211c; --mute:#5c6f67; --line:#dde5e0;
@@ -722,7 +722,28 @@ input{font:inherit;color:inherit}
   .sd-vl b{font-size:12px}
 }
 
-/* ── 💯 100배주 씨앗 (각 5만 원 · 생존 필터 통과 9종목) ── */
+/* ── 앱 이름이 「딜러리 모의투자앱」으로 길어져 헤더에서 잘리지 않게 ── */
+@media (max-width:430px){
+  .brand b{font-size:14px;letter-spacing:-.5px}
+  .brand small{font-size:10px}
+}
+@media (max-width:380px){
+  .brand b{font-size:13.5px;letter-spacing:-.6px}
+}
+@media (max-width:344px){
+  .brand b{font-size:12.5px;letter-spacing:-.6px}
+  .brand small{display:none}
+  .topbtns button{font-size:11px;padding:5px 7px}
+  .brand .logo{width:29px;height:29px;font-size:16px}
+}
+@media (max-width:330px){
+  .brand b{font-size:11.5px;letter-spacing:-.5px}
+  .topbtns{gap:4px}
+  .topbtns button{font-size:10.5px;padding:4px 6px}
+  #btnReload{padding:4px 6px}
+}
+
+/* ── 💯 100배주 씨앗 (각 5만 원 · 생존 필터 통과 14종목) ── */
 .s100-btns{display:flex;gap:6px;margin:9px 0 2px}
 .s100-btns button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 6px;font-size:11.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
 .s100-btns button:active{background:#f2f7f4}
@@ -801,7 +822,7 @@ input{font:inherit;color:inherit}
       <button class="iconbtn" id="btnBack" type="button" aria-label="뒤로가기" title="뒤로가기">←</button>
       <div class="brand">
         <span class="logo">📈</span>
-        <div><b>딜러리 연습장</b><small>가상 자금 · 실제 돈 아님</small></div>
+        <div><b>딜러리 모의투자앱</b><small>가상 자금 · 실제 돈 아님</small></div>
       </div>
       <div class="topbtns">
         <button class="iconbtn" id="btnReload" type="button" aria-label="새로고침" title="새로고침">↻</button>
@@ -1003,15 +1024,15 @@ input{font:inherit;color:inherit}
     <section class="view hide" id="v-seed100">
       <div class="sd-card">
         <div class="sd-top">
-          <span class="sd-lab">💯 100배주 씨앗 · 각 5만 원 · 2026-12-09 종가 기준</span>
+          <span class="sd-lab">💯 100배주 씨앗 · 14종목 · 5만 원 예산 · 12-09 종가</span>
           <button class="sd-ref" id="s100Refresh" type="button" aria-label="시세 새로고침" title="시세 새로고침">↻ 시세</button>
         </div>
         <div class="sd-bigrow">
-          <div class="sd-big" id="s100Total">450,000원</div>
+          <div class="sd-big" id="s100Total">639,766원</div>
           <span class="sd-badge" id="s100Rate">0.00%</span>
         </div>
         <div class="sd-line">
-          <div><span>씨앗 원금</span><b id="s100Princ">450,000원</b></div>
+          <div><span>씨앗 원금</span><b id="s100Princ">639,766원</b></div>
           <div><span>평가손익</span><b id="s100Pl">0원</b></div>
           <div><span>전체 배수</span><b id="s100Mult">×1.00</b></div>
         </div>
@@ -1023,22 +1044,23 @@ input{font:inherit;color:inherit}
         <button id="s100HelpBtn" type="button">이 탭은?</button>
       </div>
       <div class="s100-how hide" id="s100How">
-        <p><b>무엇</b> 생존 필터(관리종목·감사의견·현금·희석)를 통과한 국내 씨앗 9종목에 <b>각 5만 원</b>씩 심은 가상 바스켓이에요(합계 45만 원).</p>
+        <p><b>무엇</b> 생존 필터(관리종목·감사의견·현금·희석)를 통과한 씨앗 14종목(1차 국내 9 + 2차 국내 2·미국 3)에 <b>종목당 5만 원</b> 예산으로 심은 가상 바스켓이에요.</p>
         <p><b>어떻게</b> 종목을 누르면 재무·주의 메모가 펼쳐지고, <b>＋ 종목 추가</b>로 2·3차 발굴 종목을 직접 심을 수 있어요.</p>
-        <p><b>배수</b> 지금가 ÷ 기준가. 100배가 되면 <b>×100</b>으로 보여요. 시세를 못 받으면 기준가로 계산하고 ‘대기’라고 표시해요.</p>
+        <p><b>배수</b> 지금 평가액 ÷ 심은 원금(국내는 지금가 ÷ 기준가와 같아요). 100배가 되면 <b>×100</b>으로 보여요. 시세를 못 받으면 기준가로 계산하고 ‘대기’라고 표시해요.</p>
         <p><b>분리</b> 🌱 한미 씨앗(20종목)·연습장 자산·C10 실험과 자금·종목·수익률을 섞지 않아요.</p>
+        <p><b>미국</b> 달러 종목은 <b>$ 가격</b>과 <b>원화 평가액</b>을 함께 보여 주고, 원금은 담은 날 환율(1,319.9원)로 고정해요. 그래서 배수·손익에는 환율 변동도 함께 들어가요.</p>
       </div>
 
-      <div class="sd-sec"><h2>✅ 생존 필터 통과 <small id="s100PassN">7</small></h2><span id="s100PassSum">-</span></div>
+      <div class="sd-sec"><h2>✅ 생존 필터 통과 <small id="s100PassN">9종목</small></h2><span id="s100PassSum">-</span></div>
       <div id="s100Pass"></div>
 
-      <div class="sd-sec"><h2>⚠️ 경계 통과 <small id="s100EdgeN">2</small></h2><span id="s100EdgeSum">-</span></div>
+      <div class="sd-sec"><h2>⚠️ 경계 통과 <small id="s100EdgeN">5종목</small></h2><span id="s100EdgeSum">-</span></div>
       <div id="s100Edge"></div>
 
       <div class="sd-sec"><h2>📅 지난 기록</h2><span id="s100HistN">기록 전</span></div>
       <div class="sd-hist" id="s100Hist"></div>
 
-      <p class="hint">기준가는 <b>2026-12-09 종가</b>이고, 종목마다 <b>정확히 5만 원</b>이 되게 소수점 주수로 담았어요. 지금가는 탭을 열 때마다 실제 시세로 새로 받고, 생존 필터 값은 DART 3분기 공시로 확인한 것이에요(근거: <b>칸B-국내씨앗-생존필터-2026-12-10</b> 보고서).</p>
+      <p class="hint">기준가는 <b>2026-12-09 종가</b>예요. 1차 9종목은 <b>정확히 5만 원</b>이 되게 소수점 주수로, 2차 5종목은 보고서가 정한 <b>5만 원 안의 정수 주수</b>(1·4·1·1·2주)로 담았어요. 지금가는 탭을 열 때마다 실제 시세로 새로 받고, 생존 필터 값은 DART 3분기·SEC 10-Q/10-K 공시로 확인한 것이에요(근거: <b>칸B-국내씨앗-생존필터</b>·<b>씨앗-2차발굴-국내미국-2026-12-10</b>).</p>
       <p class="hint">가상 기록일 뿐 실제 보유·주문이 아니고, <b>투자 권유가 아니에요.</b> 이 탭만의 저장소(seed100)를 따로 써요.</p>
     </section>
 
@@ -3401,7 +3423,7 @@ function paintParrot(){
   $('pResBig').innerHTML=html;
   $('pResSub').textContent='수익률 '+(pc>=0?'+':'')+pc.toFixed(1)+'% · '+histPrice(h,r.p0)+' → '+histPrice(h,r.p1)+' ('+multText(r.ratio)+') · '+(r.to[0])+'년 '+r.to[1]+'월 기준';
   $('pResParrot').textContent=parrotLine(r.ratio);
-  $('pShareTxt').textContent='🦜 "그때 살걸…" '+r.from[0]+'년 '+r.from[1]+'월 '+h.n+' '+fmtBig(P.amt)+' → '+(r.to[0])+'년 '+r.to[1]+'월 '+fmtBig(val)+' ('+(pc>=0?'+':'')+pc.toFixed(0)+'%) · 딜러리 연습장';
+  $('pShareTxt').textContent='🦜 "그때 살걸…" '+r.from[0]+'년 '+r.from[1]+'월 '+h.n+' '+fmtBig(P.amt)+' → '+(r.to[0])+'년 '+r.to[1]+'월 '+fmtBig(val)+' ('+(pc>=0?'+':'')+pc.toFixed(0)+'%) · 딜러리 모의투자앱';
   drawParrotChart(r);
 }
 
@@ -6341,9 +6363,36 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     {code:'042510',name:'라온시큐어',m:'kr',entry:24950,filter:'edge',rank:9,
      memo:'PQC·인증 보안 — 양자내성암호 전환 수혜 자리',
      fin:'OCF +28억 · 부채 33%',
-     warn:'현금 47억으로 작음 · 영업 -18.6억 적자'}
+     warn:'현금 47억으로 작음 · 영업 -18.6억 적자'},
+
+    /* ── 2차 발굴 5종목 (2026-12-09 종가 · 근거 씨앗-2차발굴-국내미국-2026-12-10.md) ──
+       이 다섯은 보고서가 정한 정수 주수(1·4·1·1·2주) 그대로 담았다. */
+    {code:'013030',name:'하이록코리아',m:'kr',entry:32000,filter:'pass',rank:10,batch:2,whole:1,qty:1,
+     memo:'LNG·FLNG·반도체 팹 계장 피팅·밸브 — 가스·유체가 지나가는 모든 배관의 통과 지점',
+     fin:'9M 매출 +9.9% · OP 494.7억(28.6%) · OCF +318.9억 · 현금 1,848억 · 부채 6.9% · 5년 무희석',
+     warn:'석유화학 매출 41.6% 의존 · 수출(별도) 1H26 -14.6%'},
+    {code:'389260',name:'대명에너지',m:'kr',entry:12110,filter:'edge',rank:11,batch:2,whole:1,qty:4,
+     memo:'태양광·풍력·BESS EPC에 운영까지 — ESS 중앙계약시장 낙찰 670억',
+     fin:'9M 매출 +40.9% · OP 264억(+197%) · OCF +546억 흑자전환 · CB 전량 전환 완료',
+     warn:'부채비율 145.8%(SPC PF) · 매출 70.8%가 EPC · 11-04 급등 뒤 변동성'},
+    {code:'PLAB',name:'Photronics(PLAB)',m:'us',entry:19.50,fx0:1319.9,filter:'pass',rank:12,batch:2,whole:1,qty:1,
+     memo:'포토마스크 — 노드·설계가 바뀔 때마다 새로 필요한 모든 칩의 원판',
+     fin:'FY26 매출 $871.4M · OPM 21.6% · OCF $302.2M · 순현금 $636M · 주식수 -2.16%',
+     warn:'FY27 1Q 가이던스 OPM 14~18% 하향(12-09 -22.9%) · 현금 $528.8M은 50.01% JV 소속'},
+    {code:'OUST',name:'아우스터(OUST)',m:'us',entry:29.71,fx0:1319.9,filter:'edge',rank:13,batch:2,whole:1,qty:1,
+     memo:'라이다+카메라+AI 컴퓨트 — Physical AI(로봇·자율주행)의 눈',
+     fin:'9M 매출 +51.6% · 현금 $421.2M · 순현금 $404M · 15분기 연속 성장',
+     warn:'OCF -$49.4M 적자 · 주식수 +19.8%(9M) · 매출총이익률 -600bp'},
+    {code:'BKSY',name:'블랙스카이(BKSY)',m:'us',entry:16.81,fx0:1319.9,filter:'edge',rank:14,batch:2,whole:1,qty:2,
+     memo:'35cm Gen-3 위성 + AI 분석 — 국방·국제 ISR 실시간 정보',
+     fin:'9M 매출 +35.8% · Q3 영업흑자 전환 · 백로그 $355M(국제 다년 80%+)',
+     warn:'순부채 $17.5M · OCF -$11.6M(TTM) · 주식수 +17%(ATM) · Q3 순익은 워런트 평가익'}
   ];
-  BASE.forEach(function(h){ h.qty=Math.round(BUD/h.entry*1e4)/1e4; h.cost=BUD; });
+  BASE.forEach(function(h){
+    if(!(h.qty>0)) h.qty=Math.round(BUD/h.entry*1e4)/1e4;
+    if(h.whole) h.cost=(h.m==='us') ? h.entry*h.qty*(h.fx0||BASE_FX) : h.entry*h.qty;
+    else h.cost=BUD;
+  });
 
   var Q={}, FXQ=null, busy=false, lastOk=0, timer=null, sel=null, found=[];
 
@@ -6352,7 +6401,11 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
   }
   function nm(x,d){ return Number(x).toLocaleString('ko-KR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
-  function pctTxt(p){ p=(typeof p==='number'&&isFinite(p))?p:0; return (p>0?'+':(p<0?'-':''))+Math.abs(p).toFixed(2)+'%'; }
+  function pctTxt(p){
+    p=(typeof p==='number'&&isFinite(p))?p:0;
+    if(Math.abs(p)<0.005) p=0;
+    return (p>0?'+':(p<0?'-':''))+Math.abs(p).toFixed(2)+'%';
+  }
   function sgn(x){ var v=Math.round(x||0); return (v>0?'+':(v<0?'-':''))+nm(Math.abs(v))+'원'; }
   function clsOf(v){ return v>0?'up':(v<0?'down':'flat'); }
   function dkey(d){
@@ -6479,7 +6532,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       if(ok && q.src==='yahoo') delayed++;
       total+=val; princ+=cost;
       return {h:h,px:px,val:val,cost:cost,pl:val-cost,pct:cost?(val-cost)/cost*100:0,
-              mult:h.entry?px/h.entry:1,live:ok,day:ok?q.chg:null,src:ok?q.src:''};
+              mult:cost?val/cost:1,live:ok,day:ok?q.chg:null,src:ok?q.src:''};
     });
     var pass=rows.filter(function(r){ return r.h.filter==='pass'; });
     var edge=rows.filter(function(r){ return r.h.filter!=='pass'; });
@@ -6498,6 +6551,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       return;
     }
     var t=c.atKr?' · 국내 '+hm(c.atKr):'';
+    if(c.rows.some(function(r){ return r.h.m==='us'; })) t+=' · 환율 '+nm(c.fx,1)+'원';
     if(c.live>=c.n){
       e.className='sd-stat ok';
       e.textContent='🟢 실시간 '+c.live+'/'+c.n+t+(c.delayed?' · 야후 지연 '+c.delayed:'');
@@ -6517,15 +6571,21 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     if(r.day===null) return '야후 지연';
     return '오늘 '+pctTxt(r.day);
   }
+  function multTxt(m){
+    m=Number(m)||0;
+    if(m>=100) return m.toFixed(0);
+    if(m>=10) return m.toFixed(1);
+    return m.toFixed(3);
+  }
   function rowHtml(r){
     var h=r.h;
-    var mult=r.mult>=10?r.mult.toFixed(1):r.mult.toFixed(2);
+    var mult=multTxt(r.mult);
     return '<div class="s100-row" data-code="'+esc(h.code)+'">'
       + '<div class="s100-top">'
       +   '<div class="s100-l">'
       +     '<div class="s100-nm"><b>'+esc(h.name)+'</b>'+tagOf(h.filter)+(r.live?'':'<i class="s100-t watch">대기</i>')+'</div>'
       +     '<div class="s100-memo">'+esc(h.memo||'—')+'</div>'
-      +     '<div class="s100-m">'+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · '+dayTxt(r)+'</div>'
+      +     '<div class="s100-m">'+(h.batch===2?'2차 · ':'')+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · '+dayTxt(r)+'</div>'
       +   '</div>'
       +   '<div class="s100-r">'
       +     '<div class="s100-mult'+(r.mult>=2?' hot':'')+'">×'+mult+'</div>'
@@ -6534,8 +6594,8 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       +   '</div>'
       + '</div>'
       + '<div class="s100-more">'
-      +   '<div>지금가 <b>'+pxTxt(h,r.px)+'</b>'+(r.live?'':' <span class="s100-w">시세 대기(기준가로 계산)</span>')+(r.src?' · '+(r.src==='naver'?'네이버 실시간':'야후 지연'):'')+'</div>'
-      +   '<div>매수 <b>'+pxTxt(h,h.entry)+'</b> · '+qtyTxt(h)+'주 · 투입 '+nm(Math.round(r.cost))+'원 · 손익 <b class="'+clsOf(r.pl)+'">'+sgn(r.pl)+'</b></div>'
+      +   '<div>지금가 <b>'+pxTxt(h,r.px)+'</b>'+(h.m==='us'?' <span class="s100-w">(1주 '+nm(Math.round(r.px*(LAST?LAST.fx:BASE_FX)))+'원)</span>':'')+(r.live?'':' <span class="s100-w">시세 대기(기준가로 계산)</span>')+(r.src?' · '+(r.src==='naver'?'네이버 실시간':'야후 지연'):'')+'</div>'
+      +   '<div>매수 <b>'+pxTxt(h,h.entry)+'</b> · '+qtyTxt(h)+'주 · 투입 '+nm(Math.round(r.cost))+'원'+(h.m==='us'&&h.fx0?' (담은 날 환율 '+nm(h.fx0,1)+'원)':'')+' · 손익 <b class="'+clsOf(r.pl)+'">'+sgn(r.pl)+'</b></div>'
       +   (h.fin?'<div>재무 <b>'+esc(h.fin)+'</b></div>':'')
       +   (h.warn?'<div><span class="s100-w">주의</span> '+esc(h.warn)+'</div>':'')
       +   '<button class="s100-del" data-del="'+esc(h.code)+'" type="button">이 종목 빼기</button>'
@@ -6569,15 +6629,17 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     }).join('');
   }
 
+  var LAST=null;
   function paint(kind){
     var c=calc();
+    LAST=c;
     var rate=c.princ?((c.total-c.princ)/c.princ*100):0;
     var mult=c.princ?c.total/c.princ:1;
     var t=$('s100Total'); if(t) t.textContent=nm(Math.round(c.total))+'원';
     var rb=$('s100Rate'); if(rb){ rb.textContent=pctTxt(rate); rb.className='sd-badge '+clsOf(rate); }
     var pr=$('s100Princ'); if(pr) pr.textContent=nm(Math.round(c.princ))+'원';
     var pl=$('s100Pl'); if(pl){ pl.textContent=sgn(c.pl); pl.className=clsOf(c.pl); }
-    var mu=$('s100Mult'); if(mu){ mu.textContent='×'+mult.toFixed(2); mu.className=clsOf(mult-1); }
+    var mu=$('s100Mult'); if(mu){ mu.textContent='×'+multTxt(mult); mu.className=clsOf(mult-1); }
     var pn=$('s100PassN'); if(pn) pn.textContent=c.pass.length+'종목';
     var en=$('s100EdgeN'); if(en) en.textContent=c.edge.length+'종목';
     var ps=$('s100PassSum'); if(ps) ps.textContent=nm(Math.round(c.passSum))+'원';

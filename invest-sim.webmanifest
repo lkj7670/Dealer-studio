@@ -1,8 +1,8 @@
 {
   "id": "./invest-sim.html",
-  "name": "딜러리 연습장",
-  "short_name": "딜러리연습장",
-  "description": "가상 자금으로 국내 주식·미국 주식·코인을 연습하는 딜러리 연습장. 실제 돈이 오가지 않는 모의투자 연습 게임입니다.",
+  "name": "딜러리 모의투자앱",
+  "short_name": "딜러리모의투자",
+  "description": "가상 자금으로 국내 주식·미국 주식·코인을 연습하는 딜러리 모의투자앱. 실제 돈이 오가지 않는 모의투자 연습 게임입니다.",
   "start_url": "./invest-sim.html",
   "scope": "./",
   "display": "standalone",
