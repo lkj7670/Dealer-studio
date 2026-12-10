@@ -12,6 +12,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="invest-sim-icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="invest-sim-icon-512.png">
 <title>딜러리 모의투자앱 · 가상 자금 연습</title>
+<script>/* 👀 보기 전용 모드 감지 — ?mode=view 또는 ?readonly=1 이면 화면이 그려지기 전에 켠다.
+   파라미터가 없으면 아무것도 켜지 않고 예전과 똑같이 동작한다. */
+(function(){try{
+  var q=new URLSearchParams(location.search);
+  var v=String(q.get('mode')||'').toLowerCase();
+  window.__RO__=(v==='view'||v==='read'||q.get('readonly')==='1');
+  if(window.__RO__) document.documentElement.classList.add('ro');
+}catch(e){ window.__RO__=false; }
+window.__roToast=function(t){try{var e=document.getElementById('toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(window.__roToastT);window.__roToastT=setTimeout(function(){e.classList.remove('on');},2400);}catch(e){}};})();</script>
 <style>
 :root{
   --bg:#f2f5f3; --card:#ffffff; --ink:#12211c; --mute:#5c6f67; --line:#dde5e0;
@@ -29,6 +38,14 @@ body{
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 input{font:inherit;color:inherit}
 .hide{display:none!important}
+
+/* ── 👀 보기 전용 모드(?mode=view) ── */
+.robar{display:none}
+html.ro .robar{display:flex;align-items:center;gap:6px;flex:0 0 auto;background:#fff4d6;color:#7a4a00;border-bottom:1px solid #edcf8a;padding:8px 13px;font-size:12.5px;font-weight:800;letter-spacing:-.25px;line-height:1.35}
+html.ro .robar b{color:#8a3d00;font-weight:900}
+html.ro [data-ro-hide]{display:none!important}
+.roview-only{display:none}
+html.ro p.roview-only{display:block}
 
 .app{
   position:fixed;inset:0;display:flex;flex-direction:column;
@@ -827,7 +844,7 @@ input{font:inherit;color:inherit}
       <div class="topbtns">
         <button class="iconbtn" id="btnReload" type="button" aria-label="새로고침" title="새로고침">↻</button>
         <button id="btnHelp" type="button">설명서</button>
-        <button id="btnSet" type="button">설정</button>
+        <button id="btnSet" type="button" data-ro-hide>설정</button>
       </div>
     </div>
     <div class="chips">
@@ -837,6 +854,8 @@ input{font:inherit;color:inherit}
       <span class="chip fire" id="chipStreak">🔥 0일</span>
     </div>
   </header>
+
+  <div class="robar" id="roBar" role="status" aria-live="polite">👀 <b>보기 전용 모드</b> · 시세·현황 열람만 가능 (주문·수정·삭제 불가)</div>
 
   <div class="modes" id="modes">
     <button class="mode on" data-mode="daily"><b>매일 100만</b><small>하루 단타 연습</small></button>
@@ -855,7 +874,7 @@ input{font:inherit;color:inherit}
       <div><span class="lab2">보유 현금</span><b id="sumCash">1,000,000원</b></div>
       <div><span class="lab2">평가손익</span><b id="sumPl">0원</b></div>
       <div><span class="lab2" id="sumPeriodLab">오늘</span><b id="sumPeriod">-</b></div>
-      <button class="reset" id="btnReset">하루 리셋</button>
+      <button class="reset" id="btnReset" data-ro-hide>하루 리셋</button>
     </div>
     <div class="capline hide" id="capLine"></div>
     <button class="condline hide" id="condLine" type="button">
@@ -902,7 +921,7 @@ input{font:inherit;color:inherit}
         <textarea id="nB" rows="2" maxlength="200" placeholder="예: 2% 오르면 바로 익절하기로 했다"></textarea>
         <label for="nC">③ 다음엔 어떻게?</label>
         <textarea id="nC" rows="2" maxlength="200" placeholder="예: 손절선을 먼저 정하고 들어가자"></textarea>
-        <button class="save" id="btnNoteSave">복기 노트 저장</button>
+        <button class="save" id="btnNoteSave" data-ro-hide>복기 노트 저장</button>
       </div>
       <div class="stats" id="noteStats"></div>
       <div class="sec-h"><h2>🏦 증권사별 자동주문</h2><span id="autoSum">0건</span></div>
@@ -1040,7 +1059,7 @@ input{font:inherit;color:inherit}
       </div>
 
       <div class="s100-btns">
-        <button id="s100AddBtn" type="button">＋ 종목 추가</button>
+        <button id="s100AddBtn" type="button" data-ro-hide>＋ 종목 추가</button>
         <button id="s100HelpBtn" type="button">이 탭은?</button>
       </div>
       <div class="s100-how hide" id="s100How">
@@ -1088,21 +1107,21 @@ input{font:inherit;color:inherit}
       </div>
 
       <div class="au-btns">
-        <button class="au-start" id="auStart" type="button">▶ 시작</button>
-        <button class="au-stop" id="auStop" type="button">■ 정지</button>
+        <button class="au-start" id="auStart" type="button" data-ro-hide>▶ 시작</button>
+        <button class="au-stop" id="auStop" type="button" data-ro-hide>■ 정지</button>
       </div>
       <div class="au-mini">
-        <button id="auResetBtn" type="button">⟲ 초기화</button>
-        <button id="auCfgBtn" type="button">⚙ 공통 설정</button>
-        <button id="auRuleBtn" type="button">✏️ 세트 규칙</button>
+        <button id="auResetBtn" type="button" data-ro-hide>⟲ 초기화</button>
+        <button id="auCfgBtn" type="button" data-ro-hide>⚙ 공통 설정</button>
+        <button id="auRuleBtn" type="button" data-ro-hide>✏️ 세트 규칙</button>
       </div>
       <div class="au-sumline" id="auSumLine">—</div>
 
-      <div class="au-modes" id="auModes">
+      <div class="au-modes" id="auModes" data-ro-hide>
         <button type="button" data-mode="fast" class="on">⏩ 빠른 연습</button>
         <button type="button" data-mode="live">⏱ 실시간 시세</button>
       </div>
-      <div class="au-chips" id="auChips"></div>
+      <div class="au-chips" id="auChips" data-ro-hide></div>
       <p class="au-modehint" id="auModeHint">최근 실제 일봉 종가를 빠르게 되감는 연습이에요. 지금 시세가 아니에요.</p>
 
       <div class="au-table">
@@ -1276,32 +1295,33 @@ input{font:inherit;color:inherit}
     <div class="scoach hide" id="sCoach"></div>
     <div class="quote" id="sQuote"></div>
     <div class="holdline" id="sHold">보유 없음</div>
-    <div class="side" id="sSide">
+    <div class="side" id="sSide" data-ro-hide>
       <button class="on buy" data-side="buy">사기 (매수)</button>
       <button data-side="sell">팔기 (매도)</button>
     </div>
-    <div class="ratios" id="sRatios">
+    <div class="ratios" id="sRatios" data-ro-hide>
       <button data-r="0.1">10%</button>
       <button data-r="0.25">25%</button>
       <button data-r="0.5">50%</button>
       <button data-r="1">100%</button>
     </div>
-    <label class="amtbox">
+    <label class="amtbox" data-ro-hide>
       <span>금액(원)</span>
       <input id="sAmt" inputmode="numeric" placeholder="직접 입력" autocomplete="off">
       <em id="sAmtUsd"></em>
     </label>
-    <div class="calcline"><span>수량</span><b id="sQty">—</b></div>
-    <div class="slbox" id="sRiskBox">
+    <div class="calcline" data-ro-hide><span>수량</span><b id="sQty">—</b></div>
+    <div class="slbox" id="sRiskBox" data-ro-hide>
       <label><span>손절가 <em>선택</em></span><input id="sSL" inputmode="decimal" placeholder="예: 12,300" autocomplete="off"></label>
       <label><span>목표가 <em>선택</em></span><input id="sTP" inputmode="decimal" placeholder="예: 13,900" autocomplete="off"></label>
     </div>
     <div class="rrline hide" id="sRR"></div>
 
-    <input class="memo" id="sMemo" maxlength="60" placeholder="왜 이렇게 했어요? 한 줄 메모 (선택)" autocomplete="off">
-    <button class="condbtn" id="sCond" type="button">🏦 이 종목에 자동 조건주문 걸기</button>
-    <button class="exec" id="sExec">사기 (매수)</button>
-    <p class="snote">가상 체결입니다 · 실제 주문이 나가지 않아요</p>
+    <p class="snote roview-only">👀 보기 전용 모드 · 시세·차트만 볼 수 있어요 (주문·수정 불가)</p>
+    <input class="memo" id="sMemo" maxlength="60" placeholder="왜 이렇게 했어요? 한 줄 메모 (선택)" autocomplete="off" data-ro-hide>
+    <button class="condbtn" id="sCond" type="button" data-ro-hide>🏦 이 종목에 자동 조건주문 걸기</button>
+    <button class="exec" id="sExec" data-ro-hide>사기 (매수)</button>
+    <p class="snote" data-ro-hide>가상 체결입니다 · 실제 주문이 나가지 않아요</p>
   </div>
 </div>
 
@@ -1564,6 +1584,11 @@ input{font:inherit;color:inherit}
 
 /* ══════════════════ 기본 자료 ══════════════════ */
 var KEY='dealeri-invest-v1';
+/* 👀 보기 전용 모드(?mode=view · ?readonly=1) — 덕환 님 공유용.
+   화면은 그대로 보되 주문·수정·삭제·설정은 숨기고, 눌러도 동작하지 않게 막는다.
+   파라미터 없는 기본 주소에서는 RO=false 라 예전과 100% 같다. */
+var RO = !!window.__RO__;
+function roBlock(){ toast('👀 보기 전용 모드예요 · 주문·수정·삭제할 수 없어요'); }
 var MODE_LABEL={daily:'매일 100만', weekly:'주간 1,000만'};
 var START_CASH={daily:1000000, weekly:10000000};
 
@@ -1746,6 +1771,7 @@ function load(){
   }catch(e){ db=blankDB(); }
 }
 function save(){
+  if(RO) return;            /* 보기 전용에선 이 폰에 아무것도 저장하지 않는다 */
   try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){}
 }
 function cur(){ return db[db.mode]; }
@@ -2204,7 +2230,7 @@ function renderHoldings(){
       + '<div class="h2"><span>'+qtyText(sym,h.qty)+' · 평단 '+won(h.avg)+' · 지금 <b data-h="price">'+localPrice(sym,o.price)+'</b>'
       + (h.auto ? ' · <span class="auto-tag">자동('+((BROKER[h.auto]||{}).short||h.auto)+')</span>' : '') + '</span>'
       + '<span class="pl '+cls(pl)+'" data-h="pl">'+signed(pl)+' ('+pct(cost?pl/cost*100:0)+')</span></div>'
-      + '<div class="h2" style="margin-top:6px"><span>가상 평가금액</span><button class="sbtn" data-open="'+k+'" data-side="sell">팔기</button></div>'
+      + '<div class="h2" style="margin-top:6px"><span>가상 평가금액</span>'+(RO?'':'<button class="sbtn" data-open="'+k+'" data-side="sell">팔기</button>')+'</div>'
       + '</div>';
   });
   box.innerHTML=html;
@@ -2231,8 +2257,8 @@ function renderTrades(){
       + '<span class="amt">'+won(t.amount)+'</span></div>'
       + '<div class="t2">'+qtyText(sym,t.qty)+' × '+won(t.pxKRW)+' · '+when
       + (t.side==='sell'? (' · 실현 '+signed(t.pl||0)) : '') + '</div>'
-      + '<button class="memo'+(t.memo?'':' none')+'" data-memo="'+t.id+'"><span class="ic">'+(t.memo?'✍️':'＋')+'</span>'
-      + '<span>'+(t.memo? escapeHtml(t.memo) : '한 줄 메모 남기기')+'</span></button>'
+      + '<button class="memo'+(t.memo?'':' none')+'" data-memo="'+t.id+'"'+(RO?' disabled':'')+'><span class="ic">'+(t.memo?'✍️':'＋')+'</span>'
+      + '<span>'+(t.memo? escapeHtml(t.memo) : (RO?'':'한 줄 메모 남기기'))+'</span></button>'
       + '</div>';
   });
   box.innerHTML=html;
@@ -3072,6 +3098,7 @@ document.getElementById('sClose').addEventListener('click',closeSheet);
 document.getElementById('sheetBd').addEventListener('click',closeSheet);
 
 function doTrade(){
+  if(RO){ roBlock(); return; }
   var s=SYM[SH.sym], o=SP[SH.sym], st=cur();
   var coachSide=SH.side;
   var amt=parseNum($('sAmt').value);
@@ -3112,6 +3139,7 @@ function doTrade(){
   coachAfterTrade(coachSide);
 }
 function executeTrade(){
+  if(RO){ roBlock(); return; }
   if(!SH.open) return;
   if(SH.side==='buy' && coachOn() && coachStrict()){
     if(coachCapBlocked()) return;
@@ -3164,6 +3192,7 @@ function addCoinFromSearch(market, name, e, code){
 
 /* 한 줄 메모 고치기 */
 function editMemo(id){
+  if(RO){ roBlock(); return; }
   var st=cur(), tr=null;
   st.trades.forEach(function(t){ if(t.id===id) tr=t; });
   if(!tr) return;
@@ -3190,6 +3219,7 @@ function editMemo(id){
 
 /* ══════════════════ 리셋 ══════════════════ */
 $('btnReset').addEventListener('click',function(){
+  if(RO){ roBlock(); return; }
   var m=db.mode, s=cur();
   var t = m==='daily'?'오늘 연습을 처음부터 다시 시작할까요?':'이번 주 연습을 처음부터 다시 시작할까요?';
   var sub = m==='daily'
@@ -3210,6 +3240,7 @@ $('btnReset').addEventListener('click',function(){
 
 /* ══════════════════ 복기 노트 저장 ══════════════════ */
 $('btnNoteSave').addEventListener('click',function(){
+  if(RO){ roBlock(); return; }
   var s=cur(), k=(db.mode==='daily')?s.dayKey:s.weekKey;
   var a=$('nA').value.trim().slice(0,200), b=$('nB').value.trim().slice(0,200), c=$('nC').value.trim().slice(0,200);
   if(!a&&!b&&!c){ toast('한 칸이라도 적어 주세요'); return; }
@@ -3232,6 +3263,7 @@ document.querySelectorAll('.modal').forEach(function(mo){
 });
 $('btnHelp').addEventListener('click',function(){ openModal('mHelp'); coachShow('G2'); coachRender(); });
 $('btnSet').addEventListener('click',function(){
+  if(RO){ roBlock(); return; }
   var st=db.settings;
   $('setUpbit').checked=!!st.upbit;
   $('setKrKey').value=st.krKey||''; $('setKrSec').value=st.krSec||'';
@@ -3247,6 +3279,7 @@ $('btnSet').addEventListener('click',function(){
   coachShow('G1'); coachRender();
 });
 $('btnSetSave').addEventListener('click',function(){
+  if(RO){ roBlock(); return; }
   var st=db.settings;
   st.upbit=$('setUpbit').checked;
   st.krKey=$('setKrKey').value.trim(); st.krSec=$('setKrSec').value.trim();
@@ -4418,6 +4451,7 @@ function cfDefaults(type,sym,h){
   return d;
 }
 function openCond(sym){
+  if(RO){ roBlock(); return; }
   var s=SYM[sym]; if(!s) return;
   var b=bk(), h=holdOf(sym);
   CF={broker:b.id, sym:sym, type:(b.typesList.indexOf('loss')>=0?'loss':b.typesList[0]), order:'limit'};
@@ -5085,6 +5119,7 @@ window.addEventListener('pagehide',save);
 (function(){
 'use strict';
 var KEY='dealeri.auto.sim.v1';
+var RO=!!window.__RO__;   /* 👀 보기 전용 모드 — 시작·정지·초기화·설정 금지, 현황 열람만 */
 var PROXY='https://dealer-quote-proxy.dealeri.workers.dev';
 var IDS=['A','B','C','D','E','F','G'];
 /* 24시간 서버가 돌리는 세트 — H(MACD 0선 골든크로스)·I(MA60 돌파+−4% 추적)까지 9개.
@@ -5480,6 +5515,7 @@ function loop(){
 }
 var starting=false;
 function start(){
+  if(RO){ toast('👀 보기 전용 모드예요 · 레빗홀을 시작할 수 없어요'); return; }
   if(S.run.running || starting) return;
   var on=IDS.filter(function(id){ return S.sets[id].on; });
   if(!on.length){ toast('세트를 하나 이상 켜 주세요'); return; }
@@ -5855,6 +5891,7 @@ function toast(msg){
   clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('on'); },2200);
 }
 function openCfg(){
+  if(RO){ toast('👀 보기 전용 모드예요 · 설정을 바꿀 수 없어요'); return; }
   var cfg=S.cfg;
   var G=[
     {k:'start',t:'시작 자금 (세트마다 따로)',o:[[100000,'10만'],[500000,'50만'],[1000000,'100만']]},
@@ -5892,6 +5929,7 @@ function applyCfg(k,v){
   toast('설정 저장 · 7세트 처음부터');
 }
 function openRule(){
+  if(RO){ toast('👀 보기 전용 모드예요 · 세트 규칙을 바꿀 수 없어요'); return; }
   el('auRuleBody').innerHTML=IDS.map(function(id){
     var st=S.sets[id];
     var noTp=!(st.tp>0);
@@ -5907,6 +5945,7 @@ function openRule(){
   openModal('auRuleModal');
 }
 function openReset(){
+  if(RO){ toast('👀 보기 전용 모드예요 · 초기화할 수 없어요'); return; }
   el('auResetBody').innerHTML='<div class="au-resetrow">'+IDS.map(function(id){
     return '<button type="button" data-rs="'+id+'">'+id+'만<small>'+S.acct[id].turns+'회</small></button>';
   }).join('')+'</div>'
@@ -5917,13 +5956,14 @@ function openReset(){
 /* ── 이벤트 ── */
 function bind(){
   el('auStart').addEventListener('click',start);
-  el('auStop').addEventListener('click',function(){ if(!S.run.running){ toast('지금은 멈춰 있어요'); return; } stop(); toast('멈췄어요'); });
+  el('auStop').addEventListener('click',function(){ if(RO){ toast('👀 보기 전용 모드예요 · 정지시킬 수 없어요'); return; } if(!S.run.running){ toast('지금은 멈춰 있어요'); return; } stop(); toast('멈췄어요'); });
   el('auResetBtn').addEventListener('click',openReset);
   el('auCfgBtn').addEventListener('click',openCfg);
   el('auRuleBtn').addEventListener('click',openRule);
 
   el('auModes').addEventListener('click',function(e){
     var b=e.target.closest('button[data-mode]'); if(!b) return;
+    if(RO){ toast('👀 보기 전용 모드예요 · 방식을 바꿀 수 없어요'); return; }
     var m=b.getAttribute('data-mode');
     if(S.run.running){ toast('먼저 정지해 주세요'); return; }
     if(S.cfg.mode===m) return;
@@ -5931,6 +5971,7 @@ function bind(){
   });
   el('auChips').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
+    if(RO){ toast('👀 보기 전용 모드예요 · 설정을 바꿀 수 없어요'); return; }
     if(b.hasAttribute('data-span')){ if(S.run.running){ toast('먼저 정지해 주세요'); return; } applyCfg('span','week'); return; }
     if(b.hasAttribute('data-speed')){ S.cfg.speed=Number(b.getAttribute('data-speed')); saveNow(); paint(); if(S.run.running) schedule(); return; }
     if(b.hasAttribute('data-iv')){
@@ -5954,6 +5995,7 @@ function bind(){
   });
   el('auModeHint').addEventListener('click',function(e){
     var b=e.target.closest('.au-qbtn'); if(!b) return;
+    if(RO){ toast('👀 보기 전용 모드예요 · 설정을 바꿀 수 없어요'); return; }
     if(S.run.running){ toast('먼저 정지해 주세요'); return; }
     applyCfg('span','week');
   });
@@ -6206,6 +6248,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     try{ var a=JSON.parse(localStorage.getItem(HIST_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
   }
   function saveHist(){
+    if(window.__RO__) return;      /* 👀 보기 전용 — 기록도 새로 쓰지 않는다 */
     var c=calc(); if(!c.live) return;
     var list=histLoad(), k=dkey();
     var rec={d:k,v:Math.round(c.total),p:Math.round((c.princ?(c.total-c.princ)/c.princ*100:0)*100)/100};
@@ -6319,6 +6362,8 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
    야후가 실패하게 만들고 네이버 값을 받는다(2026-12-10 실제 호출로 확인).
    야후가 응답한 종목은 20분 지연이라 '오늘 %'를 표시하지 않고 '야후 지연'으로 적는다. */
 (function(){
+  var RO=!!window.__RO__;         /* 👀 보기 전용 모드 — 종목 추가·빼기·되살리기 막는다 */
+  function roMsg(t){ if(window.__roToast) window.__roToast(t); }
   var BUD=50000;                 /* 종목당 씨앗 예산 */
   var BASE_FX=1320;              /* 미국 종목이 없을 때 쓰는 기준 환율 */
   var PROXY='https://dealer-quote-proxy.dealeri.workers.dev';
@@ -6598,13 +6643,14 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       +   '<div>매수 <b>'+pxTxt(h,h.entry)+'</b> · '+qtyTxt(h)+'주 · 투입 '+nm(Math.round(r.cost))+'원'+(h.m==='us'&&h.fx0?' (담은 날 환율 '+nm(h.fx0,1)+'원)':'')+' · 손익 <b class="'+clsOf(r.pl)+'">'+sgn(r.pl)+'</b></div>'
       +   (h.fin?'<div>재무 <b>'+esc(h.fin)+'</b></div>':'')
       +   (h.warn?'<div><span class="s100-w">주의</span> '+esc(h.warn)+'</div>':'')
-      +   '<button class="s100-del" data-del="'+esc(h.code)+'" type="button">이 종목 빼기</button>'
+      +   (RO?'':'<button class="s100-del" data-del="'+esc(h.code)+'" type="button">이 종목 빼기</button>')
       + '</div>'
       + '</div>';
   }
 
   function histLoad(){ return readArr(K_HIST); }
   function saveHist(){
+    if(RO) return;                 /* 👀 보기 전용 — 기록도 새로 쓰지 않는다 */
     var c=calc(); if(!c.live) return;
     var list=histLoad(), k=dkey();
     var rec={d:k,v:Math.round(c.total),p:Math.round((c.princ?(c.total-c.princ)/c.princ*100:0)*100)/100};
@@ -6688,6 +6734,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
 
   /* ── 종목 빼기 / 되살리기 ── */
   function drop(code){
+    if(RO){ roMsg('보기 전용 모드예요 · 종목을 뺄 수 없어요'); return; }
     var isBase=BASE.some(function(h){ return h.code===code; });
     if(isBase){
       var h=hidden();
@@ -6699,6 +6746,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     paint(); paintMg();
   }
   function restore(code){
+    if(RO){ roMsg('보기 전용 모드예요 · 되살릴 수 없어요'); return; }
     writeArr(K_HIDDEN, hidden().filter(function(c){ return c!==code; }));
     paint(); paintMg();
   }
@@ -6706,6 +6754,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
   /* ── 종목 추가 시트 ── */
   function paintMg(){
     var e=$('s100MgList'); if(!e) return;
+    if(RO){ e.innerHTML='<div class="s100-empty">보기 전용 모드에서는 종목을 넣거나 뺄 수 없어요.</div>'; return; }
     var c=custom(), h=hidden(), html='';
     c.forEach(function(x){
       html+='<div class="s100-mgrow"><span>＋ '+esc(x.name)+' <small>'+esc(x.code)+'</small></span>'
@@ -6721,6 +6770,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
   }
 
   function openAdd(){
+    if(RO){ roMsg('보기 전용 모드예요 · 종목을 추가할 수 없어요'); return; }
     var w=$('s100Add'); if(!w) return;
     w.classList.add('on'); w.setAttribute('aria-hidden','false');
     msg(''); paintMg();
@@ -6861,6 +6911,33 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
 
   window.__seed100={calc:calc, refresh:refresh, list:curList, quotes:function(){ return {q:Q,fx:FXQ}; }};
   paint();
+})();
+</script>
+
+
+<script>
+/* ══════════ 👀 보기 전용 모드(?mode=view) — 마지막 잠금장치 ══════════
+   1) 주문·수정·삭제에 닿는 버튼은 클릭 단계(캡처)에서 먼저 가로채 아무 동작도 못 하게 한다.
+   2) 복기 입력칸은 읽기 전용으로, 제목·머리글에도 보기 전용임을 알린다.
+   파라미터가 없으면 이 블록은 그냥 빠져나간다(기본 사용은 예전과 동일). */
+(function(){
+  if(!window.__RO__) return;
+  var BLOCK='#btnReset,#btnSet,#btnSetSave,#btnNoteSave,#s100AddBtn,#auStart,#auStop,#auResetBtn,#auCfgBtn,#auRuleBtn,'
+    +'#sCond,#sExec,#sSide,#sRatios,#sRiskBox,#sMemo,#s100Save,#s100Now,#s100Entry,#s100Qty,#s100Memo,#s100Fin,'
+    +'#btnBkPick,#clPick,#bkList,#clBody [data-cact],#clNotices [data-nclear],'
+    +'[data-del],[data-drop],[data-restore],[data-memo],[data-rsym],[data-uc],[data-rs],[data-ro-hide]';
+  document.addEventListener('click',function(e){
+    var t=(e.target && e.target.closest) ? e.target.closest(BLOCK) : null;
+    if(!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(window.__roToast) window.__roToast('👀 보기 전용 모드예요 · 주문·수정·삭제할 수 없어요');
+  },true);
+  ['nA','nB','nC'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){ el.readOnly=true; el.setAttribute('aria-readonly','true'); el.placeholder='보기 전용 모드에서는 쓸 수 없어요'; }
+  });
+  try{ document.title='딜러리 모의투자앱 · 보기 전용'; }catch(e){}
+  var sm=document.querySelector('.brand small'); if(sm) sm.textContent='보기 전용 · 실제 돈 아님';
 })();
 </script>
 
