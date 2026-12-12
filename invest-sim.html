@@ -760,7 +760,7 @@ html.ro p.roview-only{display:block}
   #btnReload{padding:4px 6px}
 }
 
-/* ── 💯 100배주 씨앗 (각 5만 원 · 생존 필터 통과 14종목) ── */
+/* ── 💯 100배주 씨앗 (각 5만 원 · 생존 필터 통과 19종목) ── */
 .s100-btns{display:flex;gap:6px;margin:9px 0 2px}
 .s100-btns button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 6px;font-size:11.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
 .s100-btns button:active{background:#f2f7f4}
@@ -1043,7 +1043,7 @@ html.ro p.roview-only{display:block}
     <section class="view hide" id="v-seed100">
       <div class="sd-card">
         <div class="sd-top">
-          <span class="sd-lab">💯 100배주 씨앗 · 14종목 · 5만 원 예산 · 12-09 종가</span>
+          <span class="sd-lab">💯 100배주 씨앗 · 19종목 · 5만 원 예산 · 12-09/12-11 종가</span>
           <button class="sd-ref" id="s100Refresh" type="button" aria-label="시세 새로고침" title="시세 새로고침">↻ 시세</button>
         </div>
         <div class="sd-bigrow">
@@ -1063,7 +1063,7 @@ html.ro p.roview-only{display:block}
         <button id="s100HelpBtn" type="button">이 탭은?</button>
       </div>
       <div class="s100-how hide" id="s100How">
-        <p><b>무엇</b> 생존 필터(관리종목·감사의견·현금·희석)를 통과한 씨앗 14종목(1차 국내 9 + 2차 국내 2·미국 3)에 <b>종목당 5만 원</b> 예산으로 심은 가상 바스켓이에요.</p>
+        <p><b>무엇</b> 생존 필터(관리종목·감사의견·현금·희석)를 통과한 씨앗 19종목(1차 국내 9 + 2차 국내 2·미국 3 + 3차 국내 2·미국 3)에 <b>종목당 5만 원</b> 예산으로 심은 가상 바스켓이에요.</p>
         <p><b>어떻게</b> 종목을 누르면 재무·주의 메모가 펼쳐지고, <b>＋ 종목 추가</b>로 2·3차 발굴 종목을 직접 심을 수 있어요.</p>
         <p><b>배수</b> 지금 평가액 ÷ 심은 원금(국내는 지금가 ÷ 기준가와 같아요). 100배가 되면 <b>×100</b>으로 보여요. 시세를 못 받으면 기준가로 계산하고 ‘대기’라고 표시해요.</p>
         <p><b>분리</b> 🌱 한미 씨앗(20종목)·연습장 자산·C10 실험과 자금·종목·수익률을 섞지 않아요.</p>
@@ -1079,7 +1079,7 @@ html.ro p.roview-only{display:block}
       <div class="sd-sec"><h2>📅 지난 기록</h2><span id="s100HistN">기록 전</span></div>
       <div class="sd-hist" id="s100Hist"></div>
 
-      <p class="hint">기준가는 <b>2026-12-09 종가</b>예요. 1차 9종목은 <b>정확히 5만 원</b>이 되게 소수점 주수로, 2차 5종목은 보고서가 정한 <b>5만 원 안의 정수 주수</b>(1·4·1·1·2주)로 담았어요. 지금가는 탭을 열 때마다 실제 시세로 새로 받고, 생존 필터 값은 DART 3분기·SEC 10-Q/10-K 공시로 확인한 것이에요(근거: <b>칸B-국내씨앗-생존필터</b>·<b>씨앗-2차발굴-국내미국-2026-12-10</b>).</p>
+      <p class="hint">기준가는 <b>1·2차 2026-12-09, 3차 2026-12-11 종가</b>예요. 1차 9종목은 <b>정확히 5만 원</b>이 되게 소수점 주수로, 2차 5종목은 보고서가 정한 <b>5만 원 안의 정수 주수</b>(1·4·1·1·2주), 3차 5종목은 <b>5만 원·35달러 안의 정수 주수</b>(1·2·1·1·3주)로 담았어요. 지금가는 탭을 열 때마다 실제 시세로 새로 받고, 생존 필터 값은 DART 3분기·SEC 10-Q/10-K 공시로 확인한 것이에요(근거: <b>칸B-국내씨앗-생존필터</b>·<b>씨앗-2차발굴-국내미국-2026-12-10</b>·<b>주간씨앗-5종목-2026-12-12</b>).</p>
       <p class="hint">가상 기록일 뿐 실제 보유·주문이 아니고, <b>투자 권유가 아니에요.</b> 이 탭만의 저장소(seed100)를 따로 써요.</p>
     </section>
 
@@ -6353,8 +6353,10 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
 })();
 </script>
 <script>
-/* ══════════════════ 💯 100배주 씨앗 — 생존 필터 통과 9종목 · 각 5만 원 ══════════════════
-   기준: 2026-12-09 종가 · 근거 work/investment-research/칸B-국내씨앗-생존필터-2026-12-10.md
+/* ══════════════════ 💯 100배주 씨앗 — 생존 필터 통과 19종목 · 각 5만 원 ══════════════════
+   기준: 1·2차 2026-12-09 종가, 3차 2026-12-11 종가
+   근거 work/investment-research/칸B-국내씨앗-생존필터-2026-12-10.md ·
+        씨앗-2차발굴-국내미국-2026-12-10.md · 주간씨앗-5종목-2026-12-12.md
    C10(10만 원 자동 실험)·🌱 한미 씨앗(20종목 200만 원)·연습장 자산과
    자금·종목·수익률·저장소(키 seed100)를 모두 따로 쓴다. 실제 주문 없음.
 
@@ -6432,7 +6434,31 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
     {code:'BKSY',name:'블랙스카이(BKSY)',m:'us',entry:16.81,fx0:1319.9,filter:'edge',rank:14,batch:2,whole:1,qty:2,
      memo:'35cm Gen-3 위성 + AI 분석 — 국방·국제 ISR 실시간 정보',
      fin:'9M 매출 +35.8% · Q3 영업흑자 전환 · 백로그 $355M(국제 다년 80%+)',
-     warn:'순부채 $17.5M · OCF -$11.6M(TTM) · 주식수 +17%(ATM) · Q3 순익은 워런트 평가익'}
+     warn:'순부채 $17.5M · OCF -$11.6M(TTM) · 주식수 +17%(ATM) · Q3 순익은 워런트 평가익'},
+
+    /* ── 3차 발굴 5종목 (2026-12-11 종가 · 근거 work/investment-research/주간씨앗-5종목-2026-12-12.md)
+       국내 2곳은 5만 원 안의 정수 주수(1·2주), 미국 3곳은 35달러 안의 정수 주수(1·1·3주).
+       국내 기준가는 야후가 아니라 네이버·거래소 공식 12-11 종가(브이엠 34,200 · 대양전기 16,910)를 썼다. */
+    {code:'089970',name:'브이엠',m:'kr',entry:34200,filter:'pass',rank:15,batch:3,whole:1,qty:1,
+     memo:'HBM 적층 고도화 → 건식 에처·멀티존 ESC(정전척) — SK하이닉스 직거래',
+     fin:'9M 매출 +163.0% · OP 800.9억(32.5%) · OCF 863.5억 · FCF +860.5억 · 순현금 2,171억 · 부채 21.9%',
+     warn:'국내 매출 90.5%가 SK하이닉스 · 9M 희석 +8.8%(RCPS·스톡옵션) · 2028 공급과잉 관문'},
+    {code:'108380',name:'대양전기공업',m:'kr',entry:16910,filter:'pass',rank:16,batch:3,whole:1,qty:2,
+     memo:'함정 전장·잠수함 축전지 + 조선 3사 2028년까지 매진 — 배의 전력계통 통과 지점',
+     fin:'9M 매출 +3.6% · OP 203.1억(11.3%) · OCF 220.5억 · FCF +59.0억 · 현금 520.5억 · 사실상 무차입 · PBR 0.56',
+     warn:'성장 정체(+3.6%)·순이익 -7.0% · 재고 +33.9%로 운전자본 팽창 · 금융비용 +105.6%'},
+    {code:'TWIN',name:'트윈디스크(TWIN)',m:'us',entry:22.77,fx0:1324.97,filter:'pass',rank:17,batch:3,whole:1,qty:1,
+     memo:'무인수상정·하이브리드 추진의 동력전달(변속기·클러치) — 6개월 백로그 $190.6M(+16.7%)',
+     fin:'1Q 매출 +10.9% · OP +104.7% · FCF +$5.75M · 순차입 $13.1M(자본 5.9%) · 희석 +0.9%/년',
+     warn:'해양·추진 62% 편중 · Katsa·Veth 총마진 낮음 · 관세 원가 노출'},
+    {code:'OSPN',name:'원스팬(OSPN)',m:'us',entry:24.80,fx0:1324.97,filter:'pass',rank:18,batch:3,whole:1,qty:1,
+     memo:'패스키·PQC 인증 인프라 교체(키 2030·서명 2031) — ARR $195.5M(+9%)',
+     fin:'9M 매출 +5.6% · OP $32.8M · FCF +$35.0M(18.4%) · 순현금 $46.4M · 자사주 매입(희석 -1.5%)',
+     warn:'시총 $915M로 씨앗 밴드 상단 · 총매출 +5.6% 낮음 · MS·Okta·Thales 경쟁'},
+    {code:'QUIK',name:'퀵로직(QUIK)',m:'us',entry:9.57,fx0:1324.97,filter:'edge',rank:19,batch:3,whole:1,qty:3,
+     memo:'방사선 경화 FPGA(미 전략 프로그램) + 16nm eFPGA — 위성·무인체계·모터 제어',
+     fin:'9M 매출 +56.1% · 영업 -$5.95M · OCF +$3.47M · FCF +$2.24M · 순현금 $16.8M · 재고일수 26.8일',
+     warn:'영업적자(매출 2배는 돼야 흑자) · ATM +3.1%(6M) · 미 예산(CR) 의존'}
   ];
   BASE.forEach(function(h){
     if(!(h.qty>0)) h.qty=Math.round(BUD/h.entry*1e4)/1e4;
@@ -6631,7 +6657,7 @@ window.__auSim={get:function(){ return S; }, paint:paint, tick:tickPrice, loadBa
       +   '<div class="s100-l">'
       +     '<div class="s100-nm"><b>'+esc(h.name)+'</b>'+tagOf(h.filter)+(r.live?'':'<i class="s100-t watch">대기</i>')+'</div>'
       +     '<div class="s100-memo">'+esc(h.memo||'—')+'</div>'
-      +     '<div class="s100-m">'+(h.batch===2?'2차 · ':'')+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · '+dayTxt(r)+'</div>'
+      +     '<div class="s100-m">'+(h.batch===3?'3차 · ':(h.batch===2?'2차 · ':''))+pxTxt(h,h.entry)+' · '+qtyTxt(h)+'주 · '+dayTxt(r)+'</div>'
       +   '</div>'
       +   '<div class="s100-r">'
       +     '<div class="s100-mult'+(r.mult>=2?' hot':'')+'">×'+mult+'</div>'
