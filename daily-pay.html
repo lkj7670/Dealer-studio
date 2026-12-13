@@ -1379,6 +1379,12 @@
           </span>
         </label>
         <label class="switch">
+          <input id="sWeeklyHolidayTax" type="checkbox" checked>
+          <span>주휴수당도 공제 떼기
+            <small>3.3%·4대보험을 주휴수당에도 똑같이 뗍니다. 끄면 공제 없이 더해요.</small>
+          </span>
+        </label>
+        <label class="switch">
           <input id="sFivePlus" type="checkbox" checked>
           <span>5인 이상 사업장 (연장·야간 가산)
             <small>끄면 5인 미만: 연장 1.5배·야간 0.5배 가산 없이 계산해요</small>
@@ -1745,7 +1751,7 @@
             · <b>휴일근로</b> = 8시간 이내 <b>1.5배</b>, 8시간 초과 <b>2.0배</b><br>
             <small>근로기준법 제56조. 단, 5인 미만 사업장은 연장·야간·휴일 가산 의무가 적용되지 않는 등 사업장 규모별 예외가 있습니다.</small></div></div>
           <div class="step"><span class="n">2</span><div><b>휴게시간</b> — 4시간 일하면 <b>30분 이상</b>, 8시간 일하면 <b>1시간 이상</b>을 근무시간 도중에 주어야 합니다(근로기준법 제54조).</div></div>
-          <div class="step"><span class="n">3</span><div><b>주휴수당·최저임금</b> — 1주 <b>15시간 이상</b> 일하고 그 주 근무일을 채우면 주휴수당이 생깁니다. 2026년 최저시급은 <b>10,320원</b>입니다.</div></div>
+          <div class="step"><span class="n">3</span><div><b>주휴수당·최저임금</b> — 1주 <b>15시간 이상</b> 일하고 그 주 근무일을 채우면 주휴수당이 생깁니다. 2026년 최저시급은 <b>10,320원</b>입니다. <b>5인 미만 사업장도 주휴수당은 줘야 합니다</b>(연장·야간·휴일 가산만 5인 이상에 적용).</div></div>
           <div class="step"><span class="n">4</span><div><b>3.3% vs 4대보험</b> — 3.3%는 프리랜서 사업소득 원천징수(소득세 3%+지방세 0.3%), 일용직은 고용보험 0.9%와 일용소득세(일급 15만 원 초과분의 2.97%)를 떼고, 4대보험 전부는 국민연금·건강·장기요양·고용을 회사와 나눠 냅니다.</div></div>
         </div>
         <p class="ratenote" id="guideRateNote"></p>
@@ -2497,6 +2503,871 @@ var L = (function(){
 })();
 </script>
 
+<script id="paykit-engine">
+/* ============================================================================
+   PayKit — 딜러리 급여 앱 2종 공통 엔진 (직원용 · 관리자용에 같은 글자로 들어감)
+   - 정산: 금액 정규화(-0 제거) · 유형별 공제 한 곳 · 4단 분해
+   - 저장: IndexedDB 연도별 저장소 + localStorage 마이그레이션 + persist()
+   - 보존: 3년(근로) / 5년(세무) / 자체 / 즉시 + D-90·30·7 + 파기 기록
+   - 대타: 압축 링크(요청·수락) + 확정코드
+   - 보안: PIN 해시(SHA-256 동기) · 시도 제한 · 백업 암호화 보조
+   의존성 없음 · 외부 요청 없음 · ES5
+   ============================================================================ */
+(function(global){
+'use strict';
+
+var VERSION = '2026-12-13.1';
+
+/* ------------------------------------------------------------------ 금액 */
+function normWon(v){
+  var n = Number(v);
+  if(!isFinite(n)) n = 0;
+  n = Math.round(n);
+  if(n === 0) return 0;              /* -0 → 0 */
+  return n;
+}
+function num(v){ return normWon(v).toLocaleString('ko-KR'); }
+function won(v, noUnit){
+  var n = normWon(v);
+  var s = Math.abs(n).toLocaleString('ko-KR');
+  return (n < 0 ? '-' : '') + s + (noUnit ? '' : '원');
+}
+/* 부호를 앞에 붙이는 자리용: 0이면 접두 없이 '0원' */
+function signedWon(v, sign){
+  var n = normWon(v);
+  if(n === 0) return '0원';
+  return (sign || (n < 0 ? '-' : '') + '') + num(Math.abs(n)) + '원';
+}
+function pctText(rate){
+  var p = Math.round(Number(rate) * 1000) / 1000;
+  return String(p) + '%';
+}
+
+/* ------------------------------------------------------------ 요율 (연도) */
+var RATE_TABLE = {
+  2026: { year:2026, pension:4.75, health:3.595, careRatio:13.14, employ:0.9,
+          income:3, local:0.3,
+          daily:{ free:150000, rate:6, reduce:55, local:10 },
+          minWageHour:10320 }
+};
+function ratesFor(year){
+  var y = Number(year) || (new Date()).getFullYear();
+  return RATE_TABLE[y] || RATE_TABLE[2026];
+}
+
+/* ------------------------------------------------------ 일용근로소득세 */
+function dailyIncomeTax(wage, R){
+  R = R || ratesFor();
+  var w = Math.max(0, normWon(wage));
+  var d = R.daily;
+  if(w <= d.free) return { income:0, local:0, total:0 };
+  var income = Math.round((w - d.free) * d.rate / 100 * (1 - d.reduce / 100));
+  var local = Math.round(income * d.local / 100);
+  return { income:income, local:local, total:income + local };
+}
+
+/* ----------------------------------------------------------- 공제 한 곳 */
+var TYPE_LABEL = {
+  daily:'일용직 (고용보험 0.9% + 일용소득세)',
+  permanent:'상용직 (4대보험 전액)',
+  freelance:'3.3% 사업소득 (소득세+지방세)',
+  none:'공제 없음',
+  custom:'직접 고른 항목',
+  direct:'직접 입력한 비율'
+};
+var MODE_TO_TYPE = { none:'none', tax33:'freelance', daily:'daily', full:'permanent', free:'direct' };
+
+function defsFor(type, opt, R){
+  var defs = [];
+  if(type === 'freelance'){
+    defs = [['income','소득세 3%',R.income],['local','지방소득세 0.3%',R.local]];
+  } else if(type === 'daily'){
+    defs = [['employ','고용보험 0.9%',R.employ]];
+  } else if(type === 'permanent'){
+    defs = [['pension','국민연금 4.75%',R.pension],
+            ['health','건강보험 3.595%',R.health],
+            ['care','장기요양 0.472%',R.health * R.careRatio / 100],
+            ['employ','고용보험 0.9%',R.employ]];
+  } else if(type === 'custom' && opt.defs){
+    defs = opt.defs;
+  } else if(type === 'none' || type === 'direct'){
+    var t = Math.max(0, Number(opt.taxRate) || 0);
+    if(t > 0){
+      var base = R.income + R.local;
+      defs = [['income','소득세 ' + pctText(t * R.income / base), t * R.income / base],
+              ['local','지방소득세 ' + pctText(t * R.local / base), t * R.local / base]];
+    }
+  }
+  return defs;
+}
+
+/* 유형 하나로 근로자 몫 공제를 계산한다. 두 앱이 같은 함수를 쓴다.
+   opt: { on:{pension:1,...}, taxRate:3.3, extra:일용소득세, defs:[[key,label,rate]], rates } */
+function deduction(gross, type, opt){
+  opt = opt || {};
+  var R = opt.rates || ratesFor(opt.year);
+  var g = Math.max(0, normWon(gross));
+  var extra = Math.max(0, normWon(opt.extra || 0));
+  var out = { type:(type || 'none'), label:TYPE_LABEL[type || 'none'] || type,
+              items:[], workerTotal:0, rate:0, extra:extra, gross:g };
+  var on = opt.on || null;
+  var defs = defsFor(type, opt, R);
+  var items = [], sumRate = 0;
+  defs.forEach(function(d){
+    if(on && !on[d[0]]) return;
+    var rate = Math.max(0, Number(d[2]) || 0);
+    if(!rate) return;
+    sumRate += rate;
+    items.push({ key:d[0], label:d[1], rate:rate, amount:Math.round(g * rate / 100) });
+  });
+  /* 합계는 비율 합으로 한 번만 반올림하고, 차이는 가장 큰 항목에 넣어 두 앱이 1원도 달라지지 않게 한다 */
+  var total = sumRate > 0 ? Math.round(g * sumRate / 100) : 0;
+  var isum = 0;
+  items.forEach(function(it){ isum += it.amount; });
+  if(items.length && total !== isum){
+    var mi = 0;
+    for(var i=1;i<items.length;i++) if(items[i].amount > items[mi].amount) mi = i;
+    items[mi].amount = Math.max(0, items[mi].amount + (total - isum));
+  }
+  out.items = items;
+  out.rate = sumRate / 100;
+  out.workerTotal = normWon(total + extra);
+  if(extra){
+    out.items.push({ key:'dailytax', label:'일용소득세(2.97%)', rate:null, amount:extra });
+  }
+  return out;
+}
+
+/* 실수령 역산에 쓰는 실효 공제율 */
+function effectiveRate(type, opt){
+  opt = opt || {};
+  var g = 1000000;
+  var d = deduction(g, type, opt);
+  var r = d.workerTotal / g;
+  if(type === 'daily'){
+    var t = dailyIncomeTax(g, opt.rates || ratesFor(opt.year));
+    r = (d.workerTotal + t.total) / g;
+  }
+  return Math.min(0.95, Math.max(0, r));
+}
+
+/* 4단 분해 — "왜 이 금액인지" */
+function breakdown(o){
+  o = o || {};
+  var rows = [];
+  if(o.base) rows.push({ key:'base', label:'기본 근무', amount:normWon(o.base) });
+  if(o.ot) rows.push({ key:'ot', label:'연장 가산', amount:normWon(o.ot) });
+  if(o.night) rows.push({ key:'night', label:'야간 가산', amount:normWon(o.night) });
+  if(o.allow) rows.push({ key:'allow', label:'수당', amount:normWon(o.allow) });
+  if(o.weekly) rows.push({ key:'weekly', label:'주휴수당', amount:normWon(o.weekly) });
+  var gross = normWon(o.gross);
+  var ded = normWon(o.ded);
+  rows.push({ key:'gross', label:'세전 합계', amount:gross, strong:true });
+  if(ded) rows.push({ key:'ded', label:'공제', amount:-Math.abs(ded) });
+  rows.push({ key:'net', label:'실수령', amount:normWon(o.net), strong:true, net:true });
+  return rows;
+}
+
+/* 주휴수당 (1주 15시간 이상 → (주 근무/40)×8×시급, 최대 40시간) */
+function weeklyHolidayPay(weekMinutes, hourly, minHours){
+  var hours = Math.max(0, Number(weekMinutes) || 0) / 60;
+  if(hours < (minHours || 15)) return 0;
+  return Math.round(Math.min(hours, 40) / 40 * 8 * (Math.max(0, Number(hourly) || 0)));
+}
+
+/* ---------------------------------------------------------- 보존 등급 */
+var RETENTION = {
+  A: { key:'A', name:'근로기록', years:3, basis:'마지막 기재일', law:'근로기준법 제42조',
+       note:'근로자 명부·임금대장 등. 임금명세서 자체는 3년 법정 보존 대상이 아닙니다.' },
+  B: { key:'B', name:'세무증빙', years:5, basis:'법정신고기한이 지난 날', law:'국세기본법 제85조의3',
+       note:'급여 지급·원천징수 기록. 신고기한(지급달 다음 달 10일)부터 5년.' },
+  C: { key:'C', name:'자체보유', years:1, basis:'발송·열람 기록', law:'개인정보 보호법 제21조',
+       note:'임금명세서 발송·열람 기록. 법정 대상이 아니라 앱이 정한 기간 뒤 파기합니다.' },
+  D: { key:'D', name:'즉시파기', years:0, basis:'처리 완료', law:'개인정보 보호법 제21조',
+       note:'대타 요청 링크 처리 기록 등. 확정·거절이 끝나면 바로 파기 대상입니다.' }
+};
+function parseDate(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+  if(!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+function isoOf(d){
+  return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+/* 보존 만료일: A는 그 날 + 3년, B는 지급달 다음 달 10일 + 5년, C는 열람일 + 1년 */
+function retentionUntil(dateStr, cls){
+  var R = RETENTION[cls] || RETENTION.A;
+  var d = parseDate(dateStr);
+  if(!d) return null;
+  var end;
+  if(cls === 'B'){
+    end = new Date(d.getFullYear(), d.getMonth() + 1, 10);
+    end.setFullYear(end.getFullYear() + R.years);
+  } else {
+    end = new Date(d.getFullYear() + R.years, d.getMonth(), d.getDate());
+  }
+  return end;
+}
+function daysBetween(from, to){
+  var a = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  var b = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function retentionState(dateStr, cls, today){
+  var until = retentionUntil(dateStr, cls);
+  if(!until) return { cls:cls, until:null, dday:null, state:'unknown' };
+  var dday = daysBetween(today || new Date(), until);
+  var state = dday < 0 ? 'expired' : (dday <= 7 ? 'd7' : (dday <= 30 ? 'd30' : (dday <= 90 ? 'd90' : 'ok')));
+  return { cls:cls, name:(RETENTION[cls]||RETENTION.A).name, until:isoOf(until), dday:dday, state:state };
+}
+
+/* ------------------------------------------------------------- 대타 링크 */
+var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function utf8Bytes(str){
+  var out = [], i, c;
+  for(i=0;i<str.length;i++){
+    c = str.charCodeAt(i);
+    if(c < 128) out.push(c);
+    else if(c < 2048){ out.push(192 | (c >> 6), 128 | (c & 63)); }
+    else { out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
+  }
+  return out;
+}
+function b64urlEncode(str){
+  var b = utf8Bytes(str), i, out = '', n;
+  for(i=0;i<b.length;i+=3){
+    n = (b[i] << 16) | ((b[i+1] || 0) << 8) | (b[i+2] || 0);
+    out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63];
+    out += (i + 1 < b.length) ? B64[(n >> 6) & 63] : '';
+    out += (i + 2 < b.length) ? B64[n & 63] : '';
+  }
+  return out;
+}
+var B64INV = {};
+(function(){ for(var i=0;i<B64.length;i++) B64INV[B64[i]] = i; })();
+function b64urlDecode(s){
+  s = String(s || '').replace(/[^A-Za-z0-9\-_]/g, '');
+  var out = '', i, n, bytes = [];
+  for(i=0;i<s.length;i+=4){
+    var c0 = B64INV[s[i]], c1 = B64INV[s[i+1]];
+    var c2 = B64INV[s[i+2]], c3 = B64INV[s[i+3]];
+    if(c2 === undefined) c2 = -1;
+    if(c3 === undefined) c3 = -1;
+    n = (c0 << 18) | (c1 << 12) | ((c2 < 0 ? 0 : c2) << 6) | (c3 < 0 ? 0 : c3);
+    bytes.push((n >> 16) & 255);
+    if(c2 >= 0) bytes.push((n >> 8) & 255);
+    if(c3 >= 0) bytes.push(n & 255);
+  }
+  for(i=0;i<bytes.length;){
+    var b = bytes[i];
+    if(b < 128){ out += String.fromCharCode(b); i++; }
+    else if(b < 224){ out += String.fromCharCode(((b & 31) << 6) | (bytes[i+1] & 63)); i += 2; }
+    else { out += String.fromCharCode(((b & 15) << 12) | ((bytes[i+1] & 63) << 6) | (bytes[i+2] & 63)); i += 3; }
+  }
+  return out;
+}
+/* v|mode|from|to|date|start|end|break|note|rid */
+function packSwap(o){
+  o = o || {};
+  var arr = [1, o.mode || 'req', o.from || '', o.to || '', o.date || '',
+             o.start || '', o.end || '', normWon(o.breakMin || 0), o.note || '', o.rid || ''];
+  return 'SW1.' + b64urlEncode(JSON.stringify(arr));
+}
+function unpackSwap(text){
+  var m = /SW1\.([A-Za-z0-9\-_]+)/.exec(String(text || ''));
+  if(!m) return null;
+  var arr;
+  try{ arr = JSON.parse(b64urlDecode(m[1])); }catch(e){ return null; }
+  if(!arr || !arr.length || arr[0] !== 1) return null;
+  var o = { v:1, mode:arr[1] === 'ok' ? 'ok' : 'req', from:arr[2] || '', to:arr[3] || '',
+            date:arr[4] || '', start:arr[5] || '', end:arr[6] || '',
+            breakMin:normWon(arr[7] || 0), note:arr[8] || '', rid:arr[9] || '' };
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return null;
+  return o;
+}
+function fnv(str){
+  var h = 2166136261, i;
+  for(i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return h >>> 0;
+}
+var CODE32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function confirmCode(text){
+  var h1 = fnv(String(text || '')), h2 = fnv('k' + text), out = '';
+  for(var i=0;i<6;i++){ out += CODE32[(h1 >> (i * 5)) & 31]; }
+  out += '-';
+  for(var j=0;j<2;j++){ out += CODE32[(h2 >> (j * 5)) & 31]; }
+  return out;
+}
+
+/* --------------------------------------------------------------- SHA-256 */
+var K256 = [
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256hex(str){
+  var bytes = utf8Bytes(String(str || ''));
+  var l = bytes.length, words = [], i, j;
+  for(i=0;i<l;i++) words[i >> 2] = (words[i >> 2] || 0) | (bytes[i] << (24 - (i % 4) * 8));
+  words[l >> 2] = (words[l >> 2] || 0) | (0x80 << (24 - (l % 4) * 8));
+  var total = (((l + 8) >> 6) + 1) * 16;
+  for(i=0;i<total;i++) words[i] = words[i] || 0;
+  words[total - 1] = l * 8;
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  for(i=0;i<total;i+=16){
+    var w = new Array(64);
+    for(j=0;j<16;j++) w[j] = words[i+j] | 0;
+    for(j=16;j<64;j++){
+      var s0 = rotr(w[j-15],7) ^ rotr(w[j-15],18) ^ (w[j-15] >>> 3);
+      var s1 = rotr(w[j-2],17) ^ rotr(w[j-2],19) ^ (w[j-2] >>> 10);
+      w[j] = (w[j-16] + s0 + w[j-7] + s1) | 0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(j=0;j<64;j++){
+      var S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K256[j] + w[j]) | 0;
+      var S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) | 0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){ return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+}
+function rotr(x,n){ return (x >>> n) | (x << (32 - n)); }
+
+/* PIN: salt + SHA-256. PIN 자체는 저장하지 않는다. */
+function makeSalt(){
+  var s = '', i;
+  var c = global.crypto;
+  if(c && c.getRandomValues){
+    var a = new Uint8Array(8); c.getRandomValues(a);
+    for(i=0;i<a.length;i++) s += ('0' + a[i].toString(16)).slice(-2);
+  } else {
+    for(i=0;i<16;i++) s += Math.floor(Math.random()*16).toString(16);
+  }
+  return s;
+}
+function hashPin(pin, salt){ return sha256hex(salt + '|' + String(pin).replace(/\D/g,'') + '|paykit'); }
+function checkPin(stored, pin){
+  if(!stored || !stored.hash) return false;
+  return hashPin(pin, stored.salt) === stored.hash;
+}
+
+/* -------------------------------------------------- IndexedDB 저장소 */
+var DB_NAME = 'dealerpay_idb_v1';
+var dbPromise = null;
+function openDb(){
+  if(dbPromise) return dbPromise;
+  dbPromise = new Promise(function(resolve, reject){
+    var idb = global.indexedDB;
+    if(!idb){ reject(new Error('no-indexeddb')); return; }
+    var req = idb.open(DB_NAME, 1);
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if(!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath:'k' });
+      if(!db.objectStoreNames.contains('records')){
+        var s = db.createObjectStore('records', { keyPath:'pk' });
+        s.createIndex('app', 'app');
+        s.createIndex('year', 'year');
+      }
+      if(!db.objectStoreNames.contains('purge')) db.createObjectStore('purge', { keyPath:'pk' });
+    };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error || new Error('idb-open-fail')); };
+  });
+  return dbPromise;
+}
+function txDone(tx){
+  return new Promise(function(resolve, reject){
+    tx.oncomplete = function(){ resolve(true); };
+    tx.onerror = function(){ reject(tx.error); };
+    tx.onabort = function(){ reject(tx.error || new Error('aborted')); };
+  });
+}
+function getMeta(k){
+  return openDb().then(function(db){
+    return new Promise(function(resolve){
+      var tx = db.transaction('meta', 'readonly');
+      var r = tx.objectStore('meta').get(k);
+      r.onsuccess = function(){ resolve(r.result || null); };
+      r.onerror = function(){ resolve(null); };
+    });
+  });
+}
+function setMeta(k, v){
+  return openDb().then(function(db){
+    var tx = db.transaction('meta', 'readwrite');
+    tx.objectStore('meta').put({ k:k, v:v, at:Date.now() });
+    return txDone(tx);
+  });
+}
+function recordPk(app, rec){
+  var y = String((rec && rec.date) || '').slice(0, 4) || '0000';
+  return app + '|' + y + '|' + ((rec && (rec.id || rec.date)) || ('r' + Math.random()));
+}
+/* localStorage → IndexedDB 자동 마이그레이션 (앱마다 1회) */
+function migrate(app, state){
+  return openDb().then(function(db){
+    return getMeta(app + ':migrated').then(function(m){
+      if(m && m.v){
+        return { ok:true, skipped:true, count:(m.count || 0) };
+      }
+      var recs = (state && state.records) || [];
+      var tx = db.transaction(['meta', 'records'], 'readwrite');
+      var rs = tx.objectStore('records');
+      recs.forEach(function(r){
+        var y = String((r && r.date) || '').slice(0, 4) || '0000';
+        rs.put({ pk:recordPk(app, r), app:app, year:y, data:r, at:Date.now() });
+      });
+      tx.objectStore('meta').put({ k:app + ':migrated', v:1, at:Date.now(), count:recs.length });
+      return txDone(tx).then(function(){ return { ok:true, count:recs.length }; });
+    });
+  }).catch(function(e){ return { ok:false, error:String(e && e.message || e) }; });
+}
+/* 앱 상태를 IDB에 맞춘다(있으면 갱신, 사라진 것은 삭제) */
+function sync(app, state){
+  return openDb().then(function(db){
+    var recs = (state && state.records) || [];
+    var tx = db.transaction('records', 'readwrite');
+    var st = tx.objectStore('records');
+    var keep = {};
+    recs.forEach(function(r){
+      var pk = recordPk(app, r);
+      keep[pk] = 1;
+      var y = String((r && r.date) || '').slice(0, 4) || '0000';
+      st.put({ pk:pk, app:app, year:y, data:r, at:Date.now() });
+    });
+    var idx = st.index('app');
+    var cur = idx.openCursor(global.IDBKeyRange.only(app));
+    cur.onsuccess = function(){
+      var c = cur.result;
+      if(!c) return;
+      if(!keep[c.value.pk]) st.delete(c.value.pk);
+      c.continue();
+    };
+    return txDone(tx).then(function(){ return recs.length; });
+  }).catch(function(){ return -1; });
+}
+function readYear(app, year){
+  return openDb().then(function(db){
+    return new Promise(function(resolve){
+      var tx = db.transaction('records', 'readonly');
+      var idx = tx.objectStore('records').index('year');
+      var out = [];
+      var cur = idx.openCursor(global.IDBKeyRange.only(String(year)));
+      cur.onsuccess = function(){
+        var c = cur.result;
+        if(!c) return resolve(out);
+        if(c.value.app === app) out.push(c.value.data);
+        c.continue();
+      };
+      cur.onerror = function(){ resolve(out); };
+    });
+  }).catch(function(){ return []; });
+}
+function yearStats(app){
+  return openDb().then(function(db){
+    return new Promise(function(resolve){
+      var tx = db.transaction('records', 'readonly');
+      var idx = tx.objectStore('records').index('app');
+      var by = {};
+      var cur = idx.openCursor(global.IDBKeyRange.only(app));
+      cur.onsuccess = function(){
+        var c = cur.result;
+        if(!c) return resolve(by);
+        by[c.value.year] = (by[c.value.year] || 0) + 1;
+        c.continue();
+      };
+      cur.onerror = function(){ resolve(by); };
+    });
+  }).catch(function(){ return {}; });
+}
+function purgeRecords(app, years){
+  years = years || [];
+  return openDb().then(function(db){
+    var tx = db.transaction('records', 'readwrite');
+    var st = tx.objectStore('records');
+    var idx = st.index('app');
+    var n = 0;
+    var cur = idx.openCursor(global.IDBKeyRange.only(app));
+    cur.onsuccess = function(){
+      var c = cur.result;
+      if(!c) return;
+      if(years.indexOf(c.value.year) >= 0){ st.delete(c.value.pk); n++; }
+      c.continue();
+    };
+    return txDone(tx).then(function(){ return n; });
+  }).catch(function(){ return -1; });
+}
+function addPurgeLog(app, entry){
+  return openDb().then(function(db){
+    var tx = db.transaction('purge', 'readwrite');
+    tx.objectStore('purge').put({ pk:app + '|' + Date.now(), app:app, at:Date.now(), entry:entry });
+    return txDone(tx);
+  }).catch(function(){ return false; });
+}
+function purgeLog(app){
+  return openDb().then(function(db){
+    return new Promise(function(resolve){
+      var tx = db.transaction('purge', 'readonly');
+      var out = [];
+      var cur = tx.objectStore('purge').openCursor();
+      cur.onsuccess = function(){
+        var c = cur.result;
+        if(!c) return resolve(out);
+        if(c.value.app === app) out.push(c.value.entry);
+        c.continue();
+      };
+      cur.onerror = function(){ resolve(out); };
+    });
+  }).catch(function(){ return []; });
+}
+function requestPersist(){
+  try{
+    if(global.navigator && navigator.storage && navigator.storage.persist){
+      return navigator.storage.persist();
+    }
+  }catch(e){}
+  return Promise.resolve(false);
+}
+function persisted(){
+  try{
+    if(global.navigator && navigator.storage && navigator.storage.persisted) return navigator.storage.persisted();
+  }catch(e){}
+  return Promise.resolve(false);
+}
+function estimate(){
+  try{
+    if(global.navigator && navigator.storage && navigator.storage.estimate) return navigator.storage.estimate();
+  }catch(e){}
+  return Promise.resolve({ usage:0, quota:0 });
+}
+
+/* --------------------------------------------------------------- 공개 */
+global.PayKit = {
+  VERSION: VERSION,
+  normWon: normWon, num: num, won: won, signedWon: signedWon, pctText: pctText,
+  ratesFor: ratesFor, dailyIncomeTax: dailyIncomeTax,
+  deduction: deduction, effectiveRate: effectiveRate, breakdown: breakdown,
+  weeklyHolidayPay: weeklyHolidayPay,
+  TYPE_LABEL: TYPE_LABEL, MODE_TO_TYPE: MODE_TO_TYPE,
+  RETENTION: RETENTION, retentionUntil: retentionUntil, retentionState: retentionState,
+  daysBetween: daysBetween, isoOf: isoOf,
+  packSwap: packSwap, unpackSwap: unpackSwap, confirmCode: confirmCode,
+  sha256hex: sha256hex, makeSalt: makeSalt, hashPin: hashPin, checkPin: checkPin,
+  store: {
+    open: openDb, migrate: migrate, sync: sync, readYear: readYear,
+    yearStats: yearStats, purgeRecords: purgeRecords, addPurgeLog: addPurgeLog,
+    purgeLog: purgeLog, getMeta: getMeta, setMeta: setMeta,
+    requestPersist: requestPersist, persisted: persisted, estimate: estimate
+  },
+  /* 시험용 */ __internals: { b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode, fnv: fnv }
+};
+})(window);
+
+</script>
+<script id="payui-ui">
+/* ============================================================================
+   PayUI — 두 앱 공통 화면 부품 (상단 고정 이전/새로고침 · 큰 메뉴 · 시트 · 토스트
+   · 백업 배너 · 보관함 패널). 앱 내부 사정은 host 객체로만 받는다.
+   ============================================================================ */
+(function(global){
+'use strict';
+var PK = global.PayKit;
+
+var CSS = [
+'.pk-bar{position:fixed;left:0;right:0;top:0;z-index:2147483600;height:46px;display:flex;align-items:center;gap:6px;',
+'padding:0 8px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;',
+'box-shadow:0 2px 10px rgba(15,23,42,.06);font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;',
+'box-sizing:border-box;-webkit-backdrop-filter:saturate(1.2) blur(6px)}',
+'body.pk-hasbar{padding-top:46px !important}',
+'body.pk-hasbar .topbar{top:46px !important}',
+'body.pk-hasbar .cobar{top:108px !important}',
+'.pk-bar button{border:0;background:#f1f5f9;color:#0f172a;border-radius:10px;padding:9px 11px;font:inherit;font-weight:700;',
+'display:flex;align-items:center;gap:5px;cursor:pointer;min-height:34px;box-sizing:border-box}',
+'.pk-bar button:active{transform:scale(.97)}',
+'.pk-bar .pk-ttl{flex:1;min-width:0;text-align:center;color:#0f766e;font-weight:800;font-size:13px;',
+'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.pk-bar .pk-rl{background:#0f766e;color:#fff}',
+'.pk-wrap{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:flex-end;justify-content:center;',
+'background:rgba(15,23,42,.45)}',
+'.pk-sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;',
+'box-shadow:0 -18px 48px rgba(2,6,23,.35);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;',
+'color:#0f172a;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom)}',
+'.pk-hd{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eef2f7;position:sticky;top:0;background:#fff;z-index:2}',
+'.pk-hd b{flex:1;font-size:16px}',
+'.pk-hd .pk-x{border:0;background:#f1f5f9;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}',
+'.pk-bd{padding:14px 16px}',
+'.pk-ft{display:flex;gap:8px;padding:10px 16px 16px;flex-wrap:wrap}',
+'.pk-ft button{flex:1;min-width:120px;border:0;border-radius:12px;padding:13px 10px;font:700 15px inherit;cursor:pointer;background:#eef2f7;color:#0f172a}',
+'.pk-ft button.pk-primary{background:#0f766e;color:#fff}',
+'.pk-ft button.pk-danger{background:#fee2e2;color:#b91c1c}',
+'.pk-toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:2147483650;background:#0f172a;color:#fff;',
+'border-radius:12px;padding:11px 16px;font:600 13.5px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;',
+'max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(2,6,23,.3)}',
+'.pk-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}',
+'.pk-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid #e5e9f0;background:#fff;',
+'border-radius:14px;padding:10px 9px;text-align:left;font:inherit;color:#0f172a;cursor:pointer;min-height:70px;box-sizing:border-box;width:100%;min-width:0;overflow:hidden}',
+'.pk-menu button:active{transform:scale(.985)}',
+'.pk-menu .pk-mi{font-size:20px;line-height:1}',
+'.pk-menu .pk-mt{font-weight:800;font-size:12.8px;line-height:1.25;word-break:keep-all}',
+'.pk-menu .pk-ms{font-size:10.5px;color:#64748b;line-height:1.3;word-break:keep-all}',
+'.pk-menu button.pk-hero{grid-column:1 / -1;background:#0f766e;color:#fff;border-color:#0f766e}',
+'.pk-menu button.pk-hero .pk-msxx{color:#ccfbf1;font-size:12px}',
+'.pk-card{border:1px solid #e5e9f0;border-radius:14px;padding:13px 14px;margin:10px 0;background:#fff}',
+'.pk-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #eef2f7;font-size:13.5px}',
+'.pk-row:last-child{border-bottom:0}',
+'.pk-row b{font-variant-numeric:tabular-nums}',
+'.pk-row.pk-strong{font-weight:800}',
+'.pk-row.pk-net{color:#0f766e;font-weight:800;font-size:15px}',
+'.pk-badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;background:#eef2f7;color:#475569}',
+'.pk-badge.pk-ok{background:#dcfce7;color:#166534}',
+'.pk-badge.pk-d90{background:#fef3c7;color:#92400e}',
+'.pk-badge.pk-d30{background:#ffedd5;color:#9a3412}',
+'.pk-badge.pk-d7{background:#fee2e2;color:#b91c1c}',
+'.pk-badge.pk-exp{background:#e2e8f0;color:#334155}',
+'.pk-ban{position:fixed;left:8px;right:8px;bottom:70px;z-index:2147483500;background:#fff7ed;border:1px solid #fdba74;',
+'border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;',
+'color:#7c2d12;box-shadow:0 10px 26px rgba(2,6,23,.14);max-width:560px;margin:0 auto;box-sizing:border-box}',
+'.pk-ban .pk-ban-t{flex:1;min-width:0}',
+'.pk-ban button{border:0;border-radius:10px;padding:9px 11px;font:inherit;font-weight:800;background:#ea580c;color:#fff;cursor:pointer;white-space:nowrap}',
+'.pk-ban .pk-ban-x{background:#fff;color:#7c2d12;border:1px solid #fdba74}',
+'.pk-txt{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:13px/1.5 inherit;min-height:70px}',
+'.pk-inp{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:14px inherit}',
+'.pk-note{font-size:12px;color:#64748b;margin:6px 0}',
+'.pk-warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0}',
+'.pk-ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0}',
+'.pk-gauge{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:6px 0}',
+'.pk-gauge i{display:block;height:100%;background:#0f766e}',
+'.pk-sw{position:relative;display:inline-block;width:44px;height:26px;flex:0 0 auto}',
+'.pk-sw input{opacity:0;width:0;height:0}',
+'.pk-sw span{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.15s;cursor:pointer}',
+'.pk-sw span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}',
+'.pk-sw input:checked + span{background:#0f766e}',
+'.pk-sw input:checked + span:before{transform:translateX(18px)}',
+'.pk-line{display:flex;gap:8px;align-items:center;margin:8px 0}',
+'.pk-line label{flex:1;min-width:0;font-size:13px;font-weight:700}',
+'@media (max-width:420px){.pk-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.pk-menu button{padding:9px 8px;min-height:66px}.pk-menu .pk-mt{font-size:12px}.pk-menu .pk-ms{font-size:10px}}',
+/* 200% 확대(≈195px)에서도 가로 스크롤이 생기지 않게 */
+'body.pk-hasbar main{grid-template-columns:minmax(0,1fr) !important;max-width:100% !important}',
+'body.pk-hasbar .view{grid-template-columns:minmax(0,1fr) !important;max-width:100% !important}',
+'body.pk-hasbar main > *,body.pk-hasbar .view > *{min-width:0 !important;max-width:100% !important;box-sizing:border-box}',
+'body.pk-hasbar .calgrid{max-width:100% !important}',
+'body.pk-hasbar .tableWrap{overflow-x:auto;max-width:100%}',
+'body.pk-hasbar .pstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}',
+'body.pk-hasbar .cs{min-width:0}',
+'@media (max-width:300px){',
+'body.pk-hasbar .topbar{gap:4px;padding:8px 6px}',
+'body.pk-hasbar .topbar .brand-txt{display:none}',
+'body.pk-hasbar .topbar .brand{display:none}',
+'body.pk-hasbar .topbar #btnShare{display:none}',
+'body.pk-hasbar .topbar #btnLang{display:none}',
+'body.pk-hasbar .topbar .iconbtn{width:27px;height:27px;font-size:12px;border-radius:9px}',
+'body.pk-hasbar .topbar .logo{width:32px;height:32px}',
+'body.pk-hasbar .pk-bar{padding:0 5px;gap:4px}',
+'body.pk-hasbar .pk-bar button{padding:8px 8px;font-size:12px}',
+'body.pk-hasbar .pk-menu{grid-template-columns:1fr !important}',
+'body.pk-hasbar .dedquick{grid-template-columns:1fr !important}',
+'body.pk-hasbar .modepills{grid-template-columns:1fr !important}',
+'body.pk-hasbar .pstats{grid-template-columns:1fr !important}',
+'body.pk-hasbar .f2,body.pk-hasbar .row-btns{grid-template-columns:1fr !important}',
+'}'
+].join('');
+
+function injectCss(){
+  if(document.getElementById('pk-css')) return;
+  var st = document.createElement('style');
+  st.id = 'pk-css';
+  st.textContent = CSS;
+  document.head.appendChild(st);
+}
+
+function el(tag, attrs, kids){
+  var n = document.createElement(tag);
+  if(attrs){
+    for(var k in attrs){
+      if(!attrs.hasOwnProperty(k)) continue;
+      if(k === 'class') n.className = attrs[k];
+      else if(k === 'text') n.textContent = attrs[k];
+      else if(k === 'html') n.innerHTML = attrs[k];
+      else if(k.indexOf('on') === 0 && typeof attrs[k] === 'function') n.addEventListener(k.slice(2), attrs[k]);
+      else if(attrs[k] != null) n.setAttribute(k, attrs[k]);
+    }
+  }
+  (kids || []).forEach(function(c){ if(c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+
+/* ------------------------------------------------------- 상단 고정 바 */
+var host = null, barRef = null;
+function mountTopBar(o){
+  host = o || {};
+  injectCss();
+  if(document.getElementById('pk-bar')) return;
+  var back = el('button', { type:'button', id:'pkBack', 'aria-label':'이전 화면', text:'← 이전' });
+  var ttl = el('div', { class:'pk-ttl', id:'pkTtl', text:(host.title ? host.title() : '') });
+  var rl = el('button', { type:'button', id:'pkReload', class:'pk-rl', 'aria-label':'새로고침', text:'🔄 새로고침' });
+  var bar = el('div', { class:'pk-bar', id:'pk-bar' }, [back, ttl, rl]);
+  document.body.appendChild(bar);
+  document.body.classList.add('pk-hasbar');
+  back.addEventListener('click', function(){
+    if(closeTopOverlay()) return;
+    if(host.back) host.back();
+    else if(history.length > 1) history.back();
+  });
+  rl.addEventListener('click', function(){ location.reload(); });
+  barRef = bar;
+  return bar;
+}
+function setTitle(t){ if(barRef){ var n = document.getElementById('pkTtl'); if(n) n.textContent = t || ''; } }
+
+/* 열려 있는 우리 시트/앱 모달을 하나 닫는다 */
+function closeTopOverlay(){
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.pk-wrap'));
+  var open = wraps.filter(function(w){ return !w.hidden; });
+  if(open.length){ closeSheet(open[open.length - 1]); return true; }
+  if(host && host.closeOverlay && host.closeOverlay()) return true;
+  return false;
+}
+
+/* ----------------------------------------------------------------- 시트 */
+var openSheets = [];
+function sheet(o){
+  injectCss();
+  o = o || {};
+  var wrap = el('div', { class:'pk-wrap' });
+  var body = el('div', { class:'pk-bd' });
+  var box = el('div', { class:'pk-sheet', role:'dialog', 'aria-modal':'true' });
+  var hd = el('div', { class:'pk-hd' }, [
+    el('b', { text:o.title || '' }),
+    el('button', { class:'pk-x', type:'button', text:'✕', 'aria-label':'닫기', onclick:function(){ closeSheet(wrap); } })
+  ]);
+  box.appendChild(hd);
+  box.appendChild(body);
+  if(o.build) o.build(body, wrap);
+  var ft = el('div', { class:'pk-ft' });
+  (o.buttons || []).forEach(function(b){
+    var btn = el('button', { type:'button', class:(b.kind === 'primary' ? 'pk-primary' : (b.kind === 'danger' ? 'pk-danger' : '')), text:b.label });
+    btn.addEventListener('click', function(){ if(b.onClick) b.onClick(wrap, btn); });
+    ft.appendChild(btn);
+  });
+  if(o.buttons && o.buttons.length) box.appendChild(ft);
+  wrap.appendChild(box);
+  wrap.addEventListener('click', function(e){ if(e.target === wrap && o.dismissable !== false) closeSheet(wrap); });
+  document.body.appendChild(wrap);
+  openSheets.push(wrap);
+  return wrap;
+}
+function closeSheet(w){
+  var i = openSheets.indexOf(w);
+  if(i >= 0) openSheets.splice(i, 1);
+  if(w && w.parentNode) w.parentNode.removeChild(w);
+}
+
+/* ---------------------------------------------------------------- 토스트 */
+var toastTimer = null;
+function toast(msg){
+  injectCss();
+  var old = document.getElementById('pkToast');
+  if(old) old.parentNode.removeChild(old);
+  var t = el('div', { class:'pk-toast', id:'pkToast', text:msg });
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 2600);
+}
+
+/* ------------------------------------------------------------ 큰 메뉴판 */
+function menuCard(o){
+  o = o || {};
+  var hostEl = el('section', { class:'card pk-card', id:o.id || 'pkHomeMenu' });
+  if(o.summary){
+    var s = o.summary;
+    hostEl.appendChild(el('div', { style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px' }, [
+      el('b', { text:s.title || '오늘', style:'font-size:15px' }),
+      el('span', { text:s.sub || '', style:'font-size:12px;color:#64748b' })
+    ]));
+    if(s.big){
+      hostEl.appendChild(el('div', { style:'font-size:26px;font-weight:800;color:#0f766e;letter-spacing:-.5px;margin:2px 0 0', text:s.big }));
+    }
+    if(s.line) hostEl.appendChild(el('div', { class:'pk-note', text:s.line }));
+  }
+  var grid = el('div', { class:'pk-menu' });
+  (o.items || []).forEach(function(it){
+    if(!it) return;
+    var b = el('button', { type:'button', class:(it.hero ? 'pk-hero' : '') }, [
+      el('span', { class:'pk-mi', text:it.ico || '•' }),
+      el('span', { class:'pk-mt', text:it.label }),
+      el('span', { class:(it.hero ? 'pk-msxx' : 'pk-ms'), text:it.sub || '' })
+    ]);
+    if(it.id) b.id = it.id;
+    b.addEventListener('click', function(){ if(it.onClick) it.onClick(); });
+    grid.appendChild(b);
+  });
+  hostEl.appendChild(grid);
+  return hostEl;
+}
+
+/* ------------------------------------------------------------ 백업 배너 */
+var banRef = null;
+function showBackupBanner(o){
+  injectCss();
+  hideBackupBanner();
+  var txt = el('div', { class:'pk-ban-t' });
+  txt.appendChild(el('div', { text:o.title || '백업할 때가 됐어요' }));
+  if(o.sub) txt.appendChild(el('div', { style:'font-weight:500;font-size:12px;margin-top:2px', text:o.sub }));
+  var go = el('button', { type:'button', text:o.action || '지금 백업', onclick:function(){ hideBackupBanner(); if(o.onAction) o.onAction(); } });
+  var x = el('button', { type:'button', class:'pk-ban-x', text:'나중에', onclick:hideBackupBanner });
+  var ban = el('div', { class:'pk-ban', id:'pkBackupBan' }, [txt, go, x]);
+  document.body.appendChild(ban);
+  banRef = ban;
+  return ban;
+}
+function hideBackupBanner(){
+  if(banRef && banRef.parentNode) banRef.parentNode.removeChild(banRef);
+  banRef = null;
+}
+
+/* ------------------------------------------------------- 보관함(3년/5년) */
+function retentionRows(records, today){
+  /* records: [{date, cls}] — cls는 그 기록이 속한 보존 등급 */
+  var byYear = {};
+  (records || []).forEach(function(r){
+    var y = String(r.date || '').slice(0, 4) || '----';
+    var k = y + '|' + (r.cls || 'A');
+    if(!byYear[k]) byYear[k] = { year:y, cls:(r.cls || 'A'), count:0, last:r.date };
+    byYear[k].count++;
+    if(r.date > byYear[k].last) byYear[k].last = r.date;
+  });
+  return Object.keys(byYear).sort().map(function(k){
+    var v = byYear[k];
+    var st = PK.retentionState(v.last, v.cls, today || new Date());
+    return { year:v.year, cls:v.cls, count:v.count, last:v.last, until:st.until, dday:st.dday, state:st.state, name:st.name };
+  });
+}
+function badgeFor(state, dday){
+  var cls = state === 'expired' ? 'pk-exp' : (state === 'd7' ? 'pk-d7' : (state === 'd30' ? 'pk-d30' : (state === 'd90' ? 'pk-d90' : 'pk-ok')));
+  var txt = state === 'expired' ? '만료' : ('D-' + dday);
+  if(state === 'ok') txt = '보관 중';
+  return el('span', { class:'pk-badge ' + cls, text:txt });
+}
+
+global.PayUI = {
+  injectCss: injectCss, el: el, sheet: sheet, closeSheet: closeSheet, toast: toast,
+  mountTopBar: mountTopBar, setTitle: setTitle, closeTopOverlay: closeTopOverlay,
+  menuCard: menuCard, showBackupBanner: showBackupBanner, hideBackupBanner: hideBackupBanner,
+  retentionRows: retentionRows, badgeFor: badgeFor
+};
+})(window);
+
+</script>
 <script>
 /* 딜러리의 일급계산기 · single-file app (no external requests) */
 (function(){
@@ -2560,8 +3431,8 @@ var L = (function(){
     return n;
   }
   function r0(n){ return Math.round(Number(n)||0); }
-  function money(n){ return (typeof L !== 'undefined') ? L.money(n) : (r0(n).toLocaleString('ko-KR') + '원'); }
-  function num(n){ return r0(n).toLocaleString('ko-KR'); }
+  function money(n){ return (typeof L !== 'undefined') ? L.money(PayKit.normWon(n)) : PayKit.won(n); }
+  function num(n){ return PayKit.num(n); }
   function fmtHM(min){
     min = Math.max(0, Math.round(Number(min)||0));
     return (typeof L !== 'undefined') ? L.hm(min) : (Math.floor(min/60) + '시간 ' + pad(min%60) + '분');
@@ -2672,6 +3543,19 @@ var L = (function(){
   /* 공제 항목별 금액 (작은 요약 박스에 표시) */
   function dedBreakdown(pretax, s, dTax){
     s = s || data.settings;
+    var out = [];
+    pretax = Math.max(0, r0(pretax));
+    if(!pretax) return out;
+    var _p = pkDedOpt(dTax || 0);
+    var _d = PayKit.deduction(pretax, _p.type, _p.opt);
+    _d.items.forEach(function(it){
+      var pct = (it.rate == null) ? '' : (' ' + (Math.round(it.rate * 1000) / 1000) + '%');
+      out.push([L.t(it.label) + pct, it.amount, it.key]);
+    });
+    return out;
+  }
+  function _dedBreakdownOld(pretax, s, dTax){
+    s = s || data.settings;
     var on = myDedOn(s), out = [];
     pretax = Math.max(0, r0(pretax));
     if(!pretax) return out;
@@ -2772,6 +3656,22 @@ var L = (function(){
     }
     return shares[0];
   }
+  /* ===== 공제는 PayKit 한 곳에서 계산한다 (관리자 앱과 같은 함수) ===== */
+  function pkDedOpt(dTax){
+    var s = data.settings;
+    var mode = dedModeOf(s);
+    var type = s.dedCustom ? 'custom' : (PayKit.MODE_TO_TYPE[mode] || 'none');
+    var opt = { taxRate: (mode === 'none' ? 0 : s.taxRate), extra: dTax || 0 };
+    if(s.dedCustom){
+      opt.on = myDedOn(s);
+      opt.defs = MY_DED.map(function(it){ return [it.key, it.label, dedItemRate(it.key, s)]; });
+    }
+    return { type:type, opt:opt };
+  }
+  function pkDedTotal(pretax, dTax){
+    var p = pkDedOpt(dTax);
+    return PayKit.deduction(pretax, p.type, p.opt).workerTotal;
+  }
   /* 공제를 빼기 전 금액(세전·구성)만 계산합니다 */
   function calcParts(r, s){
     s = s || data.settings;
@@ -2849,7 +3749,7 @@ var L = (function(){
     if(pretax > 0 && dailyTaxOn(s)) dTax = dailyTaxShareOf(r, pretax, s);
     if(p.hourlyMode){
       /* 시간제로 일해도 일용직이면 하루 일당에 일용소득세가 붙습니다 */
-      ded = r0(pretax * rate) + dTax;
+      ded = pkDedTotal(pretax, dTax);
       net = pretax - ded;
     } else if(p.netOnly){
       /* 회사가 주는 실수령 금액 기준: 일용소득세까지 뺀 뒤에도 그 금액이 남도록 세전을 맞춥니다 */
@@ -2868,7 +3768,7 @@ var L = (function(){
       net = target;
       ded = pretax - net;
     } else if(pretax > 0){
-      ded = r0(pretax * rate) + dTax;
+      ded = pkDedTotal(pretax, dTax);
       net = pretax - ded;
     }
     return {
@@ -2934,8 +3834,10 @@ var L = (function(){
       jobType: ['logistics','construction','hourly','freelance','delivery','office'].indexOf(s.jobType) >= 0 ? s.jobType : (s.workMode === 'hourly' ? 'hourly' : 'logistics'),
       hourlyPay: clampNum(s.hourlyPay, 0, 1000000, 10320),
       weeklyHoliday: s.weeklyHoliday !== false,
+      weeklyHolidayTax: s.weeklyHolidayTax !== false,
       fivePlus: s.fivePlus !== false,
       lockOn: !!s.lockOn,
+      recvLock: s.recvLock !== false,
       myAllow: (Array.isArray(s.myAllow) ? s.myAllow : []).filter(function(a){ return a && typeof a === 'object'; }).map(function(a, i){
         return {
           id: String(a.id || ('ma' + i + Date.now().toString(36))),
@@ -3164,6 +4066,7 @@ var L = (function(){
     if($('#sHourlyPay')) $('#sHourlyPay').value = s.hourlyPay || 10320;
     if($('#sBaseHours2')) $('#sBaseHours2').value = s.baseHours || 8;
     if($('#sWeeklyHoliday')) $('#sWeeklyHoliday').checked = s.weeklyHoliday !== false;
+    if($('#sWeeklyHolidayTax')) $('#sWeeklyHolidayTax').checked = s.weeklyHolidayTax !== false;
     if($('#sFivePlus')) $('#sFivePlus').checked = s.fivePlus !== false;
     if($('#sLockOn')) $('#sLockOn').checked = !!s.lockOn;
     if($('#lockHint')) $('#lockHint').textContent = s.lockOn
@@ -3531,12 +4434,12 @@ var L = (function(){
       var pct = Math.round(dedItemRate(it.key, s) * 100) / 100;
       return '<button type="button" class="mybtn' + (on[it.key] ? ' on' : '') + '" data-myded="' + it.key + '">' +
         '<span class="myn">' + it.ico + ' ' + L.t(it.label) + '</span>' +
-        '<span class="mya">' + (on[it.key] ? '−' + num(amt) + L.t('원') : L.t('0원')) + '</span>' +
+        '<span class="mya">' + (on[it.key] && r0(amt) !== 0 ? '−' + num(Math.abs(amt)) + L.t('원') : L.t('0원')) + '</span>' +
         '<span class="mys">' + (on[it.key] ? L.t('✓ 떼는 중 · {p}%', { p:pct }) : L.t('안 뗌')) + '</span></button>';
     }).join('') + (dailyTaxOn(s)
       ? '<div class="mycell"><div class="mybtn on" style="cursor:default">' +
           '<span class="myn">🧾 ' + L.t('일용소득세') + '</span>' +
-          '<span class="mya">−' + num(byKey['dailytax'] || 0) + L.t('원') + '</span>' +
+          '<span class="mya">' + (r0(byKey['dailytax'] || 0) ? '−' + num(Math.abs(byKey['dailytax'])) + L.t('원') : L.t('0원')) + '</span>' +
           '<span class="mys">' + L.t('일급 15만 초과분 2.97%') + '</span>' +
         '</div></div>'
       : '');
@@ -3571,7 +4474,7 @@ var L = (function(){
       (incBaseG ? '<div class="mr"><span>' + L.t('기본급') + '</span><b>+' + money(incBaseG) + '</b></div>' : '') +
       (incAmtG ? '<div class="mr"><span>' + L.t('매출 인센({p}%)', { p:(Number(incd.pct)||0) }) + '</span><b>+' + money(incAmtG) + '</b></div>' : '') +
       '<div class="mr"><span>' + L.t('이번 달 공제 전') + '</span><b>' + money(preTotal) + '</b></div>' +
-      '<div class="mr"><span>' + L.t('떼는 돈(공제)') + '</span><b>−' + money(dedTotal) + '</b></div>' +
+      '<div class="mr"><span>' + L.t('떼는 돈(공제)') + '</span><b>' + (r0(dedTotal) ? '−' + money(Math.abs(dedTotal)) : money(0)) + '</b></div>' +
       (allow ? '<div class="mr"><span>' + L.t('{m} 수당', { m:monthLabel(viewMonth) }) + '</span><b>+' + money(allow) + '</b></div>' : '') +
       (wh.total ? '<div class="mr"><span>' + L.t('주휴수당') + '</span><b>+' + money(wh.total) + '</b></div>' : '') +
       '<div class="mr total"><span>' + L.t('{m} 실수령', { m:monthLabel(viewMonth) }) + '</span><b>' + money(net) + '</b></div>';
@@ -4342,8 +5245,12 @@ var L = (function(){
       var hours = byWeek[wk].min / 60;
       if(hours < 15) return;
       var pay = Math.round(Math.min(hours, 40) / 40 * 8 * (Number(s.hourlyPay) || 0));
-      out.weeks.push({ week:wk, hours:hours, pay:pay });
-      out.total += pay;
+      /* 주휴수당도 소득이므로 같은 공제를 적용한다(설정에서 '공제 없이' 가능) */
+      var whDed = (s.weeklyHolidayTax !== false && pay > 0) ? pkDedTotal(pay, 0) : 0;
+      out.weeks.push({ week:wk, hours:hours, pay:pay, ded:whDed, net:pay - whDed });
+      out.total += (pay - whDed);
+      out.gross = (out.gross || 0) + pay;
+      out.ded = (out.ded || 0) + whDed;
     });
     return out;
   }
@@ -4383,7 +5290,13 @@ var L = (function(){
     if(!j) return;
     data.settings.jobType = j.key;
     data.settings.workMode = j.workMode;
-    if(j.workMode === 'hourly') data.settings.baseMode = 'gross';
+    if(j.workMode === 'hourly'){
+      data.settings.baseMode = 'gross';
+      /* 시급 알바는 3.3%가 기본 (매장·카페에서 건설/안뗌 설정이 그대로 붙던 문제) */
+      data.settings.dedMode = 'tax33';
+      data.settings.dedCustom = false;
+      data.settings.dedOn = modeDedOn('tax33');
+    }
     if(j.dedMode){
       data.settings.dedMode = j.dedMode;
       data.settings.dedCustom = false;
@@ -4457,6 +5370,7 @@ var L = (function(){
     if($('#thBase')) $('#thBase').textContent = data.settings.baseMode === 'net' ? L.t('기본(실수령)') : L.t('기본급');
   }
   function renderAll(){
+    if(typeof pkRefreshHome === 'function' && document.getElementById('pkHomeMenu')) { try{ pkRefreshHome(); }catch(e){} }
     renderMonth();
     renderBasis();
     renderMode();
@@ -4756,10 +5670,10 @@ var L = (function(){
     }
     flush();
 
-    /* 같은 이름·같은 날짜가 여러 번이면 마지막 보고만 남김 */
+    /* 같은 이름·같은 날짜라도 출근 시간이 다르면 다른 근무(2교대)로 남긴다 */
     var map = {}, order = [];
     items.forEach(function(it){
-      var key = (it.name||'') + '|' + it.date;
+      var key = (it.name||'') + '|' + it.date + '|' + (it.start||'');
       if(!map[key]){ map[key] = it; order.push(key); }
       else {
         it.merged = (map[key].merged || 0) + 1;
@@ -4780,12 +5694,17 @@ var L = (function(){
     var r = document.querySelector('input[name="' + name + '"]:checked');
     return r ? r.value : 'keep';
   }
-  function existingOn(date){
-    for(var i=0;i<data.records.length;i++){ if(data.records[i].date === date) return data.records[i]; }
+  function existingOn(date, start){
+    for(var i=0;i<data.records.length;i++){
+      var r = data.records[i];
+      if(r.date !== date) continue;
+      if(start && r.start && r.start !== start) continue;
+      return r;
+    }
     return null;
   }
   function itemFlags(it, mode){
-    var ex = existingOn(it.date);
+    var ex = existingOn(it.date, it.start);
     if(ex) return { cls:'', text: mode === 'overwrite' ? '덮어쓰기' : '이미 있음' };
     return { cls:'ok', text:'새 기록' };
   }
@@ -4891,7 +5810,7 @@ var L = (function(){
     var added = 0, overw = 0, skipped = 0, lastMonth = '';
     var list = items.filter(function(it){ return it.on !== false; });
     list.forEach(function(it){
-      var ex = existingOn(it.date);
+      var ex = existingOn(it.date, it.start);
       if(ex){
         if(mode !== 'overwrite'){ skipped++; return; }
         ex.start = it.start; ex.end = it.end; ex.breakMin = it.breakMin;
@@ -4935,7 +5854,7 @@ var L = (function(){
       return;
     }
     items.forEach(function(it){
-      it.breakMin = data.settings.breakMin;
+      it.breakMin = pkBreakFor(it, data.settings.breakMin);
       it.on = true;
       if(!it.name) it.name = data.settings.name;   /* 이름 없는 말풍선은 내 보고로 */
     });
@@ -4976,7 +5895,7 @@ var L = (function(){
         $('#txtNames').hidden = true; $('#txtResult').hidden = true;
         return;
       }
-      items.forEach(function(it){ it.breakMin = data.settings.breakMin; it.on = true; });
+      items.forEach(function(it){ it.breakMin = pkBreakFor(it, data.settings.breakMin); it.on = true; });
       txtState.items = items;
       var map = {};
       items.forEach(function(it){
@@ -5433,8 +6352,9 @@ var L = (function(){
     var prevView = currentView;
     if(name !== currentView && typeof closeDay === 'function') closeDay();
     currentView = name;
-    ['calc','sheet','kakao','received','settings','guide','resign'].forEach(function(v){
-      $('#view-' + v).hidden = (v !== name);
+    ['calc','sheet','kakao','received','settings','guide','resign','swap','archive'].forEach(function(v){
+      var el = $('#view-' + v);
+      if(el) el.hidden = (v !== name);
     });
     if(!fromPop && prevView !== name){
       try{ history.pushState({ v:name }, ''); }catch(e){}
@@ -5446,6 +6366,9 @@ var L = (function(){
     if(name === 'settings') fillSettingsForm();
     if(name === 'resign') renderResign();
     if(name === 'received') renderReceived();
+    if(name === 'swap') pkFillSwap();
+    if(name === 'archive') pkFillArchive();
+    if(name === 'calc' && typeof pkRefreshHome === 'function') pkRefreshHome();
     window.scrollTo(0,0);
   }
 
@@ -5882,13 +6805,17 @@ var L = (function(){
     if(!out.rows.length && text.indexOf('근무일') >= 0){
       var rows = csvRows(text);
       if(rows.length){
-        var head = rows.shift().map(function(h){ return String(h).replace(/\s/g, ''); });
+        var hi = 0;
+        for(var ri=0; ri<rows.length; ri++){ if(rows[ri].join(',').indexOf('근무일') >= 0){ hi = ri; break; } }
+        var head = rows[hi].map(function(h){ return String(h).replace(/\s/g, ''); });
+        rows = rows.slice(hi + 1);
         function col(name){
           for(var i=0;i<head.length;i++){ if(head[i].indexOf(name) >= 0) return i; }
           return -1;
         }
         var iDate = col('근무일'), iName = col('직원'), iIn = col('출근'), iOut = col('퇴근'),
             iBrk = col('휴게'), iGross = col('예상금액'), iPaid = col('실제입금액'),
+            iDed = col('공제'), iNet = col('실수령'),
             iStat = col('입금상태'), iCompany = col('회사');
         rows.forEach(function(r){
           var d = String(r[iDate] || '').trim();
@@ -5896,10 +6823,12 @@ var L = (function(){
           var g = Number(String(r[iGross] || '').replace(/[^0-9-]/g, '')) || 0;
           var paidAmt = String(r[iPaid] || '').replace(/[^0-9-]/g, '');
           var st = String(r[iStat] || '').trim();
+          var dv = (iDed >= 0) ? (Number(String(r[iDed] || '').replace(/[^0-9-]/g, '')) || 0) : 0;
+          var nv = (iNet >= 0) ? (Number(String(r[iNet] || '').replace(/[^0-9-]/g, '')) || 0) : 0;
           out.rows.push({
             date:d, start:String(r[iIn] || '').trim(), end:String(r[iOut] || '').trim(),
             breakMin:Number(String(r[iBrk] || '').replace(/[^0-9]/g, '')) || 0,
-            gross:g, ded:0, net:g, status:st, paidAmount:Number(paidAmt) || 0
+            gross:g, ded:dv, net:(nv || (g - dv)), status:st, paidAmount:Number(paidAmt) || 0
           });
           if(!out.company && iCompany >= 0) out.company = String(r[iCompany] || '').trim();
           if(!out.employee && iName >= 0) out.employee = String(r[iName] || '').trim();
@@ -5993,7 +6922,7 @@ var L = (function(){
       var w = workedOf(row);
       var diffLine = (it && it.type === 'diff') ? '<div style="font-size:11.5px; color:#dc2626; font-weight:700">' + L.t('내 계산 {x}', { x:money(it.mine) }) + '</div>' : '';
       return '<div class="rrow"><span class="rn">' + row.date.slice(5, 7) + '.' + row.date.slice(8, 10) + ' (' + weekday(row.date) + ')</span>' +
-        '<span class="rt">' + (w ? fmtHM(w) + ' · ' : '') + (row.status || '') + '</span>' +
+        '<span class="rt">' + (w ? fmtHM(w) + ' · ' : '') + escapeHtml(row.status || '') + '</span>' +
         badge + '<span class="ra">' + money(row.net) + diffLine + '</span></div>';
     }).join('');
   }
@@ -6001,19 +6930,30 @@ var L = (function(){
   function renderReceived(){
     var host = $('#stmtSaved');
     if(!host) return;
+    if(typeof pkRecvGuard === 'function' && pkRecvGuard(host)) return;
     if(!recvList.length){
       host.innerHTML = '<p class="hint">' + L.t('아직 저장된 명세가 없어요. 위에서 파일을 고르거나 글을 붙여넣으면 여기에 쌓입니다.') + '</p>';
       return;
     }
     host.innerHTML = recvList.map(function(s, i){
       return '<button class="btn ghost" type="button" data-recv="' + i + '" style="width:100%; display:flex; align-items:center; gap:8px; justify-content:space-between; margin-bottom:8px; min-height:54px; text-align:left">' +
-        '<span><b>' + (s.employee || L.t('명세')) + '</b><br><small style="color:#66748a">' + (s.company || '') + ' · ' + (s.period || '') + ' · ' + money(s.totals ? s.totals.net : 0) + '</small></span>' +
-        '<span style="color:#8b97a9; font-weight:800">' + L.t('보기 ›') + '</span></button>';
+        '<span><b>' + escapeHtml(s.employee || L.t('명세')) + '</b><br><small style="color:#66748a">' + escapeHtml(s.company || '') + ' · ' + escapeHtml(s.period || '') + ' · ' + money(s.totals ? s.totals.net : 0) + '</small></span>' +
+        '<span style="color:#8b97a9; font-weight:800">' + L.t('보기 ›') + '</span></button>' +
+        '<button class="btn ghost" type="button" data-recvdel="' + i + '" aria-label="명세 지우기" style="padding:6px 10px;min-height:0;align-self:center">🗑</button>';
     }).join('');
     $$('#stmtSaved [data-recv]').forEach(function(b){
       b.addEventListener('click', function(){
         var s = recvList[Number(b.getAttribute('data-recv'))];
         if(s) showReceived(s);
+      });
+    });
+    $$('#stmtSaved [data-recvdel]').forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        var i = Number(b.getAttribute('data-recvdel'));
+        if(!confirm('이 명세를 지울까요? 되돌릴 수 없어요.')) return;
+        recvList.splice(i, 1); saveRecv(); renderReceived();
+        toast('명세를 지웠어요');
       });
     });
   }
@@ -6033,7 +6973,7 @@ var L = (function(){
       id:st.id, savedAt:todayISO(), company:st.company, employee:st.employee,
       period:st.period, deduction:st.deduction, rows:st.rows, totals:st.totals, source:src
     });
-    recvList = recvList.slice(0, 10);
+    recvList = recvList.slice(0, 60);
     saveRecv();
     renderReceived();
     toast('명세를 읽었어요');
@@ -6051,7 +6991,8 @@ var L = (function(){
          '<li>출퇴근 기록(이 앱의 시트·CSV), 카톡 근무 보고, 계좌 입금 내역</li>' +
          '<li>급여명세서·계약서·근무표 사진. 없으면 근무한 날짜·시간을 적어 둔 메모라도 좋습니다.</li>' +
          '<li>이 앱 [📋 시트] → [CSV 이번 달]로 파일을 만들어 두면 그대로 증거가 됩니다.</li></ol>' +
-         '<div class="rnote">임금을 받을 권리는 원칙적으로 3년 안에 청구해야 합니다. 오래 미루지 마세요.</div>'
+         '<div class="rnote">임금을 받을 권리는 원칙적으로 3년 안에 청구해야 합니다. 오래 미루지 마세요.</div>' +
+         '<div class="rnote"><b>2026년 10월 8일부터</b> 임금을 고의로 주지 않으면 <b>5년 이하 징역 또는 5천만원 이하 벌금</b>입니다(근로기준법 제107조 제1항, 개정 2026.4.7.).</div>'
     },
     bully: {
       t: '🗣️ 폭언·괴롭힘 당했을 때',
@@ -6176,7 +7117,7 @@ var L = (function(){
   }
 
   /* ================= 공유 · 새 소식 · 새로고침 (2026-11-27.3) ================= */
-  var APP_VERSION = '2026-12-05a';
+  var APP_VERSION = '2026-12-13.1';
   var SEEN_KEY = 'dailypay_seen_ver';
   var SHARE_URL = 'https://lkj7670.github.io/Dealer-studio/daily-pay.html';
   var UPDATES = [
@@ -6370,6 +7311,722 @@ var L = (function(){
     bindUpdates();
     setTimeout(function(){ maybeShowWhatsNew(); checkNewVersion(); }, 400);
   }
+
+  /* ===== PayKit 통합부 ===== */
+/* ============================================================================
+   직원용 통합부 — PayKit/PayUI를 이 앱 안쪽(IIFE)에서 사용한다.
+   새 화면: 홈 메뉴 · 대타/교체 · 보관함(3년/5년)
+   ============================================================================ */
+var PK_SWAP_KEY = 'dealerPay.v1.swaps';
+var PK_BK_KEY = 'dealerPay.v1.lastbackup';
+var PK_PURGE_KEY = 'dealerPay.v1.purgelog';
+var PK_SWAP_DONE = false;
+
+function pkLoadJSON(k, fb){
+  try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? fb : v; }catch(e){ return fb; }
+}
+function pkSaveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function pkName(){ return (data.settings && data.settings.name) ? data.settings.name : '나'; }
+function pkSwaps(){ var a = pkLoadJSON(PK_SWAP_KEY, []); return Array.isArray(a) ? a : []; }
+function pkSetSwaps(a){ pkSaveJSON(PK_SWAP_KEY, (a || []).slice(0, 60)); }
+
+/* 이번 주(월~일) 근무 분 */
+function pkWeekMinutes(dateStr, extraMin){
+  var d = new Date(dateStr + 'T00:00:00');
+  var w = d.getDay();
+  var start = shiftDate(dateStr, w === 0 ? -6 : -(w - 1));
+  var end = shiftDate(start, 6);
+  var min = 0;
+  (data.records || []).forEach(function(r){
+    if(r.date >= start && r.date <= end) min += Math.max(0, Number(calcParts(r, data.settings).worked) || 0);
+  });
+  if(extraMin) min += extraMin;
+  return min;
+}
+
+/* ------------------------------------------------------------- 요약 */
+function pkSummaryData(){
+  var mon = viewMonth || nowMonth();
+  var list = (data.records || []).filter(function(r){ return String(r.date || '').slice(0, 7) === mon; });
+  var gross = 0, ded = 0, net = 0, mins = 0;
+  list.forEach(function(r){
+    var c = calc(r, data.settings);
+    gross += c.pretax; ded += c.ded; net += c.net;
+    mins += Math.max(0, Number(c.worked) || 0);
+  });
+  var wh = 0, whGross = 0, whDed = 0;
+  try{
+    var w = weeklyHolidayOf(list) || {};
+    wh = w.total || 0; whGross = w.gross || 0; whDed = w.ded || 0;
+  }catch(e){}
+  var today = todayISO();
+  var todayRec = list.filter(function(r){ return r.date === today; })[0] || null;
+  return { month:mon, days:list.length, mins:mins, gross:gross + whGross, ded:ded + whDed,
+           net:gross - ded + wh, weekly:wh, weeklyGross:whGross, weeklyDed:whDed,
+           todayRec:todayRec, today:today };
+}
+
+function pkOpenBreakdown(){
+  var s = pkSummaryData();
+  var rows = PayKit.breakdown({ base:s.gross - s.weeklyGross, weekly:s.weeklyGross, gross:s.gross, ded:s.ded, net:s.net });
+  PayUI.sheet({
+    title: '왜 이 금액인지 — ' + s.month,
+    build: function(body){
+      body.appendChild(PayUI.el('p', { class:'pk-note', text:'시간 × 단가 + 수당 − 공제 = 실수령. 아래 숫자는 이 폰에 저장된 기록으로 계산한 참고값입니다.' }));
+      var card = PayUI.el('div', { class:'pk-card' });
+      rows.forEach(function(r){
+        var v = r.amount;
+        card.appendChild(PayUI.el('div', { class:'pk-row ' + (r.strong ? 'pk-strong ' : '') + (r.net ? 'pk-net' : '') }, [
+          PayUI.el('span', { text:r.label }),
+          PayUI.el('b', { text:(v < 0 ? '-' : '') + PayKit.num(Math.abs(v)) + '원' })
+        ]));
+      });
+      body.appendChild(card);
+      var mode = dedModeOf(data.settings);
+      var label = (data.settings.dedCustom ? '직접 고른 항목' : (mode === 'none' ? '안 뗌(0%)' : (mode === 'daily' ? '일용직(고용보험 0.9% + 일용소득세)' : (mode === 'full' ? '4대보험 전부' : '3.3% 사업소득'))));
+      body.appendChild(PayUI.el('div', { class:'pk-note', text:'지금 공제 방식: ' + label + ' · 주휴수당 ' + PayKit.won(s.weeklyGross) + (data.settings.weeklyHolidayTax === false ? ' (공제 없이)' : ' → 공제 ' + PayKit.won(s.weeklyDed) + ', 받는 돈 ' + PayKit.won(s.weekly)) }));
+      body.appendChild(PayUI.el('div', { class:'pk-note', text:'법정 임금명세서가 아닌 참고 계산입니다. 실제 지급액·세금은 회사와 전문가 확인이 필요합니다.' }));
+    },
+    buttons: [{ label:'닫기' }]
+  });
+}
+
+/* ------------------------------------------------------------- 홈 메뉴 */
+function pkHomeCard(){
+  var s = pkSummaryData();
+  return PayUI.menuCard({
+    summary: {
+      title: '오늘 ' + s.today.slice(5).replace('-', '/'),
+      sub: s.todayRec ? '근무 기록 있음' : '아직 기록 없음',
+      big: PayKit.won(s.net),
+      line: '이번 달 ' + s.days + '일 · ' + Math.floor(s.mins / 60) + '시간 ' + (s.mins % 60) + '분 · 공제 ' + PayKit.won(s.ded)
+    },
+    items: [
+      { ico:'➕', label:'오늘 기록 넣기', sub:'출퇴근을 바로 적기', hero:true, onClick:function(){ try{ addRecordOn(s.today); }catch(e){ PayUI.toast('기록 화면을 열지 못했어요'); } } },
+      { ico:'💬', label:'카톡으로 넣기', sub:'말풍선·txt 붙여넣기', onClick:function(){ switchView('kakao'); } },
+      { ico:'📋', label:'시트로 보기', sub:'날짜별 고치기', onClick:function(){ switchView('sheet'); } },
+      { ico:'🧮', label:'왜 이 금액인지', sub:'시간×단가+수당−공제', onClick:pkOpenBreakdown },
+      { ico:'🔁', label:'대타·교체', sub:'요청 링크 · 수락', onClick:function(){ switchView('swap'); } },
+      { ico:'📥', label:'받은 명세', sub:'사장님 명세와 대조', onClick:function(){ switchView('received'); } },
+      { ico:'🗄', label:'보관함 3년·5년', sub:'만료 알림 · 파기 기록', onClick:function(){ switchView('archive'); } },
+      { ico:'⚙️', label:'설정', sub:'기준·공제·잠금', onClick:function(){ switchView('settings'); } }
+    ]
+  });
+}
+
+function pkBuildHome(){
+  var host = document.getElementById('view-calc');
+  if(!host || document.getElementById('pkHomeMenu')) return;
+  host.insertBefore(pkHomeCard(), host.firstChild);
+}
+
+function pkRefreshHome(){
+  var old = document.getElementById('pkHomeMenu');
+  if(!old) return;
+  var parent = old.parentNode;
+  var next = old.nextSibling;
+  parent.removeChild(old);
+  var card = pkHomeCard();
+  parent.insertBefore(card, next);
+  return card;
+}
+
+/* --------------------------------------------------------------- 대타 */
+function pkBuildSwapView(){
+  if(document.getElementById('view-swap')) return;
+  var main = document.querySelector('main');
+  if(!main) return;
+  var sec = PayUI.el('section', { class:'view', id:'view-swap', hidden:'hidden' });
+  sec.appendChild(PayUI.el('section', { class:'card' }, [
+    PayUI.el('h2', { text:'🔁 대타·교체' }),
+    PayUI.el('p', { class:'pk-note', text:'빈자리를 동료에게 넘기면, 동료는 앱을 설치하지 않아도 카톡 링크 하나로 수락할 수 있어요. 확정은 사장님(관리자 앱) 승인으로 끝납니다. 승인 전에는 급여에 반영되지 않습니다.' })
+  ]));
+
+  /* 1) 내 근무 중 요청 */
+  var reqCard = PayUI.el('section', { class:'card' });
+  reqCard.appendChild(PayUI.el('h3', { text:'1) 내 근무를 대타로 넘기기' }));
+  var sel = PayUI.el('select', { class:'pk-inp', id:'pkSwapPick' });
+  reqCard.appendChild(sel);
+  var note = PayUI.el('input', { class:'pk-inp', id:'pkSwapNote', maxlength:'40', placeholder:'사정 한 줄 (예) 병원, 가족일' });
+  reqCard.appendChild(note);
+  var out = PayUI.el('div', { id:'pkSwapOut' });
+  var mk = PayUI.el('button', { class:'btn', type:'button', text:'요청 링크 만들기', style:'margin-top:8px;width:100%' });
+  mk.addEventListener('click', function(){
+    var i = Number(sel.value);
+    var r = pkMonthRecords()[i];
+    if(!r){ PayUI.toast('넘길 근무를 골라 주세요'); return; }
+    var req = { rid:'r' + Date.now().toString(36), mode:'req', from:pkName(), to:'',
+                date:r.date, start:r.start || '', end:r.end || '', breakMin:r.breakMin || 0,
+                note:(note.value || '').trim(), at:Date.now(), state:'대기' };
+    var a = pkSwaps(); a.unshift(req); pkSetSwaps(a);
+    var link = pkSwapLink(req);
+    out.textContent = '';
+    out.appendChild(PayUI.el('div', { class:'pk-ok', text:'요청을 만들었어요. 아래 링크를 카톡으로 보내세요. (길이 ' + link.length + '자)' }));
+    var ta = PayUI.el('textarea', { class:'pk-txt', readonly:'readonly', rows:'3' });
+    ta.value = link;
+    out.appendChild(ta);
+    var row = PayUI.el('div', { style:'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap' });
+    var cp = PayUI.el('button', { class:'btn ghost', type:'button', text:'복사', style:'flex:1' });
+    cp.addEventListener('click', function(){ pkCopy(link); });
+    var sh = PayUI.el('button', { class:'btn', type:'button', text:'카톡으로 보내기', style:'flex:1' });
+    sh.addEventListener('click', function(){ pkShare('대타 요청 ' + req.date, pkSwapMsg(req)); });
+    row.appendChild(cp); row.appendChild(sh);
+    out.appendChild(row);
+    out.appendChild(PayUI.el('p', { class:'pk-note', text:'※ 링크는 요청서입니다. 위조할 수 있으므로 확정은 사장님 앱 승인으로만 합니다. 대타비를 직원끼리 정산하는 기능은 제공하지 않습니다(근로기준법 제43조).' }));
+    pkFillSwap();
+  });
+  reqCard.appendChild(mk);
+  reqCard.appendChild(out);
+  sec.appendChild(reqCard);
+
+  /* 2) 받은 요청 수락 */
+  var accCard = PayUI.el('section', { class:'card' });
+  accCard.appendChild(PayUI.el('h3', { text:'2) 대신 서기 — 받은 링크 붙여넣기' }));
+  var ta2 = PayUI.el('textarea', { class:'pk-txt', id:'pkSwapIn', placeholder:'카톡으로 받은 링크(SW1.…)를 붙여넣으세요' });
+  accCard.appendChild(ta2);
+  var my = PayUI.el('input', { class:'pk-inp', id:'pkSwapMe', maxlength:'16', placeholder:'내 이름 (사장님이 알아볼 이름)' });
+  my.value = (data.settings && data.settings.name) ? data.settings.name : '';
+  my.style.marginTop = '8px';
+  accCard.appendChild(my);
+  var accOut = PayUI.el('div', { id:'pkSwapAccOut' });
+  var accBtn = PayUI.el('button', { class:'btn', type:'button', text:'링크 확인', style:'margin-top:8px;width:100%' });
+  accBtn.addEventListener('click', function(){ pkAcceptStep(ta2.value, my.value, accOut); });
+  accCard.appendChild(accBtn);
+  accCard.appendChild(accOut);
+  sec.appendChild(accCard);
+
+  /* 3) 진행 상태 */
+  var stCard = PayUI.el('section', { class:'card' });
+  stCard.appendChild(PayUI.el('h3', { text:'3) 내가 만든 요청 상태' }));
+  stCard.appendChild(PayUI.el('div', { id:'pkSwapList' }));
+  sec.appendChild(stCard);
+
+  pkInsertView(main, sec);
+}
+
+function pkInsertView(main, sec){
+  var anchor = document.getElementById('ylAd') || document.querySelector('main > footer') || null;
+  if(anchor && anchor.parentNode === main) main.insertBefore(sec, anchor);
+  else main.appendChild(sec);
+}
+
+function pkMonthRecords(){
+  var mon = viewMonth || nowMonth();
+  return (data.records || []).filter(function(r){ return String(r.date || '').slice(0, 7) === mon && r.start && r.end; })
+    .sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+}
+function pkSwapLink(req){
+  return location.origin + location.pathname + '#swap=' + PayKit.packSwap(req);
+}
+function pkSwapMsg(req){
+  var d = new Date(req.date + 'T00:00:00');
+  var dd = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  return '[대타 요청] ' + dd + ' ' + (req.start || '') + '~' + (req.end || '') +
+    (req.note ? ' (' + req.note + ')' : '') + '\n' + pkSwapLink(req) +
+    '\n\n위 링크를 누르면 앱 설치 없이 수락할 수 있어요. 확정은 사장님 승인으로 됩니다.';
+}
+function pkCopy(text){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text); PayUI.toast('복사했어요'); return; }
+  }catch(e){}
+  var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+  t.select(); try{ document.execCommand('copy'); PayUI.toast('복사했어요'); }catch(e){ PayUI.toast('복사가 막혀 있어요. 길게 눌러 복사해 주세요'); }
+  document.body.removeChild(t);
+}
+function pkShare(title, text){
+  try{
+    if(navigator.share){ navigator.share({ title:title, text:text }).catch(function(){}); return; }
+  }catch(e){}
+  pkCopy(text);
+}
+
+function pkAcceptStep(raw, me, out){
+  var o = PayKit.unpackSwap(raw);
+  out.textContent = '';
+  if(!o){ out.appendChild(PayUI.el('div', { class:'pk-warn', text:'링크를 읽지 못했어요. SW1.로 시작하는 부분이 빠지지 않았는지 확인해 주세요.' })); return; }
+  var min = 0;
+  try{
+    if(o.start && o.end){
+      var a = o.start.split(':'), b = o.end.split(':');
+      min = (Number(b[0]) * 60 + Number(b[1])) - (Number(a[0]) * 60 + Number(a[1]));
+      if(min <= 0) min += 1440;
+      min = Math.max(0, min - (o.breakMin || 0));
+    }
+  }catch(e){}
+  var wk = pkWeekMinutes(o.date, min);
+  out.appendChild(PayUI.el('div', { class:'pk-card' }, [
+    PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'날짜' }), PayUI.el('b', { text:o.date })]),
+    PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'시간' }), PayUI.el('b', { text:(o.start || '') + '~' + (o.end || '') + (o.breakMin ? ' (휴게 ' + o.breakMin + '분)' : '') })]),
+    PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'요청한 사람' }), PayUI.el('b', { text:o.from || '-' })]),
+    o.note ? PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'사정' }), PayUI.el('b', { text:o.note })]) : null
+  ]));
+  var gauge = PayUI.el('div');
+  gauge.appendChild(PayUI.el('div', { class:'pk-note', text:'이 주 근무(이 대타 포함) ' + Math.floor(wk / 60) + '시간 ' + (wk % 60) + '분 — 주휴 경계 15시간' }));
+  var bar = PayUI.el('div', { class:'pk-gauge' });
+  var fill = PayUI.el('i'); fill.style.width = Math.min(100, wk / (15 * 60) * 100) + '%';
+  bar.appendChild(fill); gauge.appendChild(bar);
+  out.appendChild(gauge);
+  if(wk >= 15 * 60) out.appendChild(PayUI.el('div', { class:'pk-note', text:'※ 15시간을 넘으면 주휴수당이 생길 수 있어요. 확정은 사장님 승인 후입니다.' }));
+
+  var okBtn = PayUI.el('button', { class:'btn', type:'button', text:'이 대타 수락하기', style:'width:100%;margin-top:8px' });
+  okBtn.addEventListener('click', function(){
+    var meEl = document.getElementById('pkSwapMeS') || document.getElementById('pkSwapMe');
+    var who = ((meEl ? meEl.value : me) || '').trim() || '동료';
+    var resp = { rid:o.rid, mode:'ok', from:o.from, to:who, date:o.date, start:o.start, end:o.end, breakMin:o.breakMin, note:o.note, at:Date.now() };
+    var link = pkSwapLink(resp);
+    var a = pkSwaps();
+    var found = false;
+    a.forEach(function(x){ if(x.rid === o.rid){ x.state = '수락(승인 대기)'; found = true; } });
+    if(!found) a.unshift({ rid:o.rid, mode:'ok', from:o.from, to:who, date:o.date, start:o.start, end:o.end, breakMin:o.breakMin, note:o.note, state:'수락(승인 대기)', at:Date.now() });
+    pkSetSwaps(a);
+    out.appendChild(PayUI.el('div', { class:'pk-ok', text:'수락했습니다. 아래 회신 링크를 사장님(또는 요청한 동료)에게 보내면 승인 대기로 넘어갑니다.' }));
+    var t = PayUI.el('textarea', { class:'pk-txt', readonly:'readonly', rows:'3' }); t.value = link;
+    out.appendChild(t);
+    var r2 = PayUI.el('div', { style:'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap' });
+    var c1 = PayUI.el('button', { class:'btn ghost', type:'button', text:'복사', style:'flex:1' }); c1.addEventListener('click', function(){ pkCopy(link); });
+    var c2 = PayUI.el('button', { class:'btn', type:'button', text:'카톡으로 보내기', style:'flex:1' });
+    c2.addEventListener('click', function(){ pkShare('대타 수락', '[대타 수락] ' + o.date + ' ' + (o.start || '') + '~' + (o.end || '') + ' · ' + who + '\n' + link); });
+    r2.appendChild(c1); r2.appendChild(c2); out.appendChild(r2);
+    pkFillSwap();
+  });
+  out.appendChild(okBtn);
+}
+
+function pkFillSwap(){
+  var sel = document.getElementById('pkSwapPick');
+  if(sel){
+    var list = pkMonthRecords();
+    sel.innerHTML = '';
+    if(!list.length){ sel.appendChild(PayUI.el('option', { value:'', text:'이 달에 넣은 근무가 없어요' })); }
+    list.forEach(function(r, i){
+      sel.appendChild(PayUI.el('option', { value:String(i), text:r.date + ' ' + (r.start || '') + '~' + (r.end || '') }));
+    });
+  }
+  var host = document.getElementById('pkSwapList');
+  if(!host) return;
+  host.innerHTML = '';
+  var a = pkSwaps();
+  if(!a.length){ host.appendChild(PayUI.el('p', { class:'pk-note', text:'아직 만든 요청이 없어요.' })); return; }
+  a.slice(0, 20).forEach(function(x){
+    var badge = PayUI.el('span', { class:'pk-badge ' + (x.state === '확정' ? 'pk-ok' : ''), text:x.state || '대기' });
+    host.appendChild(PayUI.el('div', { class:'pk-row' }, [
+      PayUI.el('span', { text:(x.date || '') + ' ' + (x.start || '') + '~' + (x.end || '') + ' → ' + (x.to || '동료 미정') }),
+      badge
+    ]));
+  });
+}
+
+/* 근무 길이에 맞는 휴게: 4시간 이하 0 · 8시간 미만 30분 · 그 이상 설정값 */
+function pkBreakFor(it, base){
+  base = Math.max(0, Number(base) || 0);
+  var a = (typeof toMin === 'function') ? toMin(it.start) : null;
+  var b = (typeof toMin === 'function') ? toMin(it.end) : null;
+  if(a == null || b == null || a < 0 || b < 0) return base;
+  var raw = (b >= a) ? (b - a) : (b + 1440 - a);
+  if(raw <= 4 * 60) return 0;
+  if(raw < 8 * 60) return Math.min(30, base);
+  return base;
+}
+
+/* --------------------------------------------------- 받은 명세 잠금 */
+var PK_RECV_PIN = 'dealerPay.v1.recvpin';
+var pkRecvOpen = false;
+function pkRecvGuard(host){
+  if(data.settings.recvLock === false || pkRecvOpen) return false;
+  if(!(recvList && recvList.length)) return false;   /* 보관한 명세가 없으면 잠글 것도 없다 */
+  var st = pkLoadJSON(PK_RECV_PIN, null);
+  host.textContent = '';
+  var card = PayUI.el('div', { class:'pk-card' });
+  var msg = PayUI.el('div', { class:'pk-note', text:'' });
+  if(!st){
+    card.appendChild(PayUI.el('p', { class:'pk-note', text:'받은 명세에는 이름·회사·급여가 들어 있습니다. 4자리 번호로 잠가 두세요. (이 기기에서만 쓰는 번호)' }));
+    var i1 = PayUI.el('input', { class:'pk-inp', type:'password', inputmode:'numeric', maxlength:'4', placeholder:'번호 4자리' });
+    var i2 = PayUI.el('input', { class:'pk-inp', type:'password', inputmode:'numeric', maxlength:'4', placeholder:'한 번 더', style:'margin-top:6px' });
+    var save = PayUI.el('button', { class:'btn', type:'button', text:'이 번호로 잠그기', style:'width:100%;margin-top:8px' });
+    save.addEventListener('click', function(){
+      var a = (i1.value || '').replace(/\D/g, ''), b = (i2.value || '').replace(/\D/g, '');
+      if(!/^\d{4}$/.test(a)){ msg.textContent = '숫자 4자리로 정해 주세요.'; return; }
+      if(a !== b){ msg.textContent = '두 번 넣은 번호가 달라요.'; return; }
+      var salt = PayKit.makeSalt();
+      pkSaveJSON(PK_RECV_PIN, { salt:salt, hash:PayKit.hashPin(a, salt) });
+      pkRecvOpen = true;
+      renderReceived();
+      PayUI.toast('받은 명세를 잠갔어요');
+    });
+    var skip = PayUI.el('button', { class:'btn ghost', type:'button', text:'잠그지 않고 보기', style:'width:100%;margin-top:6px' });
+    skip.addEventListener('click', function(){ pkRecvOpen = true; renderReceived(); });
+    card.appendChild(i1); card.appendChild(i2); card.appendChild(save); card.appendChild(skip);
+  } else {
+    card.appendChild(PayUI.el('p', { class:'pk-note', text:'🔒 받은 명세가 잠겨 있어요. 번호 4자리를 넣어 주세요.' }));
+    var i3 = PayUI.el('input', { class:'pk-inp', type:'password', inputmode:'numeric', maxlength:'4', placeholder:'번호 4자리' });
+    var open = PayUI.el('button', { class:'btn', type:'button', text:'열기', style:'width:100%;margin-top:8px' });
+    open.addEventListener('click', function(){
+      var v = (i3.value || '').replace(/\D/g, '');
+      if(PayKit.checkPin(st, v)){ pkRecvOpen = true; renderReceived(); }
+      else msg.textContent = '번호가 맞지 않아요.';
+    });
+    card.appendChild(i3); card.appendChild(open);
+  }
+  card.appendChild(msg);
+  host.appendChild(card);
+  return true;
+}
+
+/* ------------------------------------------------------------- 보관함 */
+function pkBuildArchiveView(){
+  if(document.getElementById('view-archive')) return;
+  var main = document.querySelector('main');
+  if(!main) return;
+  var sec = PayUI.el('section', { class:'view', id:'view-archive', hidden:'hidden' });
+  sec.appendChild(PayUI.el('section', { class:'card' }, [
+    PayUI.el('h2', { text:'🗄 보관함 · 3년 / 5년' }),
+    PayUI.el('p', { class:'pk-note', text:'근로기록은 3년(근로기준법 제42조), 세무증빙은 5년(국세기본법 제85조의3)입니다. 임금명세서 자체는 3년 법정 보존 대상이 아니라 자체 기간으로 따로 보관합니다.' })
+  ]));
+  var card = PayUI.el('section', { class:'card' }, [PayUI.el('h3', { text:'연도별 보관 상태' }), PayUI.el('div', { id:'pkArcList' })]);
+  sec.appendChild(card);
+  var logCard = PayUI.el('section', { class:'card' }, [PayUI.el('h3', { text:'파기 기록' }), PayUI.el('div', { id:'pkArcLog' })]);
+  sec.appendChild(logCard);
+  var tools = PayUI.el('section', { class:'card' }, [
+    PayUI.el('h3', { text:'기기 저장 상태' }),
+    PayUI.el('div', { id:'pkArcStore' })
+  ]);
+  sec.appendChild(tools);
+  pkInsertView(main, sec);
+}
+
+function pkFillArchive(){
+  var host = document.getElementById('pkArcList');
+  if(!host) return;
+  host.innerHTML = '';
+  var rows = [];
+  (data.records || []).forEach(function(r){ rows.push({ date:r.date, cls:'A' }); });
+  (recvList || []).forEach(function(s){ rows.push({ date:(s.savedAt || s.period || todayISO()).slice(0, 10), cls:'C' }); });
+  var agg = PayUI.retentionRows(rows, new Date());
+  if(!agg.length){ host.appendChild(PayUI.el('p', { class:'pk-note', text:'아직 기록이 없어요.' })); }
+  agg.forEach(function(r){
+    host.appendChild(PayUI.el('div', { class:'pk-row' }, [
+      PayUI.el('span', { text:r.year + ' · ' + r.name + ' ' + r.count + '건' }),
+      PayUI.el('span', { style:'display:flex;gap:6px;align-items:center' }, [
+        PayUI.el('small', { style:'color:#64748b', text:r.until || '-' }),
+        PayUI.badgeFor(r.state, r.dday)
+      ])
+    ]));
+  });
+  var expired = agg.filter(function(r){ return r.state === 'expired'; });
+  if(expired.length){
+    var btn = PayUI.el('button', { class:'btn ghost', type:'button', text:'만료된 기록 파기 (' + expired.map(function(r){ return r.year; }).join(',') + ')', style:'width:100%;margin-top:8px' });
+    btn.addEventListener('click', function(){
+      var years = expired.map(function(r){ return r.year; }).filter(function(v){ return /^\d{4}$/.test(v); });
+      var w = PayUI.sheet({
+        title:'만료 기록 파기',
+        build:function(b){
+          b.appendChild(PayUI.el('div', { class:'pk-warn', text:'보존기간이 지난 기록을 이 폰에서 지웁니다. 되돌릴 수 없습니다. 먼저 백업(JSON)을 받아 두세요.' }));
+          b.appendChild(PayUI.el('p', { class:'pk-note', text:'대상 연도: ' + years.join(', ') }));
+        },
+        buttons:[
+          { label:'취소' },
+          { label:'파기 실행', kind:'danger', onClick:function(wrap){
+            var n = 0;
+            data.records = (data.records || []).filter(function(r){
+              var y = String(r.date || '').slice(0, 4);
+              if(years.indexOf(y) >= 0){ n++; return false; }
+              return true;
+            });
+            var log = pkLoadJSON(PK_PURGE_KEY, []);
+            log.unshift({ at:new Date().toISOString().slice(0, 10), years:years, count:n, cls:'A' });
+            pkSaveJSON(PK_PURGE_KEY, log.slice(0, 50));
+            try{ PayKit.store.addPurgeLog('employee', { at:new Date().toISOString(), years:years, count:n, cls:'A' }); }catch(e){}
+            save(); renderAll(); pkFillArchive();
+            PayUI.closeSheet(wrap); PayUI.toast(n + '건을 파기하고 기록을 남겼어요');
+          } }
+        ]
+      });
+    });
+    host.appendChild(btn);
+  }
+  var logHost = document.getElementById('pkArcLog');
+  if(logHost){
+    logHost.innerHTML = '';
+    var log = pkLoadJSON(PK_PURGE_KEY, []);
+    if(!log.length) logHost.appendChild(PayUI.el('p', { class:'pk-note', text:'파기 기록이 없어요.' }));
+    log.slice(0, 10).forEach(function(x){
+      logHost.appendChild(PayUI.el('div', { class:'pk-row' }, [
+        PayUI.el('span', { text:x.at + ' · ' + (x.years || []).join(',') }),
+        PayUI.el('b', { text:x.count + '건' })
+      ]));
+    });
+  }
+  var storeHost = document.getElementById('pkArcStore');
+  if(storeHost){
+    storeHost.innerHTML = '';
+    storeHost.appendChild(PayUI.el('p', { class:'pk-note', text:'기록은 이 기기의 IndexedDB(연도별)에 저장되고, 브라우저 저장소가 지워지지 않도록 영구 저장을 요청합니다. 그래도 기기 밖 백업이 필요합니다(2-1-1 규칙: 2곳 저장, 그중 1곳은 기기 밖, 월 1회).' }));
+    var b1 = PayUI.el('button', { class:'btn ghost', type:'button', text:'영구 저장 요청', style:'width:100%;margin-top:6px' });
+    b1.addEventListener('click', function(){
+      PayKit.store.requestPersist().then(function(ok){ PayUI.toast(ok ? '영구 저장이 켜졌어요' : '브라우저가 거절했어요. 홈 화면에 설치하면 좋아요'); });
+    });
+    storeHost.appendChild(b1);
+    var info = PayUI.el('div', { class:'pk-note', id:'pkArcUse', text:'저장 사용량 확인 중…' });
+    storeHost.appendChild(info);
+    PayKit.store.estimate().then(function(e){
+      var mb = function(n){ return (Math.round(n / 104857.6) / 10) + 'MB'; };
+      info.textContent = '사용 ' + mb(e.usage || 0) + ' / 허용 ' + mb(e.quota || 0);
+    });
+  }
+}
+
+/* ------------------------------------------------------- 백업 고도화 */
+function pkBackupPayload(){
+  return {
+    app:'dealer-daily-pay', version:4, exportedAt:new Date().toISOString(),
+    engine:PayKit.VERSION,
+    settings:data.settings, records:data.records || [],
+    inc:data.inc || {},
+    received:recvList || [],
+    swaps:pkSwaps(),
+    resign:(typeof resign !== 'undefined' ? resign : null),
+    checksum:PayKit.sha256hex(JSON.stringify(data.records || []))
+  };
+}
+function pkDoBackup(){
+  var payload = pkBackupPayload();
+  var text = JSON.stringify(payload, null, 1);
+  pkSaveJSON(PK_BK_KEY, { at:new Date().toISOString(), count:(payload.records || []).length });
+  var fname = '급여기록_' + todayISO() + '.json';
+  try{
+    if(navigator.canShare && navigator.share){
+      var f = new File([text], fname, { type:'application/json' });
+      if(navigator.canShare({ files:[f] })){
+        navigator.share({ files:[f], title:'급여 기록 백업' }).then(function(){
+          PayUI.toast('공유 시트로 내보냈어요');
+        }).catch(function(){ pkDownload(text, fname); });
+        return;
+      }
+    }
+  }catch(e){}
+  pkDownload(text, fname);
+}
+function pkDownload(text, name){
+  try{
+    var blob = new Blob([text], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    PayUI.toast('백업 파일을 만들었어요');
+  }catch(e){ PayUI.toast('내려받기가 막혀 있어요. 카톡 공유를 써 주세요'); }
+}
+function pkMergeRecords(cur, add){
+  var byId = {}, out = [];
+  (cur || []).forEach(function(r){ byId[r.id] = r; out.push(r); });
+  var added = 0, changed = 0;
+  (add || []).forEach(function(r){
+    if(!r || !r.date) return;
+    if(r.id && byId[r.id]){
+      if(JSON.stringify(byId[r.id]) !== JSON.stringify(r)){ changed++; }
+      return;
+    }
+    var dup = out.filter(function(x){ return x.date === r.date && (x.start || '') === (r.start || '') && (x.end || '') === (r.end || ''); })[0];
+    if(dup) return;
+    if(!r.id) r.id = uid();
+    out.push(r); byId[r.id] = r; added++;
+  });
+  return { records:out, added:added, changed:changed };
+}
+function pkRestoreFrom(text){
+  var p;
+  try{ p = JSON.parse(text); }catch(e){ PayUI.toast('백업 파일을 읽지 못했어요'); return; }
+  if(!p || !Array.isArray(p.records)){ PayUI.toast('이 앱의 백업 파일이 아니에요'); return; }
+  var m = pkMergeRecords(data.records || [], p.records);
+  var recvAdd = [];
+  (p.received || []).forEach(function(s){
+    if(!(recvList || []).filter(function(x){ return x.id === s.id; }).length) recvAdd.push(s);
+  });
+  var incAdd = 0;
+  if(p.inc){ Object.keys(p.inc).forEach(function(k){ if(!data.inc[k]){ data.inc[k] = p.inc[k]; incAdd++; } }); }
+  PayUI.sheet({
+    title:'복원 미리보기 (병합)',
+    build:function(b){
+      b.appendChild(PayUI.el('div', { class:'pk-card' }, [
+        PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'새로 추가될 근무' }), PayUI.el('b', { text:m.added + '건' })]),
+        PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'이미 있는 근무' }), PayUI.el('b', { text:(p.records.length - m.added) + '건(그대로 둠)' })]),
+        PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'받은 명세' }), PayUI.el('b', { text:recvAdd.length + '건' })]),
+        PayUI.el('div', { class:'pk-row' }, [PayUI.el('span', { text:'프리랜서 인센' }), PayUI.el('b', { text:incAdd + '개월' })])
+      ]));
+      b.appendChild(PayUI.el('p', { class:'pk-note', text:'기존 기록은 덮어쓰지 않고 새 것만 더합니다(병합).' }));
+    },
+    buttons:[
+      { label:'취소' },
+      { label:'병합해서 복원', kind:'primary', onClick:function(wrap){
+        data.records = m.records;
+        if(recvAdd.length){ recvList = recvAdd.concat(recvList || []).slice(0, 60); saveRecv(); }
+        (p.swaps || []).forEach(function(s){ var a = pkSwaps(); if(!a.filter(function(x){ return x.rid === s.rid; }).length) a.unshift(s); pkSetSwaps(a); });
+        save(); renderAll(); if(typeof renderReceived === 'function') renderReceived();
+        PayUI.closeSheet(wrap); PayUI.toast('복원했어요: 근무 ' + m.added + '건');
+      } }
+    ]
+  });
+}
+
+/* --------------------------------------------------------- 시작 · 연결 */
+function pkWireBackup(){
+  var old = document.getElementById('btnBackup');
+  if(!old || old.getAttribute('data-pk') === '1') return;
+  var clone = old.cloneNode(true);
+  clone.setAttribute('data-pk', '1');
+  old.parentNode.replaceChild(clone, old);
+  clone.addEventListener('click', pkDoBackup);
+  var rst = document.getElementById('btnRestore');
+  if(rst && rst.getAttribute('data-pk') !== '1'){
+    var c2 = rst.cloneNode(true);
+    c2.setAttribute('data-pk', '1');
+    rst.parentNode.replaceChild(c2, rst);
+    c2.addEventListener('click', function(){ var f = document.getElementById('fileRestore'); if(f) f.click(); });
+  }
+  var file = document.getElementById('fileRestore');
+  if(file && file.getAttribute('data-pk') !== '1'){
+    file.setAttribute('data-pk', '1');
+    var prev = file.onchange;
+    file.addEventListener('change', function(){
+      var f = file.files && file.files[0];
+      if(!f) return;
+      var rd = new FileReader();
+      rd.onload = function(){ pkRestoreFrom(String(rd.result || '')); };
+      rd.readAsText(f);
+    });
+  }
+}
+
+function pkMaybeBackupBanner(){
+  var last = pkLoadJSON(PK_BK_KEY, null);
+  var days = 999;
+  if(last && last.at) days = PayKit.daysBetween(new Date(last.at), new Date());
+  if(days >= 30){
+    PayUI.showBackupBanner({
+      title: days >= 999 ? '아직 백업한 적이 없어요' : ('백업한 지 ' + days + '일 지났어요'),
+      sub:'2곳 저장 · 그중 1곳은 기기 밖 · 월 1회',
+      action:'지금 백업',
+      onAction: pkDoBackup
+    });
+  }
+}
+
+function pkBootEmp(){
+  if(PK_SWAP_DONE) return;
+  if(!document.getElementById('app')) return;
+  PK_SWAP_DONE = true;
+  try{
+    PayUI.mountTopBar({
+      title:function(){ return '딜러리 급여 · 직원용'; },
+      back:function(){
+        if(typeof closeDay === 'function'){ try{ closeDay(); }catch(e){} }
+        if(currentView !== 'calc'){ switchView('calc'); return; }
+        try{ history.back(); }catch(e){}
+      },
+      closeOverlay:function(){
+        var ids = ['copyModal','whatsNewModal'];
+        for(var i=0;i<ids.length;i++){ var n = document.getElementById(ids[i]); if(n && !n.hidden){ n.hidden = true; return true; } }
+        var d = document.getElementById('daySheet'); if(d && !d.hidden && typeof closeDay === 'function'){ closeDay(); return true; }
+        return false;
+      }
+    });
+  }catch(e){}
+  pkBuildHome();
+  pkBuildSwapView();
+  pkBuildArchiveView();
+  pkWireBackup();
+  var whTax = document.getElementById('sWeeklyHolidayTax');
+  if(whTax && !whTax.getAttribute('data-pk')){
+    whTax.setAttribute('data-pk','1');
+    whTax.addEventListener('change', function(){
+      data.settings.weeklyHolidayTax = whTax.checked;
+      save(); renderAll();
+      PayUI.toast(whTax.checked ? '주휴수당에도 공제를 뗍니다' : '주휴수당은 공제 없이 더합니다');
+    });
+  }
+  pkMaybeBackupBanner();
+  /* IndexedDB 마이그레이션 + 영구 저장 */
+  PayKit.store.migrate('employee', { records:data.records || [] }).then(function(r){
+    try{ if(window.__pkLog) window.__pkLog('idb-migrate', r); }catch(e){}
+  });
+  PayKit.store.requestPersist().catch(function(){});
+  /* 앱 저장 때마다 IDB에 맞춘다 */
+  var st = setInterval(function(){
+    if(!document.getElementById('app')) return;
+    if(!PK_SWAP_DONE) return;
+    PayKit.store.sync('employee', { records:data.records || [] });
+    clearInterval(st);
+  }, 1500);
+}
+/* 대타 링크로 바로 열린 경우 — 앱을 설치하지 않아도 이 화면에서 수락할 수 있다 */
+function pkHandleHash(){
+  var m = /#swap=([^&]+)/.exec(location.hash || '');
+  if(!m) return;
+  var raw = decodeURIComponent(m[1]);
+  var o = PayKit.unpackSwap(raw);
+  if(!o) return;
+  setTimeout(function(){
+    try{ var w = document.getElementById('whatsNewModal'); if(w) w.hidden = true; }catch(e){}
+    PayUI.sheet({
+      title: o.mode === 'ok' ? '🔁 대타 수락 회신' : '🔁 대타 요청',
+      build: function(b){
+        var out = PayUI.el('div');
+        var me = PayUI.el('input', { class:'pk-inp', id:'pkSwapMeS', maxlength:'16', placeholder:'내 이름 (사장님이 알아볼 이름)', style:'margin-bottom:8px' });
+        me.value = (data.settings && data.settings.name) ? data.settings.name : '';
+        b.appendChild(me);
+        b.appendChild(out);
+        var go = PayUI.el('button', { class:'btn', type:'button', text:'요청 내용 보기', style:'width:100%;margin-bottom:8px' });
+        go.addEventListener('click', function(){ pkAcceptStep(raw, me.value, out); });
+        b.appendChild(go);
+        pkAcceptStep(raw, me.value, out);
+      },
+      buttons: [{ label:'닫기' }]
+    });
+  }, 700);
+}
+
+/* 검사·진단용 연결고리(화면에는 쓰지 않음) */
+window.__DP = {
+  version: PayKit.VERSION,
+  data: function(){ return data; },
+  settings: function(){ return data.settings; },
+  setSettings: function(patch){ for(var k in patch){ if(patch.hasOwnProperty(k)) data.settings[k] = patch[k]; } },
+  calc: function(r, s){ return calc(r, s || data.settings); },
+  modeDedOn: function(m){ return modeDedOn(m); },
+  weeklyHoliday: function(list){ return weeklyHolidayOf(list || data.records); },
+  money: function(v){ return money(v); },
+  num: function(v){ return num(v); },
+  save: function(){ save(); },
+  swapLink: function(o){ return pkSwapLink(o); },
+  acceptStep: function(raw, me, out){ return pkAcceptStep(raw, me, out); },
+  fillSwap: function(){ return pkFillSwap(); },
+  fillArchive: function(){ return pkFillArchive(); },
+  view: function(n){ switchView(n); },
+  handleStatement: function(t, s){ return handleStatement(t, s); },
+  recv: function(){ return recvList; },
+  recvUnlock: function(){ pkRecvOpen = true; },
+  renderReceived: function(){ renderReceived(); },
+  setRecv: function(a){ recvList = a; saveRecv(); },
+  restore: function(t){ return pkRestoreFrom(t); },
+  backupPayload: function(){ return pkBackupPayload(); },
+  parseChat: function(t, o){ return parseChat(t, o); },
+  applyItems: function(items, mode, src){ return applyItems(items, mode, src); },
+  addRecord: function(r){ data.records.push(r); save(); renderAll(); },
+  setRecords: function(a){ data.records = a; save(); renderAll(); },
+  records: function(){ return data.records; },
+  parseReceived: function(t){ return parseReceived(t); },
+  compareReceived: function(st){ return compareReceived(st); },
+  monthly: function(){ return pkSummaryData(); }
+};
+
+/* 새 화면 골격은 지금 바로 만든다(switchView 가 이름을 찾을 때 null 이 없도록) */
+try{ pkBuildSwapView(); }catch(e){}
+try{ pkBuildArchiveView(); }catch(e){}
+
+if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', function(){ setTimeout(pkBootEmp, 0); }); }
+else setTimeout(pkBootEmp, 0);
+setTimeout(pkHandleHash, 900);
+window.addEventListener('hashchange', function(){ setTimeout(pkHandleHash, 60); });
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
