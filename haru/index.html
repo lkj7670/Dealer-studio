@@ -2054,6 +2054,38 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="쉬운비서 하루">
+<style id="ugCss">
+/* ── 사용법 팝업 (2026-12-15) · 어르신용 큰 글씨 ── */
+.ug-ovl{position:fixed;inset:0;z-index:99980;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,32,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ug-ovl[hidden]{display:none!important}
+@media(min-width:560px){.ug-ovl{align-items:center;padding:1rem}}
+.ug-box{width:100%;max-width:30rem;max-height:94dvh;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -.6rem 2rem rgba(10,20,32,.35);overflow:hidden;font-family:inherit;font-size:.95rem;line-height:1.5;text-align:left;font-weight:400;word-break:keep-all}
+@media(min-width:560px){.ug-box{border-radius:1.2rem;max-height:88dvh}}
+.ug-box *{box-sizing:border-box}
+.ug-hd{display:flex;align-items:center;gap:.4rem;padding:.65rem .8rem .35rem;flex:0 0 auto}
+.ug-tag{font-size:.72rem;font-weight:900;color:#fff;background:var(--navy);border-radius:999px;padding:.28rem .6rem;letter-spacing:-.02em}
+.ug-x{margin-left:auto;width:2.4rem;height:2.4rem;border-radius:.7rem;border:1px solid var(--line);background:#fff;font-size:1rem;font-weight:900;color:var(--ink-2);padding:0;display:flex;align-items:center;justify-content:center}
+.ug-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.05rem .8rem .3rem;flex:1 1 auto}
+.ug-body h2{font-size:1.12rem;line-height:1.32;font-weight:900;letter-spacing:-.03em;margin:.1rem 0 .25rem;color:var(--navy-2)}
+.ug-lede{font-size:.85rem;color:var(--ink-2);margin:0 0 .5rem;line-height:1.45}
+.ug-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.ug-list li{display:flex;gap:.45rem;align-items:flex-start;background:#F7F5EF;border:1px solid var(--line);border-radius:.85rem;padding:.5rem .6rem}
+.ug-em{font-size:1.15rem;line-height:1.15;flex:0 0 auto}
+.ug-list .tx{min-width:0}
+.ug-list b{display:block;font-size:.98rem;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.ug-list p{font-size:.88rem;line-height:1.5;color:var(--ink-2);margin:.1rem 0 0}
+.ug-list p b{display:inline;font-size:inherit;color:var(--navy);font-weight:900}
+.ug-note{margin:.5rem 0 0;font-size:.78rem;line-height:1.5;color:#7A4A12;background:#FFF8E6;border:1px solid #F2DCA8;border-radius:.7rem;padding:.4rem .55rem}
+.ug-note b{color:inherit}
+.ug-more{display:block;width:100%;margin:.45rem 0 .15rem;min-height:2.6rem;border-radius:.7rem;border:1px dashed #BFD0E2;background:#fff;color:var(--navy);font-size:.88rem;font-weight:900;text-align:center;padding:0 .4rem}
+.ug-ft{display:flex;gap:.4rem;padding:.5rem .8rem calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;flex:0 0 auto}
+.ug-btn{flex:1 1 0;min-height:2.9rem;border-radius:.8rem;font-size:.95rem;font-weight:900;border:1px solid var(--line);background:#F1EEE7;color:var(--ink-2);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 .3rem;letter-spacing:-.02em}
+.ug-btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.ug-btn:active{transform:translateY(1px)}
+html.ug-lock,html.ug-lock body{overflow:hidden!important}
+.uglink{display:block;width:100%;margin-top:.55rem;min-height:2.7rem;border-radius:.8rem;border:1px dashed #BFD0E2;background:#fff;color:var(--navy);font-size:.92rem;font-weight:900;text-align:center;padding:0 .4rem}
+.ug-hx{min-width:1.85rem;height:auto;padding:0 .25rem}
+</style>
 </head>
 <body>
 
@@ -2131,7 +2163,7 @@
     <div class="hx-tools">
       <button type="button" class="hx-fs" data-pwa-install aria-label="홈 화면에 추가" title="홈 화면에 추가">📲</button>
       <button type="button" class="hx-fs" id="hxFontBtn" aria-label="글씨 크기 바꾸기" title="글씨 크기">가+</button>
-      <button type="button" class="hx-fs" data-ylg-open aria-label="사용 설명서" title="사용 설명서">📖</button>
+      <button type="button" class="hx-fs" data-ug="open" aria-label="사용법 한눈에 보기" title="사용법 한눈에 보기">❓</button>
       <button type="button" class="speak-btn hx-speak" id="readBtn" aria-label="이 화면 읽어 주기">
         <svg class="ic" aria-hidden="true"><use href="#ic-speaker"/></svg>
       </button>
@@ -2175,7 +2207,7 @@
 
       <button type="button" class="btn btn-primary btn-block" id="addTaskBtn">＋ 일정 쉽게 넣기</button>
       <p class="fine center">큰 버튼 두 번만 누르면 일정이 들어가요.</p>
-      <button type="button" class="btn btn-ghost btn-block" data-ylg-open style="margin-top:.55rem">📖 이 앱, 어떻게 쓰나요?</button>
+      <button type="button" class="btn btn-ghost btn-block" data-ug="open" style="margin-top:.55rem">❓ 사용법 한눈에 보기</button>
 
       <div class="support-card">
         <p class="support-title">이 자리는 한 곳뿐이에요</p>
@@ -2484,6 +2516,7 @@
         <input type="text" class="chat-input" id="chatInput" placeholder="예) 오늘 약 / 심심한데 뭐 하지?" autocomplete="off" enterkeyhint="send">
         <button type="submit" class="chat-submit btn btn-primary chat-send">보내기</button>
       </form>
+      <div id="chatAllAI" style="margin:.7rem 0 .2rem"></div>
     </section>
 
     <!-- ============================================================
@@ -4356,8 +4389,13 @@
 
       <div class="mode-box">
         <b id="aiModeTitle">지금은 기본 답변 모드</b>
-        <span id="aiModeText">정해 둔 질문에만 대답해요. AI 서버를 붙이면 더 자유롭게 대화할 수 있어요.</span>
+        <span id="aiModeText">정해 둔 질문에만 대답해요. 내 AI를 연결하면 더 자유롭게 대화할 수 있어요.</span>
       </div>
+
+      <button type="button" class="set-row" id="aiConnectBtn" style="width:100%;text-align:left">
+        <div class="set-txt"><b>🤖 내 AI 연결</b><span>1순위 내 피클 · 2순위 내 AI 앱 · 3순위 내 무료 키</span></div>
+        <span class="fav-badge is-soft">연결</span>
+      </button>
 
       <div class="set-row">
         <div class="set-txt"><b>글씨 크기</b><span>지금 바로 바뀌어요</span></div>
@@ -4386,6 +4424,11 @@
       <button type="button" class="set-row" data-goto="panel-favorites" style="width:100%;text-align:left">
         <div class="set-txt"><b>내가 좋아하는 것들</b><span>좋아하는 사람·반려동물·챙기기 목록</span></div>
         <span class="fav-badge is-soft">열기</span>
+      </button>
+
+      <button type="button" class="set-row" id="aiNoticeBtn" style="width:100%;text-align:left">
+        <div class="set-txt"><b>AI 안내</b><span>무엇이 나가고 무엇이 남는지 · 끄는 방법</span></div>
+        <span class="fav-badge is-soft">보기</span>
       </button>
 
       <div class="set-row">
@@ -4950,6 +4993,10 @@
         <img id="scanImg" alt="찍은 사진" src="">
       </div>
       <p class="scan-code" id="scanCode" aria-live="polite" hidden></p>
+
+      <button type="button" class="btn line" id="scanAiBtn" style="display:none;margin-top:.5rem">🤖 이 사진을 AI로 읽어 주기</button>
+      <p class="fine" id="scanAiNote" hidden style="color:#8a3b12;font-weight:700">보내기 전에 이름·주민번호가 보이면 손가락으로 덮어 주세요.</p>
+      <div id="scanAiBox"></div>
 
       <div class="card" style="margin-top:.7rem" data-scan-panel="product">
         <h3>예시로 먼저 해 보기</h3>
@@ -5731,8 +5778,10 @@
      나중에 서버 주소와 키를 채우면 answerQuestion 안의 한 곳만 바뀝니다.
      (결제·과금 흐름은 여기에 넣지 않습니다.)
      ===================================================================== */
-  var AI_ENDPOINT = '';   /* 예: 'https://api.example.com/v1/ask' */
-  var AI_KEY = '';        /* 서버 중계를 쓰면 비워 두세요 */
+  /* 2026-12-17: 우리 중계 서버 연결을 없앴습니다. AI는 사용자가 고른 길
+     (① 내 피클 ② 내 AI 앱 ③ 내 무료 키)로만 씁니다. 아래 값은 비워 둡니다. */
+  var AI_ENDPOINT = '';
+  var AI_KEY = '';
 
   var root = document.documentElement;
 
@@ -7691,9 +7740,12 @@
     return btn;
   }
 
-  function buildChatRow(role, text, acts) {
+  function buildChatRow(role, text, acts, ai) {
     var row = el('div', 'chat-row ' + (role === 'me' ? 'me' : 'bot'));
     var bubble = el('div', 'bubble', text);
+    if (role !== 'me' && ai && window.DEALERI_AI) {
+      bubble.appendChild(window.DEALERI_AI.label());
+    }
     if (acts && acts.length) {
       var wrap = el('div', 'bubble-acts');
       acts.forEach(function (act) { wrap.appendChild(buildChatAct(act)); });
@@ -7727,16 +7779,16 @@
       return;
     }
     chatMsgs.forEach(function (msg) {
-      chatLogEl.appendChild(buildChatRow(msg.role, msg.text, msg.acts));
+      chatLogEl.appendChild(buildChatRow(msg.role, msg.text, msg.acts, msg.ai));
     });
   }
 
-  function pushChat(role, text, acts) {
-    var msg = { role: role, text: String(text), acts: (acts || []).slice(0, 4) };
+  function pushChat(role, text, acts, ai) {
+    var msg = { role: role, text: String(text), acts: (acts || []).slice(0, 4), ai: !!ai };
     chatMsgs.push(msg);
     if (chatMsgs.length > CHAT_MAX) { chatMsgs = chatMsgs.slice(-CHAT_MAX); }
     saveChat();
-    chatLogEl.appendChild(buildChatRow(msg.role, msg.text, msg.acts));
+    chatLogEl.appendChild(buildChatRow(msg.role, msg.text, msg.acts, msg.ai));
     window.setTimeout(chatScrollEnd, 30);
   }
 
@@ -8397,18 +8449,13 @@
   }
 
   function askAI(text) {
-    /* 서버가 준비되면 여기만 실제 호출로 동작합니다. 지금은 AI_ENDPOINT가 비어 있어 부르지 않아요. */
-    return fetch(AI_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AI_KEY },
-      body: JSON.stringify({ question: String(text) })
-    }).then(function (res) {
-      if (!res.ok) { throw new Error('status ' + res.status); }
-      return res.json();
-    }).then(function (data) {
-      if (!data || typeof data.answer !== 'string' || !data.answer) { throw new Error('bad answer'); }
-      return { text: data.answer, acts: [] };
-    });
+    /* AI는 사용자가 연결한 길(① 내 피클 ② 내 AI 앱 ③ 내 무료 키)로만 갑니다. 서버 중계는 없습니다. */
+    if (window.DEALERI_AI && !window.DEALERI_AI.off()) {
+      return window.DEALERI_AI.ask(text).then(function (res) {
+        return { text: res.text, acts: [] };
+      });
+    }
+    return Promise.reject(new Error('ai-off'));
   }
 
   function answerQuestion(text) {
@@ -8418,14 +8465,18 @@
       try { pre = window.SWH_V5_PRE_ANSWER(text); } catch (e) { pre = null; }
       if (pre && typeof pre.text === 'string') { return pre; }
     }
-    if (AI_ENDPOINT && AI_KEY) {
+    /* 규칙이 먼저 답합니다. 규칙에 없는 이야기만 AI에게 넘깁니다. */
+    var rule = null;
+    try { rule = ruleAnswer(text); } catch (e) { rule = null; }
+    if (rule) { return rule; }
+    if (window.DEALERI_AI && !window.DEALERI_AI.off()) {
       return askAI(text).then(function (res) {
         return { text: res.text, acts: res.acts || [], source: 'ai' };
       }).catch(function () {
-        return aiFallback(ruleAnswer(text));
+        return aiFallback(chatFallback(text));
       });
     }
-    return ruleAnswer(text);
+    return null;
   }
 
   /* ---------- 보내기 ---------- */
@@ -8448,13 +8499,14 @@
       ans.then(function (real) {
         placeholder.text = (real && real.text) ? real.text : '지금은 기본 답변으로 대답할게요.';
         placeholder.acts = (real && real.acts) || [];
+        placeholder.ai = !!(real && real.source === 'ai');
         renderChat();
         chatSpeak(placeholder.text);
       });
       return;
     }
     if (!ans) { ans = chatFallback(value); }
-    pushChat('bot', ans.text, ans.acts);
+    pushChat('bot', ans.text, ans.acts, ans.source === 'ai');
     if (typeof ans.before === 'function') {
       try { ans.before(); } catch (e) {}
     }
@@ -8514,7 +8566,7 @@
     selectTab: selectTab,
     el: el,
     setFontSize: setFontSize,
-    mode: function () { return (AI_ENDPOINT && AI_KEY) ? 'ai' : 'rule'; },
+    mode: function () { return (window.DEALERI_AI && !window.DEALERI_AI.off() && window.DEALERI_AI.hasKey()) ? 'ai' : 'rule'; },
     answer: answerQuestion,
     getChatSave: function () { return chatSaveOn; },
     setChatSave: function (on) {
@@ -16353,6 +16405,86 @@
 
 
 
+<!-- UG-GUIDE-START (사용법 팝업 · 2026-12-15) -->
+<div class="ug-ovl" id="ugOvl" hidden>
+  <div class="ug-box" role="dialog" aria-modal="true" aria-labelledby="ugTitle">
+    <div class="ug-hd"><span class="ug-tag">❓ 처음 쓰시는 분께</span><button type="button" class="ug-x" data-ug="close" aria-label="사용법 닫기">✕</button></div>
+    <div class="ug-body">
+      <h2 id="ugTitle">쉬운비서 하루,<br>이렇게 쓰시면 돼요</h2>
+      <p class="ug-lede">어려운 말 없이 네 가지만 알려 드려요.</p>
+      <ol class="ug-list">
+        <li><span class="ug-em" aria-hidden="true">🗓️</span><span class="tx"><b>오늘 할 일과 약</b><p><b>[＋ 일정 쉽게 넣기]</b>를 누르고 병원·약·모임 중 하나를 골라요. 다 하신 일은 옆 네모를 눌러 체크해요.</p></span></li>
+        <li><span class="ug-em" aria-hidden="true">🗣️</span><span class="tx"><b>궁금한 건 글로 물어보세요</b><p><b>[글로 나누기]</b>에 “오늘 약 뭐 있어?”처럼 적고 <b>[보내기]</b>를 누르면 찾아 드려요. 🎤를 누르면 말로도 돼요.</p></span></li>
+        <li><span class="ug-em" aria-hidden="true">📷</span><span class="tx"><b>약봉투·안내문은 사진으로</b><p>사진을 찍고 <b>[🤖 이 사진을 AI로 읽어 주기]</b>를 누르면 AI가 쉬운 말로 알려 줘요. 이름·전화번호는 손가락으로 가려 주세요.</p></span></li>
+        <li><span class="ug-em" aria-hidden="true">🌐</span><span class="tx"><b>더 궁금하면 모두의 AI에</b><p><b>[🌐 모두의 AI에 묻기 · 무료]</b>를 누르면 정부·통신사 AI로 이어 드려요. 전화는 1532-1000이에요.</p></span></li>
+      </ol>
+      <p class="ug-note">글씨가 작으면 위 <b>[가+]</b>, 소리로 들으려면 <b>[🔊]</b>를 누르세요. 적으신 내용은 이 폰에만 저장됩니다.</p>
+      <button type="button" class="ug-more" data-ug="more">📖 더 자세한 설명서 보기</button>
+    </div>
+    <div class="ug-ft">
+      <button type="button" class="ug-btn" data-ug="hide">오늘 하루 보지 않기</button>
+      <button type="button" class="ug-btn pri" data-ug="close">닫기</button>
+    </div>
+  </div>
+</div>
+<button type="button" data-ylg-open hidden aria-hidden="true" tabindex="-1" style="display:none">자세한 설명서</button>
+<script id="ugJs">
+/* ── 사용법 팝업 (2026-12-15) — 첫 화면에 하루 한 번 · [오늘 하루 보지 않기] · [닫기] · 다시 보기 ── */
+(function () {
+  'use strict';
+  var KEY = 'dealeri.usage.haru.v1';           /* 값: 오늘 날짜 'YYYY-MM-DD' */
+  var ov = document.getElementById('ugOvl');
+  if (!ov) { return; }
+  var lastFocus = null;
+  function pad(n) { return ('0' + n).slice(-2); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function canAuto() { return lsGet(KEY) !== today(); }
+
+  function openPop() {
+    if (lastFocus === null) { lastFocus = document.activeElement; }
+    ov.hidden = false;
+    document.documentElement.classList.add('ug-lock');
+    var x = ov.querySelector('.ug-x');
+    if (x) { try { x.focus(); } catch (e) {} }
+  }
+  function closePop() {
+    ov.hidden = true;
+    document.documentElement.classList.remove('ug-lock');
+    try { if (lastFocus && lastFocus.focus) { lastFocus.focus(); } } catch (e) {}
+    lastFocus = null;
+  }
+  function hideToday() { lsSet(KEY, today()); closePop(); }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== document && !(el.getAttribute && el.getAttribute('data-ug') !== null)) { el = el.parentNode; }
+    if (!el || el === document) { return; }
+    var act = el.getAttribute('data-ug');
+    if (act === 'open') { e.preventDefault(); openPop(); return; }
+    if (act === 'close') { e.preventDefault(); closePop(); return; }
+    if (act === 'hide') { e.preventDefault(); hideToday(); return; }
+    if (act === 'more') {
+      e.preventDefault();
+      closePop();
+      var b = document.querySelector('[data-ylg-open]');
+      if (b) { try { b.click(); } catch (e2) {} }
+      return;
+    }
+  }, true);
+  ov.addEventListener('click', function (e) { if (e.target === ov) { closePop(); } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.keyCode === 27) && !ov.hidden) { closePop(); } });
+
+  /* 첫 화면이 그려진 뒤 한 번 */
+  function autoTry() { if (canAuto() && ov.hidden) { openPop(); } }
+  function boot() { setTimeout(autoTry, 900); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+  window.HARU_USAGE = { open: openPop, close: closePop, hideToday: hideToday, key: KEY };
+})();
+</script>
+<!-- UG-GUIDE-END -->
+
 <!-- YLG-GUIDE-START -->
 <style id="ylgCss">
 .ylg-ovl{position:fixed;inset:0;z-index:99990;background:rgba(8,15,30,.62);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain}
@@ -16422,5 +16554,1121 @@ html.ylg-lock,html.ylg-lock body{overflow:hidden!important}
   document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.keyCode===27) && !ov.hidden) close(); });
 })();</script>
 <!-- YLG-GUIDE-END -->
+
+<script>window.DEALERI_AI_CONF = { app: 'haru', pickleInvite: 'https://pickle.com/i/K2LFB6S2SVWL' };</script>
+<script id="dealeriAiBridge">
+/* =============================================================================
+   딜러리 AI 다리 (ai-bridge) v2 · 2026-12-17
+   — 쉬운비서 하루 · 장사의 비서 · 딜러리 쉬운표가 같이 씁니다.
+   — v1과 달라진 점: 예전 우리 중계 서버 연결과
+     기기 출입증 발급을 **완전히 없앴습니다.** 이제 이 파일에는 우리 서버 주소가 없습니다.
+   — AI를 쓰는 세 가지 길 (화면에도 이 순서로 보여 줍니다)
+       1순위  내 AI 비서(피클) — 앱이 만든 요약·질문을 복사해 내 피클에게 붙여넣기
+       2순위  내가 이미 쓰는 AI 앱 — 모두의 AI 3종(에이닷올·톡톡박사·이음큐브)·제미나이·챗GPT 열기
+       3순위  내 무료 AI 키 — Google AI Studio(또는 OpenAI) 키를 넣으면 이 앱 안에서 바로 답·사진 읽기
+   — 열쇠(API 키)는 오직 사용자 브라우저 localStorage에만 있습니다.
+     이 앱 서버·YL솔루션 서버로 절대 보내지 않습니다. 키가 있으면 브라우저가
+     Google/OpenAI로 곧바로 요청합니다.
+   ============================================================================= */
+(function () {
+  'use strict';
+  if (window.DEALERI_AI && window.DEALERI_AI.version >= 2) { return; }
+
+  var CONF = window.DEALERI_AI_CONF || {};
+  var APP = CONF.app || 'app';
+  /* 피클 초대 링크 — 2026-12-17 광준 님이 준 링크. 지어내지 말 것. */
+  var PICKLE_INVITE = String(CONF.pickleInvite || 'https://pickle.com/i/K2LFB6S2SVWL');
+
+  var K_KEY = 'dealeri.ai.mykey.v1';      /* 내 AI 키 (이 브라우저에만) */
+  var K_OFF = 'dealeri.ai.off.v1';        /* AI 끄기 */
+  var K_CONSENT = 'dealeri.ai.consent.v1'; /* 처음 한 번 동의 */
+
+  /* ---------------- 저장 ---------------- */
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsd(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function err(code, msg) {
+    var e = new Error(msg || code);
+    e.code = code;
+    e.status = code;
+    return e;
+  }
+
+  /* ---------------- 내 AI 키 ---------------- */
+  function loadKey() {
+    var o = {};
+    try { o = JSON.parse(ls(K_KEY) || '{}') || {}; } catch (e) { o = {}; }
+    return {
+      p: (o.p === 'openai' ? 'openai' : 'gemini'),
+      key: String(o.key || '').trim(),
+      model: String(o.model || '').trim()
+    };
+  }
+  function saveKey(o) {
+    try { localStorage.setItem(K_KEY, JSON.stringify({ p: o.p, key: o.key, model: o.model || '' })); return true; }
+    catch (e) { return false; }
+  }
+  function hasKey() { return loadKey().key.length >= 20; }
+  function maskKey(k) {
+    if (!k) { return '아직 없음'; }
+    if (k.length <= 10) { return '끝 4자리 ' + k.slice(-4); }
+    return k.slice(0, 4) + '…' + k.slice(-4);
+  }
+  function providerLabel(p) { return p === 'openai' ? 'OpenAI(챗GPT 만든 회사)' : 'Google Gemini(무료)'; }
+
+  /* ---------------- 동의 · 끄기 ---------------- */
+  function consent() { return !!ls(K_CONSENT); }
+  function giveConsent() { lss(K_CONSENT, new Date().toISOString()); }
+  function off() { return ls(K_OFF) === '1'; }
+  function on() { return !off(); }
+
+  /* ---------------- 모양(스타일) ---------------- */
+  function style() {
+    if (document.getElementById('daiStyle')) { return; }
+    var css = ''
+      + '.dai-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,34,.62);display:flex;align-items:flex-end;justify-content:center;padding:0}'
+      + '.dai-lock{overflow:hidden}'
+      + '.dai-card{background:#fff;color:#16202b;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px 26px;font-size:1.06rem;line-height:1.6;box-shadow:0 -8px 30px rgba(0,0,0,.25)}'
+      + '.dai-t{font-size:1.35rem;font-weight:800;margin:0 0 10px;line-height:1.35}'
+      + '.dai-p{margin:0 0 12px}'
+      + '.dai-list{margin:0 0 14px;padding-left:1.1em}.dai-list li{margin:6px 0}'
+      + '.dai-small{font-size:.92rem;color:#57626f;margin:6px 0 0}'
+      + '.dai-btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:16px 14px;font-size:1.1rem;font-weight:700;background:#eef1f5;color:#16202b;margin:10px 0 0;text-align:center;text-decoration:none;cursor:pointer}'
+      + '.dai-btn.primary{background:#1f6b4d;color:#fff}'
+      + '.dai-btn.warn{background:#8a3b12;color:#fff}'
+      + '.dai-btn.ghost{background:#f5f6f8;color:#3c4855}'
+      + '.dai-btn.sm{padding:12px 10px;font-size:1rem;margin-top:8px}'
+      + '.dai-row{display:flex;gap:10px;flex-wrap:wrap}.dai-row>.dai-btn{flex:1 1 46%}'
+      + '.dai-svc{border:1px solid #dde2e8;border-radius:16px;padding:14px;margin:12px 0;background:#fdfefe}'
+      + '.dai-svc.dai-top{border:2px solid #1f6b4d;background:#f6fbf8}'
+      + '.dai-svc>b{display:block;font-size:1.08rem;margin-top:2px}.dai-svc p b{display:inline}'
+      + '.dai-svc p{margin:6px 0 8px;font-size:.97rem;color:#3f4b58}'
+      + '.dai-rank{display:block;width:max-content;max-width:100%;font-size:.82rem;font-weight:800;color:#0f5f43;background:#e3f3ea;border-radius:999px;padding:3px 10px;margin-bottom:6px}'
+      + '.dai-chip{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cfd6de;background:#fff;color:#16202b;border-radius:999px;padding:12px 16px;margin:4px 6px 4px 0;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer}'
+      + '.dai-label{display:block;margin-top:8px;font-size:.88rem;color:#6a4a12;background:#fdf6e3;border:1px solid #f0dfae;border-radius:10px;padding:6px 9px;line-height:1.45}'
+      + '.dai-tag{display:inline-block;font-size:.86rem;font-weight:700;color:#0f5f43;background:#eaf6f0;border-radius:999px;padding:4px 10px;margin-bottom:8px}'
+      + '.dai-photo{width:100%;border-radius:14px;border:1px solid #dde2e8;background:#0f1620;touch-action:none;display:block}'
+      + '.dai-hint{font-size:1rem;font-weight:700;color:#8a3b12;margin:6px 0 10px}'
+      + '.dai-out{border:1px solid #dde2e8;border-radius:14px;padding:14px;margin-top:12px;background:#fbfcfd}'
+      + '.dai-out h4{margin:0 0 8px;font-size:1.08rem}'
+      + '.dai-out table{width:100%;border-collapse:collapse;font-size:1rem}'
+      + '.dai-out td{border-top:1px solid #e7ebef;padding:8px 4px;vertical-align:top}.dai-out td:first-child{color:#57626f;width:38%}'
+      + '.dai-pre{white-space:pre-wrap;word-break:break-word;font-size:1.02rem}'
+      + '.dai-field{display:block;margin:10px 0 0;font-size:.95rem;font-weight:700;color:#3c4855}'
+      + '.dai-input{width:100%;box-sizing:border-box;margin-top:6px;font-size:1.05rem;font-weight:400;padding:14px;border:1px solid #cfd6de;border-radius:12px;background:#fff;color:#16202b}'
+      + '.dai-steps{margin:8px 0 0;padding-left:1.25em;font-size:.98rem}.dai-steps li{margin:7px 0}'
+      + '.dai-ok{background:#e8f7ef;border:1px solid #a9dcc3;color:#0f5f43;border-radius:12px;padding:10px 12px;font-size:.98rem;margin-top:10px}'
+      + '.dai-bad{background:#fdf0ec;border:1px solid #f3cfc2;color:#8a3b12;border-radius:12px;padding:10px 12px;font-size:.98rem;margin-top:10px}';
+    var s = document.createElement('style');
+    s.id = 'daiStyle';
+    s.textContent = css;
+    document.head.appendChild(s);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------------- 시트(팝업) ---------------- */
+  function sheet(html, opts) {
+    style();
+    opts = opts || {};
+    var ov = document.createElement('div');
+    ov.className = 'dai-ov';
+    var card = document.createElement('div');
+    card.className = 'dai-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.innerHTML = html;
+    ov.appendChild(card);
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('dai-lock');
+    function close() {
+      if (ov.parentNode) { ov.parentNode.removeChild(ov); }
+      if (!document.querySelector('.dai-ov')) { document.documentElement.classList.remove('dai-lock'); }
+      if (opts.onClose) { try { opts.onClose(); } catch (e) {} }
+    }
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov && opts.backdropClose !== false) { close(); }
+    });
+    return { card: card, ov: ov, close: close };
+  }
+
+  function aiLabelText() { return '🤖 AI가 만든 답이에요 · 틀릴 수 있어요 · 중요할 땐 사람에게 확인하세요'; }
+  function label(text) {
+    var el = document.createElement('span');
+    el.className = 'dai-label';
+    el.textContent = text || aiLabelText();
+    return el;
+  }
+
+  /* ---------------- 복사 ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback(t) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = t;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallback(text)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(fallback(text));
+    });
+  }
+
+  /* ---------------- AI 앱 목록 ---------------- */
+  var AI_APPS = [
+    { id: 'adot', name: 'SKT 에이닷올', note: '전화로 물어도 돼요 · 모두의 AI', tel: '15321000', telText: '📞 1532-1000', web: 'https://all.adot.ai', webText: '웹으로 열기' },
+    { id: 'kakao', name: '카카오 톡톡박사', note: '카카오톡 안에서 · 모두의 AI', tel: '', telText: '', web: 'https://ai4all.kakao.com', webText: '웹으로 열기' },
+    { id: 'kt', name: 'KT 이음큐브', note: '모두의 AI', tel: '', telText: '', web: 'https://ai.daum.net/moai?w=ai', webText: '웹으로 열기' },
+    { id: 'gemini', name: '구글 제미나이', note: '구글 계정으로 무료', tel: '', telText: '', web: 'https://gemini.google.com/app', webText: '웹으로 열기' },
+    { id: 'chatgpt', name: '챗GPT', note: '무료로 시작할 수 있어요', tel: '', telText: '', web: 'https://chatgpt.com/', webText: '웹으로 열기' }
+  ];
+
+  function appsHtml() {
+    var h = '';
+    for (var i = 0; i < AI_APPS.length; i++) {
+      var s = AI_APPS[i];
+      h += '<div class="dai-svc"><b>' + esc(s.name) + '</b><p>' + esc(s.note) + '</p><div>';
+      if (s.tel) { h += '<a class="dai-chip" href="tel:' + esc(s.tel) + '">' + esc(s.telText) + '</a>'; }
+      h += '<a class="dai-chip" href="' + esc(s.web) + '" target="_blank" rel="noopener noreferrer">' + esc(s.webText) + '</a></div></div>';
+    }
+    h += '<p class="dai-small">정부 안내: ai4all.go.kr · 모두의 AI는 지금 무료예요(바뀔 수 있어요).</p>';
+    return h;
+  }
+
+  var PHOTO_PROMPT = '아래 사진 속 표나 영수증을 읽어서 표로 정리해 주세요.\n'
+    + '- 첫 줄은 칸 이름, 둘째 줄부터 내용\n'
+    + '- 칸은 | (세로줄)로 나누고, 금액은 콤마 없이 숫자만\n'
+    + '- 표 밖의 인사말·설명은 빼고 표만 주세요\n'
+    + '- 읽기 어려운 글자는 ?로 표시해 주세요';
+
+  function defaultQuestion() {
+    return '아래 내용을 쉽게 정리해 주세요. 중요한 숫자는 그대로 두고, 틀린 곳이 있으면 알려 주세요.';
+  }
+
+  function pickleText(question, opts) {
+    opts = opts || {};
+    var exportText = '';
+    if (typeof opts.exportText === 'function') { try { exportText = String(opts.exportText() || ''); } catch (e) { exportText = ''; } }
+    if (exportText) { return exportText; }
+    var q = String(question || '').trim();
+    var lines = [];
+    lines.push('내 AI 비서(피클)에게 부탁합니다.');
+    if (opts.photo) {
+      lines.push('');
+      lines.push('사진을 함께 올렸어요. ' + PHOTO_PROMPT.replace(/\n/g, ' '));
+    }
+    lines.push('');
+    lines.push(q || defaultQuestion());
+    lines.push('');
+    lines.push('답은 쉽고 짧게, 한국어로 해 주세요. 확실하지 않은 것은 모른다고 해 주세요.');
+    return lines.join('\n');
+  }
+
+  /* ---------------- 1) 내 AI 연결 (세 길 안내) ---------------- */
+  function connectSheet(opts) {
+    opts = opts || {};
+    var q = String(opts.question || '').trim();
+    var photo = !!opts.photo;
+    var nav = typeof opts.pickleNav === 'function' ? opts.pickleNav : (typeof CONF.pickleNav === 'function' ? CONF.pickleNav : null);
+    var hasExport = typeof opts.exportText === 'function' || typeof CONF.exportText === 'function';
+    var k = loadKey();
+
+    var h = ''
+      + '<h3 class="dai-t">내 AI 연결하기</h3>'
+      + '<p class="dai-p">이 앱은 AI를 <b>내 것</b>으로 씁니다. 아래 셋 중 <b>편한 것 하나만</b> 하면 돼요. 이 앱 서버로는 아무것도 보내지 않아요.</p>'
+      + (photo ? '<p class="dai-hint">사진을 읽으려면 1번(내 피클)이나 3번(내 무료 키)을 골라 주세요.</p>' : '')
+
+      /* ---- 1순위 · 피클 ---- */
+      + '<div class="dai-svc dai-top">'
+      + '<span class="dai-rank">1순위 · 추천</span>'
+      + '<b>🤖 내 AI 비서(피클)에게 맡기기</b>'
+      + '<p>이미 피클을 쓰고 계시면 — 아래 <b>[내 피클에게 보낼 글 복사]</b>를 누르고, 피클 채팅창에 붙여넣기만 하면 피클이 알아서 정리·계산·해석해 줍니다. '
+      + (photo ? '사진은 피클 채팅창에 직접 올려 주세요.' : '') + '</p>'
+      + (nav ? '<button type="button" class="dai-btn primary" data-dai="nav">🤖 AI 비서 연결 화면 열기</button>'
+             : '<button type="button" class="dai-btn primary" data-dai="copyPickle">📋 내 피클에게 보낼 글 복사하기</button>')
+      + (nav ? '<button type="button" class="dai-btn" data-dai="copyPickle">📋 ' + (hasExport ? '장부 요약 글 복사하기' : '지금 질문 복사하기') + '</button>' : '')
+      + '<p class="dai-small">복사한 글은 <b>내가 붙여넣을 때만</b> 피클에게 갑니다. 저절로 나가지 않아요.</p>'
+      + (PICKLE_INVITE
+          ? '<a class="dai-btn" href="' + esc(PICKLE_INVITE) + '" target="_blank" rel="noopener noreferrer" data-dai="invite">🔗 아직 피클이 없다면 · 피클 초대 링크로 시작하기</a>'
+          : '<p class="dai-small">아직 피클이 없다면 앱스토어·플레이스토어에서 「피클」을 검색해 설치해 주세요.</p>')
+      + '<p class="dai-small">피클(Pickle)은 휴대폰 AI 비서 앱이에요. 이 앱과는 별개로, 다른 회사가 만든 앱입니다.</p>'
+      + '</div>'
+
+      /* ---- 2순위 · 내가 쓰는 AI 앱 ---- */
+      + '<div class="dai-svc">'
+      + '<span class="dai-rank">2순위 · 바로 되면 편해요</span>'
+      + '<b>💬 내가 이미 쓰는 AI 앱으로 열기</b>'
+      + '<p>모두의 AI 3종·제미나이·챗GPT를 바로 엽니다. 질문은 아래에서 <b>복사</b>해 붙여넣으면 돼요. (키를 넣지 않아도 됩니다)</p>'
+      + '<button type="button" class="dai-btn" data-dai="allai">🌐 AI 앱 고르고 열기 · 질문 복사</button>'
+      + '</div>'
+
+      /* ---- 3순위 · 내 무료 키 ---- */
+      + '<div class="dai-svc">'
+      + '<span class="dai-rank">3순위 · 선택</span>'
+      + '<b>🔑 내 무료 AI 키로 이 앱 안에서 바로 쓰기</b>'
+      + '<p>앱 안에서 사진 읽기·질문을 바로 쓰고 싶을 때만 하세요. Google AI Studio <b>무료 키</b>를 1분이면 만들 수 있어요.</p>'
+      + '<p class="dai-small">지금 상태: ' + (hasKey()
+          ? ('연결됨 · ' + esc(providerLabel(k.p)) + ' · ' + esc(maskKey(k.key)))
+          : '아직 연결 안 됨') + '</p>'
+      + '<button type="button" class="dai-btn" data-dai="key">' + (hasKey() ? '⚙️ 키 바꾸기 · 지우기' : '⚙️ 무료 키 1분 연결하기') + '</button>'
+      + '</div>'
+
+      + '<button type="button" class="dai-btn ghost" data-dai="notice">AI 안내 · 끄기</button>'
+      + '<button type="button" class="dai-btn ghost" data-dai="close">닫기</button>';
+
+    var s = sheet(h, { backdropClose: true, onClose: opts.onClose });
+    var copied = false;
+
+    s.card.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-dai]') : null;
+      var act = t ? t.getAttribute('data-dai') : null;
+      if (!act) { return; }
+      if (act === 'close') { s.close(); return; }
+      if (act === 'notice') { s.close(); noticeSheet(); return; }
+      if (act === 'nav') {
+        s.close();
+        try { nav(); } catch (err2) {}
+        return;
+      }
+      if (act === 'key') { s.close(); keySheet({ after: function () { connectSheet(opts); } }); return; }
+      if (act === 'allai') { s.close(); allAISheet(q); return; }
+      if (act === 'copyPickle') {
+        var text = pickleText(q, { photo: photo, exportText: opts.exportText });
+        copyText(text).then(function (ok) {
+          t.textContent = ok ? '복사했어요 — 피클 채팅창에 붙여넣으세요' : '복사하지 못했어요. 길게 눌러 복사해 주세요';
+        });
+        return;
+      }
+    });
+    return s;
+  }
+
+  /* ---------------- 2) AI 앱 열기 (모두의 AI · 제미나이 · 챗GPT) ---------------- */
+  function allAISheet(question) {
+    var q = String(question || '').trim();
+    var h = ''
+      + '<h3 class="dai-t">내 AI 앱으로 열기</h3>'
+      + '<p class="dai-p">일반 상식·공공 안내·날씨·뉴스는 정부·통신사 AI가 더 잘 답해요. <b>여기서 물으면 대화는 그 서비스에 남습니다.</b> 급여·장부처럼 남겨야 하는 일은 이 앱(또는 내 피클)에서 하세요.</p>'
+      + (q ? '<button type="button" class="dai-btn primary" data-dai="copy">📋 질문 복사하기</button>' : '')
+      + appsHtml()
+      + (PICKLE_INVITE ? '<a class="dai-btn ghost" href="' + esc(PICKLE_INVITE) + '" target="_blank" rel="noopener noreferrer">🔗 내 AI 비서(피클)도 있어요 — 초대 링크로 시작하기</a>' : '')
+      + '<button type="button" class="dai-btn primary" data-dai="close">닫기</button>';
+    var s = sheet(h);
+    s.card.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-dai]') : null;
+      var act = t ? t.getAttribute('data-dai') : null;
+      if (act === 'close') { s.close(); }
+      if (act === 'copy') {
+        copyText(String(q).slice(0, 1200)).then(function (ok) {
+          t.textContent = ok ? '복사했어요 — 연 AI 앱에 붙여넣으세요' : '복사하지 못했어요. 길게 눌러 복사해 주세요';
+        });
+      }
+    });
+  }
+
+  function allAIButton(questionOrFn, text) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dai-btn ghost';
+    b.textContent = text || '🌐 모두의 AI에 묻기 (무료)';
+    b.addEventListener('click', function () {
+      var q = typeof questionOrFn === 'function' ? questionOrFn() : questionOrFn;
+      allAISheet(q);
+    });
+    return b;
+  }
+
+  /* ---------------- 3) 내 무료 키 1분 연결 ---------------- */
+  function keySheet(opts) {
+    opts = opts || {};
+    var k = loadKey();
+    var p = k.p;
+    var h = ''
+      + '<h3 class="dai-t">🔑 내 무료 AI 키 연결</h3>'
+      + '<p class="dai-p">키는 <b>이 폰 브라우저에만</b> 저장되고, 이 앱 서버·YL솔루션 서버로 보내지 않습니다. 비밀번호처럼 다루고 남에게 보이지 마세요. 키가 새면 발급처에서 바로 폐기하면 됩니다.</p>'
+      + '<div class="dai-row">'
+      + '<button type="button" class="dai-btn ' + (p === 'gemini' ? 'primary' : '') + '" data-dai="p-gemini">Google Gemini (무료)</button>'
+      + '<button type="button" class="dai-btn ' + (p === 'openai' ? 'primary' : '') + '" data-dai="p-openai">OpenAI (유료 크레딧)</button>'
+      + '</div>'
+      + '<div id="daiKeyBody">' + keyBodyHtml(p, k) + '</div>'
+      + '<div class="dai-row">'
+      + '<button type="button" class="dai-btn primary" data-dai="save">키 저장하고 시험하기</button>'
+      + '<button type="button" class="dai-btn ghost" data-dai="del">키 지우기</button>'
+      + '</div>'
+      + '<div id="daiKeyOut"></div>'
+      + '<button type="button" class="dai-btn ghost" data-dai="back">키 없이 쓰는 방법 보기</button>'
+      + '<button type="button" class="dai-btn ghost" data-dai="close">닫기</button>';
+
+    var s = sheet(h, { backdropClose: false });
+    var body = s.card.querySelector('#daiKeyBody');
+    var out = s.card.querySelector('#daiKeyOut');
+
+    function redraw(np) {
+      p = np;
+      body.innerHTML = keyBodyHtml(p, loadKey());
+      Array.prototype.forEach.call(s.card.querySelectorAll('[data-dai^="p-"]'), function (b) {
+        var isOn = b.getAttribute('data-dai') === 'p-' + p;
+        b.className = 'dai-btn' + (isOn ? ' primary' : '');
+      });
+    }
+
+    s.card.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-dai]') : null;
+      var act = t ? t.getAttribute('data-dai') : null;
+      if (!act) { return; }
+      if (act === 'close') { s.close(); if (opts.after) { try { opts.after(); } catch (e2) {} } return; }
+      if (act === 'back') { s.close(); connectSheet({ question: opts.question || '' }); return; }
+      if (act === 'p-gemini') { redraw('gemini'); return; }
+      if (act === 'p-openai') { redraw('openai'); return; }
+      if (act === 'del') {
+        lsd(K_KEY);
+        redraw(p);
+        out.innerHTML = '<div class="dai-ok">키를 지웠어요. 이제 사진 읽기·AI 답변은 하지 않습니다.</div>';
+        return;
+      }
+      if (act === 'save') {
+        var inp = s.card.querySelector('#daiKeyInput');
+        var v = inp ? String(inp.value || '').trim() : '';
+        if (!v) { out.innerHTML = '<div class="dai-bad">키를 붙여넣어 주세요.</div>'; return; }
+        if (v.length < 20) { out.innerHTML = '<div class="dai-bad">키가 너무 짧아요. 복사가 잘 됐는지 확인해 주세요.</div>'; return; }
+        if (!/^[A-Za-z0-9_\-\.]+$/.test(v)) { out.innerHTML = '<div class="dai-bad">키에 쓸 수 없는 글자가 있어요. 키를 다시 복사해 주세요.</div>'; return; }
+        if (!saveKey({ p: p, key: v, model: '' })) {
+          out.innerHTML = '<div class="dai-bad">저장하지 못했어요. 브라우저 저장 공간(시크릿 창 등)을 확인해 주세요.</div>';
+          return;
+        }
+        out.innerHTML = '<div class="dai-ok">저장했어요. 이제 키가 맞는지 시험해 봅니다…</div>';
+        testKey().then(function (r) {
+          giveConsent();
+          out.innerHTML = '<div class="dai-ok">연결됐어요 ✓ ' + esc(r.text ? ('AI가 답했어요: 「' + r.text.slice(0, 40) + '」') : '시험 성공') + '<br>이제 이 앱에서 사진 읽기·질문을 바로 쓸 수 있어요.</div>';
+          redraw(p);
+        }).catch(function (e3) {
+          out.innerHTML = '<div class="dai-bad">' + esc(friendly(e3)) + '</div>';
+          redraw(p);
+        });
+        return;
+      }
+    });
+  }
+
+  function keyBodyHtml(p, k) {
+    if (p === 'openai') {
+      return ''
+        + '<label class="dai-field">OpenAI API 키'
+        + '<input id="daiKeyInput" class="dai-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" value="' + esc(k.p === 'openai' ? k.key : '') + '"></label>'
+        + '<p class="dai-small">1) <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">platform.openai.com/api-keys</a> 열기 → 로그인<br>'
+        + '2) <b>[Create new secret key]</b> 누르기<br>'
+        + '3) 나온 키(<b>sk-…</b>)를 복사해 위 칸에 붙여넣기</p>'
+        + '<p class="dai-small">OpenAI는 <b>미리 충전한 유료 크레딧</b>이 있어야 답해요. 브라우저에서 막히면 Google Gemini 키를 써 주세요.</p>';
+    }
+    return ''
+      + '<label class="dai-field">Google AI Studio 키'
+      + '<input id="daiKeyInput" class="dai-input" type="password" autocomplete="off" spellcheck="false" placeholder="AIza… 또는 AQ.…" value="' + esc(k.p === 'gemini' ? k.key : '') + '"></label>'
+      + '<ol class="dai-steps">'
+      + '<li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> 열기 → <b>구글 계정으로 로그인</b></li>'
+      + '<li><b>[API 키 만들기]</b>(Create API key) 누르기</li>'
+      + '<li>나온 키(<b>AIza…</b>)를 복사해 위 칸에 붙여넣고 <b>[키 저장하고 시험하기]</b></li>'
+      + '</ol>'
+      + '<p class="dai-small">무료로 쓸 수 있는 양이 정해져 있어요. 다 쓰면 잠시 뒤 다시 되거나, 다음 달에 채워져요.<br>'
+      + '무료 키로 보낸 사진·글은 Google 정책상 서비스 개선에 쓰일 수 있어요. 이름·주민번호·계좌번호는 가리고 보내 주세요.</p>';
+  }
+
+  /* ---------------- 통신 (브라우저 → Google/OpenAI 직접) ---------------- */
+  function httpJson(url, init, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = null, timer = null;
+      try {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || 45000);
+      } catch (e) {}
+      fetch(url, {
+        method: init.method || 'POST',
+        headers: init.headers || {},
+        body: init.body,
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (timer) { clearTimeout(timer); }
+        return r.text().then(function (txt) {
+          var j = null;
+          try { j = JSON.parse(txt); } catch (e) { j = null; }
+          if (!r.ok) {
+            var msg = (j && j.error && (j.error.message || j.error.status)) || ('HTTP ' + r.status);
+            var e2 = err(r.status, String(msg).slice(0, 160));
+            reject(e2);
+            return;
+          }
+          resolve(j || {});
+        });
+      }).catch(function (e) {
+        if (timer) { clearTimeout(timer); }
+        if (e && e.name === 'AbortError') { reject(err('TIMEOUT', '응답이 늦어요')); return; }
+        if (e && e.status) { reject(e); return; }
+        reject(err('NET', '인터넷 연결을 확인해 주세요'));
+      });
+    });
+  }
+
+  var SYS_KO = '너는 한국의 작은 가게 사장님과 어르신을 돕는 친절한 비서야. '
+    + '항상 쉽고 짧은 한국어로 답해. 어려운 말은 풀어서 말해. '
+    + '숫자는 그대로 두고, 계산이 필요하면 한 줄씩 보여 줘. '
+    + '확실하지 않은 것은 "확실하지 않아요"라고 말하고, 돈·세금·약·병원은 전문가에게 확인하라고 알려 줘.';
+
+  var GEM_FALLBACK = ['gemini-3.8-flash', 'gemini-3-flash', 'gemini-3.5-flash', 'gemini-2.5-flash',
+    'gemini-3.8-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+  var gemCache = { list: null, model: '' };
+
+  function gemScore(n) {
+    var s = 0;
+    if (/flash/.test(n)) { s += 10; }
+    if (/lite/.test(n)) { s -= 4; }
+    if (/exp|preview|thinking/.test(n)) { s -= 2; }
+    if (/2\.5|3\.|3-/.test(n)) { s += 1; }
+    return s;
+  }
+
+  function gemList(k) {
+    if (gemCache.list && gemCache.list.length) { return Promise.resolve(gemCache.list); }
+    return httpJson('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(k.key), { method: 'GET', headers: {} }, 20000)
+      .then(function (j) {
+        var names = [];
+        var ms = (j && j.models) || [];
+        for (var i = 0; i < ms.length; i++) {
+          var n = String(ms[i].name || '').replace(/^models\//, '');
+          var sup = (ms[i].supportedGenerationMethods || []).join(',');
+          if (sup.indexOf('generateContent') >= 0 && /^gemini/.test(n) && !/embedding|aqa|imagen|veo|tts|image/i.test(n)) { names.push(n); }
+        }
+        names.sort(function (a, b) { return gemScore(b) - gemScore(a); });
+        if (names.length) { gemCache.list = names; }
+        return names.length ? names : GEM_FALLBACK.slice();
+      }, function () { return GEM_FALLBACK.slice(); });
+  }
+
+  function gemText(j) {
+    var c = j && j.candidates && j.candidates[0];
+    var parts = (c && c.content && c.content.parts) || [];
+    var out = '';
+    for (var i = 0; i < parts.length; i++) { if (parts[i] && typeof parts[i].text === 'string') { out += parts[i].text; } }
+    if (!out && j && j.promptFeedback) { throw err('BLOCKED', 'AI가 이 요청에는 답하지 않았어요. 다른 사진·질문으로 해 보세요'); }
+    return String(out).trim();
+  }
+
+  function gemGenerate(parts, opt) {
+    opt = opt || {};
+    var k = loadKey();
+    return gemList(k).then(function (list) {
+      var cand = [];
+      if (k.model) { cand.push(k.model); }
+      var start = gemCache.model && list.indexOf(gemCache.model) >= 0 ? gemCache.model : '';
+      if (start) { cand.push(start); }
+      for (var i = 0; i < list.length && cand.length < 4; i++) { if (cand.indexOf(list[i]) < 0) { cand.push(list[i]); } }
+      var body = {
+        contents: [{ role: 'user', parts: parts }],
+        generationConfig: { temperature: 0.35, maxOutputTokens: opt.max || 900 }
+      };
+      var last = null;
+      function tryOne(idx) {
+        if (idx >= cand.length) { return Promise.reject(last || err('MODEL', '쓸 수 있는 AI 모델을 찾지 못했어요')); }
+        var model = cand[idx];
+        return httpJson('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(k.key), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        }, opt.timeout || 45000).then(function (j) {
+          var txt = gemText(j);
+          if (!txt) { last = err('EMPTY', 'AI가 빈 답을 보냈어요'); return tryOne(idx + 1); }
+          gemCache.model = model;
+          return { text: txt, model: model };
+        }, function (e) {
+          last = e;
+          /* 모델 이름이 안 맞거나 그 모델을 못 쓰면 다음 모델로 */
+          if (e && (e.status === 404 || e.status === 400)) { return tryOne(idx + 1); }
+          throw e;
+        });
+      }
+      return tryOne(0);
+    });
+  }
+
+  function openaiCall(content, opt) {
+    opt = opt || {};
+    var k = loadKey();
+    var models = k.model ? [k.model] : ['gpt-4o-mini', 'gpt-4.1-mini'];
+    var last = null;
+    function tryOne(i) {
+      if (i >= models.length) { return Promise.reject(last || err('MODEL', '쓸 수 있는 AI 모델을 찾지 못했어요')); }
+      var body = {
+        model: models[i],
+        temperature: 0.35,
+        messages: [{ role: 'system', content: SYS_KO }, { role: 'user', content: content }]
+      };
+      return httpJson('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k.key },
+        body: JSON.stringify(body)
+      }, opt.timeout || 45000).then(function (j) {
+        var c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        if (!c) { last = err('EMPTY', 'AI가 빈 답을 보냈어요'); return tryOne(i + 1); }
+        return { text: String(c).trim(), model: models[i] };
+      }, function (e) {
+        last = e;
+        if (e && (e.status === 404 || e.status === 400)) { return tryOne(i + 1); }
+        throw e;
+      });
+    }
+    return tryOne(0);
+  }
+
+  function aiText(q) {
+    var k = loadKey();
+    var ask = SYS_KO + '\n\n[앱: ' + APP + ']\n사용자 질문: ' + q;
+    if (k.p === 'openai') { return openaiCall(ask, { timeout: 45000 }); }
+    return gemGenerate([{ text: ask }], { max: 900 });
+  }
+
+  function friendly(e) {
+    var st = e && (e.status || e.code);
+    var m = String((e && e.message) || '');
+    if (st === 'NET') { return '인터넷 연결을 확인해 주세요'; }
+    if (st === 'TIMEOUT') { return 'AI 응답이 늦어요. 조금 뒤 다시 해 주세요'; }
+    if (/API key not valid|API_KEY_INVALID|invalid.*api.*key|Incorrect API key/i.test(m)) { return '키가 맞지 않아요. 키를 지우고 새로 넣어 주세요'; }
+    if (st === 429) { return '무료 사용량 한도를 넘었어요. 잠시 뒤 다시 하거나, 내 피클·AI 앱을 써 주세요'; }
+    if (st === 401 || st === 403) { return '키가 맞지 않거나 권한이 없어요. 키를 지우고 새로 넣어 주세요'; }
+    if (st === 404) { return '쓸 수 있는 AI 모델을 찾지 못했어요. 키 발급처에서 모델을 확인해 주세요'; }
+    if (st >= 500) { return 'AI가 잠시 붐벼요. 조금 뒤 다시 해 주세요'; }
+    if (st === 400 || st === 'BLOCKED') { return 'AI가 이 요청에는 답하지 않았어요. 다른 사진·질문으로 해 보세요'; }
+    if (st === 'EMPTY' || st === 'MODEL') { return 'AI가 답을 보내지 못했어요. 잠시 뒤 다시 해 보세요'; }
+    if (st === 'NOKEY') { return '아직 내 AI가 연결되지 않았어요. 위 안내에서 골라 주세요'; }
+    return m.slice(0, 100) || 'AI를 쓰지 못했어요';
+  }
+
+  /* ---------------- 묻기 ---------------- */
+  var lastNudge = 0;
+  function ask(text, opts) {
+    opts = opts || {};
+    if (off()) { return Promise.reject(err('OFF', 'AI를 꺼 두었어요')); }
+    var q = String(text || '').trim();
+    if (!q) { return Promise.reject(err('EMPTYQ', '물어볼 말이 없어요')); }
+    if (!hasKey()) {
+      /* 키가 없으면 에러 대신 부드러운 선택 화면으로 안내 (5분에 한 번만 띄운다) */
+      if (Date.now() - lastNudge > 5 * 60 * 1000) {
+        lastNudge = Date.now();
+        try { connectSheet({ question: q, photo: false }); } catch (e) {}
+      }
+      return Promise.reject(err('NOKEY', '내 AI가 아직 연결되지 않았어요'));
+    }
+    return aiText(q).then(function (r) {
+      giveConsent();
+      return { ok: true, text: r.text, model: r.model, provider: loadKey().p };
+    });
+  }
+
+  function testKey() {
+    if (!hasKey()) { return Promise.reject(err('NOKEY')); }
+    var k = loadKey();
+    if (k.p === 'openai') { return openaiCall('"연결됐어요"라고만 답해 주세요.', { timeout: 30000 }); }
+    return gemGenerate([{ text: '"연결됐어요"라고만 답해 주세요.' }], { max: 64, timeout: 30000 });
+  }
+
+  /* ---------------- 사진: 줄이기 · 가리기 · 읽기 ---------------- */
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url;
+      try { url = URL.createObjectURL(file); } catch (e) { reject(e); return; }
+      var img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  function shrink(file, maxSide, maxBytes) {
+    maxSide = maxSide || 1024;
+    maxBytes = maxBytes || 300 * 1024;
+    return loadImage(file).then(function (o) {
+      var img = o.img;
+      var w = img.naturalWidth || img.width;
+      var h = img.naturalHeight || img.height;
+      var scale = Math.min(1, maxSide / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale));
+      var ch = Math.max(1, Math.round(h * scale));
+      var cv = document.createElement('canvas');
+      cv.width = cw; cv.height = ch;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      try { URL.revokeObjectURL(o.url); } catch (e) {}
+      var q = 0.82;
+      var data = cv.toDataURL('image/jpeg', q);
+      while (data.length * 0.75 > maxBytes && q > 0.4) {
+        q -= 0.12;
+        data = cv.toDataURL('image/jpeg', q);
+      }
+      return data;
+    });
+  }
+
+  function shrinkData(dataUrl, maxSide, maxBytes) {
+    maxSide = maxSide || 1024;
+    maxBytes = maxBytes || 300 * 1024;
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * scale));
+        cv.height = Math.max(1, Math.round(h * scale));
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        var q = 0.82;
+        var data = cv.toDataURL('image/jpeg', q);
+        while (data.length * 0.75 > maxBytes && q > 0.4) {
+          q -= 0.12;
+          data = cv.toDataURL('image/jpeg', q);
+        }
+        resolve(data);
+      };
+      img.onerror = function () { reject(new Error('image')); };
+      img.src = dataUrl;
+    });
+  }
+
+  /** 손가락으로 문질러 가리는 화면. resolve(dataUrl | null) */
+  function maskFlow(dataUrl, title) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      var s = sheet(''
+        + '<h3 class="dai-t">' + esc(title || '보내기 전에 가려 주세요') + '</h3>'
+        + '<p class="dai-hint">이름·주민번호·전화번호·계좌번호가 보이면 손가락으로 문질러 덮어 주세요.</p>'
+        + '<canvas class="dai-photo" id="daiMaskCv"></canvas>'
+        + '<p class="dai-small" id="daiMaskCnt">덮은 곳: 0군데</p>'
+        + '<button type="button" class="dai-btn primary" data-dai="send">가린 뒤 보내기</button>'
+        + '<button type="button" class="dai-btn ghost" data-dai="raw">가릴 것이 없어요 (그대로 보내기)</button>'
+        + '<button type="button" class="dai-btn ghost" data-dai="cancel">취소</button>',
+        { backdropClose: false, onClose: function () { if (!settled) { settled = true; resolve(null); } } });
+
+      var cv = s.card.querySelector('#daiMaskCv');
+      var cntEl = s.card.querySelector('#daiMaskCnt');
+      var img = new Image();
+      var painted = 0;
+      var done = false;
+      img.onload = function () {
+        var maxW = Math.min(520, window.innerWidth - 60);
+        var scale = Math.min(1, maxW / img.width);
+        cv.width = Math.round(img.width * scale);
+        cv.height = Math.round(img.height * scale);
+        var ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        cv._ctx = ctx;
+      };
+      img.src = dataUrl;
+
+      var drawing = false, lastX = 0, lastY = 0;
+      function pos(ev) {
+        var r = cv.getBoundingClientRect();
+        var t = (ev.touches && ev.touches[0]) || ev;
+        return {
+          x: (t.clientX - r.left) * (cv.width / r.width),
+          y: (t.clientY - r.top) * (cv.height / r.height)
+        };
+      }
+      function dot(p) {
+        var ctx = cv._ctx;
+        if (!ctx) { return; }
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(9, cv.width * 0.045), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      function line(a, b) {
+        var ctx = cv._ctx;
+        if (!ctx) { return; }
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = Math.max(18, cv.width * 0.09);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      function start(ev) {
+        ev.preventDefault();
+        drawing = true;
+        var p = pos(ev);
+        lastX = p.x; lastY = p.y;
+        dot(p);
+        painted++;
+        cntEl.textContent = '덮은 곳: ' + painted + '군데';
+      }
+      function move(ev) {
+        if (!drawing) { return; }
+        ev.preventDefault();
+        var p = pos(ev);
+        line({ x: lastX, y: lastY }, p);
+        lastX = p.x; lastY = p.y;
+      }
+      function end() { drawing = false; }
+      cv.addEventListener('mousedown', start);
+      cv.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      cv.addEventListener('touchstart', start, { passive: false });
+      cv.addEventListener('touchmove', move, { passive: false });
+      cv.addEventListener('touchend', end);
+
+      s.card.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-dai]') : null;
+        var act = t ? t.getAttribute('data-dai') : null;
+        if (!act || done) { return; }
+        if (act === 'send') {
+          done = true;
+          var out = cv.toDataURL('image/jpeg', 0.82);
+          settled = true;
+          s.close();
+          resolve(out);
+          return;
+        }
+        if (act === 'raw') {
+          var warn = sheet(''
+            + '<h3 class="dai-t">정말 그대로 보낼까요?</h3>'
+            + '<p class="dai-p">사진에 이름·주민번호·계좌번호가 보이면 <b>AI 회사로 함께 갑니다.</b> 가리는 것을 권해요.</p>'
+            + '<button type="button" class="dai-btn primary" data-dai="back">돌아가서 가리기</button>'
+            + '<button type="button" class="dai-btn warn" data-dai="rawok">그대로 보내기</button>', { backdropClose: false });
+          warn.card.addEventListener('click', function (e2) {
+            var t2 = e2.target && e2.target.closest ? e2.target.closest('[data-dai]') : null;
+            var a2 = t2 ? t2.getAttribute('data-dai') : null;
+            if (a2 === 'back') { warn.close(); return; }
+            if (a2 === 'rawok') { done = true; settled = true; warn.close(); s.close(); resolve(dataUrl); }
+          });
+          return;
+        }
+        if (act === 'cancel') { s.close(); }
+      });
+    });
+  }
+
+  function visionPrompt(mode) {
+    var kind = '표·영수증';
+    if (mode === 'medicine') { kind = '약봉투·처방전·안내문'; }
+    return '이 사진은 ' + kind + ' 사진입니다. 아래 JSON 하나만, 다른 말 없이 답하세요.\n'
+      + '{"fields":{"종류":"표|영수증|약|안내문","항목":[["항목이름","값"]],"요약":"한두 문장"},"text":"사진에서 읽은 글자 전체"}\n'
+      + '숫자에는 콤마를 넣지 마세요. 읽기 어려운 글자는 ?로 두세요. 사진에 없는 내용은 지어내지 마세요.';
+  }
+
+  function parseFields(text) {
+    var s = String(text || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    var a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) {
+      try {
+        var j = JSON.parse(s.slice(a, b + 1));
+        if (j && (j.fields || j.text)) { return j; }
+      } catch (e) {}
+    }
+    return { text: s };
+  }
+
+  function readPhoto(dataUrl, mode) {
+    var k = loadKey();
+    if (k.p === 'openai') {
+      return openaiCall([
+        { type: 'text', text: visionPrompt(mode) },
+        { type: 'image_url', image_url: { url: dataUrl } }
+      ], { timeout: 60000 }).then(function (r) {
+        var j = parseFields(r.text);
+        return { text: j.text || r.text, fields: j.fields || null, model: r.model };
+      });
+    }
+    return gemGenerate([
+      { text: visionPrompt(mode) },
+      { inline_data: { mime_type: 'image/jpeg', data: String(dataUrl).replace(/^data:[^,]+,/, '') } }
+    ], { max: 1200, timeout: 60000 }).then(function (r) {
+      var j = parseFields(r.text);
+      return { text: j.text || r.text, fields: j.fields || null, model: r.model };
+    });
+  }
+
+  function renderVision(out, data) {
+    var f = data.fields || null;
+    var box = document.createElement('div');
+    box.className = 'dai-out';
+    var h = '<div class="dai-tag">사진에서 읽은 내용이에요</div>';
+    if (f && (f.항목 || f.요약 || f.종류)) {
+      h += '<h4>' + esc(f.종류 ? String(f.종류) : '읽은 내용') + '</h4>';
+      if (f.항목 && f.항목.length) {
+        h += '<table>';
+        for (var i = 0; i < f.항목.length && i < 20; i++) {
+          var row = f.항목[i] || [];
+          h += '<tr><td>' + esc(row[0]) + '</td><td>' + esc(row[1]) + '</td></tr>';
+        }
+        h += '</table>';
+      }
+      if (f.요약) { h += '<p class="dai-pre">' + esc(f.요약) + '</p>'; }
+    } else {
+      h += '<p class="dai-pre">' + esc(String(data.text || '').slice(0, 2500)) + '</p>';
+    }
+    h += '<p class="dai-small">약·병원·돈에 관한 내용은 약사님·의사 선생님·전문가에게 한 번 더 확인하세요.</p>';
+    var raw = String(data.text || '') + ' ' + JSON.stringify(f || {});
+    if (/01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}/.test(raw)) {
+      h += '<p class="dai-hint">사진에 이름이나 전화번호로 보이는 글자가 있었어요. 다음에는 손가락으로 가리고 보내 주세요.</p>';
+    }
+    box.innerHTML = h;
+    box.appendChild(label('🤖 AI가 사진에서 읽었어요 · 틀릴 수 있어요'));
+    if (out) { out.appendChild(box); }
+    return box;
+  }
+
+  /**
+   * 사진 고르기 → 줄이기 → 가리기 → 읽기
+   * opts = { mode:'medicine'|'transcribe'|'receipt', out:HTMLElement|string, src:이미 고른 사진 dataURL, onDone, maskTitle }
+   */
+  function photoFlow(opts) {
+    opts = opts || {};
+    if (off()) { return Promise.reject(err('OFF', 'AI를 꺼 두었어요')); }
+    var out = typeof opts.out === 'string' ? document.querySelector(opts.out) : opts.out;
+
+    if (!hasKey()) {
+      if (out) {
+        out.innerHTML = '<p class="dai-small">사진을 이 앱에서 읽으려면 <b>내 AI</b>를 먼저 연결해 주세요. '
+          + '1번(내 피클)이나 3번(내 무료 키) 중 하나만 하면 돼요.</p>';
+      }
+      try { connectSheet({ photo: true, question: '' }); } catch (e) {}
+      return Promise.reject(err('NOKEY', '내 AI가 아직 연결되지 않았어요'));
+    }
+
+    return new Promise(function (resolve, reject) {
+      function run(srcPromise) {
+        if (out) { out.innerHTML = '<p class="dai-small">사진을 줄이고 있어요…</p>'; }
+        srcPromise.then(function (small) {
+          return maskFlow(small, opts.maskTitle).then(function (masked) {
+            if (!masked) { if (out) { out.innerHTML = ''; } reject(err('CANCEL', 'cancel')); return null; }
+            if (out) { out.innerHTML = '<p class="dai-small">사진을 읽는 중이에요… (10초 안팎)</p>'; }
+            return readPhoto(masked, opts.mode || 'transcribe').then(function (d) {
+              if (d && (d.text || d.fields)) {
+                if (out) { out.innerHTML = ''; renderVision(out, d); }
+                if (opts.onDone) { opts.onDone(d); }
+                resolve(d);
+              } else {
+                throw err('EMPTY', '사진을 읽지 못했어요. 표가 크게 보이게 다시 찍어 주세요');
+              }
+            });
+          });
+        }).catch(function (e) {
+          if (out && String(e && e.code) !== 'CANCEL') {
+            out.innerHTML = '<p class="dai-small">' + esc(friendly(e)) + '</p>'
+              + '<button type="button" class="dai-btn ghost sm" data-dai-photo="retry">다시 해 보기</button>';
+            var rb = out.querySelector('[data-dai-photo="retry"]');
+            if (rb) { rb.addEventListener('click', function () { photoFlow(opts).catch(function () {}); }); }
+          }
+          reject(e);
+        });
+      }
+      if (opts.src) { run(shrinkData(opts.src)); return; }
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.setAttribute('capture', 'environment');
+      input.style.display = 'none';
+      input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        if (input.parentNode) { input.parentNode.removeChild(input); }
+        if (!file) { reject(err('NOFILE', 'no-file')); return; }
+        run(shrink(file));
+      });
+      document.body.appendChild(input);
+      input.click();
+    });
+  }
+
+  /* ---------------- AI 안내 · 끄기 ---------------- */
+  function noticeHtml() {
+    return ''
+      + '<h3 class="dai-t">AI 안내 — 무엇이 나가고 무엇이 남나요</h3>'
+      + '<p class="dai-p"><b>AI를 쓰는 세 가지 길</b><br>'
+      + '① 내 AI 비서(피클) — 내가 복사해 붙여넣을 때만 피클에게 갑니다.<br>'
+      + '② 내가 쓰는 AI 앱 — 그 앱을 열면 그 서비스 약관을 따릅니다.<br>'
+      + '③ 내 무료 키 — 이 브라우저가 Google(또는 OpenAI)에 곧바로 보냅니다.</p>'
+      + '<p class="dai-p"><b>이 앱 서버로는 아무것도 가지 않습니다.</b> 질문·사진·기록을 우리 서버에 저장하지 않습니다.</p>'
+      + '<p class="dai-p"><b>사진을 보낼 때</b> 이름·주민번호·전화번호·계좌번호는 보내기 전에 손가락으로 가려 주세요.</p>'
+      + '<p class="dai-p"><b>AI가 틀릴 수 있습니다</b>: 약·병원·돈처럼 중요한 일은 약사님·의사 선생님·전문가에게 한 번 더 확인하세요.</p>'
+      + '<button type="button" class="dai-btn primary" data-dai="close">닫기</button>'
+      + '<button type="button" class="dai-btn ghost" data-dai="off" id="daiOffBtn">AI 끄기 (나머지 기능은 그대로)</button>';
+  }
+  function noticeSheet(onClose) {
+    var s = sheet(noticeHtml(), { backdropClose: true, onClose: onClose });
+    var btn = s.card.querySelector('#daiOffBtn');
+    if (btn) {
+      btn.textContent = off() ? 'AI 다시 켜기' : 'AI 끄기 (나머지 기능은 그대로)';
+      btn.addEventListener('click', function () {
+        if (off()) { lsd(K_OFF); } else { lss(K_OFF, '1'); }
+        s.close();
+        if (onClose) { try { onClose(); } catch (e) {} }
+      });
+    }
+    s.card.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-dai]') : null;
+      if (t && t.getAttribute('data-dai') === 'close') { s.close(); }
+    });
+  }
+
+  /* ---------------- 공개 API ---------------- */
+  window.DEALERI_AI = {
+    version: 2,
+    app: APP,
+    pickleInvite: PICKLE_INVITE,
+    /* 상태 */
+    on: on,
+    off: off,
+    consent: consent,
+    turnOff: function () { lss(K_OFF, '1'); },
+    turnOn: function () { lsd(K_OFF); },
+    resetConsent: function () { lsd(K_CONSENT); },
+    /* 내 키 */
+    hasKey: hasKey,
+    keyInfo: function () { var k = loadKey(); return { provider: k.p, masked: maskKey(k.key), has: hasKey() }; },
+    setKey: function (provider, key) { var ok = saveKey({ p: provider === 'openai' ? 'openai' : 'gemini', key: String(key || '').trim(), model: '' }); if (ok) { giveConsent(); } return ok; },
+    clearKey: function () { lsd(K_KEY); },
+    testKey: testKey,
+    /* 쓰기 */
+    ask: ask,
+    readPhoto: readPhoto,
+    photoFlow: photoFlow,
+    shrink: shrink,
+    shrinkData: shrinkData,
+    maskFlow: maskFlow,
+    renderVision: renderVision,
+    /* 화면 */
+    connectSheet: connectSheet,
+    allAISheet: allAISheet,
+    allAIButton: allAIButton,
+    keySheet: keySheet,
+    notice: noticeSheet,
+    sheet: sheet,
+    label: label,
+    copy: copyText,
+    friendly: friendly,
+    photoPrompt: function () { return PHOTO_PROMPT; },
+    pickleText: pickleText
+  };
+})();
+
+</script>
+<script>
+/* 쉬운비서 하루 ↔ AI 다리 연결 (2026-12-17 · 중계 서버 제거판) */
+(function () {
+  'use strict';
+  var AI = window.DEALERI_AI;
+  if (!AI) { return; }
+
+  function lastQuestion() {
+    var i = document.getElementById('chatInput');
+    if (i && i.value) { return i.value.trim(); }
+    var rows = document.querySelectorAll('#chatLog .chat-row.me .bubble');
+    return rows.length ? rows[rows.length - 1].innerText.trim() : '';
+  }
+
+  /* 최근 대화를 '피클에게 보낼 글'로 */
+  function chatText() {
+    try {
+      var rows = document.querySelectorAll('#chatLog .chat-row');
+      var lines = [];
+      var start = rows.length > 12 ? rows.length - 12 : 0;
+      for (var i = start; i < rows.length; i++) {
+        var r = rows[i];
+        var who = r.classList.contains('me') ? '나' : '비서';
+        var tx = r.querySelector('.bubble');
+        if (tx && tx.innerText.trim()) { lines.push(who + ': ' + tx.innerText.trim()); }
+      }
+      if (!lines.length) { return ''; }
+      return '내가 쓰는 쉬운비서 앱에서 나눈 대화야. 아래를 읽고 다음에 뭘 하면 좋을지 쉽게 알려 줘.\n\n' + lines.join('\n');
+    } catch (e) { return ''; }
+  }
+
+  /* 채팅 아래: 내 AI 앱으로 묻기 */
+  var box = document.getElementById('chatAllAI');
+  if (box) {
+    box.appendChild(AI.allAIButton(lastQuestion, '🌐 내 AI 앱으로 묻기 (무료)'));
+  }
+
+  /* 설정: 내 AI 연결 · AI 안내 */
+  var cbtn = document.getElementById('aiConnectBtn');
+  if (cbtn) {
+    cbtn.addEventListener('click', function () {
+      AI.connectSheet({ question: lastQuestion(), exportText: chatText });
+    });
+  }
+
+  function syncMode() {
+    var t = document.getElementById('aiModeTitle');
+    var x = document.getElementById('aiModeText');
+    if (!t || !x) { return; }
+    if (AI.off()) {
+      t.textContent = 'AI 꺼짐';
+      x.textContent = '지금은 정해 둔 답변으로만 대답해요. [AI 안내]에서 다시 켤 수 있어요.';
+    } else if (AI.hasKey()) {
+      var ki = AI.keyInfo();
+      t.textContent = '내 AI 연결됨 (끝 4자리 ' + ki.masked.slice(-4) + ')';
+      x.textContent = '정해 둔 답변에 없는 질문만 내가 넣은 키로 AI가 답해요. AI 답에는 표시가 붙습니다.';
+    } else {
+      t.textContent = '내 AI를 연결하면 더 자유롭게 대화해요';
+      x.textContent = '정해 둔 답변에 없는 질문은 [내 AI 연결]에서 피클·AI 앱·무료 키 중 하나를 고르면 이어서 물어볼 수 있어요.';
+    }
+  }
+  syncMode();
+  var nb = document.getElementById('aiNoticeBtn');
+  if (nb) { nb.addEventListener('click', function () { AI.notice(syncMode); }); }
+
+  /* 사진 화면: 이미 고른 사진을 AI로 읽기 */
+  var fileInput = document.getElementById('scanFile');
+  var aiBtn = document.getElementById('scanAiBtn');
+  var aiNote = document.getElementById('scanAiNote');
+  var picked = '';
+  function modeNow() {
+    var on = document.querySelector('.scan-mode.is-on');
+    var m = on ? on.getAttribute('data-scan-mode') : 'product';
+    return m === 'doc' ? 'medicine' : 'transcribe';
+  }
+  if (fileInput && aiBtn) {
+    fileInput.addEventListener('change', function () {
+      window.setTimeout(function () {
+        var img = document.getElementById('scanImg');
+        var src = img && img.src ? img.src : '';
+        picked = src.indexOf('data:') === 0 ? src : '';
+        aiBtn.style.display = picked ? 'block' : 'none';
+        if (aiNote) { aiNote.hidden = !picked; }
+        var out = document.getElementById('scanAiBox');
+        if (out) { out.innerHTML = ''; }
+      }, 150);
+    });
+    aiBtn.addEventListener('click', function () {
+      if (!picked) { return; }
+      AI.photoFlow({
+        src: picked,
+        mode: modeNow(),
+        out: '#scanAiBox',
+        maskTitle: '보내기 전에 이름·번호를 가려 주세요'
+      }).catch(function () {});
+    });
+  }
+})();
+</script>
 </body>
 </html>
